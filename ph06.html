@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>热学与光学 · 物理</title>
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 热学与光学</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html" class="on">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">六</span>热学与光学</h1>
+  <nav class="secnav"><a href="#s1">气体实验定律</a><a href="#s2">热力学第一定律</a><a href="#s3">光的折射与全反射</a><a href="#s4">光电效应与原子结构</a></nav>
+</div>
+<section class="ch">
+<p class="lead">热学抓两条：气体状态方程与热力学第一定律。光学抓两条：折射定律与光电效应。四块内容彼此独立，考法固定，属于“记住公式就能拿分”的部分。</p>
+<p class="note flow">分子无规则运动，光有波粒二象。</p>
+  <h3 class="sec" id="s1">6.1 气体实验定律</h3>
+  <div class="item">
+    <div class="name">状态方程<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>\frac{p_1V_1}{T_1}=\frac{p_2V_2}{T_2}\qquad pV=nRT</x-m></div>
+    <p class="note d">一定质量的气体，压强、体积、温度满足统一关系。</p>
+    <p class="note">T 必须用热力学温度，与摄氏度的换算为 T=t+273。</p>
+    <p class="use"><span class="k">用在</span>等温、等容、等压三种过程都是它的特例。</p>
+    <div class="warn"><b>易错：</b>温度必须换算成开尔文，否则比例关系全错。</div>
+  </div>
+  <div class="item">
+    <div class="name">三个特例<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>p_1V_1=p_2V_2\qquad \frac{p_1}{T_1}=\frac{p_2}{T_2}</x-m></div>
+    <p class="note d">波意耳、查理、盖·吕萨克定律。</p>
+    <p class="note">等温时压强与体积成反比；等容时压强与温度成正比。</p>
+    <p class="use"><span class="k">用在</span>判断是哪种过程，看题目固定了哪个量。</p>
+    <div class="warn"><b>易错：</b>不要同时套两个特例，先判断过程类型。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>一定质量气体在 27℃、1 atm 下体积为 2 L，等温压缩到 1 L，求压强。</div><div class="qt-a"><p class="st">解：等温过程，</p><p class="st"><x-m>p_1V_1=p_2V_2</x-m>，</p><p class="st"><x-m>1\times 2=p_2\times 1</x-m>，</p><p class="st"><x-m>p_2=2\ \text{atm}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若改为等容升温到 327℃，其余不变，求压强。</div><div class="qt-a"><p class="st">解：T₁=300 K，T₂=600 K，</p><p class="st"><x-m>\frac{p_1}{T_1}=\frac{p_2}{T_2}</x-m>，</p><p class="st"><x-m>p_2=2\ \text{atm}</x-m>。</p><p class="st">温度必须换算成开尔文。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>标准状况下 22.4 L 气体的物质的量是多少？</div><div class="qt-a"><p class="st">解：由 <x-m>n=\frac{V}{V_m}</x-m>，</p><p class="st"><x-m>n=\frac{22.4}{22.4}=1\ \text{mol}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>气体等压膨胀，体积变为原来的 2 倍，温度如何变化？</div><div class="qt-a"><p class="st">解：等压时 <x-m>\frac{V}{T}</x-m> 不变，</p><p class="st">体积加倍则温度加倍（热力学温度）。</p><p class="st">即由 300 K 升到 600 K。</p></div></div>
+  </details>
+  <h3 class="sec" id="s2">6.2 热力学第一定律</h3>
+  <div class="item">
+    <div class="name">定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>\Delta U=Q+W</x-m></div>
+    <p class="note d">内能的变化等于吸收的热量加上外界对气体做的功。</p>
+    <p class="note">吸热 Q 为正，放热为负；外界对气体做功 W 为正，气体对外做功为负。</p>
+    <p class="use"><span class="k">用在</span>符号约定不同教材略有差异，做题前先确认。</p>
+    <div class="warn"><b>易错：</b>绝热过程 Q=0，等温过程 ΔU=0（理想气体）。</div>
+  </div>
+  <div class="item">
+    <div class="name">两类过程<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>\text{等温}:\ \Delta U=0\qquad \text{绝热}:\ Q=0</x-m></div>
+    <p class="note d">等温与绝热的区别在 Q 与 W 的分配。</p>
+    <p class="note">等温膨胀：吸热全部用来对外做功。</p>
+    <p class="use"><span class="k">用在</span>绝热膨胀：内能减少，温度降低。</p>
+    <div class="warn"><b>易错：</b>不要混用两种过程的结论。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>气体吸收 200 J 热量，同时对外做功 50 J，求内能变化。</div><div class="qt-a"><p class="st">解：吸热 <x-m>Q=200\ \text{J}</x-m>，</p><p class="st">气体对外做功，外界对气体做功 <x-m>W=-50\ \text{J}</x-m>，</p><p class="st"><x-m>\Delta U=200-50=150\ \text{J}</x-m>。</p><p class="st">内能增加 150 J。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>气体被压缩，外界做功 100 J，同时放出 40 J 热量，求内能变化。</div><div class="qt-a"><p class="st">解：<x-m>W=100\ \text{J}</x-m>，<x-m>Q=-40\ \text{J}</x-m>，</p><p class="st"><x-m>\Delta U=100-40=60\ \text{J}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>绝热压缩气体，内能如何变化？</div><div class="qt-a"><p class="st">解：绝热 <x-m>Q=0</x-m>，</p><p class="st">外界对气体做功 <x-m>W\gt 0</x-m>，</p><p class="st">所以 <x-m>\Delta U=W\gt 0</x-m>，内能增加、温度升高。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>理想气体等温膨胀，吸热与做功有什么关系？</div><div class="qt-a"><p class="st">解：等温时内能不变 <x-m>\Delta U=0</x-m>，</p><p class="st">由第一定律 <x-m>Q+W=0</x-m>，</p><p class="st">即 <x-m>Q=-W</x-m>。</p><p class="st">吸的热全部用来对外做功。</p></div></div>
+  </details>
+  <h3 class="sec" id="s3">6.3 光的折射与全反射</h3>
+  <div class="item">
+    <div class="name">折射定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>n=\frac{\sin i}{\sin r}\qquad v=\frac{c}{n}</x-m></div>
+    <p class="note d">入射角与折射角的正弦之比等于折射率。</p>
+    <p class="note">光从真空进入介质时，折射率大于 1，速度变小。</p>
+    <p class="use"><span class="k">用在</span>从光密到光疏才可能全反射。</p>
+    <div class="warn"><b>易错：</b>入射角是入射光线与法线的夹角，不是与界面的夹角。</div>
+  </div>
+  <div class="item">
+    <div class="name">全反射<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>\sin C=\frac{1}{n}</x-m></div>
+    <p class="note d">入射角大于临界角时，光线全部返回原介质。</p>
+    <p class="note">临界角只由介质决定，n 越大临界角越小。</p>
+    <p class="use"><span class="k">用在</span>光纤通信、全反射棱镜都利用这一现象。</p>
+    <div class="warn"><b>易错：</b>只有从光密介质射向光疏介质才可能发生全反射。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>光从空气射入折射率 √2 的介质，入射角 45°，求折射角。</div><div class="qt-a"><p class="st">解：由折射定律，</p><p class="st"><x-m>\sin r=\frac{\sin 45^\circ}{\sqrt2}=\frac12</x-m>，</p><p class="st">所以 <x-m>r=30^\circ</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该介质的临界角。</div><div class="qt-a"><p class="st">解：<x-m>\sin C=\frac{1}{n}=\frac{1}{\sqrt2}</x-m>，</p><p class="st">所以 <x-m>C=45^\circ</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>求光在该介质中的传播速度。</div><div class="qt-a"><p class="st">解：<x-m>v=\frac{c}{n}</x-m>，</p><p class="st"><x-m>v=\frac{3\times 10^8}{\sqrt2}\approx 2.1\times 10^8\ \text{m/s}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>光从水中射向空气，入射角 50°，水折射率 1.33，能否发生全反射？</div><div class="qt-a"><p class="st">解：临界角满足</p><p class="st"><x-m>\sin C=\frac{1}{1.33}\approx 0.75</x-m>，</p><p class="st">所以 <x-m>C\approx 49^\circ</x-m>。</p><p class="st">入射角 50° 大于临界角，发生全反射。</p></div></div>
+  </details>
+  <h3 class="sec" id="s4">6.4 光电效应与原子结构</h3>
+  <div class="item">
+    <div class="name">光电效应<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>E_k=h\nu-W_0\qquad \nu_0=\frac{W_0}{h}</x-m></div>
+    <p class="note d">光照射金属表面，电子吸收光子后逸出。</p>
+    <p class="note">能否发生只取决于频率，与光强无关；光强只影响电子数目。</p>
+    <p class="use"><span class="k">用在</span>截止频率是恰好能发生光电效应的最低频率。</p>
+    <div class="warn"><b>易错：</b>增大光强不能改变最大初动能，只会增加光电流。</div>
+  </div>
+  <div class="item">
+    <div class="name">原子能级<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>h\nu=E_m-E_n</x-m></div>
+    <p class="note d">原子能量取分立的能级，跃迁时吸收或放出光子。</p>
+    <p class="note">从高能级向低能级跃迁放出光子，反之吸收。</p>
+    <p class="use"><span class="k">用在</span>一群氢原子可能发出的谱线条数为 C(n,2)。</p>
+    <div class="warn"><b>易错：</b>单个原子跃迁只发一种光子，一群原子才有多条谱线。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>某金属逸出功 2 eV，用 3 eV 的光子照射，求最大初动能。</div><div class="qt-a"><p class="st">解：由光电效应方程，</p><p class="st"><x-m>E_k=h\nu-W_0=3-2=1\ \text{eV}</x-m>。</p><p class="st">换成焦耳为 <x-m>1.6\times 10^{-19}\ \text{J}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该金属的截止频率（h=6.63×10⁻³⁴ J·s）。</div><div class="qt-a"><p class="st">解：<x-m>W_0=2\ \text{eV}=3.2\times 10^{-19}\ \text{J}</x-m>，</p><p class="st"><x-m>\nu_0=\frac{W_0}{h}=\frac{3.2\times 10^{-19}}{6.63\times 10^{-34}}</x-m></p><p class="st"><x-m>\approx 4.8\times 10^{14}\ \text{Hz}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>增大光强，最大初动能如何变化？</div><div class="qt-a"><p class="st">解：不变。</p><p class="st">最大初动能只由光子能量与逸出功决定，</p><p class="st">光强增大只增加单位时间内的光子数，</p><p class="st">因此光电流增大而最大初动能不变。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>氢原子从 n=3 跃迁到 n=1 放出光子的能量是多少（E₁=−13.6 eV，E₃=−1.51 eV）？</div><div class="qt-a"><p class="st">解：能量差</p><p class="st"><x-m>h\nu=E_3-E_1=-1.51-(-13.6)=12.09\ \text{eV}</x-m>。</p><p class="st">放出光子能量为 12.09 eV。</p></div></div>
+  </details>
+<nav class="pager">
+  <a href="ph05.html">← 上一章</a>
+  <a href="physics.html">物理目录</a>
+  
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main></div>
+<script src="assets/math.js"></script>
+</body></html>

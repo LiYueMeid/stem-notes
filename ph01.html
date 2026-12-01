@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>运动的描述与牛顿定律 · 物理</title>
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 运动的描述与牛顿定律</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html" class="on">P1</a><a href="ph02.html">P2</a><a href="ph03.html">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">一</span>运动的描述与牛顿定律</h1>
+  <nav class="secnav"><a href="#s1">匀变速直线运动</a><a href="#s2">牛顿三定律</a></nav>
+</div>
+<section class="ch">
+<p class="lead">这一章是力学的地基。三个运动学公式只在匀变速时成立，用之前先确认加速度恒定；牛顿第二定律是把“受力”与“加速度”连起来的那根线，绝大多数力学题都从受力分析开始。</p>
+<p class="note flow">运动学三公式解决直线运动，牛顿三定律解决“为什么这样动”。</p>
+  <h3 class="sec" id="s1">1.1 匀变速直线运动</h3>
+  <div class="item">
+    <div class="name">三个基本公式<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>v=v_0+at\qquad x=v_0t+\frac12at^2\qquad v^2-v_0^2=2ax</x-m></div>
+    <p class="note d">三个式子共用同一个前提：加速度恒定。</p>
+    <p class="note">第三个式子不含时间 t，凡是题目不给时间也不问时间，优先用它。三个式子中任意知道三个量，就能求出另外两个。</p>
+  </div>
+  <div class="item">
+    <div class="name">平均速度与中间速度<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>\bar v=\frac{x}{t}=\frac{v_0+v}{2}\qquad v_{\frac t2}=\bar v\qquad v_{\frac x2}=\sqrt{\frac{v_0^2+v^2}{2}}</x-m></div>
+    <p class="note d">平均速度与中间时刻速度相等，但中间位置速度更大。</p>
+    <p class="note">匀变速时平均速度等于中间时刻的速度，这是选择题的常见入口。</p>
+  </div>
+  <div class="item">
+    <div class="name">自由落体与竖直上抛<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>h=\frac12gt^2,\quad v=gt\qquad h_{\max}=\frac{v_0^2}{2g}</x-m></div>
+    <p class="note d">把 a 换成 g，符号按取向上为正还是向下为正规整。</p>
+    <p class="note">竖直上抛到最高点再落回，整个过程可以统一用 a=−g 处理，不必分段。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>汽车以 20 m/s 匀减速刹车，加速度大小 5 m/s²，求 6 s 内的位移。</div><div class="qt-a"><p class="st">解：先判断车什么时候停下。</p><p class="st">由 <x-m>v=v_0-at</x-m>，令 <x-m>v=0</x-m>：</p><p class="st"><x-m>0=20-5t</x-m>，得 <x-m>t=4\ \text{s}</x-m>。</p><p class="st">4 s 后车已停止，6 s 内的位移就是 4 s 内的位移。</p><p class="st"><x-m>x=\frac{v_0}{2}t=\frac{20}{2}\times 4=40\ \text{m}</x-m>。</p><p class="st">若直接代 <x-m>t=6</x-m> 会得到 30 m，这是典型的刹车陷阱。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若刹车加速度变为 2 m/s²，求 6 s 内的位移。</div><div class="qt-a"><p class="st">解：先判断停车时间：</p><p class="st"><x-m>t=\frac{20}{2}=10\ \text{s}\gt 6\ \text{s}</x-m>，</p><p class="st">说明 6 s 内一直在运动。</p><p class="st"><x-m>x=v_0t-\frac12at^2=120-36=84\ \text{m}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体从静止开始匀加速，第 3 s 内位移为 5 m，求加速度。</div><div class="qt-a"><p class="st">解：第 3 s 内的位移等于前 3 s 减前 2 s：</p><p class="st"><x-m>x_3=\frac12a\times 9-\frac12a\times 4=\frac52a</x-m>。</p><p class="st">由 <x-m>\frac52a=5</x-m> 得 <x-m>a=2\ \text{m/s}^2</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>汽车以 10 m/s 行驶，刹车后加速度大小 2 m/s²，求最后 1 s 的位移。</div><div class="qt-a"><p class="st">解：用逆向思维，把减速看成反向的初速为零的加速。</p><p class="st">最后 1 s 的位移等于从静止加速 1 s 的位移：</p><p class="st"><x-m>x=\frac12\times 2\times 1^2=1\ \text{m}</x-m>。</p></div></div>
+  </details>
+  <h3 class="sec" id="s2">1.2 牛顿三定律</h3>
+  <div class="item">
+    <div class="name">牛顿第二定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>F_{\text{合}}=ma</x-m></div>
+    <p class="note d">合外力与加速度同向，且成正比。</p>
+    <p class="note">列式前必须先做受力分析，且所有力都要在同一个方向上投影；加速度方向就是合力方向。</p>
+  </div>
+  <div class="item">
+    <div class="name">第三定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>F_{AB}=-F_{BA}</x-m></div>
+    <p class="note d">作用力与反作用力等大反向，但作用在不同物体上。</p>
+    <p class="note">这一对力不能互相抵消，因为它们不在同一个物体上；能抵消的只有同一物体受到的平衡力。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 2 kg 的物体在水平面上受 10 N 水平拉力，摩擦力 4 N，求加速度。</div><div class="qt-a"><p class="st">解：竖直方向重力与支持力平衡，</p><p class="st">水平方向合力为</p><p class="st"><x-m>F_{\text{合}}=10-4=6\ \text{N}</x-m>。</p><p class="st">由牛顿第二定律，</p><p class="st"><x-m>a=\frac{F_{\text{合}}}{m}=\frac62=3\ \text{m/s}^2</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若拉力与水平方向成 37° 斜向上，摩擦因数 0.2，其余不变，求加速度。</div><div class="qt-a"><p class="st">解：拉力的水平分量为 <x-m>8\ \text{N}</x-m>，竖直分量为 <x-m>6\ \text{N}</x-m>。</p><p class="st">支持力 <x-m>N=mg-6=14\ \text{N}</x-m>，</p><p class="st">摩擦力 <x-m>f=\mu N=0.2\times 14=2.8\ \text{N}</x-m>。</p><p class="st">水平合力 <x-m>8-2.8=5.2\ \text{N}</x-m>，</p><p class="st"><x-m>a=\frac{5.2}{2}=2.6\ \text{m/s}^2</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电梯以 2 m/s² 向上加速，质量 50 kg 的人对地板的压力是多少？</div><div class="qt-a"><p class="st">解：取向上为正，人受支持力与重力，</p><p class="st"><x-m>N-mg=ma</x-m>。</p><p class="st"><x-m>N=mg+ma=500+100=600\ \text{N}</x-m>。</p><p class="st">此时处于超重状态，视重大于实际重力。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电梯以 2 m/s² 向下加速，人对地板的压力是多少？</div><div class="qt-a"><p class="st">解：取向下为正，</p><p class="st"><x-m>mg-N=ma</x-m>。</p><p class="st"><x-m>N=mg-ma=500-100=400\ \text{N}</x-m>。</p><p class="st">此时处于失重状态，视重小于实际重力。</p></div></div>
+  </details>
+<nav class="pager">
+  
+  <a href="physics.html">物理目录</a>
+  <a href="ph02.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main></div>
+<script src="assets/math.js"></script>
+</body></html>

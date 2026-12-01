@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七 数列 · 数理公式</title>
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">七 数列</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" class="on" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">七</span>数列</h1>
+  <nav class="secnav"><a href="#s1">7.1 等差数列</a><a href="#s2">7.2 等比数列</a><a href="#s3">7.3 S_n 与 a_n 的关系</a><a href="#s4">7.4 由递推式求通项</a><a href="#s5">7.5 数列求和</a><a href="#s6">7.6 数学归纳法与放缩</a></nav>
+</div>
+<section class="ch" id="c7">
+      
+      <p class="lead">数列题的全部难点集中在两个动作：从递推式求出通项，以及把通项求和。前者靠“构造”，后者靠“识别类型”。等差、等比只是两个最基本的模板，真正考的是你能不能把陌生递推化成这两个模板。</p>
+      <p class="note flow">数列是“定义在正整数上的函数”，所以单调性、最值、递推都能用函数思想处理。它又是后面概率统计的计算基础：期望就是加权求和，分布列的运算本质上就是数列求和。</p>
+
+      
+
+      <div class="item">
+        <div class="name">本章题型总览<span class="lbl">题型</span></div>
+        <table class="tbl typetbl"><tr><th style="width:20%">题型</th><th style="width:24%">识别特征</th><th style="width:26%">第一步</th><th>常见变式</th></tr><tr><td>由递推求通项</td><td>给出 aₙ₊₁ 与 aₙ 的关系</td><td>识别累加、累乘、构造、取倒数</td><td>含 Sₙ 的关系式先作差</td></tr><tr><td>求和</td><td>通项已求出</td><td>错位相减、裂项、分组、倒序</td><td>含参求和、分段求和</td></tr><tr><td>等差等比判定</td><td>证明是等差或等比</td><td>定义法：差或比为常数</td><td>中项法、片段和性质</td></tr><tr><td>最值</td><td>求 Sₙ 最大或最小</td><td>看通项何时变号</td><td>二次函数型、含参</td></tr><tr><td>证明不等式</td><td>数列和与常数比较</td><td>放缩成可求和的式子</td><td>数学归纳法、裂项放缩</td></tr></table>
+        <p class="note">这一张是全章的鸟瞰，先判断属于哪一类。每个小节开头还有一张可展开的题型面板，写的是该类题更细的识别特征与变式。</p>
+      </div>
+
+      <h3 class="sec" id="s1">7.1 等差数列</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>等差数列中 <x-m>a_3=5</x-m>，<x-m>a_7=13</x-m>，求 <x-m>a_1</x-m>、<x-m>d</x-m> 与 <x-m>S_{10}</x-m>。</div><div class="qt-a"><p class="st">解：由通项公式，</p><p class="st"><x-m>a_7-a_3=4d</x-m>，</p><p class="st">即 <x-m>13-5=4d</x-m>，所以 <x-m>d=2</x-m>。</p><p class="st">再由 <x-m>a_3=a_1+2d</x-m> 得</p><p class="st"><x-m>a_1=5-4=1</x-m>。</p><p class="st"><x-m>S_{10}=10a_1+\frac{10\times 9}{2}d</x-m></p><p class="st"><x-m>=10+90=100</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>S_n=n^2</x-m>，求 <x-m>a_n</x-m>。</div><div class="qt-a"><p class="st">解：当 <x-m>n\ge 2</x-m> 时，</p><p class="st"><x-m>a_n=S_n-S_{n-1}=n^2-(n-1)^2=2n-1</x-m>。</p><p class="st">当 <x-m>n=1</x-m> 时，<x-m>a_1=S_1=1</x-m>，也满足上式。</p><p class="st">所以 <x-m>a_n=2n-1</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>等差数列中 <x-m>a_1=20</x-m>，<x-m>d=-3</x-m>，求 <x-m>S_n</x-m> 取最大值时的 <x-m>n</x-m>。</div><div class="qt-a"><p class="st">解：通项 <x-m>a_n=20-3(n-1)=23-3n</x-m>。</p><p class="st">令 <x-m>a_n\gt 0</x-m>，得 <x-m>n\lt\frac{23}{3}</x-m>，</p><p class="st">即 <x-m>n\le 7</x-m> 时各项为正。</p><p class="st">所以 <x-m>S_n</x-m> 在 <x-m>n=7</x-m> 时最大。</p><p class="st"><x-m>S_7=\frac{7(a_1+a_7)}{2}=\frac{7(20+2)}{2}=77</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>等差数列中 <x-m>a_1+a_9=10</x-m>，求 <x-m>S_9</x-m>。</div><div class="qt-a"><p class="st">解：由求和公式，</p><p class="st"><x-m>S_9=\frac{9(a_1+a_9)}{2}</x-m></p><p class="st"><x-m>=\frac{9\times 10}{2}=45</x-m>。</p><p class="st">下标和相等时，可直接用首末两项之和。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">定义、通项与求和<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>a_{n+1}-a_n=d\ (\text{常数}),\qquad a_n=a_1+(n-1)d</x-m></div>
+        <div class="fml"><x-m>S_n=\frac{n(a_1+a_n)}{2}=na_1+\frac{n(n-1)}{2}d</x-m></div>
+        <p class="note">求和公式的推法（倒序相加）：<x-m>S_n=a_1+a_2+\cdots+a_n</x-m>，倒着写一遍再相加，每一对的和都是 <x-m>a_1+a_n</x-m>，共 <x-m>n</x-m> 对，故 <x-m>2S_n=n(a_1+a_n)</x-m>。</p>
+        <p class="note">第二个求和式说明：<x-m>S_n</x-m> 是关于 <x-m>n</x-m> 的二次函数且常数项为零，所以 <x-m>\frac{S_n}{n}</x-m> 是等差数列，公差为 <x-m>\frac d2</x-m>。</p>
+        <div class="eg"><span class="q">例：<x-m>a_3=5</x-m>，<x-m>a_7=13</x-m>，则 <x-m>d=\frac{13-5}{7-3}=2</x-m>，<x-m>a_1=5-2\times 2=1</x-m>，<x-m>S_{10}=10\times 1+\frac{10\times 9}{2}\times 2=100</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">等差中项与常用性质<span class="lbl">性质</span></div>
+        <div class="fml"><x-m>2a_{n+1}=a_n+a_{n+2};\qquad m+n=p+q\ \Rightarrow\ a_m+a_n=a_p+a_q</x-m></div>
+        <p class="note">第二条的依据是 <x-m>a_m+a_n=2a_1+(m+n-2)d</x-m>，只依赖下标之和。所以已知 <x-m>a_1+a_9</x-m> 就等价于知道 <x-m>a_5</x-m> 的两倍，这是“下标和相等”类问题的全部秘密。</p>
+        <p class="note">片段和性质：<x-m>S_k,\ S_{2k}-S_k,\ S_{3k}-S_{2k}</x-m> 仍成等差数列，公差为 <x-m>k^2d</x-m>。</p>
+        <p class="note">最值：当 <x-m>a_1\gt 0,d\lt 0</x-m> 时 <x-m>S_n</x-m> 有最大值，出现在最后一个非负项处；反之有最小值。判断依据是找使 <x-m>a_n</x-m> 变号的临界项。</p>
+      </div>
+
+      <h3 class="sec" id="s2">7.2 等比数列</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>等比数列中 <x-m>a_1=1</x-m>，<x-m>q=2</x-m>，求 <x-m>a_5</x-m> 与 <x-m>S_6</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>a_5=a_1q^4=1\times 16=16</x-m>。</p><p class="st">因为 <x-m>q\ne 1</x-m>，</p><p class="st"><x-m>S_6=\frac{1(1-2^6)}{1-2}=63</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>等比数列中 <x-m>a_3=4</x-m>，<x-m>a_6=32</x-m>，求 <x-m>a_1</x-m> 与 <x-m>q</x-m>。</div><div class="qt-a"><p class="st">解：由 <x-m>a_6=a_3q^3</x-m>，</p><p class="st">得 <x-m>32=4q^3</x-m>，所以 <x-m>q^3=8</x-m>，<x-m>q=2</x-m>。</p><p class="st">再由 <x-m>a_3=a_1q^2</x-m>，</p><p class="st"><x-m>a_1=\frac{4}{4}=1</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>1+2+2^2+\cdots+2^{10}</x-m>。</div><div class="qt-a"><p class="st">解：这是首项 1、公比 2 的等比数列，共 11 项，</p><p class="st"><x-m>S=\frac{1-2^{11}}{1-2}</x-m></p><p class="st"><x-m>=2^{11}-1=2047</x-m>。</p><p class="st">项数要数清楚：从 <x-m>2^0</x-m> 到 <x-m>2^{10}</x-m> 是 11 项。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>等比数列中 <x-m>S_3=7</x-m>，<x-m>S_6=63</x-m>，求 <x-m>q</x-m>。</div><div class="qt-a"><p class="st">解：由片段和性质，<x-m>S_3, S_6-S_3, S_9-S_6</x-m> 成等比。</p><p class="st">直接作商：</p><p class="st"><x-m>\frac{S_6}{S_3}=1+q^3</x-m>，</p><p class="st">即 <x-m>\frac{63}{7}=1+q^3</x-m>，</p><p class="st">得 <x-m>q^3=8</x-m>，所以 <x-m>q=2</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">定义、通项与求和<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>\frac{a_{n+1}}{a_n}=q\ (q\ne 0),\qquad a_n=a_1q^{n-1}</x-m></div>
+        <div class="fml"><x-m>S_n=\begin{cases}na_1, & q=1 \\\\ \frac{a_1(1-q^n)}{1-q}=\frac{a_1-a_nq}{1-q}, & q\ne 1\end{cases}</x-m></div>
+        <p class="note">求和公式的推法（错位相减）：<x-m>S_n=a_1+a_1q+\cdots+a_1q^{n-1}</x-m>，两边乘 <x-m>q</x-m> 后错开一位相减，中间项相消，剩下首尾两项。</p>
+        <p class="warn"><b>易错：</b>用求和公式前必须先判断 <x-m>q=1</x-m> 是否可能。含参等比数列求和，忘了分 <x-m>q=1</x-m> 与 <x-m>q\ne 1</x-m> 是最高频的失分点。</p>
+        <div class="eg"><span class="q">例：<x-m>a_1=1</x-m>，<x-m>q=2</x-m>，<x-m>S_6=\frac{1(1-2^6)}{1-2}=63</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">等比中项与性质<span class="lbl">性质</span></div>
+        <div class="fml"><x-m>a_{n+1}^2=a_na_{n+2};\qquad m+n=p+q\ \Rightarrow\ a_ma_n=a_pa_q</x-m></div>
+        <p class="note c">注意等比中项有两个（一正一负），而等差中项唯一。题目说“<x-m>b</x-m> 是 <x-m>a,c</x-m> 的等比中项”时，<x-m>b^2=ac</x-m>，不能直接写 <x-m>b=\sqrt{ac}</x-m>。</p>
+        <p class="note">片段和性质：<x-m>S_k,\ S_{2k}-S_k,\ S_{3k}-S_{2k}</x-m> 成等比数列（公比为 <x-m>q^k</x-m>），前提是这些和都不为零。</p>
+      </div>
+
+      <h3 class="sec" id="s3">7.3 <x-m>S_n</x-m> 与 <x-m>a_n</x-m> 的关系</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>S_n=n^2+n</x-m>，求 <x-m>a_n</x-m>。</div><div class="qt-a"><p class="st">解：当 <x-m>n\ge 2</x-m> 时，</p><p class="st"><x-m>a_n=S_n-S_{n-1}</x-m></p><p class="st"><x-m>=(n^2+n)-[(n-1)^2+(n-1)]</x-m></p><p class="st"><x-m>=2n</x-m>。</p><p class="st">当 <x-m>n=1</x-m> 时，<x-m>a_1=S_1=2</x-m>，也满足。</p><p class="st">所以 <x-m>a_n=2n</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>S_n=2^n-1</x-m>，求 <x-m>a_n</x-m>。</div><div class="qt-a"><p class="st">解：当 <x-m>n\ge 2</x-m> 时，</p><p class="st"><x-m>a_n=(2^n-1)-(2^{n-1}-1)=2^{n-1}</x-m>。</p><p class="st">当 <x-m>n=1</x-m> 时，<x-m>a_1=S_1=1</x-m>，也满足。</p><p class="st">所以 <x-m>a_n=2^{n-1}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>S_n=n^2+1</x-m>，求 <x-m>a_n</x-m>。</div><div class="qt-a"><p class="st">解：当 <x-m>n\ge 2</x-m> 时，</p><p class="st"><x-m>a_n=n^2+1-[(n-1)^2+1]=2n-1</x-m>。</p><p class="st">当 <x-m>n=1</x-m> 时，<x-m>a_1=S_1=2</x-m>，不满足上式。</p><p class="st">所以 <x-m>a_n=\begin{cases}2, & n=1\\ 2n-1, & n\ge 2\end{cases}</x-m>。</p><p class="st">必须验证 <x-m>n=1</x-m> 是否合并。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a_n=2n-1</x-m>，求 <x-m>S_n</x-m>。</div><div class="qt-a"><p class="st">解：这是首项 1、公差 2 的等差数列，</p><p class="st"><x-m>S_n=\frac{n(a_1+a_n)}{2}</x-m></p><p class="st"><x-m>=\frac{n(1+2n-1)}{2}=n^2</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">分段公式<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>a_n=\begin{cases}S_1, & n=1 \\\\ S_n-S_{n-1}, & n\ge 2\end{cases}</x-m></div>
+        <p class="note">这是“已知前 <x-m>n</x-m> 项和求通项”的唯一正确路径。用 <x-m>S_n-S_{n-1}</x-m> 得到的是 <x-m>n\ge 2</x-m> 时的表达式，必须回头验证 <x-m>n=1</x-m> 是否也满足；不满足就要写成分段形式。</p>
+        <div class="eg"><span class="q">例：<x-m>S_n=n^2+n</x-m>。<x-m>n\ge 2</x-m> 时 <x-m>a_n=(n^2+n)-((n-1)^2+(n-1))=2n</x-m>；又 <x-m>a_1=S_1=2</x-m>，也满足 <x-m>2n</x-m>，故 <x-m>a_n=2n</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s4">7.4 由递推式求通项</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>a_1=1</x-m>，<x-m>a_{n+1}=2a_n+3</x-m>，求 <x-m>a_n</x-m>。</div><div class="qt-a"><p class="st">解：设 <x-m>a_{n+1}+c=2(a_n+c)</x-m>，</p><p class="st">展开得 <x-m>a_{n+1}=2a_n+c</x-m>，与已知比较得 <x-m>c=3</x-m>。</p><p class="st">所以 <x-m>\{a_n+3\}</x-m> 是首项 4、公比 2 的等比数列，</p><p class="st"><x-m>a_n+3=4\cdot 2^{n-1}=2^{n+1}</x-m>。</p><p class="st">所以 <x-m>a_n=2^{n+1}-3</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a_1=1</x-m>，<x-m>a_{n+1}-a_n=n</x-m>，求 <x-m>a_n</x-m>。</div><div class="qt-a"><p class="st">解：用累加法，</p><p class="st">当 <x-m>n\ge 2</x-m> 时，</p><p class="st"><x-m>a_n=a_1+\sum_{k=1}^{n-1}k=1+\frac{n(n-1)}{2}</x-m>。</p><p class="st">当 <x-m>n=1</x-m> 时也成立。</p><p class="st">所以 <x-m>a_n=1+\frac{n(n-1)}{2}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a_1=1</x-m>，<x-m>a_{n+1}=2^n\cdot a_n</x-m>，求 <x-m>a_n</x-m>。</div><div class="qt-a"><p class="st">解：用累乘法，</p><p class="st"><x-m>\frac{a_n}{a_1}=2^1\cdot 2^2\cdots 2^{n-1}</x-m></p><p class="st"><x-m>=2^{1+2+\cdots+(n-1)}=2^{\frac{n(n-1)}{2}}</x-m>。</p><p class="st">所以 <x-m>a_n=2^{\frac{n(n-1)}{2}}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a_1=1</x-m>，<x-m>a_{n+1}=\frac{a_n}{2a_n+1}</x-m>，求 <x-m>a_n</x-m>。</div><div class="qt-a"><p class="st">解：两边取倒数，</p><p class="st"><x-m>\frac{1}{a_{n+1}}=\frac{1}{a_n}+2</x-m>。</p><p class="st">所以 <x-m>\left\{\frac{1}{a_n}\right\}</x-m> 是首项 1、公差 2 的等差数列，</p><p class="st"><x-m>\frac{1}{a_n}=2n-1</x-m>。</p><p class="st">所以 <x-m>a_n=\frac{1}{2n-1}</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">累加法<span class="lbl">方法</span></div>
+        <div class="fml"><x-m>a_{n+1}-a_n=f(n)\ \Rightarrow\ a_n=a_1+\sum_{k=1}^{n-1}f(k)</x-m></div>
+        <p class="note">把 <x-m>n-1</x-m> 个等式竖着写出来相加，中间项全部抵消，只剩首尾。适用条件是“差为可求和的函数”。</p>
+        <div class="eg"><span class="q">例：<x-m>a_1=1</x-m>，<x-m>a_{n+1}-a_n=n</x-m>。于是 <x-m>a_n=a_1+\sum_{k=1}^{n-1}k=1+\frac{n(n-1)}{2}</x-m>。检验 <x-m>n=2</x-m>：<x-m>a_2=a_1+1=2</x-m>，公式给出 <x-m>1+1=2</x-m>，一致。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">累乘法<span class="lbl">方法</span></div>
+        <div class="fml"><x-m>\frac{a_{n+1}}{a_n}=f(n)\ \Rightarrow\ a_n=a_1\prod_{k=1}^{n-1}f(k)</x-m></div>
+        <p class="note">与累加对偶：把 <x-m>n-1</x-m> 个等式竖着相乘，分子分母交叉抵消。适用条件是“比为可求积的函数”。</p>
+        <div class="eg"><span class="q">例：<x-m>a_1=1</x-m>，<x-m>\frac{a_{n+1}}{a_n}=\frac{n+1}{n}</x-m>。则 <x-m>a_n=a_1\cdot\frac21\cdot\frac32\cdots\frac{n}{n-1}=n</x-m>，中间项全部约掉，只剩 <x-m>n</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">构造等比：<x-m>a_{n+1}=pa_n+q</x-m><span class="lbl">核心</span></div>
+        <div class="fml"><x-m>a_{n+1}+c=p(a_n+c),\qquad c=\frac{q}{p-1}\quad(p\ne 1,q\ne 0)</x-m></div>
+        <p class="note d">为什么可行：把目标式展开得 <x-m>a_{n+1}=pa_n+(p-1)c</x-m>，与已知比较得 <x-m>(p-1)c=q</x-m>。于是 <x-m>\{a_n+c\}</x-m> 是公比为 <x-m>p</x-m> 的等比数列。</p>
+        <div class="eg"><span class="q">例：<x-m>a_1=1</x-m>，<x-m>a_{n+1}=2a_n+3</x-m>。设 <x-m>a_{n+1}+3=2(a_n+3)</x-m>，则 <x-m>\{a_n+3\}</x-m> 是首项 4、公比 2 的等比数列，<x-m>a_n+3=4\cdot 2^{n-1}</x-m>，故 <x-m>a_n=2^{n+1}-3</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">构造等比：<x-m>a_{n+1}=pa_n+q^n</x-m><span class="lbl">方法</span></div>
+        <div class="fml"><x-m>\frac{a_{n+1}}{q^{n+1}}=\frac{p}{q}\cdot\frac{a_n}{q^n}+\frac1q</x-m></div>
+        <p class="note">两边同除以 <x-m>q^{n+1}</x-m>，把 <x-m>\frac{a_n}{q^n}</x-m> 看成新数列，就化归成上一种“<x-m>b_{n+1}=pb_n+q'</x-m>”的标准型。</p>
+        <div class="eg"><span class="q">例：<x-m>a_1=1</x-m>，<x-m>a_{n+1}=2a_n+3^n</x-m>。两边除以 <x-m>3^{n+1}</x-m> 得 <x-m>\frac{a_{n+1}}{3^{n+1}}=\frac23\cdot\frac{a_n}{3^n}+\frac13</x-m>。令 <x-m>b_n=\frac{a_n}{3^n}</x-m>，则 <x-m>b_{n+1}-1=\frac23(b_n-1)</x-m>，得 <x-m>b_n=1-\left(\frac23\right)^n</x-m>，故 <x-m>a_n=3^n-2^n</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">取倒数<span class="lbl">方法</span></div>
+        <div class="fml"><x-m>a_{n+1}=\frac{a_n}{ka_n+1}\ \Rightarrow\ \frac{1}{a_{n+1}}=\frac{1}{a_n}+k</x-m></div>
+        <p class="note">形如 <x-m>a_{n+1}=\frac{pa_n}{qa_n+r}</x-m> 的分式递推，取倒数后分母变成一次式，从而转化为等差或“<x-m>b_{n+1}=pb_n+q</x-m>”。</p>
+        <div class="eg"><span class="q">例：<x-m>a_1=1</x-m>，<x-m>a_{n+1}=\frac{a_n}{2a_n+1}</x-m>。取倒数得 <x-m>\frac{1}{a_{n+1}}=\frac{1}{a_n}+2</x-m>，故 <x-m>\frac{1}{a_n}=1+2(n-1)=2n-1</x-m>，即 <x-m>a_n=\frac{1}{2n-1}</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s5">7.5 数列求和</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>a_n=n\cdot 2^{n-1}</x-m>，求 <x-m>S_n</x-m>。</div><div class="qt-a"><p class="st">解：写出 <x-m>S_n</x-m>：</p><p class="st"><x-m>S_n=1+2\cdot 2+3\cdot 2^2+\cdots+n\cdot 2^{n-1}</x-m>。</p><p class="st">两边乘 2：</p><p class="st"><x-m>2S_n=2+2\cdot 2^2+\cdots+n\cdot 2^n</x-m>。</p><p class="st">两式相减：</p><p class="st"><x-m>-S_n=1+2+2^2+\cdots+2^{n-1}-n\cdot 2^n</x-m>，</p><p class="st">即 <x-m>-S_n=2^n-1-n\cdot 2^n</x-m>。</p><p class="st">所以 <x-m>S_n=(n-1)2^n+1</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a_n=\frac{1}{n(n+1)}</x-m>，求 <x-m>S_n</x-m>。</div><div class="qt-a"><p class="st">解：裂项，</p><p class="st"><x-m>a_n=\frac1n-\frac{1}{n+1}</x-m>。</p><p class="st">所以 <x-m>S_n=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+\left(\frac1n-\frac{1}{n+1}\right)</x-m></p><p class="st"><x-m>=1-\frac{1}{n+1}=\frac{n}{n+1}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a_n=2n+2^n</x-m>，求 <x-m>S_n</x-m>。</div><div class="qt-a"><p class="st">解：分组求和，</p><p class="st">等差部分：<x-m>2+4+\cdots+2n=n(n+1)</x-m>；</p><p class="st">等比部分：<x-m>2+2^2+\cdots+2^n=2^{n+1}-2</x-m>。</p><p class="st">所以 <x-m>S_n=n(n+1)+2^{n+1}-2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a_n=(-1)^n n</x-m>，求 <x-m>S_{100}</x-m>。</div><div class="qt-a"><p class="st">解：两项一组，</p><p class="st"><x-m>(a_1+a_2)+\cdots+(a_{99}+a_{100})</x-m></p><p class="st">每组为 <x-m>-1+2=1</x-m>，共 50 组。</p><p class="st">所以 <x-m>S_{100}=50</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">五种求和法对照<span class="lbl">方法</span></div>
+        <table class="tbl">
+          <tr><th style="width:22%">通项特征</th><th style="width:24%">方法</th><th>关键式</th></tr>
+          <tr><td>等差 / 等比</td><td>套公式</td><td><x-m>S_n=\frac{n(a_1+a_n)}{2}</x-m> 或等比求和式</td></tr>
+          <tr><td>等差 × 等比</td><td>错位相减</td><td>乘公比后错位相减，中间成等比</td></tr>
+          <tr><td>分式、可拆项</td><td>裂项相消</td><td><x-m>\frac{1}{n(n+1)}=\frac1n-\frac{1}{n+1}</x-m></td></tr>
+          <tr><td>分段、奇偶不同</td><td>分组求和</td><td>拆成两个可求和数列</td></tr>
+          <tr><td>与首末等距项成对</td><td>倒序相加</td><td><x-m>a_k+a_{n+1-k}</x-m> 为常数</td></tr>
+        </table>
+      </div>
+
+      <div class="item">
+        <div class="name">裂项相消的三个常用式<span class="lbl">公式</span></div>
+        <div class="fml"><x-m>\frac{1}{n(n+1)}=\frac1n-\frac{1}{n+1}</x-m></div>
+        <div class="fml"><x-m>\frac{1}{n(n+k)}=\frac1k\left(\frac1n-\frac{1}{n+k}\right)</x-m></div>
+        <div class="fml"><x-m>\frac{1}{\sqrt{n+1}+\sqrt n}=\sqrt{n+1}-\sqrt n</x-m></div>
+        <p class="note">裂项的本质是“把一项拆成两项之差”，求和时中间项成对抵消，只剩首尾。检验方法：把右边通分回去，看是否等于左边。</p>
+        <div class="eg"><span class="q">例：求和 <x-m>\sum_{k=1}^{n}\frac{1}{k(k+1)}=1-\frac{1}{n+1}=\frac{n}{n+1}</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">错位相减的步骤<span class="lbl">方法</span></div>
+        <p class="note">设 <x-m>a_n=(An+B)q^{n-1}</x-m>。第一步写出 <x-m>S_n</x-m>；第二步两边乘 <x-m>q</x-m> 得 <x-m>qS_n</x-m>；第三步两式相减，中间部分变成等比数列求和；第四步整理。</p>
+        <p class="note c">注意减完后不要丢掉最后一项的符号。</p>
+        <div class="eg"><span class="q">例：<x-m>a_n=n\cdot 2^{n-1}</x-m>，<x-m>S_n=1+2\cdot 2+3\cdot 2^2+\cdots+n\cdot 2^{n-1}</x-m>，则 <x-m>2S_n=2+2\cdot 2^2+\cdots+n\cdot 2^n</x-m>，相减得 <x-m>-S_n=1+2+2^2+\cdots+2^{n-1}-n\cdot 2^n=2^n-1-n2^n</x-m>，故 <x-m>S_n=(n-1)2^n+1</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s6">7.6 数学归纳法与放缩</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>证明 <x-m>1+\frac{1}{2^2}+\frac{1}{3^2}+\cdots+\frac{1}{n^2}\lt 2</x-m>（<x-m>n\ge 2</x-m>）。</div><div class="qt-a"><p class="st">解：当 <x-m>k\ge 2</x-m> 时，</p><p class="st"><x-m>\frac{1}{k^2}\lt\frac{1}{k(k-1)}=\frac{1}{k-1}-\frac1k</x-m>。</p><p class="st">所以</p><p class="st"><x-m>\sum_{k=1}^{n}\frac{1}{k^2}\lt 1+\left(1-\frac1n\right)</x-m></p><p class="st"><x-m>=2-\frac1n\lt 2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>\frac{1}{1\times 2}+\frac{1}{2\times 3}+\cdots+\frac{1}{n(n+1)}\lt 1</x-m>。</div><div class="qt-a"><p class="st">解：每一项裂项，</p><p class="st"><x-m>\frac{1}{k(k+1)}=\frac1k-\frac{1}{k+1}</x-m>。</p><p class="st">求和后中间项全部抵消，</p><p class="st"><x-m>S_n=1-\frac{1}{n+1}</x-m>。</p><p class="st">因为 <x-m>\frac{1}{n+1}\gt 0</x-m>，</p><p class="st">所以 <x-m>S_n\lt 1</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>1+2+\cdots+n=\frac{n(n+1)}{2}</x-m>。</div><div class="qt-a"><p class="st">解：用数学归纳法。</p><p class="st">当 <x-m>n=1</x-m> 时，左边 1，右边 1，成立。</p><p class="st">假设 <x-m>n=k</x-m> 时成立，即 <x-m>1+\cdots+k=\frac{k(k+1)}{2}</x-m>。</p><p class="st">则 <x-m>n=k+1</x-m> 时，</p><p class="st"><x-m>1+\cdots+k+(k+1)=\frac{k(k+1)}{2}+(k+1)</x-m></p><p class="st"><x-m>=\frac{(k+1)(k+2)}{2}</x-m>，也成立。</p><p class="st">所以对一切正整数成立。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>2^n\gt n^2</x-m> 对一切 <x-m>n\ge 5</x-m> 成立。</div><div class="qt-a"><p class="st">解：用数学归纳法。</p><p class="st">当 <x-m>n=5</x-m> 时，<x-m>32\gt 25</x-m>，成立。</p><p class="st">假设 <x-m>n=k</x-m>（<x-m>k\ge 5</x-m>）时有 <x-m>2^k\gt k^2</x-m>，</p><p class="st">则 <x-m>2^{k+1}=2\cdot 2^k\gt 2k^2</x-m>。</p><p class="st">而 <x-m>2k^2-(k+1)^2=k^2-2k-1\gt 0</x-m>（<x-m>k\ge 5</x-m> 时），</p><p class="st">所以 <x-m>2^{k+1}\gt(k+1)^2</x-m>，成立。</p><p class="st">故对一切 <x-m>n\ge 5</x-m> 成立。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">数学归纳法<span class="lbl">证明</span></div>
+        <p class="note">两步：第一步验证 <x-m>n=n_0</x-m> 时命题成立（归纳奠基）；第二步假设 <x-m>n=k</x-m> 时成立，推出 <x-m>n=k+1</x-m> 时也成立（归纳递推）。两步缺一不可，第二步必须用到“假设”。</p>
+        <p class="note">常见错误：在第二步里直接代 <x-m>n=k+1</x-m> 重新算一遍，而没有用归纳假设，这不是归纳法。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">数列放缩的常用套路<span class="lbl">技巧</span></div>
+        <div class="fml"><x-m>\frac{1}{n^2}\lt\frac{1}{n(n-1)}=\frac{1}{n-1}-\frac1n\ (n\ge 2),\qquad \frac{1}{n^2}\gt\frac{1}{n(n+1)}=\frac1n-\frac{1}{n+1}</x-m></div>
+        <p class="note">放缩的方向由目标决定：要证“和小于某值”就往大放（用 <x-m>\frac{1}{n(n-1)}</x-m>），要证“和大于某值”就往小缩。放缩后必须仍能求和，否则没有意义。</p>
+        <div class="eg"><span class="q">例：证明 <x-m>\sum_{k=1}^{n}\frac{1}{k^2}\lt 2</x-m>。<x-m>k\ge 2</x-m> 时 <x-m>\frac{1}{k^2}\lt\frac{1}{k(k-1)}</x-m>，故和小于 <x-m>1+\left(1-\frac1n\right)\lt 2</x-m>。</span></div>
+      </div>
+    </section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+  <a href="ch06.html">← 六 复数</a>
+  <a href="math.html">目录</a>
+  <a href="ch08.html">八 立体几何 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/math.js"></script>
+</body>
+</html>

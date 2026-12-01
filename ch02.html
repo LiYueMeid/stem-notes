@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二 函数 · 数理公式</title>
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">二 函数</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" class="on" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">二</span>函数</h1>
+  <nav class="secnav"><a href="#s1">2.1 定义域与值域</a><a href="#s2">2.2 单调性</a><a href="#s3">2.3 奇偶性与对称性</a><a href="#s4">2.4 指数与对数运算</a><a href="#s5">2.5 三类基本函数的图象与性质</a><a href="#s6">2.6 函数图象变换</a><a href="#s7">2.7 零点与函数模型</a></nav>
+</div>
+<section class="ch" id="c2">
+      
+      <p class="lead">函数这一章的主线只有一条：用“定义域、单调性、奇偶性、周期性”四个性质去刻画一个对应关系。指数、对数、幂函数只是三个具体实例。所有抽象函数题，本质都是把已知条件翻译成这四个性质。</p>
+      <p class="note flow">函数是整份卷子的骨架。四条性质（定义域、单调性、奇偶性、周期性）在后面每一章都会以不同面目出现：三角函数是“周期 + 奇偶”的典型，数列是“定义域为正整数”的函数，导数研究的是单调性与最值，解析几何里的曲线也常要拆成函数来读。所以这一章不是过渡，是地基。</p>
+
+      
+
+      <div class="item">
+        <div class="name">本章题型总览<span class="lbl">题型</span></div>
+        <table class="tbl typetbl"><tr><th style="width:20%">题型</th><th style="width:24%">识别特征</th><th style="width:26%">第一步</th><th>常见变式</th></tr><tr><td>求定义域</td><td>给出解析式</td><td>列全部限制条件取交集</td><td>抽象函数 f(2x−1) 的定义域</td></tr><tr><td>求值域</td><td>给出函数</td><td>配方 / 换元 / 单调性 / 分离常数</td><td>含参值域、区间上的值域</td></tr><tr><td>判断或证明单调性</td><td>区间已给</td><td>定义法作差，或求导判号</td><td>分段函数、复合函数同增异减</td></tr><tr><td>奇偶性判断</td><td>f(−x) 与 f(x) 的关系</td><td>先看定义域是否对称</td><td>抽象函数奇偶性、奇偶性求解析式</td></tr><tr><td>周期与对称</td><td>给出 f(x+a)=f(x) 一类</td><td>代换两次消去中间项</td><td>一轴一中心、两轴、两中心</td></tr><tr><td>指对运算与比较</td><td>底数不同、指数不同</td><td>统一底数或统一指数</td><td>与 0、1 比较的中间量法</td></tr><tr><td>零点个数</td><td>方程解的个数</td><td>拆成两个函数图象交点</td><td>含参零点、零点所在区间</td></tr><tr><td>图象变换</td><td>由 f(x) 到目标式</td><td>先定基准函数再看变换顺序</td><td>先伸缩后平移的平移量</td></tr></table>
+        <p class="note">这一张是全章的鸟瞰，先判断属于哪一类。每个小节开头还有一张可展开的题型面板，写的是该类题更细的识别特征与变式。</p>
+      </div>
+
+      <h3 class="sec" id="s1">2.1 定义域与值域</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求 <x-m>f(x)=\sqrt{2-x}+\lg(x+1)</x-m> 的定义域。</div><div class="qt-a"><p class="st">解：需同时满足两个条件：</p><p class="st">偶次根号下非负：<x-m>2-x\ge 0</x-m>，即 <x-m>x\le 2</x-m>；</p><p class="st">对数的真数为正：<x-m>x+1\gt 0</x-m>，即 <x-m>x\gt -1</x-m>。</p><p class="st">取交集得 <x-m>-1\lt x\le 2</x-m>。</p><p class="st">所以定义域为 <x-m>(-1,2]</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>f(x)</x-m> 的定义域为 <x-m>(-1,2]</x-m>，求 <x-m>f(2x-1)</x-m> 的定义域。</div><div class="qt-a"><p class="st">解：<x-m>f(2x-1)</x-m> 要求括号内的值落在 <x-m>(-1,2]</x-m> 中，</p><p class="st">即 <x-m>-1\lt 2x-1\le 2</x-m>。</p><p class="st">各部分加 1：<x-m>0\lt 2x\le 3</x-m>。</p><p class="st">除以 2：<x-m>0\lt x\le\frac32</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>y=\frac{x^2+1}{x^2+2}</x-m> 的值域。</div><div class="qt-a"><p class="st">解：分离常数：</p><p class="st"><x-m>y=1-\frac{1}{x^2+2}</x-m>。</p><p class="st">因为 <x-m>x^2+2\ge 2</x-m>，所以 <x-m>0\lt\frac{1}{x^2+2}\le\frac12</x-m>。</p><p class="st">于是 <x-m>\frac12\le y\lt 1</x-m>。</p><p class="st">所以值域为 <x-m>\left[\frac12,1\right)</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>f(x)=\sqrt{mx^2+mx+1}</x-m> 的定义域为 <x-m>R</x-m>，求 <x-m>m</x-m> 的范围。</div><div class="qt-a"><p class="st">解：定义域为 <x-m>R</x-m> 等价于 <x-m>mx^2+mx+1\ge 0</x-m> 恒成立。</p><p class="st">当 <x-m>m=0</x-m> 时，左边为 1，恒成立；</p><p class="st">当 <x-m>m\gt 0</x-m> 时，需判别式 <x-m>\Delta=m^2-4m\lt 0</x-m>，</p><p class="st">解得 <x-m>0\lt m\lt 4</x-m>；</p><p class="st">当 <x-m>m\lt 0</x-m> 时开口向下，不可能恒成立。</p><p class="st">综上 <x-m>0\le m\lt 4</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">定义域的五个限制<span class="lbl">必背</span></div>
+        <table class="tbl">
+          <tr><th style="width:30%">结构</th><th>限制条件</th><th>典型</th></tr>
+          <tr><td>分式 <x-m>\frac{g(x)}{h(x)}</x-m></td><td><x-m>h(x)\ne 0</x-m></td><td><x-m>\frac{1}{x-1}</x-m>：<x-m>x\ne 1</x-m></td></tr>
+          <tr><td>偶次根式 <x-m>\sqrt{g(x)}</x-m></td><td><x-m>g(x)\ge 0</x-m></td><td><x-m>\sqrt{2-x}</x-m>：<x-m>x\le 2</x-m></td></tr>
+          <tr><td>对数 <x-m>\log_a g(x)</x-m></td><td><x-m>g(x)\gt 0</x-m>，底数 <x-m>a\gt 0</x-m> 且 <x-m>a\ne 1</x-m></td><td><x-m>\ln(x+1)</x-m>：<x-m>x\gt -1</x-m></td></tr>
+          <tr><td>零次幂 <x-m>g(x)^0</x-m></td><td><x-m>g(x)\ne 0</x-m></td><td><x-m>(x-2)^0</x-m>：<x-m>x\ne 2</x-m></td></tr>
+          <tr><td>正切 <x-m>\tan g(x)</x-m></td><td><x-m>g(x)\ne\frac{\pi}{2}+k\pi</x-m></td><td><x-m>\tan x</x-m>：<x-m>x\ne\frac{\pi}{2}+k\pi</x-m></td></tr>
+        </table>
+        <p class="note">多个限制同时出现时取交集，不要只写其中一个。抽象函数的定义域看“括号里那一坨”的范围：已知 <x-m>f(x)</x-m> 的定义域是 <x-m>[0,2]</x-m>，则 <x-m>f(2x-1)</x-m> 要求 <x-m>0\le 2x-1\le 2</x-m>，解得 <x-m>\frac12\le x\le\frac32</x-m>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">值域的五种求法<span class="lbl">方法</span></div>
+        <p class="note"><b>配方</b>：二次函数化为 <x-m>a(x-h)^2+k</x-m>，注意对称轴是否落在给定区间内。</p>
+        <p class="note"><b>换元</b>：含根号的令 <x-m>t=\sqrt{\cdots}</x-m>，把无理式变成二次式，同时写出 <x-m>t</x-m> 的范围。<b>单调性</b>：判断增减后取端点。</p>
+        <p class="note"><b>分离常数</b>：<x-m>\frac{ax+b}{cx+d}=\frac{a}{c}+\frac{k}{cx+d}</x-m>，值域自然避开渐近值。</p>
+        <p class="note"><b>判别式</b>：把 <x-m>y=f(x)</x-m> 看作关于 <x-m>x</x-m> 的方程，要求它有实根，得 <x-m>\Delta\ge 0</x-m>。</p>
+        <div class="eg"><span class="q">例：求 <x-m>y=\frac{2x+1}{x-1}</x-m> 的值域。分离常数：<x-m>y=2+\frac{3}{x-1}</x-m>，因 <x-m>\frac{3}{x-1}\ne 0</x-m>，故 <x-m>y\ne 2</x-m>，值域为 <x-m>\{y\mid y\ne 2\}</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s2">2.2 单调性</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>判断 <x-m>f(x)=x+\frac4x</x-m> 在 <x-m>(0,2]</x-m> 上的单调性。</div><div class="qt-a"><p class="st">解：定义域为 <x-m>x\gt 0</x-m>，</p><p class="st">求导：<x-m>f'(x)=1-\frac{4}{x^2}=\frac{x^2-4}{x^2}</x-m>。</p><p class="st">当 <x-m>0\lt x\lt 2</x-m> 时，<x-m>x^2-4\lt 0</x-m>，</p><p class="st">所以 <x-m>f'(x)\lt 0</x-m>。</p><p class="st">故 <x-m>f</x-m> 在 <x-m>(0,2]</x-m> 上单调递减。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>f</x-m> 在 <x-m>[1,4]</x-m> 上的最大值与最小值。</div><div class="qt-a"><p class="st">解：由 <x-m>f'</x-m> 的符号可知，</p><p class="st"><x-m>f</x-m> 在 <x-m>[1,2]</x-m> 上递减，在 <x-m>[2,4]</x-m> 上递增，</p><p class="st">所以最小值为 <x-m>f(2)=4</x-m>。</p><p class="st">再比较两端点：</p><p class="st"><x-m>f(1)=5</x-m>，<x-m>f(4)=5</x-m>。</p><p class="st">故最大值为 5，最小值为 4。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>g(x)=x^2-2ax</x-m> 在 <x-m>[1,2]</x-m> 上单调递增，求 <x-m>a</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>g</x-m> 的对称轴为 <x-m>x=a</x-m>，开口向上，</p><p class="st">在对称轴右侧递增。</p><p class="st">要在 <x-m>[1,2]</x-m> 上递增，需对称轴在区间左侧或端点：</p><p class="st"><x-m>a\le 1</x-m>。</p><p class="st">所以 <x-m>a\le 1</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>比较 <x-m>f(0.3)</x-m> 与 <x-m>f(0.2)</x-m> 的大小，其中 <x-m>f(x)=x+\frac4x</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>f</x-m> 在 <x-m>(0,2]</x-m> 上递减，</p><p class="st">而 <x-m>0.2\lt 0.3\le 2</x-m>，</p><p class="st">所以 <x-m>f(0.2)\gt f(0.3)</x-m>。</p><p class="st">即 <x-m>f(0.3)\lt f(0.2)</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">定义与判断依据<span class="lbl">定义</span></div>
+        <div class="fml"><x-m>\forall x_1,x_2\in D,\ x_1\lt x_2:\quad f(x_1)\lt f(x_2)\ \Rightarrow\ \text{增};\qquad f(x_1)\gt f(x_2)\ \Rightarrow\ \text{减}</x-m></div>
+        <p class="note">定义的关键是“任意”二字。举一个反例就能否定单调性，但证明单调性必须对任意两点成立。实际操作中，定义法用于证明，导数法用于判断。</p>
+        <p class="note">复合函数遵循“同增异减”：外层与内层同增或同减，复合后为增；一增一减，复合后为减。前提是内外层在对应区间上都有单调性。</p>
+        <p class="use"><span class="k">用在</span>比较函数值大小、解抽象不等式 <x-m>f(a)\lt f(b)</x-m>（先判单调再脱去 <x-m>f</x-m>）、求最值。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">单调性的运算性质<span class="lbl">运算</span></div>
+        <table class="tbl">
+          <tr><th>组合</th><th>结论</th><th>注意</th></tr>
+          <tr><td>增 + 增</td><td>增</td><td>定义域取交集</td></tr>
+          <tr><td>增 − 减</td><td>增</td><td>减函数取负变增</td></tr>
+          <tr><td>增 × 增（均正）</td><td>增</td><td>必须有“均为正”</td></tr>
+          <tr><td><x-m>-f(x)</x-m></td><td>与 <x-m>f</x-m> 相反</td><td>整体取负反转单调性</td></tr>
+          <tr><td><x-m>\frac{1}{f(x)}</x-m></td><td>与 <x-m>f</x-m> 相反</td><td>要求 <x-m>f(x)\ne 0</x-m> 且同号</td></tr>
+        </table>
+        <div class="warn"><b>易错：</b>“增 × 增”在没有正负限制时不成立，例如 <x-m>f(x)=x</x-m> 与 <x-m>g(x)=x</x-m> 在 <x-m>R</x-m> 上都是增函数，但 <x-m>x^2</x-m> 在 <x-m>R</x-m> 上不单调。</div>
+      </div>
+
+      <h3 class="sec" id="s3">2.3 奇偶性与对称性</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>判断 <x-m>f(x)=\ln\frac{1-x}{1+x}</x-m> 的奇偶性。</div><div class="qt-a"><p class="st">解：先求定义域。</p><p class="st">由 <x-m>\frac{1-x}{1+x}\gt 0</x-m> 得 <x-m>-1\lt x\lt 1</x-m>，关于原点对称。</p><p class="st">再计算 <x-m>f(-x)</x-m>：</p><p class="st"><x-m>f(-x)=\ln\frac{1+x}{1-x}=\ln\left(\frac{1-x}{1+x}\right)^{-1}</x-m></p><p class="st"><x-m>=-\ln\frac{1-x}{1+x}=-f(x)</x-m>。</p><p class="st">所以 <x-m>f</x-m> 是奇函数。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>f(x)\lt 0</x-m> 的解集。</div><div class="qt-a"><p class="st">解：<x-m>f(x)\lt 0</x-m> 即 <x-m>0\lt\frac{1-x}{1+x}\lt 1</x-m>。</p><p class="st">先解右边：<x-m>\frac{1-x}{1+x}-1=\frac{-2x}{1+x}\lt 0</x-m>，</p><p class="st">即 <x-m>\frac{x}{1+x}\gt 0</x-m>，解得 <x-m>x\gt 0</x-m> 或 <x-m>x\lt -1</x-m>。</p><p class="st">再与定义域 <x-m>(-1,1)</x-m> 取交集，</p><p class="st">得 <x-m>x\in(0,1)</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>f(x)</x-m> 是 <x-m>R</x-m> 上的奇函数，且 <x-m>x\gt 0</x-m> 时 <x-m>f(x)=x^2-2x</x-m>，求 <x-m>x\lt 0</x-m> 时的解析式。</div><div class="qt-a"><p class="st">解：设 <x-m>x\lt 0</x-m>，则 <x-m>-x\gt 0</x-m>。</p><p class="st">代入已知式：<x-m>f(-x)=x^2+2x</x-m>。</p><p class="st">由奇性 <x-m>f(-x)=-f(x)</x-m>，得 <x-m>-f(x)=x^2+2x</x-m>。</p><p class="st">所以 <x-m>f(x)=-x^2-2x</x-m>（<x-m>x\lt 0</x-m>）。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>f(x)=x^3+ax^2+bx</x-m> 是奇函数，求 <x-m>a</x-m> 与 <x-m>b</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>f(-x)=-x^3+ax^2-bx</x-m>，</p><p class="st">由 <x-m>f(-x)=-f(x)</x-m> 得</p><p class="st"><x-m>-x^3+ax^2-bx=-x^3-ax^2-bx</x-m>。</p><p class="st">比较系数得 <x-m>2ax^2=0</x-m>，</p><p class="st">所以 <x-m>a=0</x-m>，<x-m>b</x-m> 任意。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">奇偶性定义<span class="lbl">定义</span></div>
+        <div class="fml"><x-m>f(-x)=f(x)\ \Rightarrow\ \text{偶函数};\qquad f(-x)=-f(x)\ \Rightarrow\ \text{奇函数}</x-m></div>
+        <p class="note c">前提是定义域关于原点对称，否则谈不上奇偶。几何上：偶函数图象关于 <x-m>y</x-m> 轴对称，奇函数图象关于原点对称。</p>
+        <p class="note">两个常用推论：奇函数若在 <x-m>x=0</x-m> 处有定义，则 <x-m>f(0)=0</x-m>；奇函数在对称区间上的单调性相同，偶函数在对称区间上的单调性相反。</p>
+        <p class="note d">“偶函数单调性相反”可以画出来理解：图象关于 <x-m>y</x-m> 轴对称，右边上升的曲线翻到左边就变成下降。代数上：设 <x-m>x_1\lt x_2\lt 0</x-m>，则 <x-m>-x_2\lt -x_1</x-m>，若右边递增则由偶性 <x-m>f(x_1)=f(-x_1)\gt f(-x_2)=f(x_2)</x-m>，左边确实是减的。所以看到偶函数，只要研究 <x-m>[0,+\infty)</x-m> 就够了，另一半翻过来。</p>
+        <div class="eg"><span class="q">例：<x-m>f(x)=x^3+x</x-m> 满足 <x-m>f(-x)=-x^3-x=-f(x)</x-m>，是奇函数，且 <x-m>f</x-m> 在 <x-m>R</x-m> 上递增。于是 <x-m>f(a)+f(b)\gt 0\iff a+b\gt 0</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">对称性的代数表达<span class="lbl">拓展</span></div>
+        <div class="fml"><x-m>f(a+x)=f(a-x)\iff \text{图象关于直线}\ x=a\ \text{对称}</x-m></div>
+        <div class="fml"><x-m>f(a+x)+f(a-x)=2b\iff \text{图象关于点}\ (a,b)\ \text{中心对称}</x-m></div>
+        <p class="note">把 <x-m>a+x</x-m> 与 <x-m>a-x</x-m> 看成到 <x-m>a</x-m> 距离相等的两个点，函数值相等就是轴对称；函数值之和恒为一个常数，就是中心对称（中点纵坐标为 <x-m>b</x-m>）。</p>
+        <p class="use"><span class="k">用在</span>抽象函数题。题目给 <x-m>f(x+1)=f(1-x)</x-m> 就要立刻反应出对称轴 <x-m>x=1</x-m>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">周期性及其与对称的关系<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>f(x+T)=f(x)\ (T\ne 0)\iff T\ \text{是周期}</x-m></div>
+        <table class="tbl">
+          <tr><th>已知条件</th><th>结论</th></tr>
+          <tr><td>两条对称轴 <x-m>x=a</x-m>，<x-m>x=b</x-m></td><td><x-m>T=2|a-b|</x-m></td></tr>
+          <tr><td>两个对称中心 <x-m>(a,0)</x-m>，<x-m>(b,0)</x-m></td><td><x-m>T=2|a-b|</x-m></td></tr>
+          <tr><td>一条对称轴 <x-m>x=a</x-m> 与一个对称中心 <x-m>(b,0)</x-m></td><td><x-m>T=4|a-b|</x-m></td></tr>
+          <tr><td><x-m>f(x+a)=-f(x)</x-m></td><td><x-m>T=2a</x-m></td></tr>
+          <tr><td><x-m>f(x+a)=\frac{1}{f(x)}</x-m></td><td><x-m>T=2a</x-m></td></tr>
+        </table>
+        <p class="note">推法示例：由 <x-m>f(x+a)=-f(x)</x-m> 得 <x-m>f(x+2a)=-f(x+a)=f(x)</x-m>，所以 <x-m>2a</x-m> 是周期。这类推导只用了“代换一次再代换一次”，没有别的技巧。</p>
+      </div>
+
+      <h3 class="sec" id="s4">2.4 指数与对数运算</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>计算 <x-m>\log_2 3\cdot\log_3 4</x-m>。</div><div class="qt-a"><p class="st">解：用换底公式把第二个对数化成以 2 为底：</p><p class="st"><x-m>\log_3 4=\frac{\log_2 4}{\log_2 3}=\frac{2}{\log_2 3}</x-m>。</p><p class="st">代入原式：</p><p class="st"><x-m>\log_2 3\cdot\frac{2}{\log_2 3}=2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>计算 <x-m>\log_4 8</x-m>，并化简 <x-m>2^{\log_2 5}</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>\log_4 8=\frac{\log_2 8}{\log_2 4}=\frac{3}{2}</x-m>。</p><p class="st">由对数的定义，<x-m>a^{\log_a N}=N</x-m>，</p><p class="st">所以 <x-m>2^{\log_2 5}=5</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>解方程 <x-m>2^{2x}-3\cdot 2^x+2=0</x-m>。</div><div class="qt-a"><p class="st">解：令 <x-m>t=2^x\gt 0</x-m>，</p><p class="st">方程化为 <x-m>t^2-3t+2=0</x-m>。</p><p class="st">分解得 <x-m>(t-1)(t-2)=0</x-m>，</p><p class="st">所以 <x-m>t=1</x-m> 或 <x-m>t=2</x-m>。</p><p class="st">由 <x-m>2^x=1</x-m> 得 <x-m>x=0</x-m>；由 <x-m>2^x=2</x-m> 得 <x-m>x=1</x-m>。</p><p class="st">所以 <x-m>x=0</x-m> 或 <x-m>x=1</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>计算 <x-m>\lg 25+\lg 4</x-m>。</div><div class="qt-a"><p class="st">解：由对数的加法法则，</p><p class="st"><x-m>\lg 25+\lg 4=\lg(25\times 4)</x-m></p><p class="st"><x-m>=\lg 100=2</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">指数运算法则<span class="lbl">运算</span></div>
+        <div class="fml"><x-m>a^m\cdot a^n=a^{m+n},\qquad \frac{a^m}{a^n}=a^{m-n},\qquad (a^m)^n=a^{mn},\qquad (ab)^n=a^nb^n</x-m></div>
+        <div class="fml"><x-m>a^{-n}=\frac{1}{a^n},\qquad a^{\frac{m}{n}}=\sqrt[n]{a^m}\ (a\gt 0),\qquad a^0=1\ (a\ne 0)</x-m></div>
+        <p class="note">分数指数幂的定义是为了让“指数律”在有理数范围内继续成立。注意 <x-m>\sqrt[n]{a^m}</x-m> 要求 <x-m>a\gt 0</x-m>，否则偶次根号无意义。</p>
+        <p class="note">负指数与零指数的来历：由 <x-m>a^n\cdot a^{-n}=a^0</x-m> 且 <x-m>a^0=1</x-m>（<x-m>a^n</x-m> 除以自己），可得 <x-m>a^{-n}=\frac{1}{a^n}</x-m>。所以要证一条指数律，把它还原成“同底数幂相乘”就行。</p>
+        <div class="eg"><span class="q">例：化简 <x-m>\frac{a^{\frac12}\cdot a^{-\frac13}}{a^{\frac16}}</x-m>。分子指数相加、再减去分母指数：<x-m>\frac12-\frac13-\frac16=0</x-m>，故结果为 <x-m>a^0=1</x-m>（<x-m>a\gt 0</x-m>）。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">对数运算法则<span class="lbl">运算</span></div>
+        <div class="fml"><x-m>\log_a(MN)=\log_a M+\log_a N,\qquad \log_a\frac{M}{N}=\log_a M-\log_a N</x-m></div>
+        <div class="fml"><x-m>\log_a M^n=n\log_a M,\qquad \log_{a^n}M=\frac{1}{n}\log_a M</x-m></div>
+        <p class="note d">依据：对数是指数的逆运算。</p>
+        <p class="note"><x-m>\log_a(MN)=s</x-m> 意味着 <x-m>a^s=MN</x-m>，而 <x-m>M=a^p</x-m>、<x-m>N=a^q</x-m>，于是 <x-m>a^s=a^{p+q}</x-m>，由指数函数单调得 <x-m>s=p+q</x-m>。</p>
+        <p class="note">后面几条同理。</p>
+        <p class="warn"><b>易错：</b>没有 <x-m>\log_a(M+N)=\log_a M+\log_a N</x-m> 这种公式。对数的加法对应真数的乘法，不是加法。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">换底公式与恒等式<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>\log_a b=\frac{\log_c b}{\log_c a}\ (c\gt 0,c\ne 1),\qquad \log_a b\cdot\log_b a=1</x-m></div>
+        <div class="fml"><x-m>a^{\log_a N}=N,\qquad \log_a 1=0,\qquad \log_a a=1</x-m></div>
+        <p class="note">换底公式的用途是把不同底的对数统一成同底（通常换成 <x-m>e</x-m> 或 10），再比较大小或解方程。由它立刻得到 <x-m>\log_a b=\frac{1}{\log_b a}</x-m>。</p>
+        <div class="eg"><span class="q">例：比较 <x-m>\log_2 3</x-m> 与 <x-m>\log_3 5</x-m> 的大小。换成同底：<x-m>\log_2 3=\frac{\ln 3}{\ln 2}</x-m>，<x-m>\log_3 5=\frac{\ln 5}{\ln 3}</x-m>，比较 <x-m>\ln^2 3</x-m> 与 <x-m>\ln 2\cdot\ln 5</x-m>，由 <x-m>\ln 3\gt\ln\sqrt{10}</x-m> 可判前者大，故 <x-m>\log_2 3\gt\log_3 5</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s5">2.5 三类基本函数的图象与性质</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>比较 <x-m>a=0.3^{0.5}</x-m>、<x-m>b=0.5^{0.3}</x-m>、<x-m>c=\log_{0.5}3</x-m> 的大小。</div><div class="qt-a"><p class="st">解：先判断正负。</p><p class="st">对 <x-m>c</x-m>：底数 <x-m>0.5\lt 1</x-m>，真数 <x-m>3\gt 1</x-m>，</p><p class="st">所以 <x-m>c\lt 0</x-m>，是最小的。</p><p class="st">再比较 <x-m>a</x-m> 与 <x-m>b</x-m>，取中间量 <x-m>0.5</x-m>：</p><p class="st"><x-m>a=0.3^{0.5}\lt 0.25^{0.5}=0.5</x-m>，</p><p class="st"><x-m>b=0.5^{0.3}\gt 0.5^{1}=0.5</x-m>。</p><p class="st">所以 <x-m>a\lt b</x-m>，即 <x-m>c\lt a\lt b</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>比较 <x-m>2^{0.3}</x-m> 与 <x-m>0.3^2</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>2^{0.3}\gt 2^0=1</x-m>，</p><p class="st"><x-m>0.3^2=0.09\lt 1</x-m>，</p><p class="st">所以 <x-m>2^{0.3}\gt 0.3^2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>y=\log_2(x^2-2x)</x-m> 的单调递增区间。</div><div class="qt-a"><p class="st">解：先定定义域：<x-m>x^2-2x\gt 0</x-m>，</p><p class="st">解得 <x-m>x\lt 0</x-m> 或 <x-m>x\gt 2</x-m>。</p><p class="st">外层 <x-m>y=\log_2 u</x-m> 在 <x-m>u\gt 0</x-m> 上递增，</p><p class="st">内层 <x-m>u=x^2-2x</x-m> 在 <x-m>x\gt 1</x-m> 上递增。</p><p class="st">同增则复合递增，结合定义域，</p><p class="st">增区间为 <x-m>(2,+\infty)</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>a^{0.3}\gt a^{0.2}</x-m>，求 <x-m>a</x-m> 的范围。</div><div class="qt-a"><p class="st">解：指数函数 <x-m>y=a^x</x-m> 在 <x-m>a\gt 1</x-m> 时递增，</p><p class="st">在 <x-m>0\lt a\lt 1</x-m> 时递减。</p><p class="st">已知指数 <x-m>0.3\gt 0.2</x-m> 且函数值更大，</p><p class="st">说明函数递增，故 <x-m>a\gt 1</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <figure class="fig">
+        <img src="assets/figs/power.png" width="460" alt="数学图像 power">
+        <figcaption>图 2　五个幂函数在第一象限：指数越大，<x-m>x\gt 1</x-m> 时增长越快；负指数在 <x-m>x\to 0^+</x-m> 时趋于无穷</figcaption>
+      </figure>
+
+      <div class="item">
+        <div class="name">幂函数 <x-m>y=x^{\alpha}</x-m><span class="lbl">性质</span></div>
+        <p class="note">所有幂函数都过点 <x-m>(1,1)</x-m>。当 <x-m>\alpha\gt 0</x-m> 时在 <x-m>(0,+\infty)</x-m> 上递增，<x-m>\alpha\lt 0</x-m> 时递减。</p>
+        <p class="note">奇偶性由 <x-m>\alpha</x-m> 的分子分母决定：分母为奇数时定义域含负数，分子为奇数则是奇函数，分子为偶数则是偶函数。</p>
+        <p class="use"><span class="k">用在</span>比较 <x-m>0.3^{0.5}</x-m>、<x-m>0.5^{0.3}</x-m> 这类数的大小时，常借 <x-m>y=x^{0.5}</x-m> 与 <x-m>y=0.5^x</x-m> 的图像夹逼。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">指数函数 <x-m>y=a^x</x-m><span class="lbl">性质</span></div>
+        <div class="fml"><x-m>a\gt 1:\ \text{增};\qquad 0\lt a\lt 1:\ \text{减};\qquad \text{恒过}\ (0,1),\ \text{值域}\ (0,+\infty)</x-m></div>
+        <figure class="fig">
+          <img src="assets/figs/exp.png" width="460" alt="数学图像 exp">
+          <figcaption>图 3　<x-m>y=2^x</x-m> 与 <x-m>y=(1/2)^x</x-m> 关于 <x-m>y</x-m> 轴对称，都以 <x-m>x</x-m> 轴为渐近线</figcaption>
+        </figure>
+        <p class="note"><x-m>y=a^x</x-m> 与 <x-m>y=a^{-x}</x-m> 的图象关于 <x-m>y</x-m> 轴对称。底数越大，<x-m>x\gt 0</x-m> 时图象越“陡”。</p>
+        <p class="note d">为什么值域是 <x-m>(0,+\infty)</x-m>：底数 <x-m>a\gt 0</x-m>，任何实数次幂都是正数，永远碰不到 0，所以 <x-m>x</x-m> 轴是渐近线。为什么单调性由底数决定：<x-m>a\gt 1</x-m> 时指数越大值越大；<x-m>0\lt a\lt 1</x-m> 时反过来，两个指数的差 <x-m>a^{x_2}/a^{x_1}=a^{x_2-x_1}\lt 1</x-m>，所以是减函数。</p>
+        <div class="eg"><span class="q">例：比较 <x-m>1.7^{0.3}</x-m> 与 <x-m>1.7^{0.4}</x-m>。同底且底数大于 1，指数大的更大，故前者小于后者。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">对数函数 <x-m>y=\log_a x</x-m><span class="lbl">性质</span></div>
+        <div class="fml"><x-m>a\gt 1:\ \text{增};\qquad 0\lt a\lt 1:\ \text{减};\qquad \text{恒过}\ (1,0),\ \text{定义域}\ (0,+\infty)</x-m></div>
+        <figure class="fig">
+          <img src="assets/figs/log.png" width="460" alt="数学图像 log">
+          <figcaption>图 4　<x-m>y=\ln x</x-m> 与 <x-m>y=\log_2 x</x-m>，两条曲线的相对位置随底数变化</figcaption>
+        </figure>
+        <p class="note"><x-m>y=a^x</x-m> 与 <x-m>y=\log_a x</x-m> 互为反函数，图象关于直线 <x-m>y=x</x-m> 对称。这是“同底指数与对数”一切对称性质的来源。</p>
+        <p class="note">“互为反函数”的具体含义：把 <x-m>y=a^x</x-m> 中的 <x-m>x</x-m> 与 <x-m>y</x-m> 互换，解出 <x-m>y</x-m> 就得到 <x-m>y=\log_a x</x-m>。所以指数函数过 <x-m>(0,1)</x-m>，对数函数就过 <x-m>(1,0)</x-m>；一个的定义域是另一个的值域。</p>
+        <div class="eg"><span class="q">例：比较 <x-m>\log_{0.5}3</x-m> 与 0 的大小。底数 <x-m>0.5\lt 1</x-m>，函数递减，而 <x-m>\log_{0.5}1=0</x-m>，<x-m>3\gt 1</x-m>，故 <x-m>\log_{0.5}3\lt 0</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">二次函数的三种形式<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>y=ax^2+bx+c=a(x-h)^2+k=a(x-x_1)(x-x_2)</x-m></div>
+        <div class="fml"><x-m>h=-\frac{b}{2a},\qquad k=\frac{4ac-b^2}{4a},\qquad x_1+x_2=-\frac{b}{a},\ x_1x_2=\frac{c}{a}</x-m></div>
+        <p class="note">一般式用于求系数，顶点式用于看最值与对称轴，交点式用于已知两根。三种形式互相转化的桥梁就是上面这组关系。</p>
+        <p class="note d">顶点式不是换了个写法，是配方配出来的：<x-m>ax^2+bx+c=a\left(x+\frac{b}{2a}\right)^2+\frac{4ac-b^2}{4a}</x-m>。方括号里是完全平方，恒为非负，所以当 <x-m>a\gt 0</x-m> 时最小值就是常数项 <x-m>\frac{4ac-b^2}{4a}</x-m>，在 <x-m>x=-\frac{b}{2a}</x-m> 处取到；<x-m>a\lt 0</x-m> 时反过来是最大值。这就是“顶点”两个字的全部含义。</p>
+        <p class="note">在闭区间 <x-m>[m,n]</x-m> 上求最值分三种情况：对称轴在区间左侧、内部、右侧。核心口诀是“<b>轴动区间定</b>就分类讨论，<b>轴定区间动</b>就看区间与轴的位置关系”。</p>
+        <figure class="fig">
+          <img src="assets/figs/quadrange.png" width="460" alt="数学图像 quadrange">
+          <figcaption>图 5　<x-m>y=x^2-2ax</x-m> 在固定区间 <x-m>[0,2]</x-m> 上：对称轴 <x-m>x=a</x-m> 移出区间后，最值改由端点决定</figcaption>
+        </figure>
+        <div class="eg"><span class="q">例：<x-m>f(x)=x^2-2ax</x-m> 在 <x-m>[0,2]</x-m> 上的最小值。<x-m>a\le 0</x-m> 时递增，最小 <x-m>f(0)=0</x-m>；<x-m>0\lt a\lt 2</x-m> 时取顶点 <x-m>-a^2</x-m>；<x-m>a\ge 2</x-m> 时递减，最小 <x-m>f(2)=4-4a</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">对勾函数 <x-m>y=x+\frac{a}{x}</x-m><span class="lbl">模型</span></div>
+        <div class="fml"><x-m>a\gt 0:\ \text{在}\ (0,\sqrt a]\ \text{减},\ [\sqrt a,+\infty)\ \text{增};\qquad \text{最小值}\ 2\sqrt a</x-m></div>
+        <p class="note">它是基本不等式的函数版本：在 <x-m>x=\sqrt a</x-m> 处取最小。图象第一象限呈“对勾”形，第三象限是其中心对称的镜像。若区间不包含 <x-m>\sqrt a</x-m>，最值出现在端点。</p>
+        <p class="use"><span class="k">用在</span>形如 <x-m>y=x+\frac{k}{x}</x-m> 的最值、恒成立问题，以及数列单调性判断。</p>
+      </div>
+
+      <h3 class="sec" id="s6">2.6 函数图象变换</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>把 <x-m>y=\sin x</x-m> 的图象上各点横坐标缩短为原来的 <x-m>\frac12</x-m>，再向左平移 <x-m>\frac{\pi}{6}</x-m>，求所得图象的解析式。</div><div class="qt-a"><p class="st">解：第一步，横坐标缩短为原来的 <x-m>\frac12</x-m>，</p><p class="st">得 <x-m>y=\sin 2x</x-m>。</p><p class="st">第二步，向左平移 <x-m>\frac{\pi}{6}</x-m>，</p><p class="st">平移作用在 <x-m>x</x-m> 本身：</p><p class="st"><x-m>y=\sin\left[2\left(x+\frac{\pi}{6}\right)\right]=\sin\left(2x+\frac{\pi}{3}\right)</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若先向左平移 <x-m>\frac{\pi}{6}</x-m> 再缩短横坐标，结果是什么？</div><div class="qt-a"><p class="st">解：先平移得 <x-m>y=\sin\left(x+\frac{\pi}{6}\right)</x-m>，</p><p class="st">再缩短横坐标得 <x-m>y=\sin\left(2x+\frac{\pi}{6}\right)</x-m>。</p><p class="st">两个结果不同：</p><p class="st">先伸缩后平移，平移量是 <x-m>\frac{\pi}{6}</x-m>；</p><p class="st">先平移后伸缩，等效平移量变成 <x-m>\frac{\pi}{3}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>把 <x-m>y=2^x</x-m> 的图象向右平移 1 个单位，再关于 <x-m>x</x-m> 轴对称，求解析式。</div><div class="qt-a"><p class="st">解：向右平移 1 个单位得 <x-m>y=2^{x-1}</x-m>；</p><p class="st">再关于 <x-m>x</x-m> 轴对称，函数值取相反数：</p><p class="st"><x-m>y=-2^{x-1}</x-m>。</p><p class="st">注意两个变换都作用在函数值上，与 <x</x-m> 无关。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>把 <x-m>y=f(x)</x-m> 的图象关于 <x-m>y</x-m> 轴对称，再向下平移 2 个单位，求解析式。</div><div class="qt-a"><p class="st">解：关于 <x-m>y</x-m> 轴对称，用 <x-m>-x</x-m> 替换 <x-m>x</x-m>：</p><p class="st">得 <x-m>y=f(-x)</x-m>；</p><p class="st">再向下平移 2 个单位：</p><p class="st"><x-m>y=f(-x)-2</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">平移、伸缩、对称<span class="lbl">图象</span></div>
+        <table class="tbl">
+          <tr><th style="width:34%">变换</th><th>表达式变化</th><th>口诀</th></tr>
+          <tr><td>左右平移 <x-m>h</x-m></td><td><x-m>y=f(x-h)</x-m></td><td>左加右减（对 <x-m>x</x-m> 本身）</td></tr>
+          <tr><td>上下平移 <x-m>k</x-m></td><td><x-m>y=f(x)+k</x-m></td><td>上加下减</td></tr>
+          <tr><td>横向伸缩</td><td><x-m>y=f(\omega x)</x-m></td><td><x-m>\omega\gt 1</x-m> 压缩，<x-m>0\lt\omega\lt 1</x-m> 拉伸</td></tr>
+          <tr><td>纵向伸缩</td><td><x-m>y=Af(x)</x-m></td><td><x-m>A\gt 1</x-m> 拉伸，<x-m>0\lt A\lt 1</x-m> 压缩</td></tr>
+          <tr><td>关于 <x-m>x</x-m> 轴</td><td><x-m>y=-f(x)</x-m></td><td>上下翻</td></tr>
+          <tr><td>关于 <x-m>y</x-m> 轴</td><td><x-m>y=f(-x)</x-m></td><td>左右翻</td></tr>
+          <tr><td>关于原点</td><td><x-m>y=-f(-x)</x-m></td><td>两次翻</td></tr>
+          <tr><td>关于 <x-m>y=x</x-m></td><td><x-m>x=f(y)</x-m></td><td>求反函数</td></tr>
+          <tr><td>绝对值（外）</td><td><x-m>y=|f(x)|</x-m></td><td><x-m>x</x-m> 轴下方翻上去</td></tr>
+          <tr><td>绝对值（内）</td><td><x-m>y=f(|x|)</x-m></td><td>保留右侧，镜像到左侧</td></tr>
+        </table>
+        <p class="note">所有变换都要作用在“<x-m>x</x-m> 本身”上。例如 <x-m>y=f(2x-1)</x-m> 是把 <x-m>y=f(2x)</x-m> 向右平移 <x-m>\frac12</x-m>，不是平移 1。</p>
+      </div>
+
+      <h3 class="sec" id="s7">2.7 零点与函数模型</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>判断 <x-m>f(x)=\ln x+x-3</x-m> 在区间 <x-m>(2,3)</x-m> 内的零点个数。</div><div class="qt-a"><p class="st">解：求导得 <x-m>f'(x)=\frac1x+1</x-m>。</p><p class="st">因为 <x-m>x\gt 0</x-m>，所以 <x-m>f'(x)\gt 0</x-m>，</p><p class="st"><x-m>f</x-m> 在 <x-m>(0,+\infty)</x-m> 上严格递增，零点至多一个。</p><p class="st">再算端点：</p><p class="st"><x-m>f(2)=\ln 2-1\lt 0</x-m>，</p><p class="st"><x-m>f(3)=\ln 3\gt 0</x-m>。</p><p class="st">由零点存在定理，区间内恰有一个零点。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>g(x)=\ln x+x-m</x-m> 有两个零点，求 <x-m>m</x-m> 的范围。</div><div class="qt-a"><p class="st">解：<x-m>g'(x)=\frac1x+1\gt 0</x-m>，</p><p class="st">所以 <x-m>g</x-m> 严格递增，图象与 <x-m>x</x-m> 轴至多一个交点。</p><p class="st">因此不存在使 <x-m>g</x-m> 有两个零点的 <x-m>m</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>h(x)=x^3-3x+m</x-m> 在 <x-m>[0,2]</x-m> 上有两个零点，求 <x-m>m</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>h'(x)=3x^2-3</x-m>，零点 <x-m>x=1</x-m>。</p><p class="st"><x-m>h</x-m> 在 <x-m>[0,1]</x-m> 上递减，在 <x-m>[1,2]</x-m> 上递增，</p><p class="st">极小值为 <x-m>h(1)=m-2</x-m>。</p><p class="st">两端点值：<x-m>h(0)=m</x-m>，<x-m>h(2)=m+2</x-m>。</p><p class="st">要有两个零点，需极小值小于 0，且两端点都不小于 0：</p><p class="st"><x-m>m-2\lt 0</x-m> 且 <x-m>m\gt 0</x-m>，</p><p class="st">所以 <x-m>0\lt m\lt 2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>用二分法求 <x-m>\ln x+x-3=0</x-m> 在 <x-m>(2,3)</x-m> 内的近似解（精确到 0.1）。</div><div class="qt-a"><p class="st">解：<x-m>f(2)\lt 0</x-m>，<x-m>f(3)\gt 0</x-m>，取中点 2.5：</p><p class="st"><x-m>f(2.5)=\ln 2.5-0.5\approx 0.416\gt 0</x-m>，</p><p class="st">所以根在 <x-m>(2,2.5)</x-m>。</p><p class="st">再取中点 2.25：<x-m>f(2.25)\approx 0.061\gt 0</x-m>，</p><p class="st">根在 <x-m>(2,2.25)</x-m>。</p><p class="st">再取 2.125：<x-m>f(2.125)\approx-0.121\lt 0</x-m>，</p><p class="st">根在 <x-m>(2.125,2.25)</x-m>，区间长度小于 0.2，</p><p class="st">取中点 2.2 作为近似解。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">零点存在定理<span class="lbl">定理</span></div>
+        <div class="fml"><x-m>f\ \text{在}\ [a,b]\ \text{上连续},\ f(a)f(b)\lt 0\ \Rightarrow\ \exists x_0\in(a,b),\ f(x_0)=0</x-m></div>
+        <p class="note d">依据是连续函数的图象不能“跳过” <x-m>x</x-m> 轴：从轴下方走到轴上方，必然穿过一次。定理只保证“存在”，不保证唯一；要唯一还得加上单调性。</p>
+        <p class="use"><span class="k">用在</span>判断方程根的个数与范围。配合单调性：单调 + 两端异号 ⇒ 恰好一个零点。</p>
+        <div class="eg"><span class="q">例：证明 <x-m>f(x)=x^3+x-1</x-m> 在 <x-m>(0,1)</x-m> 内有唯一零点。<x-m>f'(x)=3x^2+1\gt 0</x-m> 故单调递增；<x-m>f(0)=-1\lt 0</x-m>，<x-m>f(1)=1\gt 0</x-m>，由零点存在定理存在零点，再由单调性得唯一。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">二分法<span class="lbl">算法</span></div>
+        <p class="note">在 <x-m>[a,b]</x-m> 上取中点 <x-m>m=\frac{a+b}{2}</x-m>，判断 <x-m>f(a)f(m)</x-m> 的符号，把含零点的那一半留下，重复直到区间长度小于精度 <x-m>\varepsilon</x-m>。每分一次区间长度减半，分 <x-m>n</x-m> 次后长度为 <x-m>\frac{b-a}{2^n}</x-m>。</p>
+        <p class="use"><span class="k">用在</span>求方程的近似解，或估算零点所在区间。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">常见函数模型<span class="lbl">应用</span></div>
+        <table class="tbl">
+          <tr><th>模型</th><th>表达式</th><th>增长特征</th></tr>
+          <tr><td>一次</td><td><x-m>y=kx+b</x-m></td><td>匀速</td></tr>
+          <tr><td>二次</td><td><x-m>y=ax^2+bx+c</x-m></td><td>先增后减或先减后增</td></tr>
+          <tr><td>指数</td><td><x-m>y=a\cdot b^x</x-m></td><td>爆炸式，后期最快</td></tr>
+          <tr><td>对数</td><td><x-m>y=a\ln x+b</x-m></td><td>增长越来越慢</td></tr>
+          <tr><td>幂</td><td><x-m>y=ax^n</x-m></td><td>介于两者之间</td></tr>
+        </table>
+        <p class="note">比较增长速度时记住：<x-m>x\to+\infty</x-m> 时 <x-m>\ln x\ll x^n\ll a^x</x-m>（<x-m>a\gt 1</x-m>）。这是导数压轴题里判断“谁主导”的常用依据。</p>
+      </div>
+    </section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+  <a href="ch01.html">← 一 集合、逻辑与不等式</a>
+  <a href="math.html">目录</a>
+  <a href="ch03.html">三 导数 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/math.js"></script>
+</body>
+</html>

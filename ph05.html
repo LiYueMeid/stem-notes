@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>磁场与电磁感应 · 物理</title>
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 磁场与电磁感应</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html">P3</a><a href="ph04.html">P4</a><a href="ph05.html" class="on">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">五</span>磁场与电磁感应</h1>
+  <nav class="secnav"><a href="#s1">磁场与安培力</a><a href="#s2">洛伦兹力与带电粒子</a><a href="#s3">电磁感应定律</a><a href="#s4">楞次定律与自感</a></nav>
+</div>
+<section class="ch">
+<p class="lead">磁场部分抓住两条力：安培力管通电导线，洛伦兹力管运动电荷。电磁感应部分抓住一条：磁通量变化才有电动势。方向判断靠左手定则与楞次定律，大小判断靠公式。</p>
+<p class="note flow">磁场对电流和运动电荷施力，变化的磁通量产生电动势。</p>
+  <h3 class="sec" id="s1">5.1 磁场与安培力</h3>
+  <div class="item">
+    <div class="name">磁感应强度<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>B=\frac{F}{IL}\qquad F=BIL</x-m></div>
+    <p class="note d">描述磁场的强弱，用垂直放置的通电导线受力定义。</p>
+    <p class="note">第二个式子只在电流与 B 垂直时成立；成 θ 角时为 <x-m>F=BIL\sin\theta</x-m>。</p>
+    <p class="use"><span class="k">用在</span>判断方向用左手定则：磁感线穿入手心，四指指电流，拇指指安培力。</p>
+    <div class="warn"><b>易错：</b>电流与磁场平行时安培力为零，这一情形常被漏掉。</div>
+  </div>
+  <div class="item">
+    <div class="name">安培力的应用<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>\text{通电线圈在磁场中受力转动}</x-m></div>
+    <p class="note d">电动机、电流表都是安培力的直接应用。</p>
+    <p class="note">线圈平面与磁感线平行时受力矩最大，垂直时力矩为零。</p>
+    <p class="use"><span class="k">用在</span>分析线圈受力时先找两条边的受力方向。</p>
+    <div class="warn"><b>易错：</b>把安培力当成普通力参与平衡与牛顿定律。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>长 0.5 m 的导线通以 2 A 电流，垂直放入 0.4 T 的匀强磁场，求安培力。</div><div class="qt-a"><p class="st">解：电流与磁场垂直，</p><p class="st"><x-m>F=BIL</x-m></p><p class="st"><x-m>=0.4\times 2\times 0.5=0.4\ \text{N}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若导线与磁场方向平行，安培力是多少？</div><div class="qt-a"><p class="st">解：平行时 <x-m>\sin\theta=0</x-m>，</p><p class="st"><x-m>F=BIL\sin 0=0</x-m>。</p><p class="st">所以安培力为零，这是最容易漏掉的情形。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若导线与磁场成 30°，其余不变，求安培力。</div><div class="qt-a"><p class="st">解：<x-m>F=BIL\sin 30^\circ</x-m></p><p class="st"><x-m>=0.4\times 2\times 0.5\times 0.5=0.2\ \text{N}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>导线长 0.2 m，电流 5 A，垂直放入磁场后受力 0.2 N，求磁感应强度。</div><div class="qt-a"><p class="st">解：由 <x-m>B=\frac{F}{IL}</x-m>，</p><p class="st"><x-m>B=\frac{0.2}{5\times 0.2}=0.2\ \text{T}</x-m>。</p></div></div>
+  </details>
+  <h3 class="sec" id="s2">5.2 洛伦兹力与带电粒子</h3>
+  <div class="item">
+    <div class="name">洛伦兹力<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>F=qvB</x-m></div>
+    <p class="note d">运动电荷在磁场中受到的力，方向垂直于速度与磁场。</p>
+    <p class="note">洛伦兹力永远不做功，只改变速度方向，不改变速度大小。</p>
+    <p class="use"><span class="k">用在</span>判断方向仍用左手定则，但负电荷要把结果反向。</p>
+    <div class="warn"><b>易错：</b>静止电荷不受洛伦兹力，这是与电场力的关键区别。</div>
+  </div>
+  <div class="item">
+    <div class="name">圆周运动半径与周期<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>r=\frac{mv}{qB}\qquad T=\frac{2\pi m}{qB}</x-m></div>
+    <p class="note d">垂直进入匀强磁场的带电粒子做匀速圆周运动。</p>
+    <p class="note">半径与速度成正比，周期与速度无关，这是回旋加速器的原理。</p>
+    <p class="use"><span class="k">用在</span>由 <x-m>qvB=m\frac{v^2}{r}</x-m> 直接推出，不需另记。</p>
+    <div class="warn"><b>易错：</b>周期只由比荷与磁场决定，与速度无关。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>电子以 10⁷ m/s 垂直进入 0.01 T 的匀强磁场，求轨道半径（m=9.1×10⁻³¹，q=1.6×10⁻¹⁹）。</div><div class="qt-a"><p class="st">解：由 <x-m>r=\frac{mv}{qB}</x-m>，</p><p class="st"><x-m>r=\frac{9.1\times 10^{-31}\times 10^7}{1.6\times 10^{-19}\times 0.01}</x-m></p><p class="st"><x-m>\approx 5.7\times 10^{-3}\ \text{m}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该电子的圆周运动周期。</div><div class="qt-a"><p class="st">解：由 <x-m>T=\frac{2\pi m}{qB}</x-m>，</p><p class="st"><x-m>T=\frac{2\pi\times 9.1\times 10^{-31}}{1.6\times 10^{-19}\times 0.01}</x-m></p><p class="st"><x-m>\approx 3.6\times 10^{-9}\ \text{s}</x-m>。</p><p class="st">注意周期与速度无关。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若速度加倍，半径与周期如何变化？</div><div class="qt-a"><p class="st">解：半径 <x-m>r\propto v</x-m>，速度加倍则半径加倍；</p><p class="st">周期与速度无关，保持不变。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质子与 α 粒子以相同速度垂直进入同一磁场，求半径之比（质子质量 m，电量 e；α 粒子质量 4m，电量 2e）。</div><div class="qt-a"><p class="st">解：<x-m>r=\frac{mv}{qB}</x-m>，</p><p class="st"><x-m>\frac{r_p}{r_\alpha}=\frac{m/e}{4m/2e}=\frac{1}{2}</x-m>。</p></div></div>
+  </details>
+  <h3 class="sec" id="s3">5.3 电磁感应定律</h3>
+  <div class="item">
+    <div class="name">法拉第定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>E=n\frac{\Delta\Phi}{\Delta t}</x-m></div>
+    <p class="note d">感应电动势与磁通量的变化率成正比。</p>
+    <p class="note">Φ=BS，S 是有效面积；n 是线圈匝数。</p>
+    <p class="use"><span class="k">用在</span>求平均电动势用 ΔΦ/Δt，求瞬时电动势用切割式。</p>
+    <div class="warn"><b>易错：</b>磁通量不变时电动势为零，与磁场强弱无关。</div>
+  </div>
+  <div class="item">
+    <div class="name">切割式<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>E=BLv</x-m></div>
+    <p class="note d">导体棒切割磁感线时，电动势与速度成正比。</p>
+    <p class="note">B、L、v 三者两两垂直时成立；否则要乘 sinθ。</p>
+    <p class="use"><span class="k">用在</span>常用于导轨类问题，配合闭合电路欧姆定律求电流。</p>
+    <div class="warn"><b>易错：</b>v 是导体棒相对磁场的速度，不是外力速度。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>长 0.2 m 的导体棒以 5 m/s 垂直切割 0.5 T 的匀强磁场，求感应电动势。</div><div class="qt-a"><p class="st">解：由切割式，</p><p class="st"><x-m>E=BLv</x-m></p><p class="st"><x-m>=0.5\times 0.2\times 5=0.5\ \text{V}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若回路总电阻 1 Ω，求感应电流。</div><div class="qt-a"><p class="st">解：由闭合电路欧姆定律，</p><p class="st"><x-m>I=\frac{E}{R}=\frac{0.5}{1}=0.5\ \text{A}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>线圈 100 匝，面积 0.1 m²，磁场在 0.5 s 内由 0.2 T 均匀减到 0，求感应电动势。</div><div class="qt-a"><p class="st">解：<x-m>\Delta\Phi=\Delta B\cdot S=0.2\times 0.1=0.02\ \text{Wb}</x-m>，</p><p class="st"><x-m>E=n\frac{\Delta\Phi}{\Delta t}=100\times\frac{0.02}{0.5}=4\ \text{V}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>导体棒匀速运动时，外力做功的功率与电功率有什么关系？</div><div class="qt-a"><p class="st">解：匀速时外力等于安培力，</p><p class="st">外力功率 <x-m>P=Fv=BILv</x-m>，</p><p class="st">电功率 <x-m>P=EI=E\cdot\frac{E}{R}</x-m>，两者相等。</p><p class="st">这说明机械能全部转化为电能。</p></div></div>
+  </details>
+  <h3 class="sec" id="s4">5.4 楞次定律与自感</h3>
+  <div class="item">
+    <div class="name">楞次定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>\text{增反减同}</x-m></div>
+    <p class="note d">感应电流的磁场总要阻碍引起它的磁通量变化。</p>
+    <p class="note">磁通量增加时感应磁场与原磁场反向，减少时同向。</p>
+    <p class="use"><span class="k">用在</span>判断步骤：定原磁场方向、看磁通量增减、定感应磁场、用右手螺旋定电流。</p>
+    <div class="warn"><b>易错：</b>“阻碍”不是“阻止”，磁通量仍在变化。</div>
+  </div>
+  <div class="item">
+    <div class="name">自感现象<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>E_L=L\frac{\Delta I}{\Delta t}</x-m></div>
+    <p class="note d">线圈自身电流变化引起自感电动势。</p>
+    <p class="note">自感电动势总是阻碍电流变化，断电时可能产生高压。</p>
+    <p class="use"><span class="k">用在</span>日光灯启动器就是利用断电自感产生高压。</p>
+    <div class="warn"><b>易错：</b>自感系数由线圈本身决定，与电流无关。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>条形磁铁 N 极向下插入线圈，判断感应电流方向（从上往下看）。</div><div class="qt-a"><p class="st">解：N 极向下插入，穿过线圈向下的磁通量增加。</p><p class="st">由楞次定律，感应磁场要阻碍增加，方向向上。</p><p class="st">用右手螺旋定则，感应电流从上往下看为逆时针。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若磁铁拔出，感应电流方向如何？</div><div class="qt-a"><p class="st">解：磁通量向下且减少，</p><p class="st">感应磁场要阻碍减少，方向向下。</p><p class="st">所以感应电流从上往下看为顺时针。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>断电自感时，灯泡为什么会闪亮一下？</div><div class="qt-a"><p class="st">解：断电瞬间电流骤减，</p><p class="st">线圈产生很大的自感电动势，</p><p class="st">维持电流继续流动，</p><p class="st">所以灯泡会短暂闪亮。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断：楞次定律说感应电流的磁场阻止磁通量变化，所以磁通量不变。</div><div class="qt-a"><p class="st">解：说法错误。</p><p class="st">阻碍不是阻止，</p><p class="st">磁通量仍然在变化，只是变化得慢一些。</p><p class="st">若磁通量真的不变，就不会有感应电流。</p></div></div>
+  </details>
+<nav class="pager">
+  <a href="ph04.html">← 上一章</a>
+  <a href="physics.html">物理目录</a>
+  
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main></div>
+<script src="assets/math.js"></script>
+</body></html>

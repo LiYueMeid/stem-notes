@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十 计数原理与二项式定理 · 数理公式</title>
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">十 计数原理与二项式定理</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" class="on" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">十</span>计数原理与二项式定理</h1>
+  <nav class="secnav"><a href="#s1">10.1 两个基本原理</a><a href="#s2">10.2 排列与组合</a><a href="#s3">10.3 二项式定理</a></nav>
+</div>
+<section class="ch" id="c10">
+      
+      <p class="lead">排列组合只考一件事：分得清“分类”还是“分步”，以及“顺序要不要紧”。二项式定理则是把多项式展开中的每一项写成通项，再对号入座求系数。</p>
+      <p class="note flow">计数原理是概率的分母。排列组合算的是“有多少种可能”，概率算的是“其中多少种符合条件”。二项式定理则是二项分布的来源：展开式的每一项系数，正好对应 <x-m>n</x-m> 次独立试验中成功 <x-m>k</x-m> 次的概率系数。</p>
+
+      
+
+      <div class="item">
+        <div class="name">本章题型总览<span class="lbl">题型</span></div>
+        <table class="tbl typetbl"><tr><th style="width:20%">题型</th><th style="width:24%">识别特征</th><th style="width:26%">第一步</th><th>常见变式</th></tr><tr><td>排列组合计数</td><td>数有多少种方法</td><td>先分类再分步</td><td>相邻、不相邻、定序、分组、隔板</td></tr><tr><td>二项式通项</td><td>求某一项或系数</td><td>写通项令指数等于目标</td><td>常数项、有理项、系数最大</td></tr><tr><td>系数和</td><td>求所有系数之和</td><td>赋值法令 x=1 或 −1</td><td>奇偶项系数和、系数绝对值之和</td></tr><tr><td>二项式定理应用</td><td>证明整除或不等式</td><td>展开取前几项放缩</td><td>近似计算</td></tr></table>
+        <p class="note">这一张是全章的鸟瞰，先判断属于哪一类。每个小节开头还有一张可展开的题型面板，写的是该类题更细的识别特征与变式。</p>
+      </div>
+
+      <h3 class="sec" id="s1">10.1 两个基本原理</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>从甲地到乙地有 3 条路，从乙地到丙地有 2 条路，从甲地经乙地到丙地共有多少种走法？</div><div class="qt-a"><p class="st">解：这件事要分两步完成：</p><p class="st">第一步从甲到乙，有 3 种选择；</p><p class="st">第二步从乙到丙，有 2 种选择。</p><p class="st">由分步乘法计数原理，</p><p class="st"><x-m>3\times 2=6</x-m>。</p><p class="st">所以共有 6 种走法。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>有 3 件不同的上衣和 2 条不同的裤子，能配出多少套衣服？</div><div class="qt-a"><p class="st">解：配一套要分两步：选上衣、选裤子。</p><p class="st">由分步乘法，</p><p class="st"><x-m>3\times 2=6</x-m>。</p><p class="st">所以能配出 6 套。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>用数字 1、2、3 组成没有重复数字的三位数，共有多少个？</div><div class="qt-a"><p class="st">解：分三步填百位、十位、个位。</p><p class="st">百位有 3 种，十位剩 2 种，个位剩 1 种。</p><p class="st">由分步乘法，</p><p class="st"><x-m>3\times 2\times 1=6</x-m>。</p><p class="st">这其实也是全排列 <x-m>A_3^3=6</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>从 5 人中选 2 人分别担任正组长和副组长，有多少种选法？</div><div class="qt-a"><p class="st">解：先选正组长，有 5 种；</p><p class="st">再从剩下 4 人中选副组长，有 4 种。</p><p class="st">由分步乘法，</p><p class="st"><x-m>5\times 4=20</x-m>。</p><p class="st">因为两人职务不同，是有顺序的排列。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">分类加法与分步乘法<span class="lbl">原理</span></div>
+        <div class="fml"><x-m>\text{分类用加法}:\ N=m_1+m_2+\cdots+m_n;\qquad \text{分步用乘法}:\ N=m_1\times m_2\times\cdots\times m_n</x-m></div>
+        <p class="note">判断依据：完成一件事，如果方法之间“互斥且能各自独立完成”，就是分类，用加法；如果必须“依次完成每一步才算完成”，就是分步，用乘法。</p>
+        <p class="note">分类要不重不漏，这是计数题的底线。检验方法：换一种分类方式再算一次，看结果是否相同。</p>
+        <div class="eg"><span class="q">例：从甲地到乙地有 3 条路，从乙地到丙地有 2 条路，从甲到丙共有 <x-m>3\times 2=6</x-m> 种走法（分步）；从甲地到乙地坐火车 3 班、坐汽车 2 班，共有 <x-m>3+2=5</x-m> 种（分类）。</span></div>
+      </div>
+
+      <h3 class="sec" id="s2">10.2 排列与组合</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>6 人排成一排，甲、乙必须相邻，有多少种排法？</div><div class="qt-a"><p class="st">解：用捆绑法。</p><p class="st">先把甲乙看成一个整体，与其余 4 人共 5 个对象排列：</p><p class="st"><x-m>A_5^5=120</x-m> 种。</p><p class="st">甲乙内部还可以互换位置：</p><p class="st"><x-m>A_2^2=2</x-m> 种。</p><p class="st">所以共有 <x-m>120\times 2=240</x-m> 种。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>6 人排成一排，甲、乙不能相邻，有多少种排法？</div><div class="qt-a"><p class="st">解：用总数减去相邻的排法。</p><p class="st">总排法 <x-m>A_6^6=720</x-m> 种，</p><p class="st">相邻的排法为 240 种。</p><p class="st">所以不相邻有 <x-m>720-240=480</x-m> 种。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>把 6 人平均分成 3 组，每组 2 人，有多少种分法？</div><div class="qt-a"><p class="st">解：先分组：<x-m>C_6^2C_4^2C_2^2</x-m>。</p><p class="st">但三组大小相同，组的顺序不算，</p><p class="st">要除以 <x-m>3!</x-m>：</p><p class="st"><x-m>\frac{15\times 6\times 1}{6}=15</x-m>。</p><p class="st">所以有 15 种分法。均分必须除组数阶乘。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>把 10 个相同名额分给 3 个班，每班至少 1 个，有多少种分法？</div><div class="qt-a"><p class="st">解：用隔板法。</p><p class="st">10 个名额排成一列，中间有 9 个空隙，</p><p class="st">插入 2 块隔板分成 3 份：</p><p class="st"><x-m>C_9^2=36</x-m>。</p><p class="st">所以有 36 种分法。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">两个公式<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>A_n^m=\frac{n!}{(n-m)!}=n(n-1)\cdots(n-m+1)</x-m></div>
+        <div class="fml"><x-m>C_n^m=\frac{A_n^m}{m!}=\frac{n!}{m!(n-m)!}</x-m></div>
+        <p class="note">排列与组合的唯一区别是“顺序是否要紧”。从 <x-m>n</x-m> 个里取 <x-m>m</x-m> 个：要排顺序用 <x-m>A_n^m</x-m>，不要顺序用 <x-m>C_n^m</x-m>。</p>
+        <p class="note">组合公式里除以 <x-m>m!</x-m>，正是把 <x-m>m</x-m> 个元素的全部排列视为同一种选法。</p>
+        <div class="fml"><x-m>C_n^m=C_n^{n-m},\qquad C_{n+1}^m=C_n^m+C_n^{m-1},\qquad C_n^0+C_n^1+\cdots+C_n^n=2^n</x-m></div>
+        <p class="note">第二条是“杨辉三角”递推：从 <x-m>n+1</x-m> 个里取 <x-m>m</x-m> 个，按“含不含某个特定元素”分成两类。第三条来自二项式定理中令 <x-m>a=b=1</x-m>。</p>
+        <div class="eg"><span class="q">例：<x-m>C_5^2=\frac{5\times 4}{2}=10</x-m>；<x-m>A_5^2=5\times 4=20</x-m>。差一个 <x-m>2!</x-m>，正是顺序的有无。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">五类常见模型<span class="lbl">模型</span></div>
+        <table class="tbl">
+          <tr><th style="width:26%">模型</th><th>处理方式</th><th>典型问法</th></tr>
+          <tr><td>相邻</td><td>捆绑法：把相邻元素捆成一个整体，再与其余排列，最后乘内部排列</td><td>甲乙必须相邻</td></tr>
+          <tr><td>不相邻</td><td>插空法：先排其余元素，再把指定元素插入空隙</td><td>甲乙不能相邻</td></tr>
+          <tr><td>定序</td><td>先全排，再除以定序元素的全排列</td><td>甲乙丙顺序固定</td></tr>
+          <tr><td>分组分配</td><td>先分组（均分要除以组数的阶乘），再分配</td><td>分成三组、分给三人</td></tr>
+          <tr><td>相同元素分配</td><td>隔板法：<x-m>n</x-m> 个相同元素分给 <x-m>m</x-m> 组，每组至少一个，有 <x-m>C_{n-1}^{m-1}</x-m> 种</td><td>10 个名额分给 3 个班</td></tr>
+        </table>
+        <p class="note">分组问题最容易错在“均分”：把 6 个不同元素平均分成 3 组，若直接算 <x-m>C_6^2C_4^2C_2^2</x-m>，会把“先选后选”的组序重复计算，必须除以 <x-m>3!</x-m>。若三组不等量，则不除。</p>
+        <div class="eg"><span class="q">例：6 人排成一排，甲乙相邻的排法有 <x-m>A_2^2\cdot A_5^5=240</x-m> 种（捆绑后共 5 个整体）；甲乙不相邻的排法有 <x-m>A_6^6-A_2^2A_5^5=480</x-m> 种（总数减相邻）。</span></div>
+      </div>
+
+      <h3 class="sec" id="s3">10.3 二项式定理</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求 <x-m>\left(2x-\frac1x\right)^6</x-m> 的常数项。</div><div class="qt-a"><p class="st">解：写出通项，</p><p class="st"><x-m>T_{r+1}=C_6^r(2x)^{6-r}\left(-\frac1x\right)^r</x-m></p><p class="st"><x-m>=C_6^r2^{6-r}(-1)^rx^{6-2r}</x-m>。</p><p class="st">令指数为零：<x-m>6-2r=0</x-m>，得 <x-m>r=3</x-m>。</p><p class="st">所以常数项为</p><p class="st"><x-m>C_6^3\cdot 2^3\cdot(-1)^3=20\times 8\times(-1)=-160</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>(1+x)^8</x-m> 展开式中 <x-m>x^3</x-m> 的系数。</div><div class="qt-a"><p class="st">解：由通项 <x-m>C_8^r x^r</x-m>，</p><p class="st">令 <x-m>r=3</x-m>，</p><p class="st">系数为 <x-m>C_8^3=\frac{8\times 7\times 6}{6}=56</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>(2x+1)^5</x-m> 展开式所有系数之和。</div><div class="qt-a"><p class="st">解：令 <x-m>x=1</x-m>，</p><p class="st">系数和等于 <x-m>(2\times 1+1)^5=3^5=243</x-m>。</p><p class="st">求系数和一律用赋值法。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>(x-1)^6</x-m> 展开式中奇数项系数之和。</div><div class="qt-a"><p class="st">解：令 <x=1</x-m>，得所有系数和 <x-m>0</x-m>；</p><p class="st">令 <x-m>x=-1</x-m>，得 <x-m>(-2)^6=64</x-m>。</p><p class="st">奇次项系数和 <x-m>=\frac{0-64}{2}=-32</x-m>。</p><p class="st">偶次项系数和为 32，两者之和为 0，可验算。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">展开式与通项<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>(a+b)^n=C_n^0a^n+C_n^1a^{n-1}b+\cdots+C_n^rb^{r}a^{n-r}+\cdots+C_n^nb^n</x-m></div>
+        <div class="fml"><x-m>T_{r+1}=C_n^r\,a^{n-r}b^r\qquad(r=0,1,\dots,n)</x-m></div>
+        <p class="note c">注意通项下标是 <x-m>r+1</x-m>：第 <x-m>r+1</x-m> 项对应 <x-m>b</x-m> 的指数是 <x-m>r</x-m>。所有“求某一项”“求某项系数”的题，都是先写通项，再让指数等于目标值，解出 <x-m>r</x-m>。</p>
+        <div class="warn"><b>易错：</b>“第 4 项的二项式系数”与“第 4 项的系数”不是一回事。二项式系数是 <x-m>C_n^r</x-m>，系数还要乘上 <x-m>a,b</x-m> 自带的数字系数。</div>
+        <div class="eg"><span class="q">例：求 <x-m>\left(2x-\frac{1}{x}\right)^6</x-m> 的常数项。通项 <x-m>T_{r+1}=C_6^r(2x)^{6-r}\left(-\frac1x\right)^r=C_6^r2^{6-r}(-1)^rx^{6-2r}</x-m>，令 <x-m>6-2r=0</x-m> 得 <x-m>r=3</x-m>，常数项为 <x-m>C_6^3\cdot 2^3\cdot(-1)^3=-160</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">系数性质<span class="lbl">性质</span></div>
+        <table class="tbl">
+          <tr><th>性质</th><th>结论</th></tr>
+          <tr><td>二项式系数和</td><td><x-m>C_n^0+C_n^1+\cdots+C_n^n=2^n</x-m></td></tr>
+          <tr><td>奇数项与偶数项之和</td><td>均为 <x-m>2^{n-1}</x-m>（<x-m>n\ge 1</x-m>）</td></tr>
+          <tr><td>最大二项式系数</td><td><x-m>n</x-m> 为偶数时是中间一项；<x-m>n</x-m> 为奇数时中间两项相等且最大</td></tr>
+          <tr><td>赋值法</td><td>令 <x-m>x=1</x-m> 得系数和；令 <x-m>x=-1</x-m> 得奇偶项之差</td></tr>
+        </table>
+        <p class="note">赋值法是求“所有系数之和”的唯一通用方法：设 <x-m>f(x)=(2x+1)^n</x-m>，则各项系数和就是 <x-m>f(1)</x-m>；<x-m>f(1)+f(-1)</x-m> 除以 2 是偶次项系数和。这里要注意“系数”含符号，而“二项式系数”恒正。</p>
+      </div>
+    </section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+  <a href="ch09.html">← 九 解析几何</a>
+  <a href="math.html">目录</a>
+  <a href="ch11.html">十一 概率与统计 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/math.js"></script>
+</body>
+</html>

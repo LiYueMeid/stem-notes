@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物质的量与化学计量 · 化学</title>
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">化学 · 物质的量与化学计量</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ce01.html" class="on">C1</a><a href="ce02.html">C2</a><a href="ce03.html">C3</a><a href="ce04.html">C4</a><a href="ce05.html">C5</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">一</span>物质的量与化学计量</h1>
+  <nav class="secnav"><a href="#s1">物质的量</a><a href="#s2">溶液与浓度</a><a href="#s3">化学计算中的守恒</a></nav>
+</div>
+<section class="ch">
+<p class="lead">化学计算的一切都从物质的量出发。质量、气体体积、微粒数先换算成 n，再按方程式系数比计算。溶液问题再乘上浓度，全部统一到“摩尔”这一个单位上。</p>
+<p class="note flow">化学计算的地基：把质量、体积、微粒数都换算成物质的量。</p>
+  <h3 class="sec" id="s1">1.1 物质的量</h3>
+  <div class="item">
+    <div class="name">三个换算<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>n=\frac{m}{M}\qquad n=\frac{N}{N_A}\qquad n=\frac{V}{V_m}</x-m></div>
+    <p class="note d">质量、微粒数、气体体积都能换成物质的量。</p>
+    <p class="note">标况下 <x-m>V_m=22.4\ \text{L/mol}</x-m>，只对气体成立；M 的数值等于相对分子质量。</p>
+    <p class="use"><span class="k">用在</span>已知质量、气体体积或微粒数中的任一个，求其余量。</p>
+    <div class="warn"><b>易错：</b>标况 22.4 L/mol 只对气体成立，固体液体不能用。</div>
+  </div>
+  <div class="item">
+    <div class="name">阿伏加德罗常数<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>N_A\approx 6.02\times 10^{23}\ \text{mol}^{-1}</x-m></div>
+    <p class="note d">1 mol 任何微粒都含约 6.02×10²³ 个。</p>
+    <p class="note">问微粒数时要看清问的是分子、原子还是电子。</p>
+    <p class="use"><span class="k">用在</span>判断“含多少个分子、原子、电子”这类选择题。</p>
+    <div class="warn"><b>易错：</b>问电子数时要把原子序数乘上物质的量，别只算分子数。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>18 g 水的物质的量是多少？</div><div class="qt-a"><p class="st">解：水的摩尔质量 <x-m>M=18\ \text{g/mol}</x-m>。</p><p class="st">由 <x-m>n=\frac{m}{M}</x-m>，</p><p class="st"><x-m>n=\frac{18}{18}=1\ \text{mol}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>标准状况下 11.2 L 氧气的物质的量是多少？</div><div class="qt-a"><p class="st">解：由 <x-m>n=\frac{V}{V_m}</x-m>，</p><p class="st"><x-m>n=\frac{11.2}{22.4}=0.5\ \text{mol}</x-m>。</p><p class="st">氧气是双原子分子，含氧原子 1 mol。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>0.5 mol 氯化钠的质量是多少？</div><div class="qt-a"><p class="st">解：<x-m>M(\text{NaCl})=58.5\ \text{g/mol}</x-m>，</p><p class="st"><x-m>m=nM=0.5\times 58.5=29.25\ \text{g}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>1 mol 水中含多少个氢原子？</div><div class="qt-a"><p class="st">解：1 个水分子含 2 个氢原子，</p><p class="st">1 mol 水含 2 mol 氢原子，</p><p class="st"><x-m>N=2\times 6.02\times 10^{23}=1.204\times 10^{24}</x-m>。</p></div></div>
+  </details>
+  <h3 class="sec" id="s2">1.2 溶液与浓度</h3>
+  <div class="item">
+    <div class="name">物质的量浓度<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>c=\frac{n}{V}</x-m></div>
+    <p class="note d">单位体积溶液中所含溶质的物质的量。</p>
+    <p class="note">V 是溶液体积，不是溶剂体积；配制时先算 n，再定容到刻度。</p>
+    <p class="use"><span class="k">用在</span>配制溶液、稀释、混合后的浓度计算。</p>
+    <div class="warn"><b>易错：</b>V 是溶液体积，不是水的体积，溶解后体积会变。</div>
+  </div>
+  <div class="item">
+    <div class="name">稀释定律<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>c_1V_1=c_2V_2</x-m></div>
+    <p class="note d">加水稀释，溶质的物质的量不变。</p>
+    <p class="note">混合不同浓度溶液时，用总物质的量除以总体积。</p>
+    <p class="use"><span class="k">用在</span>加水稀释、两溶液混合前后浓度的换算。</p>
+    <div class="warn"><b>易错：</b>混合后体积不能简单相加，除非题目说明忽略体积变化。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>配制 500 mL 0.1 mol/L 的 NaOH 溶液，需要多少克 NaOH？</div><div class="qt-a"><p class="st">解：所需物质的量</p><p class="st"><x-m>n=cV=0.1\times 0.5=0.05\ \text{mol}</x-m>。</p><p class="st">质量 <x-m>m=nM=0.05\times 40=2\ \text{g}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>把 100 mL 0.5 mol/L 的盐酸稀释到 500 mL，浓度变为多少？</div><div class="qt-a"><p class="st">解：由稀释定律 <x-m>c_1V_1=c_2V_2</x-m>，</p><p class="st"><x-m>0.5\times 0.1=c_2\times 0.5</x-m>，</p><p class="st"><x-m>c_2=0.1\ \text{mol/L}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>配制溶液时定容后俯视刻度线，浓度偏大还是偏小？</div><div class="qt-a"><p class="st">解：俯视时液面低于刻度线，</p><p class="st">实际体积偏小，</p><p class="st">由 <x-m>c=\frac nV</x-m>，浓度偏大。</p><p class="st">仰视则相反。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>100 mL 0.1 mol/L NaCl 与 100 mL 0.2 mol/L NaCl 混合，求混合后浓度。</div><div class="qt-a"><p class="st">解：总物质的量</p><p class="st"><x-m>n=0.1\times 0.1+0.2\times 0.1=0.03\ \text{mol}</x-m>，</p><p class="st">总体积 0.2 L，</p><p class="st"><x-m>c=\frac{0.03}{0.2}=0.15\ \text{mol/L}</x-m>。</p></div></div>
+  </details>
+  <h3 class="sec" id="s3">1.3 化学计算中的守恒</h3>
+  <div class="item">
+    <div class="name">质量守恒与元素守恒<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\sum m_{\text{反应物}}=\sum m_{\text{生成物}}</x-m></div>
+    <p class="note d">反应前后原子种类与数目不变。</p>
+    <p class="note">复杂计算中抓住某一种元素守恒，往往一步到位。</p>
+    <p class="use"><span class="k">用在</span>复杂流程题中追踪某一种元素的去向。</p>
+    <div class="warn"><b>易错：</b>守恒的是元素，不是化合物，中间产物不必逐一写出。</div>
+  </div>
+  <div class="item">
+    <div class="name">电子守恒<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>n_{\text{失}}=n_{\text{得}}</x-m></div>
+    <p class="note d">氧化还原中得失电子总数相等。</p>
+    <p class="note">配平与计算都可以用电子守恒，不必写完整方程式。</p>
+    <p class="use"><span class="k">用在</span>氧化还原的配平与计算，尤其是不写方程式时。</p>
+    <div class="warn"><b>易错：</b>得失电子的物质的量要乘上每个微粒转移的电子数。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>3.2 g 铜与足量稀硝酸反应，求生成 NO 的物质的量（Cu 64，按电子守恒）。</div><div class="qt-a"><p class="st">解：铜被氧化为 Cu²⁺，每摩尔失 2 mol 电子，</p><p class="st"><x-m>n(\text{Cu})=\frac{3.2}{64}=0.05\ \text{mol}</x-m>，</p><p class="st">失电子 <x-m>0.05\times 2=0.1\ \text{mol}</x-m>。</p><p class="st">N 由 +5 降到 +2，每摩尔得 3 mol 电子，</p><p class="st"><x-m>n(\text{NO})=\frac{0.1}{3}\approx 0.033\ \text{mol}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>用守恒法说明：镁与盐酸反应，1 mol 镁生成多少摩尔氢气？</div><div class="qt-a"><p class="st">解：镁失 2 mol 电子，</p><p class="st">生成 1 mol H₂ 需得 2 mol 电子，</p><p class="st">所以 1 mol 镁生成 1 mol 氢气。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>某金属 2.4 g 与足量酸反应生成 0.1 mol H₂，该金属的相对原子质量是多少（若为 +2 价）？</div><div class="qt-a"><p class="st">解：生成 0.1 mol H₂ 需得 0.2 mol 电子，</p><p class="st">金属 +2 价，故金属物质的量 0.1 mol，</p><p class="st"><x-m>M=\frac{2.4}{0.1}=24</x-m>，为镁。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>10 g 碳酸钙完全分解，生成二氧化碳多少摩尔？</div><div class="qt-a"><p class="st">解：<x-m>n(\text{CaCO}_3)=\frac{10}{100}=0.1\ \text{mol}</x-m>，</p><p class="st">由方程式系数比 1:1，</p><p class="st">生成 CO₂ 0.1 mol，标况体积 2.24 L。</p></div></div>
+  </details>
+<nav class="pager">
+  
+  <a href="chemistry.html">化学目录</a>
+  <a href="ce02.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main></div>
+<script src="assets/math.js"></script>
+</body></html>

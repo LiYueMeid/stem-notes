@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四 三角函数与解三角形 · 数理公式</title>
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">四 三角函数与解三角形</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" class="on" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">四</span>三角函数与解三角形</h1>
+  <nav class="secnav"><a href="#s1">4.1 弧度制与扇形</a><a href="#s2">4.2 定义、符号与同角关系</a><a href="#s3">4.3 诱导公式</a><a href="#s4">4.4 和差倍半与辅助角</a><a href="#s5">4.5 正弦型函数的图象与性质</a><a href="#s6">4.6 解三角形</a></nav>
+</div>
+<section class="ch" id="c4">
+      
+      <p class="lead">三角函数部分只有一个目标：把式子化成 <x-m>A\sin(\omega x+\varphi)+B</x-m> 这一种形式。化简、求值、求单调区间、求最值，全部围绕这个目标。解三角形则是“边与角的互相翻译”，翻译工具只有正弦定理和余弦定理两件。</p>
+      <p class="note flow">三角函数这一章只有一个目标：把所有式子化成 <x-m>A\sin(\omega x+\varphi)+B</x-m>。化简、求值、求单调区间、求最值，全部服务于这个目标。解三角形则是另一条线，它其实是向量数量积的推论：余弦定理就是 <x-m>\vec{AB}\cdot\vec{AC}</x-m> 展开后的样子。</p>
+
+      
+
+      <div class="item">
+        <div class="name">本章题型总览<span class="lbl">题型</span></div>
+        <table class="tbl typetbl"><tr><th style="width:20%">题型</th><th style="width:24%">识别特征</th><th style="width:26%">第一步</th><th>常见变式</th></tr><tr><td>化简求值</td><td>给式子或给值</td><td>降幂 + 辅助角化成单一正弦</td><td>给值求值、给值求角</td></tr><tr><td>求单调区间与对称轴</td><td>y=Asin(ωx+φ)</td><td>整体代换 t=ωx+φ</td><td>含参 ω、由值域求参数</td></tr><tr><td>图象变换</td><td>由一个图象到另一个</td><td>先伸缩后平移或反过来</td><td>由图象求解析式</td></tr><tr><td>解三角形</td><td>已知边角组合</td><td>先判用正弦还是余弦定理</td><td>两解判断、多解取舍</td></tr><tr><td>面积与周长最值</td><td>已知一角一边</td><td>余弦定理 + 基本不等式</td><td>取值范围、含参最值</td></tr><tr><td>边角互化证明</td><td>含边与角的混合式</td><td>用 a=2R sinA 统一</td><td>判断三角形形状</td></tr></table>
+        <p class="note">这一张是全章的鸟瞰，先判断属于哪一类。每个小节开头还有一张可展开的题型面板，写的是该类题更细的识别特征与变式。</p>
+      </div>
+
+      <h3 class="sec" id="s1">4.1 弧度制与扇形</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>半径为 2、圆心角为 <x-m>60^\circ</x-m> 的扇形，求弧长与面积。</div><div class="qt-a"><p class="st">解：先化弧度：<x-m>60^\circ=\frac{\pi}{3}</x-m>。</p><p class="st">弧长 <x-m>l=\frac{\pi}{3}\cdot 2=\frac{2\pi}{3}</x-m>。</p><p class="st">面积 <x-m>S=\frac12lr=\frac12\cdot\frac{2\pi}{3}\cdot 2=\frac{2\pi}{3}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若扇形周长为定值 <x-m>C</x-m>，问圆心角多大时面积最大。</div><div class="qt-a"><p class="st">解：设半径 <x-m>r</x-m>，弧长 <x-m>l</x-m>，</p><p class="st"><x-m>l+2r=C</x-m>，即 <x-m>l=C-2r</x-m>。</p><p class="st">面积 <x-m>S=\frac12(C-2r)r=-r^2+\frac C2r</x-m>，</p><p class="st">开口向下，当 <x-m>r=\frac C4</x-m> 时最大。</p><p class="st">此时 <x-m>l=\frac C2</x-m>，<x-m>\alpha=\frac lr=2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>半径 3、面积为 6 的扇形，求圆心角。</div><div class="qt-a"><p class="st">解：<x-m>S=\frac12lr=6</x-m>，</p><p class="st">代入 <x-m>r=3</x-m> 得 <x-m>\frac32l=6</x-m>，</p><p class="st">所以 <x-m>l=4</x-m>。</p><p class="st"><x-m>\alpha=\frac lr=\frac43</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>扇形的周长为 8、面积为 3，求半径。</div><div class="qt-a"><p class="st">解：设半径 <x-m>r</x-m>，弧长 <x-m>l</x-m>，</p><p class="st"><x-m>l+2r=8</x-m>，<x-m>\frac12lr=3</x-m>。</p><p class="st">由第一式 <x-m>l=8-2r</x-m>，代入第二式：</p><p class="st"><x-m>\frac12(8-2r)r=3</x-m>，即 <x-m>r^2-4r+3=0</x-m>。</p><p class="st">解得 <x-m>r=1</x-m> 或 <x-m>r=3</x-m>。</p><p class="st">两组解都满足 <x-m>l\gt 0</x-m>：<x-m>r=1</x-m> 时 <x-m>l=6</x-m>；<x-m>r=3</x-m> 时 <x-m>l=2</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">弧度与角度<span class="lbl">定义</span></div>
+        <div class="fml"><x-m>\pi\ \text{rad}=180^\circ,\qquad 1\ \text{rad}=\frac{180^\circ}{\pi},\qquad 1^\circ=\frac{\pi}{180}\ \text{rad}</x-m></div>
+        <p class="note">弧度的定义是“弧长等于半径时所对的圆心角”。因此角的弧度数就是弧长与半径之比 <x-m>\alpha=\frac{l}{r}</x-m>，是无单位实数，从而可以和实数一一对应，这是把三角函数看作函数的前提。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th class="c">角度</th><th class="c"><x-m>0^\circ</x-m></th><th class="c"><x-m>30^\circ</x-m></th><th class="c"><x-m>45^\circ</x-m></th><th class="c"><x-m>60^\circ</x-m></th><th class="c"><x-m>90^\circ</x-m></th><th class="c"><x-m>120^\circ</x-m></th><th class="c"><x-m>180^\circ</x-m></th></tr>
+          <tr><td class="c">弧度</td><td class="c">0</td><td class="c"><x-m>\frac{\pi}{6}</x-m></td><td class="c"><x-m>\frac{\pi}{4}</x-m></td><td class="c"><x-m>\frac{\pi}{3}</x-m></td><td class="c"><x-m>\frac{\pi}{2}</x-m></td><td class="c"><x-m>\frac{2\pi}{3}</x-m></td><td class="c"><x-m>\pi</x-m></td></tr>
+        </table></div>
+      </div>
+
+      <div class="item">
+        <div class="name">弧长与扇形面积<span class="lbl">公式</span></div>
+        <div class="fml"><x-m>l=|\alpha|r,\qquad S=\frac12 lr=\frac12|\alpha|r^2</x-m></div>
+        <p class="note">扇形面积公式的来源：把扇形看成“圆心角占比 × 圆面积”，<x-m>S=\frac{|\alpha|}{2\pi}\cdot\pi r^2=\frac12|\alpha|r^2</x-m>；再用 <x-m>l=|\alpha|r</x-m> 换掉 <x-m>|\alpha|</x-m> 得 <x-m>S=\frac12lr</x-m>，形状与三角形面积 <x-m>\frac12\times\text{底}\times\text{高}</x-m> 完全一样。</p>
+        <div class="eg"><span class="q">例：半径 <x-m>r=2</x-m>，圆心角 <x-m>\alpha=\frac{\pi}{3}</x-m>，则弧长 <x-m>l=\frac{2\pi}{3}</x-m>，面积 <x-m>S=\frac12\cdot\frac{2\pi}{3}\cdot 2=\frac{2\pi}{3}</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s2">4.2 定义、符号与同角关系</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>\sin\alpha=\frac35</x-m>，<x-m>\alpha</x-m> 是第二象限角，求 <x-m>\cos\alpha</x-m> 与 <x-m>\tan\alpha</x-m>。</div><div class="qt-a"><p class="st">解：由 <x-m>\sin^2\alpha+\cos^2\alpha=1</x-m>，</p><p class="st">得 <x-m>\cos^2\alpha=\frac{16}{25}</x-m>。</p><p class="st">第二象限余弦为负，</p><p class="st">所以 <x-m>\cos\alpha=-\frac45</x-m>。</p><p class="st"><x-m>\tan\alpha=\frac{3/5}{-4/5}=-\frac34</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\sin\alpha+\cos\alpha=\frac15</x-m>，<x-m>0\lt\alpha\lt\pi</x-m>，求 <x-m>\tan\alpha</x-m>。</div><div class="qt-a"><p class="st">解：平方得 <x-m>1+2\sin\alpha\cos\alpha=\frac1{25}</x-m>，</p><p class="st">即 <x-m>\sin\alpha\cos\alpha=-\frac{12}{25}</x-m>。</p><p class="st">于是两者是 <x-m>25t^2-5t-12=0</x-m> 的根，</p><p class="st">解得 <x-m>t=\frac45</x-m> 或 <x-m>t=-\frac35</x-m>。</p><p class="st">由 <x-m>\sin\alpha\gt 0</x-m> 取 <x-m>\sin\alpha=\frac45</x-m>，<x-m>\cos\alpha=-\frac35</x-m>，</p><p class="st">所以 <x-m>\tan\alpha=-\frac43</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>化简 <x-m>\frac{1-\cos^2\alpha}{\sin\alpha}</x-m>。</div><div class="qt-a"><p class="st">解：由 <x-m>1-\cos^2\alpha=\sin^2\alpha</x-m>，</p><p class="st">原式 <x-m>=\frac{\sin^2\alpha}{\sin\alpha}</x-m></p><p class="st"><x-m>=\sin\alpha</x-m>。</p><p class="st">前提是 <x-m>\sin\alpha\ne 0</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\tan\alpha=2</x-m>，求 <x-m>\frac{\sin\alpha+\cos\alpha}{\sin\alpha-\cos\alpha}</x-m>。</div><div class="qt-a"><p class="st">解：分子分母同除以 <x-m>\cos\alpha</x-m>，</p><p class="st">原式 <x-m>=\frac{\tan\alpha+1}{\tan\alpha-1}</x-m></p><p class="st"><x-m>=\frac{2+1}{2-1}=3</x-m>。</p><p class="st">齐次式除以余弦是标准手法。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">单位圆定义<span class="lbl">定义</span></div>
+        <div class="fml"><x-m>\sin\alpha=y,\qquad \cos\alpha=x,\qquad \tan\alpha=\frac{y}{x}</x-m></div>
+        <p class="note">角 <x-m>\alpha</x-m> 的终边与单位圆交于 <x-m>P(x,y)</x-m>，则纵坐标是正弦、横坐标是余弦。这样定义把三角函数从“直角三角形”解放出来，可以取任意角。</p>
+        <figure class="fig cm">
+          <img src="assets/figs/unitcircle.png" width="400" alt="数学图像 unitcircle">
+          <figcaption>图 8　三角函数线：<x-m>\sin\theta</x-m> 是纵坐标，<x-m>\cos\theta</x-m> 是横坐标，<x-m>\tan\theta</x-m> 是过 <x-m>(1,0)</x-m> 的切线段</figcaption>
+        </figure>
+        <p class="note">象限符号口诀：“一全正，二正弦，三正切，四余弦”。依据就是上述坐标的正负：第二象限 <x-m>x\lt 0,y\gt 0</x-m>，故只有正弦为正。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">同角三角函数关系<span class="lbl">恒等式</span></div>
+        <div class="fml"><x-m>\sin^2\alpha+\cos^2\alpha=1,\qquad \tan\alpha=\frac{\sin\alpha}{\cos\alpha}\quad(\cos\alpha\ne 0)</x-m></div>
+        <p class="note">第一条来自单位圆上的勾股关系 <x-m>x^2+y^2=1</x-m>。已知一个三角函数值求其余两个时，用它加象限判断，注意开方时要分正负两种情况。</p>
+        <div class="eg"><span class="q">例：已知 <x-m>\sin\alpha=\frac35</x-m>，<x-m>\alpha</x-m> 为第二象限角，求 <x-m>\cos\alpha,\tan\alpha</x-m>。<x-m>\cos^2\alpha=1-\frac{9}{25}=\frac{16}{25}</x-m>，第二象限余弦为负，故 <x-m>\cos\alpha=-\frac45</x-m>，<x-m>\tan\alpha=-\frac34</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s3">4.3 诱导公式</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>化简 <x-m>\sin\left(\frac{\pi}{2}+\alpha\right)\cos\left(\frac{\pi}{2}-\alpha\right)</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>\sin\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha</x-m>，</p><p class="st"><x-m>\cos\left(\frac{\pi}{2}-\alpha\right)=\sin\alpha</x-m>。</p><p class="st">所以原式 <x-m>=\cos\alpha\sin\alpha=\frac12\sin 2\alpha</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>化简 <x-m>\cos(\pi-\alpha)\tan\alpha</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>\cos(\pi-\alpha)=-\cos\alpha</x-m>，</p><p class="st"><x-m>\tan\alpha=\frac{\sin\alpha}{\cos\alpha}</x-m>。</p><p class="st">所以原式 <x-m>=-\sin\alpha</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>化简 <x-m>\sin(\pi+\alpha)\cos(-\alpha)</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>\sin(\pi+\alpha)=-\sin\alpha</x-m>，</p><p class="st"><x-m>\cos(-\alpha)=\cos\alpha</x-m>。</p><p class="st">所以原式 <x-m>=-\sin\alpha\cos\alpha=-\frac12\sin 2\alpha</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\sin\left(\frac{\pi}{6}+\alpha\right)=\frac13</x-m>，求 <x-m>\cos\left(\frac{\pi}{3}-\alpha\right)</x-m>。</div><div class="qt-a"><p class="st">解：注意两角之和为</p><p class="st"><x-m>\left(\frac{\pi}{6}+\alpha\right)+\left(\frac{\pi}{3}-\alpha\right)=\frac{\pi}{2}</x-m>。</p><p class="st">所以 <x-m>\cos\left(\frac{\pi}{3}-\alpha\right)=\sin\left(\frac{\pi}{6}+\alpha\right)</x-m></p><p class="st"><x-m>=\frac13</x-m>。</p><p class="st">互余两角，余弦等于对方的正弦。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">奇变偶不变，符号看象限<span class="lbl">口诀</span></div>
+        <div class="fml"><x-m>\sin(2k\pi+\alpha)=\sin\alpha,\qquad \sin(\pi-\alpha)=\sin\alpha,\qquad \sin(\pi+\alpha)=-\sin\alpha</x-m></div>
+        <div class="fml"><x-m>\sin(-\alpha)=-\sin\alpha,\qquad \sin\left(\frac{\pi}{2}-\alpha\right)=\cos\alpha,\qquad \sin\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha</x-m></div>
+        <p class="note">口诀的含义：把角写成 <x-m>\frac{k\pi}{2}\pm\alpha</x-m>。<x-m>k</x-m> 为偶数时函数名不变，为奇数时函数名变成余函数（正弦变余弦）；符号则把 <x-m>\alpha</x-m> 当作锐角，看原角所在象限里原函数的正负。</p>
+        <p class="note d">依据：这些公式本质是单位圆上点的对称变换——关于 <x-m>x</x-m> 轴、<x-m>y</x-m> 轴、原点、直线 <x-m>y=x</x-m> 的对称。</p>
+        <div class="eg"><span class="q">例：化简 <x-m>\sin\left(\frac{3\pi}{2}-\alpha\right)</x-m>。<x-m>k=3</x-m> 为奇数，正弦变余弦；把 <x-m>\alpha</x-m> 看作锐角，<x-m>\frac{3\pi}{2}-\alpha</x-m> 在第三象限，正弦为负。故结果为 <x-m>-\cos\alpha</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s4">4.4 和差倍半与辅助角</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>\sin\alpha=\frac35</x-m>，<x-m>\alpha\in\left(\frac{\pi}{2},\pi\right)</x-m>，求 <x-m>\sin 2\alpha</x-m> 与 <x-m>\cos 2\alpha</x-m>。</div><div class="qt-a"><p class="st">解：先求 <x-m>\cos\alpha</x-m>：</p><p class="st"><x-m>\cos\alpha=-\sqrt{1-\frac{9}{25}}=-\frac45</x-m>。</p><p class="st"><x-m>\sin 2\alpha=2\cdot\frac35\cdot\left(-\frac45\right)=-\frac{24}{25}</x-m>。</p><p class="st"><x-m>\cos 2\alpha=1-2\sin^2\alpha=1-\frac{18}{25}=\frac7{25}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>\tan 2\alpha</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>\tan\alpha=-\frac34</x-m>，</p><p class="st"><x-m>\tan 2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}</x-m></p><p class="st"><x-m>=\frac{-3/2}{7/16}=-\frac{24}{7}</x-m>。</p><p class="st">与 <x-m>\frac{\sin 2\alpha}{\cos 2\alpha}</x-m> 的结果一致。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\tan\alpha=\frac12</x-m>，求 <x-m>\tan 2\alpha</x-m>。</div><div class="qt-a"><p class="st">解：代入二倍角公式，</p><p class="st"><x-m>\tan 2\alpha=\frac{2\cdot\frac12}{1-\frac14}</x-m></p><p class="st"><x-m>=\frac{1}{\frac34}=\frac43</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>化简 <x-m>\cos(\alpha+\beta)\cos(\alpha-\beta)</x-m>。</div><div class="qt-a"><p class="st">解：用和差角公式展开：</p><p class="st">原式 <x-m>=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)(\cos\alpha\cos\beta+\sin\alpha\sin\beta)</x-m></p><p class="st"><x-m>=\cos^2\alpha\cos^2\beta-\sin^2\alpha\sin^2\beta</x-m>。</p><p class="st">再把正弦都换成余弦，整理得</p><p class="st"><x-m>=\cos^2\alpha-\sin^2\beta</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">两角和与差<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta</x-m></div>
+        <div class="fml"><x-m>\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta</x-m></div>
+        <div class="fml"><x-m>\tan(\alpha\pm\beta)=\frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}</x-m></div>
+        <p class="note">余弦公式的符号是“减加、加减”，与正弦相反。推导依据是单位圆上两点距离公式（或向量数量积），不是死记。</p>
+        <p class="use"><span class="k">用在</span>非特殊角的求值，例如 <x-m>\sin 75^\circ=\sin(45^\circ+30^\circ)</x-m>；也用于把 <x-m>\sin x\cos y</x-m> 型化成和差。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">二倍角与降幂<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>\sin 2\alpha=2\sin\alpha\cos\alpha</x-m></div>
+        <div class="fml"><x-m>\cos 2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha</x-m></div>
+        <div class="fml"><x-m>\tan 2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}</x-m></div>
+        <p class="note">三个余弦形式必须都会用：见到 <x-m>\cos^2\alpha</x-m> 用第一个，见到 <x-m>\sin^2\alpha</x-m> 用第三个。反过来的降幂公式是化简的关键一步：</p>
+        <p class="note d">三个式子不是三条公式，是同一条的三种写法：在和角公式 <x-m>\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta</x-m> 里令 <x-m>\beta=\alpha</x-m>，得到 <x-m>\cos^2\alpha-\sin^2\alpha</x-m>；再用 <x-m>\sin^2\alpha+\cos^2\alpha=1</x-m> 消去一个，就得到另外两个。挑哪个，取决于题目里剩下的是正弦还是余弦。</p>
+        <div class="fml"><x-m>\sin^2\alpha=\frac{1-\cos 2\alpha}{2},\qquad \cos^2\alpha=\frac{1+\cos 2\alpha}{2}</x-m></div>
+        <p class="use"><span class="k">用在</span>把二次的三角函数降成一次，才能合并成 <x-m>A\sin(\omega x+\varphi)</x-m> 的形式。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">辅助角公式<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi),\qquad \tan\varphi=\frac{b}{a}</x-m></div>
+        <p class="note d">依据：提出 <x-m>\sqrt{a^2+b^2}</x-m> 后，系数变成 <x-m>\left(\frac{a}{\sqrt{a^2+b^2}},\frac{b}{\sqrt{a^2+b^2}}\right)</x-m>，其平方和为 1，可以看作某个角 <x-m>\varphi</x-m> 的余弦与正弦，于是用和角公式合并。</p>
+        <figure class="fig">
+          <img src="assets/figs/auxangle.png" width="520" alt="数学图像 auxangle">
+          <figcaption>图 9　两条同频的波叠加后仍是同频正弦波，振幅变为 <x-m>\sqrt{a^2+b^2}</x-m>，初相由 <x-m>\tan\varphi=\frac{b}{a}</x-m> 决定</figcaption>
+        </figure>
+        <div class="eg"><span class="q">例：<x-m>\sqrt3\sin x+\cos x=2\sin\left(x+\frac{\pi}{6}\right)</x-m>，因为 <x-m>\sqrt{3+1}=2</x-m>，且 <x-m>\cos\varphi=\frac{\sqrt3}{2},\sin\varphi=\frac12</x-m>，故 <x-m>\varphi=\frac{\pi}{6}</x-m>。</span></div>
+        <p class="warn"><b>易错：</b><x-m>\varphi</x-m> 的象限由 <x-m>(a,b)</x-m> 共同决定，不能只看 <x-m>\tan\varphi</x-m> 的值。当 <x-m>a\lt 0</x-m> 时，直接写 <x-m>\arctan\frac{b}{a}</x-m> 会错。</p>
+      </div>
+
+      <h3 class="sec" id="s5">4.5 正弦型函数的图象与性质</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求 <x-m>y=2\sin\left(2x-\frac{\pi}{3}\right)</x-m> 的单调递增区间。</div><div class="qt-a"><p class="st">解：令 <x-m>t=2x-\frac{\pi}{3}</x-m>，</p><p class="st"><x-m>\sin t</x-m> 在 <x-m>\left[-\frac{\pi}{2}+2k\pi,\frac{\pi}{2}+2k\pi\right]</x-m> 上递增。</p><p class="st">所以 <x-m>-\frac{\pi}{2}+2k\pi\le 2x-\frac{\pi}{3}\le\frac{\pi}{2}+2k\pi</x-m>。</p><p class="st">加 <x-m>\frac{\pi}{3}</x-m>：<x-m>-\frac{\pi}{6}+2k\pi\le 2x\le\frac{5\pi}{6}+2k\pi</x-m>。</p><p class="st">除以 2：<x-m>-\frac{\pi}{12}+k\pi\le x\le\frac{5\pi}{12}+k\pi</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求它的对称轴方程。</div><div class="qt-a"><p class="st">解：对称轴由相位等于 <x-m>\frac{\pi}{2}+k\pi</x-m> 给出：</p><p class="st"><x-m>2x-\frac{\pi}{3}=\frac{\pi}{2}+k\pi</x-m>。</p><p class="st"><x-m>2x=\frac{5\pi}{6}+k\pi</x-m>，</p><p class="st"><x-m>x=\frac{5\pi}{12}+\frac{k\pi}{2}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>y=2\sin\left(2x-\frac{\pi}{3}\right)</x-m> 在 <x-m>\left[0,\frac{\pi}{2}\right]</x-m> 上的值域。</div><div class="qt-a"><p class="st">解：当 <x-m>x\in\left[0,\frac{\pi}{2}\right]</x-m> 时，</p><p class="st"><x-m>2x-\frac{\pi}{3}\in\left[-\frac{\pi}{3},\frac{2\pi}{3}\right]</x-m>。</p><p class="st">在这个区间上，<x-m>\sin t</x-m> 的最大值为 1（<x-m>t=\frac{\pi}{2}</x-m>），</p><p class="st">最小值为 <x-m>\sin\left(-\frac{\pi}{3}\right)=-\frac{\sqrt3}{2}</x-m>。</p><p class="st">所以值域为 <x-m>[-\sqrt3,2]</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知图象最高点为 <x-m>\left(\frac{\pi}{6},2\right)</x-m>，相邻最低点为 <x-m>\left(\frac{2\pi}{3},-2\right)</x-m>，求解析式。</div><div class="qt-a"><p class="st">解：由最值得 <x-m>A=2</x-m>。</p><p class="st">相邻最高点与最低点横坐标差为半个周期：</p><p class="st"><x-m>\frac T2=\frac{2\pi}{3}-\frac{\pi}{6}=\frac{\pi}{2}</x-m>，</p><p class="st">所以 <x-m>T=\pi</x-m>，<x-m>\omega=2</x-m>。</p><p class="st">代入最高点：<x-m>2\cdot\frac{\pi}{6}+\varphi=\frac{\pi}{2}</x-m>，</p><p class="st">得 <x-m>\varphi=\frac{\pi}{6}</x-m>，即 <x-m>y=2\sin\left(2x+\frac{\pi}{6}\right)</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name"><x-m>y=A\sin(\omega x+\varphi)</x-m><span class="lbl">性质</span></div>
+        <div class="fml"><x-m>\text{振幅}\ |A|,\qquad \text{周期}\ T=\frac{2\pi}{|\omega|},\qquad \text{频率}\ f=\frac{1}{T}=\frac{|\omega|}{2\pi}</x-m></div>
+        <p class="note"><x-m>\omega x+\varphi</x-m> 叫相位，<x-m>\varphi</x-m> 叫初相。周期只由 <x-m>\omega</x-m> 决定：<x-m>x</x-m> 每增加 <x-m>\frac{2\pi}{\omega}</x-m>，相位就增加 <x-m>2\pi</x-m>，函数值重复。</p>
+        <p class="note">求单调区间、对称轴、对称中心，统一用“整体代换”：令 <x-m>t=\omega x+\varphi</x-m>，先解 <x-m>t</x-m> 的范围，再解出 <x-m>x</x-m>。对称轴由 <x-m>\omega x+\varphi=\frac{\pi}{2}+k\pi</x-m> 给出，对称中心由 <x-m>\omega x+\varphi=k\pi</x-m> 给出。</p>
+        <figure class="fig">
+          <img src="assets/figs/wave.png" width="520" alt="数学图像 wave">
+          <figcaption>图 10　由 <x-m>y=\sin x</x-m> 到 <x-m>y=\sin\left(x+\frac{\pi}{3}\right)</x-m>（左移），再到 <x-m>y=2\sin\left(2x+\frac{\pi}{3}\right)</x-m>（横向压缩、纵向拉伸）</figcaption>
+        </figure>
+      </div>
+
+      <div class="item">
+        <div class="name">图象变换的顺序<span class="lbl">易错</span></div>
+        <p class="note">从 <x-m>y=\sin x</x-m> 到 <x-m>y=\sin(\omega x+\varphi)</x-m> 有两条路径，结果不同，必须看清题目要求：</p>
+        <p class="note"><b>先平移后伸缩</b>：左移 <x-m>|\varphi|</x-m> 得到 <x-m>\sin(x+\varphi)</x-m>，再横向压缩为原来的 <x-m>\frac{1}{\omega}</x-m>，得到 <x-m>\sin(\omega x+\varphi)</x-m>。</p>
+        <p class="note"><b>先伸缩后平移</b>：先压缩得到 <x-m>\sin\omega x</x-m>，再左移 <x-m>\frac{|\varphi|}{\omega}</x-m>，得到 <x-m>\sin\left[\omega\left(x+\frac{\varphi}{\omega}\right)\right]=\sin(\omega x+\varphi)</x-m>。</p>
+        <p class="warn"><b>易错：</b>“先伸缩后平移”时平移量是 <x-m>\frac{|\varphi|}{\omega}</x-m> 而不是 <x-m>|\varphi|</x-m>。这是最高频的丢分点之一。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">正弦、余弦、正切的图象<span class="lbl">图象</span></div>
+        <figure class="fig">
+          <img src="assets/figs/sincos.png" width="520" alt="数学图像 sincos">
+          <figcaption>图 11　正弦与余弦：相位差 <x-m>\frac{\pi}{2}</x-m>，即 <x-m>\cos x=\sin\left(x+\frac{\pi}{2}\right)</x-m></figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="assets/figs/tan.png" width="520" alt="数学图像 tan">
+          <figcaption>图 12　正切函数：周期 <x-m>\pi</x-m>，在 <x-m>x=\frac{\pi}{2}+k\pi</x-m> 处有垂直渐近线</figcaption>
+        </figure>
+        <table class="tbl">
+          <tr><th>函数</th><th>定义域</th><th>值域</th><th>周期</th><th>奇偶</th><th>单调增区间</th></tr>
+          <tr><td><x-m>\sin x</x-m></td><td><x-m>R</x-m></td><td><x-m>[-1,1]</x-m></td><td><x-m>2\pi</x-m></td><td>奇</td><td><x-m>[-\frac{\pi}{2}+2k\pi,\frac{\pi}{2}+2k\pi]</x-m></td></tr>
+          <tr><td><x-m>\cos x</x-m></td><td><x-m>R</x-m></td><td><x-m>[-1,1]</x-m></td><td><x-m>2\pi</x-m></td><td>偶</td><td><x-m>[-\pi+2k\pi,2k\pi]</x-m></td></tr>
+          <tr><td><x-m>\tan x</x-m></td><td><x-m>x\ne\frac{\pi}{2}+k\pi</x-m></td><td><x-m>R</x-m></td><td><x-m>\pi</x-m></td><td>奇</td><td><x-m>(-\frac{\pi}{2}+k\pi,\frac{\pi}{2}+k\pi)</x-m></td></tr>
+        </table>
+      </div>
+
+      <h3 class="sec" id="s6">4.6 解三角形</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>在 <x-m>\triangle ABC</x-m> 中，<x-m>a=2</x-m>，<x-m>A=30^\circ</x-m>，<x-m>B=45^\circ</x-m>，求 <x-m>b</x-m> 与 <x-m>c</x-m>。</div><div class="qt-a"><p class="st">解：由正弦定理 <x-m>\frac{a}{\sin A}=\frac{b}{\sin B}</x-m>，</p><p class="st"><x-m>b=\frac{2\cdot\frac{\sqrt2}{2}}{\frac12}=2\sqrt2</x-m>。</p><p class="st">又 <x-m>C=105^\circ</x-m>，</p><p class="st"><x-m>c=\frac{2\sin 105^\circ}{\frac12}=4\sin 105^\circ</x-m>。</p><p class="st">而 <x-m>\sin 105^\circ=\frac{\sqrt6+\sqrt2}{4}</x-m>，</p><p class="st">所以 <x-m>c=\sqrt6+\sqrt2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该三角形的面积。</div><div class="qt-a"><p class="st">解：<x-m>S=\frac12ab\sin C</x-m></p><p class="st"><x-m>=\frac12\cdot 2\cdot 2\sqrt2\cdot\frac{\sqrt6+\sqrt2}{4}</x-m></p><p class="st"><x-m>=\sqrt2\cdot\frac{\sqrt6+\sqrt2}{2}</x-m></p><p class="st"><x-m>=\sqrt3+1</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>b=2</x-m>，<x-m>c=3</x-m>，<x-m>A=60^\circ</x-m>，求 <x-m>a</x-m>。</div><div class="qt-a"><p class="st">解：由余弦定理，</p><p class="st"><x-m>a^2=b^2+c^2-2bc\cos A</x-m></p><p class="st"><x-m>=4+9-2\cdot 2\cdot 3\cdot\frac12</x-m></p><p class="st"><x-m>=13-6=7</x-m>。</p><p class="st">所以 <x-m>a=\sqrt7</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a=3</x-m>，<x-m>b=4</x-m>，<x-m>c=5</x-m>，判断三角形形状并求面积。</div><div class="qt-a"><p class="st">解：三边满足 <x-m>a^2+b^2=c^2</x-m>，</p><p class="st">所以三角形为直角三角形，<x-m>C=90^\circ</x-m>。</p><p class="st">面积 <x-m>S=\frac12\cdot 3\cdot 4=6</x-m>。</p><p class="st">大边对大角，最长边 5 对应直角。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">正弦定理<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R</x-m></div>
+        <p class="note"><x-m>R</x-m> 是外接圆半径。比值 <x-m>2R</x-m> 的存在让“边”和“角的正弦”可以整体互换：<x-m>a=2R\sin A</x-m>。这是边角互化的唯一通道。</p>
+        <p class="note d">为什么比值恰好是外接圆直径：把三角形放进它的外接圆，边 <x-m>a</x-m> 对应圆周角 <x-m>A</x-m>，由圆周角定理，同弧所对的圆心角是 <x-m>2A</x-m>。再从圆心向 <x-m>a</x-m> 作垂线，半弦长是 <x-m>R\sin A</x-m>，所以 <x-m>a=2R\sin A</x-m>。三个角都这样做，就得到整条正弦定理，而且顺便证明了比值恒等于 <x-m>2R</x-m>。</p>
+        <p class="use"><span class="k">用在</span>已知两角一边、已知两边及其中一边的对角（注意可能有两解）、把边的关系式整体换成角的关系式。</p>
+        <div class="eg"><span class="q">例：<x-m>\triangle ABC</x-m> 中 <x-m>a=2</x-m>，<x-m>A=30^\circ</x-m>，<x-m>B=45^\circ</x-m>，求 <x-m>b</x-m>。由 <x-m>\frac{b}{\sin 45^\circ}=\frac{2}{\sin 30^\circ}</x-m> 得 <x-m>b=2\sqrt2</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">余弦定理<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>a^2=b^2+c^2-2bc\cos A,\qquad \cos A=\frac{b^2+c^2-a^2}{2bc}</x-m></div>
+        <p class="note">正弦定理只能处理“边与对角”的配对，一旦出现三边关系或已知两边夹角，就必须用余弦定理。它是勾股定理的推广：当 <x-m>A=90^\circ</x-m> 时退化为 <x-m>a^2=b^2+c^2</x-m>。</p>
+        <p class="note d">用向量一步推出来：<x-m>\vec{BC}=\vec{AC}-\vec{AB}</x-m>，两边平方得 <x-m>|\vec{BC}|^2=|\vec{AC}|^2+|\vec{AB}|^2-2\vec{AC}\cdot\vec{AB}</x-m>，把 <x-m>\vec{AC}\cdot\vec{AB}</x-m> 换成 <x-m>bc\cos A</x-m> 就是余弦定理。这也说明余弦定理与“数量积”是同一件事，只是换了说法。</p>
+        <p class="use"><span class="k">用在</span>已知三边求角、已知两边及夹角求第三边、判断三角形形状。</p>
+        <div class="eg"><span class="q">例：三边 <x-m>a=3,b=5,c=7</x-m>，求最大角。<x-m>\cos C=\frac{9+25-49}{2\cdot 3\cdot 5}=-\frac12</x-m>，故 <x-m>C=120^\circ</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">面积公式<span class="lbl">公式</span></div>
+        <div class="fml"><x-m>S=\frac12 ab\sin C=\frac12 bc\sin A=\frac12 ca\sin B</x-m></div>
+        <div class="fml"><x-m>S=\frac{abc}{4R}=pr=\sqrt{p(p-a)(p-b)(p-c)}\quad\left(p=\frac{a+b+c}{2}\right)</x-m></div>
+        <p class="note">第一个式子最常用：两边夹一角。后两个（外接圆式与海伦公式）在已知三边或已知 <x-m>R</x-m> 时更直接。海伦公式来自把 <x-m>\sin C</x-m> 用余弦定理换成三边。</p>
+        <div class="eg"><span class="q">例：<x-m>a=2,b=3,C=60^\circ</x-m>，则 <x-m>S=\frac12\cdot 2\cdot 3\sin 60^\circ=\frac{3\sqrt3}{2}</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">射影定理<span class="lbl">拓展</span></div>
+        <div class="fml"><x-m>a=b\cos C+c\cos B</x-m></div>
+        <p class="note">几何意义：边 <x-m>a</x-m> 在另外两边上的投影之和。它可由正弦定理或余弦定理推出，在判断三角形形状、化简含 <x-m>\cos</x-m> 的边关系时很好用。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">解的个数与形状判断<span class="lbl">方法</span></div>
+        <p class="note">已知 <x-m>a,b,A</x-m> 求 <x-m>B</x-m> 时，由 <x-m>\sin B=\frac{b\sin A}{a}</x-m> 得两个候选角 <x-m>B</x-m> 与 <x-m>180^\circ-B</x-m>，要逐个检验 <x-m>A+B\lt 180^\circ</x-m> 是否成立。</p>
+        <p class="note">判断形状：出现 <x-m>a^2+b^2=c^2</x-m> 是直角；出现 <x-m>a^2+b^2\gt c^2</x-m> 是锐角（对最大角而言）；出现 <x-m>a^2+b^2\lt c^2</x-m> 是钝角。前提是 <x-m>c</x-m> 为最大边。</p>
+      </div>
+    </section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+  <a href="ch03.html">← 三 导数</a>
+  <a href="math.html">目录</a>
+  <a href="ch05.html">五 平面向量 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/math.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五 平面向量 · 数理公式</title>
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">五 平面向量</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" class="on" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">五</span>平面向量</h1>
+  <nav class="secnav"><a href="#s1">5.1 基本概念</a><a href="#s2">5.2 线性运算</a><a href="#s3">5.3 数量积</a></nav>
+</div>
+<section class="ch" id="c5">
+      
+      <p class="lead">向量的价值在于“把几何条件翻译成代数运算”。看到“垂直”写数量积为零，看到“平行”写坐标成比例，看到“中点”“共线”写系数和为 1。翻译一旦完成，剩下的就是解方程。</p>
+      <p class="note flow">向量是“几何的代数化”第一步。它把方向、长度、夹角变成坐标与乘法，这套语言在解析几何与立体几何里会反复使用。平面向量学不好，空间向量就只能背公式；空间向量学不好，立体几何第二问就只能靠猜。</p>
+
+      
+
+      <div class="item">
+        <div class="name">本章题型总览<span class="lbl">题型</span></div>
+        <table class="tbl typetbl"><tr><th style="width:20%">题型</th><th style="width:24%">识别特征</th><th style="width:26%">第一步</th><th>常见变式</th></tr><tr><td>线性运算</td><td>用基底表示某向量</td><td>选不共线的两个向量作基底</td><td>建系用坐标算</td></tr><tr><td>数量积求值</td><td>求 a·b 或夹角</td><td>定义式或坐标式</td><td>投影、垂直条件、含参</td></tr><tr><td>平行与垂直判定</td><td>坐标已给</td><td>交叉相乘为零 / 对应相乘相加为零</td><td>含参求值、三点共线</td></tr><tr><td>模与最值</td><td>求 |a+λb| 型</td><td>先平方化成二次函数</td><td>极化恒等式、圆上动点</td></tr><tr><td>三点共线</td><td>系数和问题</td><td>x+y=1 判共线</td><td>等和线求 x+y 最值</td></tr></table>
+        <p class="note">这一张是全章的鸟瞰，先判断属于哪一类。每个小节开头还有一张可展开的题型面板，写的是该类题更细的识别特征与变式。</p>
+      </div>
+
+      <h3 class="sec" id="s1">5.1 基本概念</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>\vec a</x-m>、<x-m>\vec b</x-m> 不共线，若 <x-m>\vec a+\lambda\vec b</x-m> 与 <x-m>2\vec a-\vec b</x-m> 共线，求 <x-m>\lambda</x-m>。</div><div class="qt-a"><p class="st">解：由共线定理，存在实数 <x-m>k</x-m> 使</p><p class="st"><x-m>\vec a+\lambda\vec b=k(2\vec a-\vec b)</x-m>，</p><p class="st">即 <x-m>\vec a+\lambda\vec b=2k\vec a-k\vec b</x-m>。</p><p class="st">因为 <x-m>\vec a,\vec b</x-m> 不共线，对应系数必须相等：</p><p class="st"><x-m>1=2k</x-m>，<x-m>\lambda=-k</x-m>。</p><p class="st">解得 <x-m>k=\frac12</x-m>，<x-m>\lambda=-\frac12</x-m>。</p><p class="st">“不共线”保证了系数比较的合法性。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\vec a=(2,3)</x-m>，<x-m>\vec b=(m,6)</x-m>，且 <x-m>\vec a\parallel\vec b</x-m>，求 <x-m>m</x-m>。</div><div class="qt-a"><p class="st">解：由共线条件，坐标交叉相乘为零：</p><p class="st"><x-m>2\times 6-3\times m=0</x-m>。</p><p class="st">解得 <x-m>m=4</x-m>。</p><p class="st">注意不能用比例式，因为坐标可能为零。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>|\vec a|=1</x-m>，<x-m>|\vec b|=2</x-m>，<x-m>\vec a\cdot\vec b=0</x-m>，求 <x-m>|\vec a+2\vec b|</x-m>。</div><div class="qt-a"><p class="st">解：先平方，</p><p class="st"><x-m>|\vec a+2\vec b|^2=|\vec a|^2+4\vec a\cdot\vec b+4|\vec b|^2</x-m></p><p class="st"><x-m>=1+0+4\times 4=17</x-m>。</p><p class="st">所以 <x-m>|\vec a+2\vec b|=\sqrt{17}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断命题“若 <x-m>\vec a\parallel\vec b</x-m>，则存在唯一实数 <x-m>\lambda</x-m> 使 <x-m>\vec a=\lambda\vec b</x-m>”的真假。</div><div class="qt-a"><p class="st">解：命题为假。</p><p class="st">反例：<x-m>\vec b=\vec 0</x-m>，<x-m>\vec a</x-m> 为非零向量，</p><p class="st">此时 <x-m>\vec a=\lambda\vec 0</x-m> 对任何 <x-m>\lambda</x-m> 都不成立。</p><p class="st">共线定理的前提是 <x-m>\vec b\ne\vec 0</x-m>，</p><p class="st">零向量与任何向量平行，不能作除数。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">几个必须分清的概念<span class="lbl">概念</span></div>
+        <table class="tbl">
+          <tr><th style="width:24%">概念</th><th>含义</th><th>辨析</th></tr>
+          <tr><td>零向量 <x-m>\vec 0</x-m></td><td>长度为 0，方向任意</td><td>与任何向量平行，不能作除数</td></tr>
+          <tr><td>单位向量</td><td>模为 1 的向量</td><td><x-m>\frac{\vec a}{|\vec a|}</x-m> 是与 <x-m>\vec a</x-m> 同向的单位向量</td></tr>
+          <tr><td>平行（共线）</td><td>方向相同或相反</td><td><x-m>\vec a\parallel\vec b\iff\vec a=\lambda\vec b</x-m></td></tr>
+          <tr><td>相等</td><td>模相等且方向相同</td><td>向量可以平移，位置无关</td></tr>
+          <tr><td>相反向量</td><td>模相等、方向相反</td><td><x-m>\vec{AB}=-\vec{BA}</x-m></td></tr>
+        </table>
+        <p class="note">零向量与任何向量都平行，但要特别注意：题目说“<x-m>\vec a\parallel\vec b</x-m>”时不能用坐标比例式 <x-m>\frac{x_1}{x_2}=\frac{y_1}{y_2}</x-m>（分母可能为零），必须写成 <x-m>x_1y_2-x_2y_1=0</x-m>。</p>
+      </div>
+
+      <h3 class="sec" id="s2">5.2 线性运算</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>在平行四边形 <x-m>ABCD</x-m> 中，<x-m>E</x-m> 为 <x-m>BC</x-m> 的中点，用 <x-m>\vec{AB}</x-m>、<x-m>\vec{AD}</x-m> 表示 <x-m>\vec{AE}</x-m>。</div><div class="qt-a"><p class="st">解：由三角形法则，</p><p class="st"><x-m>\vec{AE}=\vec{AB}+\vec{BE}</x-m>。</p><p class="st">因为 <x-m>E</x-m> 是 <x-m>BC</x-m> 中点，</p><p class="st"><x-m>\vec{BE}=\frac12\vec{BC}=\frac12\vec{AD}</x-m>。</p><p class="st">所以 <x-m>\vec{AE}=\vec{AB}+\frac12\vec{AD}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>F</x-m> 为 <x-m>CD</x-m> 的中点，用 <x-m>\vec{AB}</x-m>、<x-m>\vec{AD}</x-m> 表示 <x-m>\vec{AF}</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>\vec{AF}=\vec{AD}+\vec{DF}</x-m>，</p><p class="st">而 <x-m>\vec{DF}=\frac12\vec{DC}=\frac12\vec{AB}</x-m>。</p><p class="st">所以 <x-m>\vec{AF}=\vec{AD}+\frac12\vec{AB}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>设对角线 <x-m>AC</x-m> 与 <x-m>BD</x-m> 交于 <x-m>O</x-m>，用 <x-m>\vec{AB}</x-m>、<x-m>\vec{AD}</x-m> 表示 <x-m>\vec{AO}</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>O</x-m> 是 <x-m>AC</x-m> 的中点，</p><p class="st"><x-m>\vec{AC}=\vec{AB}+\vec{AD}</x-m>。</p><p class="st">所以 <x-m>\vec{AO}=\frac12\vec{AC}=\frac12(\vec{AB}+\vec{AD})</x-m>。</p><p class="st">这是中线向量公式的平行四边形版本。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>\vec{AP}=\lambda\vec{AC}</x-m>（<x-m>P</x-m> 在 <x-m>AC</x-m> 上），且 <x-m>\vec{AP}=\frac13\vec{AB}+\frac13\vec{AD}</x-m>，求 <x-m>\lambda</x-m>。</div><div class="qt-a"><p class="st">解：由 <x-m>\vec{AC}=\vec{AB}+\vec{AD}</x-m>，</p><p class="st"><x-m>\vec{AP}=\frac13(\vec{AB}+\vec{AD})=\frac13\vec{AC}</x-m>。</p><p class="st">与 <x-m>\vec{AP}=\lambda\vec{AC}</x-m> 比较，</p><p class="st">得 <x-m>\lambda=\frac13</x-m>。</p><p class="st">系数相同时说明点在对角线上。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">三角形法则与平行四边形法则<span class="lbl">运算</span></div>
+        <div class="fml"><x-m>\vec{AB}+\vec{BC}=\vec{AC},\qquad \vec{AB}-\vec{AC}=\vec{CB}</x-m></div>
+        <p class="note">加法是“首尾相接”，减法是“起点相同，指向被减数的终点”。平行四边形法则说明：以两向量为邻边的平行四边形的对角线，就是它们的和与差。</p>
+        <figure class="fig cm">
+          <img src="assets/figs/vector.png" width="420" alt="数学图像 vector">
+          <figcaption>图 13　<x-m>\vec a+\vec b</x-m> 与 <x-m>\vec a-\vec b</x-m> 是同一平行四边形的两条对角线</figcaption>
+        </figure>
+        <div class="eg"><span class="q">例：三角形 <x-m>ABC</x-m> 中 <x-m>D</x-m> 是 <x-m>BC</x-m> 中点，则 <x-m>\vec{AD}=\frac12(\vec{AB}+\vec{AC})</x-m>。这是“中线向量公式”，任何以两边为邻边的平行四边形，对角线都等于两边之和。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">坐标运算<span class="lbl">公式</span></div>
+        <div class="fml"><x-m>\vec a=(x_1,y_1),\ \vec b=(x_2,y_2):\quad \vec a\pm\vec b=(x_1\pm x_2,\ y_1\pm y_2)</x-m></div>
+        <div class="fml"><x-m>\lambda\vec a=(\lambda x_1,\lambda y_1),\qquad |\vec a|=\sqrt{x_1^2+y_1^2}</x-m></div>
+        <div class="fml"><x-m>\vec a\parallel\vec b\iff x_1y_2-x_2y_1=0;\qquad \vec a\perp\vec b\iff x_1x_2+y_1y_2=0</x-m></div>
+        <p class="note">平行判定用“交叉相乘相等”，垂直判定用“对应相乘相加等于零”。两个结论都来自坐标形式的定义，记住形式比记结论更可靠。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">共线定理<span class="lbl">定理</span></div>
+        <div class="fml"><x-m>\vec a\parallel\vec b\ (\vec b\ne\vec 0)\iff \exists\lambda\in R,\ \vec a=\lambda\vec b</x-m></div>
+        <p class="note">这是用向量证明三点共线的唯一依据。<x-m>P,A,B</x-m> 三点共线 <x-m>\iff\vec{PA}=\lambda\vec{PB}</x-m>。</p>
+        <p class="note c">注意前提是 <x-m>\vec b\ne\vec 0</x-m>，否则 <x-m>\lambda</x-m> 不存在。</p>
+        <p class="note">用的时候通常先选一个公共起点，把两条“边”写成同一个起点的向量，再看它们是否成比例。系数 <x-m>\lambda</x-m> 的正负还能告诉你点在延长线上还是线段上：<x-m>0\lt\lambda\lt 1</x-m> 在线段内，<x-m>\lambda\lt 0</x-m> 在反向延长线上。</p>
+      </div>
+
+      <h3 class="sec" id="s3">5.3 数量积</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>\vec a=(1,2)</x-m>，<x-m>\vec b=(3,-1)</x-m>，求 <x-m>\vec a\cdot\vec b</x-m>、<x-m>|\vec a|</x-m>、夹角余弦与 <x-m>\vec a</x-m> 在 <x-m>\vec b</x-m> 上的投影。</div><div class="qt-a"><p class="st">解：<x-m>\vec a\cdot\vec b=1\times 3+2\times(-1)=1</x-m>。</p><p class="st"><x-m>|\vec a|=\sqrt{1+4}=\sqrt5</x-m>，</p><p class="st"><x-m>|\vec b|=\sqrt{9+1}=\sqrt{10}</x-m>。</p><p class="st">夹角余弦 <x-m>\cos\theta=\frac{1}{\sqrt5\cdot\sqrt{10}}=\frac{\sqrt2}{10}</x-m>。</p><p class="st">投影 <x-m>=\frac{\vec a\cdot\vec b}{|\vec b|}=\frac{1}{\sqrt{10}}=\frac{\sqrt{10}}{10}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>|\vec a+\vec b|</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>|\vec a+\vec b|^2=|\vec a|^2+2\vec a\cdot\vec b+|\vec b|^2</x-m></p><p class="st"><x-m>=5+2+10=17</x-m>。</p><p class="st">所以 <x-m>|\vec a+\vec b|=\sqrt{17}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>(\vec a+\lambda\vec b)\perp\vec a</x-m>，求 <x-m>\lambda</x-m>。</div><div class="qt-a"><p class="st">解：垂直即数量积为零：</p><p class="st"><x-m>(\vec a+\lambda\vec b)\cdot\vec a=0</x-m>。</p><p class="st">展开得 <x-m>|\vec a|^2+\lambda\vec a\cdot\vec b=0</x-m>，</p><p class="st">即 <x-m>5+\lambda=0</x-m>。</p><p class="st">所以 <x-m>\lambda=-5</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>|\vec a|=1</x-m>，<x-m>|\vec b|=2</x-m>，<x-m>\vec a\cdot\vec b=1</x-m>，求 <x-m>\vec a</x-m> 与 <x-m>\vec a+\lambda\vec b</x-m> 夹角为锐角时 <x-m>\lambda</x-m> 的范围。</div><div class="qt-a"><p class="st">解：夹角为锐角，数量积大于 0：</p><p class="st"><x-m>\vec a\cdot(\vec a+\lambda\vec b)=|\vec a|^2+\lambda\vec a\cdot\vec b=1+\lambda\gt 0</x-m>。</p><p class="st">所以 <x-m>\lambda\gt -1</x-m>。</p><p class="st">还要排除同向（夹角为 0）的情形，</p><p class="st">当 <x-m>\lambda=0</x-m> 时两向量相同，夹角为 0，不取。</p><p class="st">故 <x-m>\lambda\gt -1</x-m> 且 <x-m>\lambda\ne 0</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">定义与坐标公式<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta=x_1x_2+y_1y_2</x-m></div>
+        <p class="note">数量积的结果是一个数，不是向量。几何意义是“一个向量的模 × 另一个向量在它方向上的投影”。当 <x-m>\theta</x-m> 为钝角时结果负，锐角时正，垂直时为零。</p>
+        <p class="note d">由此得到夹角公式与投影公式：</p>
+        <div class="fml"><x-m>\cos\theta=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}=\frac{x_1x_2+y_1y_2}{\sqrt{x_1^2+y_1^2}\sqrt{x_2^2+y_2^2}}</x-m></div>
+        <div class="fml"><x-m>\vec a\ \text{在}\ \vec b\ \text{上的投影}=|\vec a|\cos\theta=\frac{\vec a\cdot\vec b}{|\vec b|}</x-m></div>
+        <p class="note d">坐标式 <x-m>x_1x_2+y_1y_2</x-m> 从余弦定理来：在三角形里用两边和夹角算第三边的平方，把 <x-m>\cos\theta</x-m> 换成坐标表达式，展开后恰好剩 <x-m>x_1x_2+y_1y_2</x-m>。所以数量积的两种写法是同一个东西，一个是几何定义，一个是坐标算法。</p>
+        <div class="eg"><span class="q">例：<x-m>\vec a=(1,2)</x-m>，<x-m>\vec b=(2,-1)</x-m>，则 <x-m>\vec a\cdot\vec b=2-2=0</x-m>，两向量垂直，夹角 <x-m>90^\circ</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">模与平方的关系<span class="lbl">技巧</span></div>
+        <div class="fml"><x-m>|\vec a|^2=\vec a\cdot\vec a=x_1^2+y_1^2,\qquad |\vec a\pm\vec b|^2=|\vec a|^2\pm 2\vec a\cdot\vec b+|\vec b|^2</x-m></div>
+        <p class="note">求模的问题一律先平方，把它变成数量积问题；这是向量题最常用的一步。反过来，已知 <x-m>|\vec a+\vec b|</x-m> 与 <x-m>|\vec a-\vec b|</x-m> 可以联立求出 <x-m>\vec a\cdot\vec b</x-m>。</p>
+        <div class="eg"><span class="q">例：<x-m>|\vec a|=1,|\vec b|=2,\vec a\cdot\vec b=1</x-m>，则 <x-m>|\vec a+\vec b|^2=1+2+4=7</x-m>，故 <x-m>|\vec a+\vec b|=\sqrt7</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">极化恒等式<span class="lbl">秒杀</span></div>
+        <div class="fml"><x-m>\vec a\cdot\vec b=\frac14\left(|\vec a+\vec b|^2-|\vec a-\vec b|^2\right)</x-m></div>
+        <p class="note">几何版本：在 <x-m>\triangle ABC</x-m> 中，<x-m>M</x-m> 为 <x-m>BC</x-m> 中点，则 <x-m>\vec{AB}\cdot\vec{AC}=|\vec{AM}|^2-\frac14|\vec{BC}|^2</x-m>。它把“两向量数量积”换成“中线的平方减去半底的平方”，遇到动点在圆上、定长线段时极快。</p>
+        <div class="eg"><span class="q">例：圆 <x-m>O</x-m> 半径为 2，<x-m>BC</x-m> 是直径，<x-m>A</x-m> 在圆上，求 <x-m>\vec{AB}\cdot\vec{AC}</x-m>。取中点即圆心 <x-m>O</x-m>，<x-m>|\vec{AO}|=2</x-m>，<x-m>|\vec{BC}|=4</x-m>，故数量积 <x-m>=4-4=0</x-m>。这也说明直径所对的圆周角是直角。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">三点共线的系数和<span class="lbl">秒杀</span></div>
+        <div class="fml"><x-m>\vec{OP}=x\vec{OA}+y\vec{OB}\ \text{且}\ x+y=1\iff P,A,B\ \text{三点共线}</x-m></div>
+        <p class="note">这是共线定理的坐标版本，也是“等和线”的基础：若 <x-m>x+y=k</x-m>，则 <x-m>P</x-m> 的轨迹是一条与 <x-m>AB</x-m> 平行的直线，<x-m>k</x-m> 越大离 <x-m>O</x-m> 越远。</p>
+        <p class="use"><span class="k">用在</span>求 <x-m>x+y</x-m> 的最值、判断点是否在线段上、确定动点轨迹。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">三角形四心的向量表示<span class="lbl">拓展</span></div>
+        <table class="tbl">
+          <tr><th>心</th><th>向量条件</th></tr>
+          <tr><td>重心 <x-m>G</x-m></td><td><x-m>\vec{GA}+\vec{GB}+\vec{GC}=\vec 0</x-m>，即 <x-m>\vec{OG}=\frac13(\vec{OA}+\vec{OB}+\vec{OC})</x-m></td></tr>
+          <tr><td>外心 <x-m>O</x-m></td><td><x-m>|\vec{OA}|=|\vec{OB}|=|\vec{OC}|</x-m></td></tr>
+          <tr><td>垂心 <x-m>H</x-m></td><td><x-m>\vec{HA}\cdot\vec{HB}=\vec{HB}\cdot\vec{HC}=\vec{HC}\cdot\vec{HA}</x-m></td></tr>
+          <tr><td>内心 <x-m>I</x-m></td><td><x-m>a\vec{IA}+b\vec{IB}+c\vec{IC}=\vec 0</x-m></td></tr>
+        </table>
+        <p class="note">重心的式子最常用，也最好记：三个顶点向量的平均就是重心位置。其余三个作为识别题眼即可。</p>
+      </div>
+    </section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+  <a href="ch04.html">← 四 三角函数与解三角形</a>
+  <a href="math.html">目录</a>
+  <a href="ch06.html">六 复数 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/math.js"></script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一 集合、逻辑与不等式 · 数理公式</title>
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">一 集合、逻辑与不等式</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" class="on" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">一</span>集合、逻辑与不等式</h1>
+  <nav class="secnav"><a href="#s1">1.1 集合</a><a href="#s2">1.2 命题、量词与充要条件</a><a href="#s3">1.3 不等式的性质</a><a href="#s4">1.4 一元二次不等式</a><a href="#s5">1.5 基本不等式</a><a href="#s6">1.6 绝对值不等式</a><a href="#s7">1.7 拓展：柯西不等式</a></nav>
+</div>
+<section class="ch" id="c1">
+      
+      <p class="lead">这一章是整张卷子的语言层：集合划范围，逻辑定方向，不等式把范围写成可算的形式。审题出错大多出在这里，不是后面不会算。</p>
+      <p class="note flow">这一章决定了后面所有题的审题质量。集合负责“范围”，逻辑负责“方向”，不等式负责“把范围写成可算的形式”。它们不是独立的知识点：函数的值域要用不等式刻画，导数的恒成立问题要翻译成集合包含关系，概率里的事件运算用的就是集合的并、交、补。</p>
+
+      
+
+      <div class="item">
+        <div class="name">本章题型总览<span class="lbl">题型</span></div>
+        <table class="tbl typetbl"><tr><th style="width:20%">题型</th><th style="width:24%">识别特征</th><th style="width:26%">第一步</th><th>常见变式</th></tr><tr><td>集合运算求值</td><td>给出不等式或区间，求交并补</td><td>先把每个集合化成最简区间</td><td>含绝对值、分式、二次不等式的集合</td></tr><tr><td>子集关系求参数</td><td>出现 A⊆B 且 A 含参数</td><td>先问 A 能不能是空集</td><td>真子集、非空子集、A∩B=A 等等价写法</td></tr><tr><td>充要条件判断</td><td>“p 是 q 的什么条件”</td><td>把 p、q 各自化成集合再比包含</td><td>由充要关系反求参数范围</td></tr><tr><td>量词命题真假</td><td>含 ∀ 或 ∃ 的命题</td><td>∀ 找反例，∃ 找一个特例</td><td>命题的否定、由真假求参数</td></tr><tr><td>二次不等式恒成立</td><td>“对任意 x 成立”</td><td>能分离参数就先分离</td><td>限定区间上恒成立、含参二次项系数</td></tr><tr><td>基本不等式最值</td><td>和定求积最大，或积定求和最小</td><td>凑出定值，检查取等</td><td>取等取不到时改用函数单调性</td></tr><tr><td>绝对值不等式</td><td>|x−a|+|x−b| 型</td><td>用几何意义看距离和</td><td>恒成立求参数、分段函数图象</td></tr></table>
+        <p class="note">这一张是全章的鸟瞰，先判断属于哪一类。每个小节开头还有一张可展开的题型面板，写的是该类题更细的识别特征与变式。</p>
+      </div>
+
+      <h3 class="sec" id="s1">1.1 集合</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>设 <x-m>A=\{x\mid x^2-3x+2\le 0\}</x-m>，<x-m>B=\{x\mid a+1\le x\le 2a-1\}</x-m>。若 <x-m>B\subseteq A</x-m>，求 <x-m>a</x-m> 的取值范围。</div><div class="qt-a"><p class="st">解：由 <x-m>x^2-3x+2\le 0</x-m> 得 <x-m>(x-1)(x-2)\le 0</x-m>，</p><p class="st">所以 <x-m>1\le x\le 2</x-m>，即 <x-m>A=[1,2]</x-m>。</p><p class="st">先判断 <x-m>B</x-m> 能否为空集：</p><p class="st">当 <x-m>a+1\gt 2a-1</x-m>，即 <x-m>a\lt 2</x-m> 时，<x-m>B=\varnothing</x-m>，</p><p class="st">而空集是任何集合的子集，故此时 <x-m>B\subseteq A</x-m> 成立。</p><p class="st">当 <x-m>a\ge 2</x-m> 时，<x-m>B\ne\varnothing</x-m>，</p><p class="st">需同时满足 <x-m>a+1\ge 1</x-m> 且 <x-m>2a-1\le 2</x-m>，</p><p class="st">解得 <x-m>0\le a\le\frac32</x-m>，与 <x-m>a\ge 2</x-m> 矛盾。</p><p class="st">综上，<x-m>a\lt 2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>把 <x-m>B</x-m> 换成 <x-m>[a,a+1]</x-m>，其余条件不变，求 <x-m>a</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>B=[a,a+1]</x-m> 恒非空（右端总大于左端），</p><p class="st">故直接比较端点：</p><p class="st">需 <x-m>a\ge 1</x-m> 且 <x-m>a+1\le 2</x-m>，</p><p class="st">解得 <x-m>1\le a\le 1</x-m>，即 <x-m>a=1</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>条件改为 <x-m>A\cap B=\varnothing</x-m>，其中 <x-m>B=[a,a+2]</x-m>，<x-m>A=[1,2]</x-m>，求 <x-m>a</x-m>。</div><div class="qt-a"><p class="st">解：两区间不相交，只有两种可能：</p><p class="st"><x-m>B</x-m> 整体在 <x-m>A</x-m> 左侧，即 <x-m>a+2\lt 1</x-m>；</p><p class="st"><x-m>B</x-m> 整体在 <x-m>A</x-m> 右侧，即 <x-m>a\gt 2</x-m>。</p><p class="st">由 <x-m>a+2\lt 1</x-m> 得 <x-m>a\lt -1</x-m>。</p><p class="st">综上 <x-m>a\lt -1</x-m> 或 <x-m>a\gt 2</x-m>。</p><p class="st">注意端点不能取等：取等时两区间有公共点。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>条件改为 <x-m>A\subseteq B</x-m>，其中 <x-m>B=[m,m+3]</x-m>，<x-m>A=[1,2]</x-m>，求 <x-m>m</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>A\subseteq B</x-m> 要求 <x-m>A</x-m> 的两端都落在 <x-m>B</x-m> 内，</p><p class="st">即 <x-m>m\le 1</x-m> 且 <x-m>m+3\ge 2</x-m>。</p><p class="st">由第二式得 <x-m>m\ge -1</x-m>。</p><p class="st">所以 <x-m>-1\le m\le 1</x-m>。</p><p class="st">这一变式说明：包含方向一变，不等号方向也要跟着变。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">子集个数公式<span class="lbl">计数</span></div>
+        <div class="fml"><x-m>n\ \text{元集合的子集个数}=2^n,\quad \text{真子集}=2^n-1,\quad \text{非空真子集}=2^n-2</x-m></div>
+        <p class="note d">为什么是 <x-m>2^n</x-m>：构造一个子集，等于对每个元素独立做一次“放进去 / 不放进去”的决定，<x-m>n</x-m> 个元素就有 <x-m>2\times 2\times\cdots\times 2=2^n</x-m> 种决定方式。减 1 是去掉“全不放”（空集），再减 1 是去掉“全放”（集合本身）。</p>
+        <p class="use"><span class="k">用在</span>选择题里问“满足某条件的集合有几个”，以及判断“是否存在”。</p>
+        <div class="eg"><span class="q">例：<x-m>A=\{1,2,3\}</x-m> 的真子集有 <x-m>2^3-1=7</x-m> 个；若要求真子集中至少含一个元素，则是 <x-m>2^3-2=6</x-m> 个。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">集合相等的判定<span class="lbl">定义</span></div>
+        <div class="fml"><x-m>A=B \iff A\subseteq B\ \text{且}\ B\subseteq A</x-m></div>
+        <p class="note">集合的元素无序、互异，所以不能逐个位置比对。双向包含是唯一可靠的判等路径。考试里更常用它的变体：<x-m>A\subseteq B \iff A\cap B=A \iff A\cup B=B</x-m>。</p>
+        <p class="use"><span class="k">用在</span>含参数的集合题：由 <x-m>A=B</x-m> 反解参数时，一定同时用两个方向，否则容易漏解。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">运算律<span class="lbl">运算</span></div>
+        <div class="fml"><x-m>A\cap(B\cup C)=(A\cap B)\cup(A\cap C),\qquad A\cup(B\cap C)=(A\cup B)\cap(A\cup C)</x-m></div>
+        <p class="note d">证明只需回到元素：<x-m>x\in A\cap(B\cup C)</x-m> 等价于“<x-m>x\in A</x-m> 且（<x-m>x\in B</x-m> 或 <x-m>x\in C</x-m>）”，按分配律展开就是右边。集合运算与命题的“且、或”完全同构，所以分配律长得一样。</p>
+        <p class="use"><span class="k">用在</span>化简复杂集合表达式，或把“至少满足一个条件”改写成并集。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">德摩根律<span class="lbl">补集</span></div>
+        <div class="fml"><x-m>\complement_U(A\cup B)=(\complement_U A)\cap(\complement_U B),\qquad \complement_U(A\cap B)=(\complement_U A)\cup(\complement_U B)</x-m></div>
+        <p class="note">一句话：“并的补是补的交，交的补是补的并”。理由：不在并集里，等价于既不在 A 里也不在 B 里。做补集题时先把全集 <x-m>U</x-m> 写清楚，否则补集无从谈起。</p>
+        <p class="use"><span class="k">用在</span>“至少一个不满足”这类否定表述，以及概率里求对立事件。</p>
+        <div class="warn"><b>易错：</b>忘记写全集。同一个集合在不同全集下的补集不同，题目说 <x-m>A\subseteq U</x-m> 时，<x-m>U</x-m> 才是补集的边界。</div>
+      </div>
+
+      <div class="item">
+        <div class="name">容斥原理<span class="lbl">计数</span></div>
+        <div class="fml"><x-m>|A\cup B|=|A|+|B|-|A\cap B|</x-m></div>
+        <div class="fml"><x-m>|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|B\cap C|-|C\cap A|+|A\cap B\cap C|</x-m></div>
+        <p class="note d">依据是“重复计数的修正”：<x-m>A\cap B</x-m> 里的元素在 <x-m>|A|+|B|</x-m> 中被数了两次，所以要减一次；三集合时，两两交集被减过头，交集里的元素又被加回来一次。</p>
+        <p class="use"><span class="k">用在</span>有限集合的计数型小题，尤其是“既…又…”“至少参加一项”的统计。</p>
+        <div class="eg"><span class="q">例：某班 40 人，参加数学竞赛 22 人，物理 18 人，两项都参加 9 人，则至少参加一项的有 <x-m>22+18-9=31</x-m> 人，两项都没参加的有 <x-m>40-31=9</x-m> 人。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">空集是任何集合的子集<span class="lbl">陷阱</span></div>
+        <div class="fml"><x-m>\varnothing\subseteq A,\qquad A\cap\varnothing=\varnothing,\qquad A\cup\varnothing=A</x-m></div>
+        <p class="note">这条单独列出来，是因为它是含参集合题的第一大坑。题目说 <x-m>A\subseteq B</x-m> 时，<x-m>A=\varnothing</x-m> 是合法情形，往往对应一个被漏掉的参数值。</p>
+        <div class="eg"><span class="q">例：<x-m>A=\{x\mid a\lt x\lt a+1\}</x-m>，<x-m>B=\{x\mid 1\lt x\lt 3\}</x-m>，若 <x-m>A\subseteq B</x-m>，需 <x-m>a\ge 1</x-m> 且 <x-m>a+1\le 3</x-m>，即 <x-m>1\le a\le 2</x-m>。这里 <x-m>A</x-m> 恒非空，才可以直接比端点。</span></div>
+        <div class="warn"><b>易错：</b>若 <x-m>A=\{x\mid a+1\lt x\lt 2a-1\}</x-m>，则当 <x-m>a+1\ge 2a-1</x-m> 即 <x-m>a\le 2</x-m> 时 <x-m>A=\varnothing</x-m>，也满足 <x-m>A\subseteq B</x-m>，必须并进答案。</div>
+      </div>
+
+      <h3 class="sec" id="s2">1.2 命题、量词与充要条件</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>判断命题“<x-m>\forall x\in R</x-m>，<x-m>x^2-2x+3\gt 0</x-m>”的真假，并写出它的否定。</div><div class="qt-a"><p class="st">解：配方得 <x-m>x^2-2x+3=(x-1)^2+2</x-m>。</p><p class="st">因为 <x-m>(x-1)^2\ge 0</x-m>，</p><p class="st">所以 <x-m>(x-1)^2+2\ge 2\gt 0</x-m>。</p><p class="st">即对一切实数都成立，原命题为真命题。</p><p class="st">其否定为：<x-m>\exists x_0\in R</x-m>，<x-m>x_0^2-2x_0+3\le 0</x-m>。</p><p class="st">而这个否定命题不成立（左边恒大于 2）。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若“<x-m>\exists x\in R</x-m>，<x-m>x^2-2x+m\lt 0</x-m>”是真命题，求 <x-m>m</x-m>。</div><div class="qt-a"><p class="st">解：存在实数使不等式成立，等价于最小值小于 0。</p><p class="st">配方：<x-m>x^2-2x+m=(x-1)^2+m-1</x-m>，</p><p class="st">最小值为 <x-m>m-1</x-m>。</p><p class="st">令 <x-m>m-1\lt 0</x-m>，得 <x-m>m\lt 1</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断“<x-m>\forall x\gt 0</x-m>，<x-m>x+\frac1x\ge 2</x-m>”的真假，并写出否定。</div><div class="qt-a"><p class="st">解：由均值不等式，</p><p class="st">因为 <x-m>x\gt 0</x-m>，所以 <x-m>x+\frac1x\ge 2\sqrt{x\cdot\frac1x}=2</x-m>，</p><p class="st">当 <x-m>x=1</x-m> 时取等。</p><p class="st">故原命题为真。</p><p class="st">否定为：<x-m>\exists x_0\gt 0</x-m>，<x-m>x_0+\frac1{x_0}\lt 2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若“<x-m>\forall x\in[1,2]</x-m>，<x-m>x^2-2x+m\gt 0</x-m>”为真，求 <x-m>m</x-m>。</div><div class="qt-a"><p class="st">解：左边是关于 <x-m>x</x-m> 的二次函数，对称轴 <x-m>x=1</x-m>，</p><p class="st">在 <x-m>[1,2]</x-m> 上递增，最小值在 <x-m>x=1</x-m> 处：</p><p class="st"><x-m>1-2+m=m-1</x-m>。</p><p class="st">恒成立需最小值大于 0，即 <x-m>m-1\gt 0</x-m>，</p><p class="st">所以 <x-m>m\gt 1</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">充分条件与必要条件<span class="lbl">逻辑</span></div>
+        <div class="fml"><x-m>p\Rightarrow q</x-m>：<x-m>p</x-m> 是 <x-m>q</x-m> 的充分条件，<x-m>q</x-m> 是 <x-m>p</x-m> 的必要条件</div>
+        <p class="note">用集合看最清楚：设 <x-m>p</x-m> 对应集合 <x-m>P</x-m>，<x-m>q</x-m> 对应集合 <x-m>Q</x-m>。</p>
+        <p class="note">则 <x-m>p\Rightarrow q</x-m> 就是 <x-m>P\subseteq Q</x-m>。所以“小范围推大范围”：条件越强（范围越小），越充分；条件越弱（范围越大），越必要。</p>
+        <p class="use"><span class="k">用在</span>判断充要关系、由充要关系反求参数范围。反求时把“<x-m>p</x-m> 是 <x-m>q</x-m> 的充分条件”翻译成“<x-m>P\subseteq Q</x-m>”，再比端点。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th>关系</th><th>集合刻画</th><th>典型说法</th></tr>
+          <tr><td>充分不必要</td><td><x-m>P\subsetneq Q</x-m></td><td>有它就行，没它也可能行</td></tr>
+          <tr><td>必要不充分</td><td><x-m>Q\subsetneq P</x-m></td><td>没它不行，有它不够</td></tr>
+          <tr><td>充要</td><td><x-m>P=Q</x-m></td><td>等价，可以互推</td></tr>
+          <tr><td>既不充分也不必要</td><td>互不包含且相交</td><td>两者没有推出关系</td></tr>
+        </table></div>
+      </div>
+
+      <div class="item">
+        <div class="name">四种命题的等价关系<span class="lbl">逻辑</span></div>
+        <div class="fml"><x-m>\text{原命题}\iff\text{逆否命题},\qquad \text{逆命题}\iff\text{否命题}</x-m></div>
+        <p class="note">原命题“若 <x-m>p</x-m> 则 <x-m>q</x-m>”，逆否命题是“若 <x-m>\neg q</x-m> 则 <x-m>\neg p</x-m>”：条件和结论同时否定并交换位置。逻辑上两者同真同假，所以证明原命题困难时，可以改证逆否命题。</p>
+        <p class="use"><span class="k">用在</span>“若…则…”形式的真假判断；反证法的逻辑依据也在这里。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">量词的否定<span class="lbl">逻辑</span></div>
+        <div class="fml"><x-m>\neg(\forall x\in M,\ p(x))\iff \exists x_0\in M,\ \neg p(x_0)</x-m></div>
+        <div class="fml"><x-m>\neg(\exists x_0\in M,\ p(x_0))\iff \forall x\in M,\ \neg p(x)</x-m></div>
+        <p class="note">操作口诀：量词换、结论否、范围不动。“所有都成立”的否定是“存在一个不成立”，不是“所有都不成立”。</p>
+        <div class="eg"><span class="q">例：“<x-m>\forall x\gt 0,\ x^2\gt x</x-m>”的否定是“<x-m>\exists x_0\gt 0,\ x_0^2\le x_0</x-m>”，取 <x-m>x_0=\frac12</x-m> 即成立，所以原命题为假。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">恒成立与存在性的转化<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>\forall x\in D,\ a\ge f(x)\iff a\ge f(x)_{\max}</x-m></div>
+        <div class="fml"><x-m>\exists x\in D,\ a\ge f(x)\iff a\ge f(x)_{\min}</x-m></div>
+        <p class="note d">依据：<x-m>a</x-m> 要不小于区间上所有函数值，只需不小于其中最大的那个；要存在某个函数值不超过 <x-m>a</x-m>，只需最小的那个不超过 <x-m>a</x-m>。两条合起来就是“恒成立求最值、存在性求最值”的全部来源。</p>
+        <p class="use"><span class="k">用在</span>含参不等式恒成立问题。优先尝试分离参数，把 <x-m>a</x-m> 单独放到一边，再求另一侧的最值。</p>
+        <div class="eg"><span class="q">例：<x-m>\forall x\in[1,2],\ a\ge x^2-2x</x-m>。右侧在 <x-m>[1,2]</x-m> 上递增，最大值 <x-m>0</x-m>，故 <x-m>a\ge 0</x-m>。</span></div>
+      </div>
+      <h3 class="sec" id="s3">1.3 不等式的性质</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>2\le a\le 3</x-m>，<x-m>1\le b\le 2</x-m>，求 <x-m>\frac ab</x-m> 与 <x-m>a-b</x-m> 的取值范围。</div><div class="qt-a"><p class="st">解：先求 <x-m>\frac1b</x-m> 的范围。</p><p class="st">由 <x-m>1\le b\le 2</x-m>，得 <x-m>\frac12\le\frac1b\le 1</x-m>。</p><p class="st">又 <x-m>2\le a\le 3</x-m>，两式同向相乘（各项为正），</p><p class="st">得 <x-m>1\le\frac ab\le 3</x-m>。</p><p class="st">再求 <x-m>a-b</x-m>：由 <x-m>1\le b\le 2</x-m> 得 <x-m>-2\le -b\le -1</x-m>，</p><p class="st">与 <x-m>2\le a\le 3</x-m> 同向相加，</p><p class="st">得 <x-m>0\le a-b\le 2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>ab</x-m> 与 <x-m>a+2b</x-m> 的取值范围。</div><div class="qt-a"><p class="st">解：<x-m>ab</x-m> 用同向同正相乘：</p><p class="st"><x-m>2\le a\le 3</x-m> 与 <x-m>1\le b\le 2</x-m> 相乘，得 <x-m>2\le ab\le 6</x-m>。</p><p class="st">对 <x-m>a+2b</x-m>：先由 <x-m>1\le b\le 2</x-m> 得 <x-m>2\le 2b\le 4</x-m>，</p><p class="st">再与 <x-m>2\le a\le 3</x-m> 相加，得 <x-m>4\le a+2b\le 7</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>-1\le a\le 2</x-m>，<x-m>1\le b\le 3</x-m>，求 <x-m>a-b</x-m> 与 <x-m>\frac ba</x-m> 的范围。</div><div class="qt-a"><p class="st">解：由 <x-m>1\le b\le 3</x-m> 得 <x-m>-3\le -b\le -1</x-m>，</p><p class="st">与 <x-m>-1\le a\le 2</x-m> 相加，得 <x-m>-4\le a-b\le 1</x-m>。</p><p class="st"><x-m>\frac ba</x-m> 不能直接算，因为 <x-m>a</x-m> 可以取到 0，</p><p class="st">当 <x-m>a=0</x-m> 时无意义，故只能分段讨论。</p><p class="st">这说明商的取值范围比积更麻烦，先看分母是否含 0。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>2\le a\le 3</x-m>，求 <x-m>a+\frac1a</x-m> 的范围。</div><div class="qt-a"><p class="st">解：函数 <x-m>y=x+\frac1x</x-m> 在 <x-m>[2,3]</x-m> 上递增，</p><p class="st">所以最小值在 <x-m>x=2</x-m> 处：<x-m>2+\frac12=\frac52</x-m>；</p><p class="st">最大值在 <x-m>x=3</x-m> 处：<x-m>3+\frac13=\frac{10}{3}</x-m>。</p><p class="st">故 <x-m>\frac52\le a+\frac1a\le\frac{10}{3}</x-m>。</p><p class="st">判断单调性要比拼凑端点更可靠。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">性质的源头：作差<span class="lbl">定义</span></div>
+        <div class="fml"><x-m>a\gt b\iff a-b\gt 0,\qquad a\lt b\iff a-b\lt 0,\qquad a=b\iff a-b=0</x-m></div>
+        <p class="note">后面所有性质都从这里推出来。比如“同向可加”：<x-m>(a+c)-(b+d)=(a-b)+(c-d)\gt 0</x-m>，两个正数之和仍为正数。比较两个量的大小，最通用的办法就是作差后判断符号，不能一眼判断时再想别的办法。</p>
+        <p class="use"><span class="k">用在</span>选择题里比较两个复杂式子的大小；证明不等式时的第一步。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">八条基本性质<span class="lbl">运算</span></div>
+        <table class="tbl">
+          <tr><th style="width:28%">性质</th><th>式子</th><th>使用前提</th></tr>
+          <tr><td>对称性</td><td><x-m>a\gt b\iff b\lt a</x-m></td><td>无</td></tr>
+          <tr><td>传递性</td><td><x-m>a\gt b,\ b\gt c\Rightarrow a\gt c</x-m></td><td>无</td></tr>
+          <tr><td>可加性</td><td><x-m>a\gt b\Rightarrow a+c\gt b+c</x-m></td><td>无</td></tr>
+          <tr><td>可乘性</td><td><x-m>a\gt b,\ c\gt 0\Rightarrow ac\gt bc</x-m></td><td><x-m>c\gt 0</x-m></td></tr>
+          <tr><td>变号</td><td><x-m>a\gt b,\ c\lt 0\Rightarrow ac\lt bc</x-m></td><td><x-m>c\lt 0</x-m> 时方向反转</td></tr>
+          <tr><td>同向可加</td><td><x-m>a\gt b,\ c\gt d\Rightarrow a+c\gt b+d</x-m></td><td>无</td></tr>
+          <tr><td>同向同正可乘</td><td><x-m>a\gt b\gt 0,\ c\gt d\gt 0\Rightarrow ac\gt bd</x-m></td><td>两边都为正</td></tr>
+          <tr><td>乘方开方</td><td><x-m>a\gt b\gt 0\Rightarrow a^n\gt b^n,\ \sqrt[n]{a}\gt\sqrt[n]{b}</x-m></td><td><x-m>n\in N^*</x-m></td></tr>
+        </table>
+        <div class="warn"><b>易错：</b>不能“同向相减”“同向相除”。<x-m>a\gt b,\ c\gt d</x-m> 推不出 <x-m>a-c\gt b-d</x-m>；要比较差或商，必须回到作差、作商重新判断。</div>
+      </div>
+
+      <div class="item">
+        <div class="name">比较大小的四种手段<span class="lbl">方法</span></div>
+        <p class="note"><b>作差法</b>：判断 <x-m>a-b</x-m> 的符号，万能但有时繁琐。<b>作商法</b>：<x-m>a,b\gt 0</x-m> 时看 <x-m>\frac{a}{b}</x-m> 与 1 的大小。</p>
+        <p class="note"><b>中间量法</b>：借 0 或 1 做桥，如 <x-m>0.3^{0.5}\lt 1\lt \log_2 3</x-m>。<b>单调性法</b>：把两个数改写成同一个函数在两个点的取值，再用单调性比较。</p>
+        <p class="use"><span class="k">用在</span>指数、对数、幂混排的大小比较，通常先与 0、1 比，再在同类内部用单调性。</p>
+      </div>
+
+      <h3 class="sec" id="s4">1.4 一元二次不等式</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>解关于 <x-m>x</x-m> 的不等式 <x-m>ax^2-(a+1)x+1\lt 0</x-m>。</div><div class="qt-a"><p class="st">解：因式分解得 <x-m>(ax-1)(x-1)\lt 0</x-m>。</p><p class="st">① 当 <x-m>a=0</x-m> 时，化为 <x-m>-x+1\lt 0</x-m>，即 <x-m>x\gt 1</x-m>。</p><p class="st">② 当 <x-m>a\gt 0</x-m> 时，两根为 <x-m>\frac1a</x-m> 与 1。</p><p class="st">若 <x-m>a\gt 1</x-m>，则 <x-m>\frac1a\lt 1</x-m>，解为 <x-m>\left(\frac1a,1\right)</x-m>；</p><p class="st">若 <x-m>a=1</x-m>，两根相等，无解；</p><p class="st">若 <x-m>0\lt a\lt 1</x-m>，则 <x-m>1\lt\frac1a</x-m>，解为 <x-m>\left(1,\frac1a\right)</x-m>。</p><p class="st">③ 当 <x-m>a\lt 0</x-m> 时，<x-m>\frac1a\lt 0\lt 1</x-m>，开口向下，解为 <x-m>\left(\frac1a,1\right)</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>把不等号换成 <x-m>\le</x-m>，其余不变。</div><div class="qt-a"><p class="st">解：各情形的解集只需把端点并入。</p><p class="st"><x-m>a=0</x-m> 时变为 <x-m>x\ge 1</x-m>；</p><p class="st"><x-m>a\gt 1</x-m> 时为 <x-m>\left[\frac1a,1\right]</x-m>，<x-m>0\lt a\lt 1</x-m> 时为 <x-m>\left[1,\frac1a\right]</x-m>；</p><p class="st"><x-m>a=1</x-m> 时左边为 <x-m>(x-1)^2\ge 0</x-m> 恒成立，解为全体实数；</p><p class="st"><x-m>a\lt 0</x-m> 时为 <x-m>\left[\frac1a,1\right]</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>ax^2-(a+1)x+1\lt 0</x-m> 的解集为 <x-m>\left(\frac12,1\right)</x-m>，求 <x-m>a</x-m>。</div><div class="qt-a"><p class="st">解：解集的两端就是两根，</p><p class="st">所以 <x-m>\frac1a=\frac12</x-m>，即 <x-m>a=2</x-m>。</p><p class="st">验证：<x-m>2x^2-3x+1=(2x-1)(x-1)\lt 0</x-m>，</p><p class="st">解为 <x-m>\frac12\lt x\lt 1</x-m>，符合。</p><p class="st">由解集反求参数，用根与端点的对应最快。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>x^2-(a+1)x+a\lt 0</x-m> 的解集为空集，求 <x-m>a</x-m>。</div><div class="qt-a"><p class="st">解：左边开口向上，</p><p class="st">解集为空当且仅当判别式 <x-m>\Delta\le 0</x-m>。</p><p class="st"><x-m>\Delta=(a+1)^2-4a=(a-1)^2</x-m>。</p><p class="st">令 <x-m>(a-1)^2\le 0</x-m>，得 <x-m>a=1</x-m>。</p><p class="st">此时左边为 <x-m>(x-1)^2\ge 0</x-m>，确实无解。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">解集与判别式的对应<span class="lbl">核心</span></div>
+        <p class="note">设 <x-m>a\gt 0</x-m>，方程 <x-m>ax^2+bx+c=0</x-m> 的判别式 <x-m>\Delta=b^2-4ac</x-m>，两根 <x-m>x_1\lt x_2</x-m>。</p>
+        <table class="tbl">
+          <tr><th class="c"><x-m>\Delta</x-m></th><th class="c">图象与 <x-m>x</x-m> 轴</th><th class="c"><x-m>ax^2+bx+c\gt 0</x-m></th><th class="c"><x-m>ax^2+bx+c\lt 0</x-m></th></tr>
+          <tr><td class="c"><x-m>\Delta\gt 0</x-m></td><td class="c">两个交点</td><td class="c"><x-m>x\lt x_1</x-m> 或 <x-m>x\gt x_2</x-m></td><td class="c"><x-m>x_1\lt x\lt x_2</x-m></td></tr>
+          <tr><td class="c"><x-m>\Delta=0</x-m></td><td class="c">相切于一点</td><td class="c"><x-m>x\ne -\frac{b}{2a}</x-m></td><td class="c">空集</td></tr>
+          <tr><td class="c"><x-m>\Delta\lt 0</x-m></td><td class="c">无交点</td><td class="c">全体实数</td><td class="c">空集</td></tr>
+        </table>
+        <figure class="fig">
+          <img src="assets/figs/quad.png" width="460" alt="数学图像 quad">
+          <figcaption>图 1　同开口方向的三条抛物线对应三种判别式：与 <x-m>x</x-m> 轴无交点、相切、两个交点</figcaption>
+        </figure>
+        <p class="note">记法：<x-m>a\gt 0</x-m> 开口向上，“大于取两边，小于取中间”。若 <x-m>a\lt 0</x-m>，先两边同乘 <x-m>-1</x-m> 把二次项系数化正，再套表。</p>
+        <div class="eg"><span class="q">例：解 <x-m>2x^2-5x+2\gt 0</x-m>。因式分解 <x-m>(2x-1)(x-2)\gt 0</x-m>，两根 <x-m>\frac12,2</x-m>，开口向上，故解集为 <x-m>\{x\mid x\lt\frac12\ \text{或}\ x\gt 2\}</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">二次不等式恒成立<span class="lbl">条件</span></div>
+        <div class="fml"><x-m>ax^2+bx+c\gt 0\ \text{对一切}\ x\in R\ \text{成立}\iff a\gt 0\ \text{且}\ \Delta\lt 0</x-m></div>
+        <p class="note d">依据：开口向上且与 <x-m>x</x-m> 轴没有交点，图象整条在轴上方。反过来 <x-m>ax^2+bx+c\lt 0</x-m> 恒成立则要求 <x-m>a\lt 0</x-m> 且 <x-m>\Delta\lt 0</x-m>。</p>
+        <div class="warn"><b>易错：</b>题目只说“关于 <x-m>x</x-m> 的不等式”，没保证二次。必须先讨论 <x-m>a=0</x-m> 的一次情形，否则漏解。</div>
+      </div>
+
+      <div class="item">
+        <div class="name">分式不等式<span class="lbl">转化</span></div>
+        <div class="fml"><x-m>\frac{f(x)}{g(x)}\gt 0\iff f(x)g(x)\gt 0,\qquad \frac{f(x)}{g(x)}\ge 0\iff f(x)g(x)\ge 0\ \text{且}\ g(x)\ne 0</x-m></div>
+        <p class="note d">依据：两边同乘 <x-m>g(x)^2</x-m>。因为 <x-m>g(x)^2\ge 0</x-m>，乘上去不改变不等号方向，而且能把分母消掉，于是等价于乘积符号问题。</p>
+        <div class="warn"><b>易错：</b>直接“交叉相乘”会丢掉 <x-m>g(x)\ne 0</x-m> 的限制，端点要单独挖掉。</div>
+      </div>
+
+      <div class="item">
+        <div class="name">高次不等式：穿针引线<span class="lbl">方法</span></div>
+        <p class="note">把 <x-m>(x-x_1)(x-x_2)\cdots(x-x_k)\gt 0</x-m> 的根按大小标在数轴上，从最右端上方画曲线穿过每个根：<b>奇次根穿过，偶次根弹回</b>。曲线在轴上方的区间就是解集。</p>
+        <p class="note d">依据是每个因子的符号在根两侧变号，次数决定变几次。</p>
+        <div class="eg"><span class="q">例：<x-m>(x-1)(x-2)^2(x-3)\gt 0</x-m>。根为 <x-m>1,2,3</x-m>，其中 2 是偶次根。从右上方起，过 3 到下，过 2 弹回上方（不变号），过 1 到下。取上方区间得 <x-m>x\lt 1</x-m> 或 <x-m>x\gt 3</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s5">1.5 基本不等式</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求 <x-m>x+\frac{4}{x+1}</x-m>（<x-m>x\gt 0</x-m>）的最小值。</div><div class="qt-a"><p class="st">解：把 <x-m>x</x-m> 凑成 <x-m>x+1</x-m>：</p><p class="st"><x-m>x+\frac{4}{x+1}=(x+1)+\frac{4}{x+1}-1</x-m>。</p><p class="st">因为 <x-m>x\gt 0</x-m>，所以 <x-m>x+1\gt 0</x-m>，</p><p class="st">由均值不等式，</p><p class="st"><x-m>(x+1)+\frac{4}{x+1}\ge 2\sqrt{(x+1)\cdot\frac{4}{x+1}}=4</x-m>。</p><p class="st">所以原式 <x-m>\ge 4-1=3</x-m>。</p><p class="st">取等条件：<x-m>(x+1)^2=4</x-m>，即 <x-m>x=1</x-m>。</p><p class="st">故最小值为 3。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>把条件改成 <x-m>x\ge 3</x-m>，求最小值。</div><div class="qt-a"><p class="st">解：当 <x-m>x\ge 3</x-m> 时，<x-m>x+1\ge 4</x-m>，</p><p class="st">取等所需的 <x-m>x=1</x-m> 已取不到。</p><p class="st">函数 <x-m>t+\frac4t</x-m> 在 <x-m>t\ge 4</x-m> 上递增，</p><p class="st">故最小值在 <x-m>x=3</x-m> 处取得：</p><p class="st"><x-m>4+1-1=4</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>2x+\frac{8}{x-1}</x-m>（<x-m>x\gt 1</x-m>）的最小值。</div><div class="qt-a"><p class="st">解：凑出 <x-m>x-1</x-m>：</p><p class="st"><x-m>2x+\frac{8}{x-1}=2(x-1)+\frac{8}{x-1}+2</x-m>。</p><p class="st">由均值不等式，</p><p class="st"><x-m>2(x-1)+\frac{8}{x-1}\ge 2\sqrt{16}=8</x-m>。</p><p class="st">所以原式 <x-m>\ge 8+2=10</x-m>。</p><p class="st">取等：<x-m>2(x-1)=\frac{8}{x-1}</x-m>，即 <x-m>(x-1)^2=4</x-m>，<x-m>x=3</x-m>。</p><p class="st">故最小值为 10。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>x\gt 0</x-m>，<x-m>y\gt 0</x-m>，<x-m>x+y=1</x-m>，求 <x-m>\frac1x+\frac4y</x-m> 的最小值。</div><div class="qt-a"><p class="st">解：把待求式乘以等于 1 的 <x-m>x+y</x-m>：</p><p class="st"><x-m>\frac1x+\frac4y=(x+y)\left(\frac1x+\frac4y\right)</x-m></p><p class="st"><x-m>=1+\frac yx+\frac{4x}{y}+4</x-m>。</p><p class="st">由均值不等式，<x-m>\frac yx+\frac{4x}{y}\ge 2\sqrt4=4</x-m>。</p><p class="st">所以原式 <x-m>\ge 5+4=9</x-m>。</p><p class="st">取等：<x-m>\frac yx=\frac{4x}{y}</x-m>，即 <x-m>y=2x</x-m>，结合 <x-m>x+y=1</x-m> 得 <x-m>x=\frac13,y=\frac23</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">均值不等式<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>a,b\gt 0:\quad a+b\ge 2\sqrt{ab},\quad \text{当且仅当}\ a=b\ \text{时取等}</x-m></div>
+        <p class="note d">推导一行：<x-m>(\sqrt a-\sqrt b)^2\ge 0\Rightarrow a-2\sqrt{ab}+b\ge 0\Rightarrow a+b\ge 2\sqrt{ab}</x-m>。取等条件来自平方非负的取等条件，即 <x-m>\sqrt a=\sqrt b</x-m>。</p>
+        <p class="use"><span class="k">用在</span>“和定求积最大”“积定求和最小”。用之前先确认三件事：一正（都是正数）、二定（和或积是定值）、三相等（能取到等号）。</p>
+        <div class="eg"><span class="q">例：<x-m>x\gt 0</x-m>，求 <x-m>x+\frac{1}{x}</x-m> 的最小值。<x-m>x+\frac1x\ge 2\sqrt{x\cdot\frac1x}=2</x-m>，当 <x-m>x=1</x-m> 时取等，最小值为 2。</span></div>
+        <div class="warn"><b>易错：</b>取等条件不成立时，最小值取不到，只能借函数单调性求端点。例如 <x-m>x\ge 2</x-m> 时 <x-m>x+\frac1x</x-m> 的最小值是 <x-m>\frac52</x-m>（在 <x-m>x=2</x-m> 处），不是 2。</div>
+      </div>
+
+      <div class="item">
+        <div class="name">几何意义：圆里的三条线段<span class="lbl">直观</span></div>
+        <p class="note">画一个直径为 <x-m>a+b</x-m> 的半圆，把直径分成 <x-m>a</x-m> 和 <x-m>b</x-m> 两段，在分点处立一条垂线交半圆于一点。这条垂线长就是 <x-m>\sqrt{ab}</x-m>（由射影定理或相似三角形），而半径长是 <x-m>\frac{a+b}{2}</x-m>。</p>
+        <p class="note d">半圆的半径永远不小于那条垂线，因为垂线是圆内的一条弦的一半，最多等于半径，等号只在分点正好是圆心（<x-m>a=b</x-m>）时成立。一句话把 <x-m>\sqrt{ab}\le\frac{a+b}{2}</x-m> 读成“弦不超过半径”，取等条件也就自然冒出来了。</p>
+        <div class="eg"><span class="q">例：矩形周长固定为 <x-m>20</x-m>，设长宽为 <x-m>a,b</x-m>，则 <x-m>a+b=10</x-m>，面积 <x-m>ab\le\left(\frac{10}{2}\right)^2=25</x-m>，正方形时取到最大面积。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">四个平均数的大小链<span class="lbl">变形</span></div>
+        <div class="fml"><x-m>\frac{2}{\frac1a+\frac1b}\le\sqrt{ab}\le\frac{a+b}{2}\le\sqrt{\frac{a^2+b^2}{2}}\qquad(a,b\gt 0)</x-m></div>
+        <p class="note">从左到右依次是调和平均、几何平均、算术平均、平方平均。整条链当且仅当 <x-m>a=b</x-m> 时全部取等。考“哪个最大”的题直接查这条链。</p>
+        <p class="note d">由 <x-m>a+b\ge 2\sqrt{ab}</x-m> 还能得到两个常用变形：<x-m>ab\le\left(\frac{a+b}{2}\right)^2</x-m>（积不超过和的一半的平方）与 <x-m>a^2+b^2\ge 2ab</x-m>（配方后 <x-m>(a-b)^2\ge 0</x-m>）。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">三元形式<span class="lbl">拓展</span></div>
+        <div class="fml"><x-m>a,b,c\gt 0:\quad a+b+c\ge 3\sqrt[3]{abc},\quad \text{当且仅当}\ a=b=c\ \text{时取等}</x-m></div>
+        <p class="note d">来源是 <x-m>x^3+y^3+z^3-3xyz=(x+y+z)(x^2+y^2+z^2-xy-yz-zx)\ge 0</x-m>，令 <x-m>x=\sqrt[3]{a}</x-m> 等即可。用来处理“三个正数的和与积”。</p>
+        <div class="eg"><span class="q">例：<x-m>a,b,c\gt 0</x-m> 且 <x-m>a+b+c=3</x-m>，则 <x-m>abc\le\left(\frac{3}{3}\right)^3=1</x-m>，当 <x-m>a=b=c=1</x-m> 时取等。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">凑配与“1”的代换<span class="lbl">技巧</span></div>
+        <p class="note"><b>拆分凑定值</b>：<x-m>x+\frac{1}{x-1}=(x-1)+\frac{1}{x-1}+1\ge 3</x-m>（<x-m>x\gt 1</x-m>），把会变的项配成能约掉的形式。</p>
+        <p class="note"><b>乘 “1”</b>：已知 <x-m>\frac{1}{a}+\frac{1}{b}=1</x-m>（<x-m>a,b\gt 0</x-m>），求 <x-m>a+b</x-m> 的最小值。</p>
+        <p class="note">把待求式乘以条件式：<x-m>(a+b)\left(\frac1a+\frac1b\right)=2+\frac{b}{a}+\frac{a}{b}\ge 4</x-m>，取等 <x-m>a=b=2</x-m>。</p>
+        <p class="note">这一步的依据是“乘以一个等于 1 的式子不改变大小”。</p>
+        <p class="note"><b>分离常数</b>：<x-m>\frac{x^2+3}{x}=\ x+\frac3x</x-m>，先除再配。</p>
+        <div class="warn"><b>易错：</b>凑配后必须回头检查取等时变量是否落在题目给定的范围内。</div>
+      </div>
+
+      <h3 class="sec" id="s6">1.6 绝对值不等式</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>解不等式 <x-m>|x-1|+|x+2|\le 5</x-m>。</div><div class="qt-a"><p class="st">解：左边表示数轴上点 <x-m>x</x-m> 到 1 与到 <x-m>-2</x-m> 的距离之和。</p><p class="st">两定点距离为 <x-m>1-(-2)=3</x-m>。</p><p class="st">当 <x-m>x\in[-2,1]</x-m> 时，距离和恒为 3；</p><p class="st">当 <x-m>x</x-m> 落在区间外时，每向外移动 1，距离和增加 2。</p><p class="st">要求距离和不超过 5，比 3 多出的 2 由两侧各承担 1，</p><p class="st">故 <x-m>x\in[-3,2]</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>|x-1|+|x+2|\ge m</x-m> 对一切实数成立，求 <x-m>m</x-m> 的范围。</div><div class="qt-a"><p class="st">解：左边的最小值为两定点距离 3，</p><p class="st">在 <x-m>x\in[-2,1]</x-m> 上取到。</p><p class="st">恒成立只需 <x-m>m</x-m> 不超过这个最小值，</p><p class="st">所以 <x-m>m\le 3</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>解不等式 <x-m>|2x-1|\lt 3</x-m>。</div><div class="qt-a"><p class="st">解：原不等式等价于</p><p class="st"><x-m>-3\lt 2x-1\lt 3</x-m>。</p><p class="st">各部分加 1：<x-m>-2\lt 2x\lt 4</x-m>。</p><p class="st">除以 2：<x-m>-1\lt x\lt 2</x-m>。</p><p class="st">所以解集为 <x-m>(-1,2)</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>|x-1|-|x+2|</x-m> 的最大值。</div><div class="qt-a"><p class="st">解：由三角不等式，</p><p class="st"><x-m>|x-1|-|x+2|\le|(x-1)-(x+2)|=3</x-m>。</p><p class="st">取等条件：<x-m>-(x+2)</x-m> 与 <x-m>x-1</x-m> 同号且使差的绝对值取到 3，</p><p class="st">即 <x-m>x\le -2</x-m> 时取到 3。</p><p class="st">所以最大值为 3。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">基本型<span class="lbl">解法</span></div>
+        <div class="fml"><x-m>|x|\lt a\iff -a\lt x\lt a,\qquad |x|\gt a\iff x\lt -a\ \text{或}\ x\gt a\qquad(a\gt 0)</x-m></div>
+        <p class="note d">依据是绝对值的定义：<x-m>|x|</x-m> 表示数轴上 <x-m>x</x-m> 到原点的距离。距离小于 <x-m>a</x-m> 就是落在 <x-m>(-a,a)</x-m> 内。</p>
+        <p class="note">更一般地 <x-m>|x-c|\lt a</x-m> 表示到 <x-m>c</x-m> 的距离小于 <x-m>a</x-m>，解集是 <x-m>(c-a,c+a)</x-m>。</p>
+        <p class="use"><span class="k">用在</span>含绝对值的不等式、误差范围问题。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">三角不等式<span class="lbl">放缩</span></div>
+        <div class="fml"><x-m>\big||a|-|b|\big|\le|a\pm b|\le|a|+|b|</x-m></div>
+        <p class="note">几何解释：三角形两边之和大于第三边，两边之差小于第三边。右边取等当 <x-m>ab\ge 0</x-m>，左边取等当 <x-m>ab\le 0</x-m>。</p>
+        <p class="use"><span class="k">用在</span>求含绝对值式子的最大最小值，尤其是 <x-m>|x-a|+|x-b|</x-m> 型。</p>
+        <div class="eg"><span class="q">例：<x-m>f(x)=|x-1|+|x+2|</x-m> 的最小值。由三角不等式 <x-m>|x-1|+|x+2|\ge|(x-1)-(x+2)|=3</x-m>，当 <x-m>x\in[-2,1]</x-m> 时取等，最小值 3。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">几何意义：距离之和<span class="lbl">图象</span></div>
+        <div class="fml"><x-m>|x-a|+|x-b|\ \text{的最小值}=|a-b|\quad(a\lt b,\ \text{在}\ x\in[a,b]\ \text{上取到})</x-m></div>
+        <p class="note">把 <x-m>x</x-m> 看成数轴上的动点，两项分别是它到 <x-m>a</x-m>、<x-m>b</x-m> 的距离。动点在两定点之间时距离和恒等于 <x-m>|a-b|</x-m>；跑到外面就会变大。</p>
+        <p class="note">这就是分段函数图象呈“平底锅”形状的原因。</p>
+        <p class="use"><span class="k">用在</span>“到两定点距离之和最小”的实际问题，以及解 <x-m>|x-a|+|x-b|\ge m</x-m> 恒成立求参数。</p>
+      </div>
+
+      <h3 class="sec" id="s7">1.7 拓展：柯西不等式</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>x^2+y^2=1</x-m>，求 <x-m>3x+4y</x-m> 的最大值。</div><div class="qt-a"><p class="st">解：由柯西不等式，</p><p class="st"><x-m>(3x+4y)^2\le(3^2+4^2)(x^2+y^2)=25\times 1=25</x-m>，</p><p class="st">所以 <x-m>3x+4y\le 5</x-m>。</p><p class="st">取等条件为 <x-m>\frac{x}{3}=\frac{y}{4}</x-m>，</p><p class="st">设 <x-m>x=3t</x-m>，<x-m>y=4t</x-m>，代入 <x-m>x^2+y^2=1</x-m>：</p><p class="st"><x-m>9t^2+16t^2=1</x-m>，得 <x-m>t=\frac15</x-m>。</p><p class="st">此时 <x-m>3x+4y=5</x-m>，最大值为 5。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>3x+4y</x-m> 的取值范围，以及 <x-m>x+2y</x-m> 的最大值。</div><div class="qt-a"><p class="st">解：柯西不等式给出的是平方的界，</p><p class="st">故 <x-m>-5\le 3x+4y\le 5</x-m>。</p><p class="st">对 <x-m>x+2y</x-m>：</p><p class="st"><x-m>(x+2y)^2\le(1^2+2^2)(x^2+y^2)=5</x-m>，</p><p class="st">所以 <x-m>x+2y\le\sqrt5</x-m>，最大值为 <x-m>\sqrt5</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a^2+b^2=4</x-m>，求 <x-m>2a+3b</x-m> 的最大值。</div><div class="qt-a"><p class="st">解：由柯西不等式，</p><p class="st"><x-m>(2a+3b)^2\le(2^2+3^2)(a^2+b^2)=13\times 4=52</x-m>，</p><p class="st">所以 <x-m>2a+3b\le 2\sqrt{13}</x-m>。</p><p class="st">取等条件 <x-m>\frac a2=\frac b3</x-m>，可解出 <x-m>a=\frac{4}{\sqrt{13}}</x-m>，<x-m>b=\frac{6}{\sqrt{13}}</x-m>，</p><p class="st">故最大值为 <x-m>2\sqrt{13}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>(a^2+b^2)(c^2+d^2)\ge(ac+bd)^2</x-m>。</div><div class="qt-a"><p class="st">解：左边减去右边，</p><p class="st"><x-m>(a^2+b^2)(c^2+d^2)-(ac+bd)^2</x-m></p><p class="st"><x-m>=a^2c^2+a^2d^2+b^2c^2+b^2d^2-a^2c^2-2abcd-b^2d^2</x-m></p><p class="st"><x-m>=(ad-bc)^2\ge 0</x-m>。</p><p class="st">所以原式成立，取等条件为 <x-m>ad=bc</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">柯西不等式（选学）<span class="lbl">拓展</span></div>
+        <div class="fml"><x-m>(a^2+b^2)(c^2+d^2)\ge(ac+bd)^2,\quad \text{当且仅当}\ ad=bc\ \text{时取等}</x-m></div>
+        <p class="note">用向量看最直接：设 <x-m>\vec m=(a,b)</x-m>，<x-m>\vec n=(c,d)</x-m>，由 <x-m>|\vec m||\vec n|\ge\vec m\cdot\vec n</x-m> 两边平方即得。</p>
+        <p class="note">取等条件是两向量共线。它常用来快速求“平方和与线性组合”的最值。</p>
+        <div class="eg"><span class="q">例：已知 <x-m>x^2+y^2=5</x-m>，求 <x-m>2x+3y</x-m> 的最大值。由柯西不等式 <x-m>(2x+3y)^2\le(2^2+3^2)(x^2+y^2)=13\times 5=65</x-m>，故最大值为 <x-m>\sqrt{65}</x-m>，在 <x-m>\frac{x}{2}=\frac{y}{3}</x-m> 时取到。</span></div>
+        <div class="warn"><b>提醒：</b>新高考不把柯西不等式列为必考内容，解答题里直接用可能不给分。它适合用来验算或做填空题。</div>
+      </div>
+    </section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+  
+  <a href="math.html">目录</a>
+  <a href="ch02.html">二 函数 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/math.js"></script>
+</body>
+</html>

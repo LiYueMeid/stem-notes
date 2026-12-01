@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功、能与动量 · 物理</title>
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 功、能与动量</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html" class="on">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">三</span>功、能与动量</h1>
+  <nav class="secnav"><a href="#s1">功与功率</a><a href="#s2">动能定理</a><a href="#s3">机械能守恒</a><a href="#s4">动量与碰撞</a></nav>
+</div>
+<section class="ch">
+<p class="lead">力学综合题的两条主线：能量与动量。能量关注“做了多少功、转化了多少”，动量关注“碰撞前后速度怎么变”。两套工具的选择依据是题目问的是位移还是速度变化。</p>
+<p class="note flow">能量守恒管“过程”，动量守恒管“碰撞”。</p>
+  <h3 class="sec" id="s1">3.1 功与功率</h3>
+  <div class="item">
+    <div class="name">功<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>W=Fx\cos\theta</x-m></div>
+    <p class="note d">力与位移在力方向上的投影之积。</p>
+    <p class="note">力的方向与位移垂直时不做功；摩擦力做负功，但摩擦生热不等于摩擦力做的功。</p>
+  </div>
+  <div class="item">
+    <div class="name">功率<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>P=\frac{W}{t}=Fv\cos\theta</x-m></div>
+    <p class="note d">平均功率与瞬时功率两个层次。</p>
+    <p class="note">瞬时功率用 P=Fv，车辆启动问题里 v 与 F 相互制约。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>水平拉力 10 N 与水平方向成 60°，拉着物体前进 5 m，求拉力做的功。</div><div class="qt-a"><p class="st">解：由功的公式，</p><p class="st"><x-m>W=Fx\cos\theta</x-m></p><p class="st"><x-m>=10\times 5\times\cos 60^\circ=25\ \text{J}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若物体质量 2 kg，摩擦因数 0.1，求摩擦力做的功（g=10）。</div><div class="qt-a"><p class="st">解：支持力 <x-m>N=mg-F\sin 60^\circ=20-8.66\approx 11.3\ \text{N}</x-m>，</p><p class="st">摩擦力 <x-m>f=\mu N\approx 1.13\ \text{N}</x-m>。</p><p class="st">摩擦力与位移反向，</p><p class="st"><x-m>W_f=-fx\approx -5.7\ \text{J}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体以 2 m/s 匀速上升，受拉力 20 N，求拉力的功率。</div><div class="qt-a"><p class="st">解：拉力与速度同向，</p><p class="st"><x-m>P=Fv=20\times 2=40\ \text{W}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>汽车以恒定功率 60 kW 行驶，速度 20 m/s，求牵引力。</div><div class="qt-a"><p class="st">解：由 <x-m>P=Fv</x-m>，</p><p class="st"><x-m>F=\frac{P}{v}=\frac{60000}{20}=3000\ \text{N}</x-m>。</p><p class="st">速度越大，牵引力越小，这是额定功率下的基本关系。</p></div></div>
+  </details>
+  <h3 class="sec" id="s2">3.2 动能定理</h3>
+  <div class="item">
+    <div class="name">定理<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>W_{\text{合}}=\frac12mv^2-\frac12mv_0^2</x-m></div>
+    <p class="note d">合外力做的总功等于动能的变化。</p>
+    <p class="note">动能定理不关心过程细节，只看初末动能，凡是求“速度”或“位移”且力变化时优先用它。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 2 kg 的物体从静止起受 10 N 合力作用前进 2 m，求末速度。</div><div class="qt-a"><p class="st">解：合外力做功</p><p class="st"><x-m>W=Fx=10\times 2=20\ \text{J}</x-m>。</p><p class="st">由动能定理，</p><p class="st"><x-m>20=\frac12\times 2\times v^2</x-m>，</p><p class="st"><x-m>v^2=20</x-m>，<x-m>v=2\sqrt5\ \text{m/s}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若同时受 4 N 摩擦力，其余不变，求末速度。</div><div class="qt-a"><p class="st">解：合力为 <x-m>10-4=6\ \text{N}</x-m>，</p><p class="st">总功 <x-m>W=6\times 2=12\ \text{J}</x-m>。</p><p class="st"><x-m>12=\frac12\times 2\times v^2</x-m>，</p><p class="st"><x-m>v=\sqrt{12}=2\sqrt3\ \text{m/s}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体以 10 m/s 滑上粗糙水平面，摩擦因数 0.2，求滑行距离。</div><div class="qt-a"><p class="st">解：只有摩擦力做功，</p><p class="st"><x-m>-\mu mgx=0-\frac12mv_0^2</x-m>。</p><p class="st"><x-m>x=\frac{v_0^2}{2\mu g}=\frac{100}{4}=25\ \text{m}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体从 5 m 高的光滑斜面滑下，求底端速度。</div><div class="qt-a"><p class="st">解：只有重力做功，</p><p class="st"><x-m>mgh=\frac12mv^2</x-m>，</p><p class="st"><x-m>v=\sqrt{2gh}=\sqrt{100}=10\ \text{m/s}</x-m>。</p><p class="st">与斜面倾角无关，这是光滑斜面的重要结论。</p></div></div>
+  </details>
+  <h3 class="sec" id="s3">3.3 机械能守恒</h3>
+  <div class="item">
+    <div class="name">条件与表达式<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>E_{k1}+E_{p1}=E_{k2}+E_{p2}</x-m></div>
+    <p class="note d">只有重力或弹力做功时，机械能守恒。</p>
+    <p class="note">有摩擦或外力做功时不能用守恒，要改用能量守恒或动能定理。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 1 kg 的物体从 5 m 高处自由下落，求落地速度（g=10）。</div><div class="qt-a"><p class="st">解：机械能守恒，</p><p class="st"><x-m>mgh=\frac12mv^2</x-m>，</p><p class="st"><x-m>v=\sqrt{2gh}=\sqrt{100}=10\ \text{m/s}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>小球用 1 m 长的绳从水平位置释放，求最低点速度。</div><div class="qt-a"><p class="st">解：下降高度等于绳长 <x-m>L</x-m>，</p><p class="st"><x-m>mgL=\frac12mv^2</x-m>，</p><p class="st"><x-m>v=\sqrt{2gL}=\sqrt{20}\approx 4.5\ \text{m/s}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若最低点速度需要达到 5 m/s，绳长至少多少？</div><div class="qt-a"><p class="st">解：由 <x-m>v^2=2gL</x-m>，</p><p class="st"><x-m>L=\frac{v^2}{2g}=\frac{25}{20}=1.25\ \text{m}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体沿粗糙斜面下滑，机械能还守恒吗？</div><div class="qt-a"><p class="st">解：不守恒。</p><p class="st">摩擦力做负功，机械能减少。</p><p class="st">减少量等于摩擦力做的功：</p><p class="st"><x-m>\Delta E=\mu mg\cos\theta\cdot x</x-m>。</p><p class="st">此时应改用能量守恒：重力势能的减少量等于动能的增加量加上摩擦生热。</p></div></div>
+  </details>
+  <h3 class="sec" id="s4">3.4 动量与碰撞</h3>
+  <div class="item">
+    <div class="name">动量与冲量<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>p=mv\qquad I=Ft=\Delta p</x-m></div>
+    <p class="note d">动量是矢量，方向与速度相同。</p>
+    <p class="note">求动量变化时必须规定正方向，否则正负号会出错。</p>
+  </div>
+  <div class="item">
+    <div class="name">动量守恒<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>m_1v_1+m_2v_2=m_1v_1'+m_2v_2'</x-m></div>
+    <p class="note d">系统不受外力或合外力为零时，总动量保持不变。</p>
+    <p class="note">碰撞、爆炸、反冲都适用；完全非弹性碰撞时两物体碰后共速。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 1 kg 的球以 4 m/s 与静止的 1 kg 球发生弹性正碰，求碰后两球速度。</div><div class="qt-a"><p class="st">解：动量守恒与动能守恒联立，</p><p class="st">等质量弹性碰撞的结论是交换速度。</p><p class="st">所以碰后 <x-m>v_1'=0</x-m>，<x-m>v_2'=4\ \text{m/s}</x-m>。</p><p class="st">用公式验证：<x-m>v_1'=\frac{m_1-m_2}{m_1+m_2}v_1=0</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若两球发生完全非弹性碰撞，求碰后共同速度。</div><div class="qt-a"><p class="st">解：动量守恒，</p><p class="st"><x-m>1\times 4=(1+1)v'</x-m>，</p><p class="st"><x-m>v'=2\ \text{m/s}</x-m>。</p><p class="st">碰后动能只损失一半，可用 <x-m>\frac12\times 2\times 4=4</x-m> 与 <x-m>\frac12\times 2\times 4=4</x-m> 核对。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质量 2 kg 的球以 3 m/s 撞静止的 1 kg 球后共速，求共同速度。</div><div class="qt-a"><p class="st">解：<x-m>2\times 3=(2+1)v'</x-m>，</p><p class="st"><x-m>v'=2\ \text{m/s}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>小球以 5 m/s 垂直撞墙后以 4 m/s 反弹，质量 0.2 kg，求动量变化。</div><div class="qt-a"><p class="st">解：取反弹方向为正，</p><p class="st"><x-m>\Delta p=mv'-mv=0.2\times 4-0.2\times(-5)</x-m></p><p class="st"><x-m>=0.8+1=1.8\ \text{kg}\cdot\text{m/s}</x-m>。</p><p class="st">方向与反弹方向相同。</p></div></div>
+  </details>
+<nav class="pager">
+  <a href="ph02.html">← 上一章</a>
+  <a href="physics.html">物理目录</a>
+  <a href="ph04.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main></div>
+<script src="assets/math.js"></script>
+</body></html>

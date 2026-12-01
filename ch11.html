@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十一 概率与统计 · 数理公式</title>
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">十一 概率与统计</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" class="on" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">十一</span>概率与统计</h1>
+  <nav class="secnav"><a href="#s1">11.1 基本概率公式</a><a href="#s2">11.2 随机变量及其分布</a><a href="#s3">11.3 统计</a></nav>
+</div>
+<section class="ch" id="c11">
+      
+      <p class="lead">这一章的骨架是三句话：概率是“数结果”，分布列是“把结果与概率列表”，期望方差是“用表格算出的两个数”。统计部分则只考“读图”和“套公式”。</p>
+      <p class="note flow">概率与统计是一条完整的链：先数清样本空间（计数），再算概率（古典概型、条件概率），然后把结果列成分布列，最后用期望方差概括。统计部分则是反过来——从数据推断总体，靠的是频率分布、回归与独立性检验。</p>
+
+      
+
+      <div class="item">
+        <div class="name">本章题型总览<span class="lbl">题型</span></div>
+        <table class="tbl typetbl"><tr><th style="width:20%">题型</th><th style="width:24%">识别特征</th><th style="width:26%">第一步</th><th>常见变式</th></tr><tr><td>古典概型</td><td>等可能结果有限</td><td>数总结果与有利结果</td><td>几何概型、对立事件</td></tr><tr><td>条件概率</td><td>已知某事件发生</td><td>缩小样本空间</td><td>全概率、贝叶斯</td></tr><tr><td>分布列</td><td>求随机变量分布</td><td>列全部取值与概率</td><td>二项分布、超几何分布</td></tr><tr><td>期望与方差</td><td>求 E(X)、D(X)</td><td>用定义或性质</td><td>线性变换、决策比较</td></tr><tr><td>正态分布</td><td>X~N(μ,σ²)</td><td>对称性 + 3σ 数据</td><td>区间概率、实际应用</td></tr><tr><td>统计</td><td>回归或独立性检验</td><td>套公式代入</td><td>预测值、结论表述</td></tr></table>
+        <p class="note">这一张是全章的鸟瞰，先判断属于哪一类。每个小节开头还有一张可展开的题型面板，写的是该类题更细的识别特征与变式。</p>
+      </div>
+
+      <h3 class="sec" id="s1">11.1 基本概率公式</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>掷两枚均匀骰子，求点数之和为 7 的概率。</div><div class="qt-a"><p class="st">解：总结果数为 <x-m>6\times 6=36</x-m>。</p><p class="st">和为 7 的组合有 (1,6)、(2,5)、(3,4) 及其交换，共 6 种。</p><p class="st">所以概率</p><p class="st"><x-m>P=\frac{6}{36}=\frac16</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>掷两枚骰子，求至少出现一个 6 点的概率。</div><div class="qt-a"><p class="st">解：用对立事件。</p><p class="st">两个都没有 6 点的概率为 <x-m>\left(\frac56\right)^2=\frac{25}{36}</x-m>。</p><p class="st">所以至少一个 6 点的概率</p><p class="st"><x-m>1-\frac{25}{36}=\frac{11}{36}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>掷两枚骰子，已知点数之和为偶数，求和为 6 的概率。</div><div class="qt-a"><p class="st">解：这是条件概率。</p><p class="st">和为偶数的概率为 <x-m>\frac12</x-m>，</p><p class="st">和为 6 的概率为 <x-m>\frac{5}{36}</x-m>。</p><p class="st">所以条件概率</p><p class="st"><x-m>P=\frac{5/36}{1/2}=\frac{5}{18}</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>甲、乙独立射击，命中率分别为 0.8 与 0.6，求至少一人命中的概率。</div><div class="qt-a"><p class="st">解：用对立事件。</p><p class="st">两人都没命中的概率为</p><p class="st"><x-m>(1-0.8)(1-0.6)=0.2\times 0.4=0.08</x-m>。</p><p class="st">所以至少一人命中的概率</p><p class="st"><x-m>1-0.08=0.92</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">古典概型与加法公式<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>P(A)=\frac{m}{n}=\frac{\text{有利结果数}}{\text{总结果数}}</x-m></div>
+        <div class="fml"><x-m>P(A\cup B)=P(A)+P(B)-P(A\cap B)</x-m></div>
+        <p class="note">古典概型的前提：结果有限且等可能。若不是等可能（如转盘不均），只能用频率估计或几何概型。</p>
+        <p class="note">当 <x-m>A,B</x-m> 互斥时 <x-m>P(A\cap B)=0</x-m>，加法公式退化为直接相加。对立的两个事件满足 <x-m>P(A)+P(\overline A)=1</x-m>，这是“正难则反”的依据。</p>
+        <div class="eg"><span class="q">例：掷两枚骰子，求点数之和为 5 或 7 的概率。两个事件互斥，和为 5 有 4 种，和为 7 有 6 种，总 36 种，故 <x-m>P=\frac{4+6}{36}=\frac{5}{18}</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">独立性与乘法公式<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>A,B\ \text{相互独立}\iff P(AB)=P(A)P(B)</x-m></div>
+        <div class="fml"><x-m>P(AB)=P(A)P(B\mid A)\quad(\text{恒成立})</x-m></div>
+        <p class="note">第二条对任何两个事件都成立，是条件概率定义的变形；第一条只在独立时成立。判断独立性看实际含义（两次独立操作），不要看数值凑巧。</p>
+        <p class="note">“至少有一个发生”常用对立事件：<x-m>P(\text{至少一个})=1-P(\text{都不发生})=1-P(\overline A)P(\overline B)</x-m>（独立时）。</p>
+        <div class="eg"><span class="q">例：甲乙独立射击，命中率分别 0.8、0.6，求至少一人命中的概率。<x-m>1-(0.2)(0.4)=0.92</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">条件概率、全概率与贝叶斯<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>P(B\mid A)=\frac{P(AB)}{P(A)}\quad(P(A)\gt 0)</x-m></div>
+        <div class="fml"><x-m>P(B)=\sum_{i=1}^{n}P(A_i)P(B\mid A_i)\quad(A_i\ \text{为完备事件组})</x-m></div>
+        <div class="fml"><x-m>P(A_i\mid B)=\frac{P(A_i)P(B\mid A_i)}{P(B)}</x-m></div>
+        <p class="note">全概率公式是“分情况讨论再相加”：把样本空间按原因 <x-m>A_i</x-m> 切块，每块内算条件概率，再按权重相加。贝叶斯公式是它的逆用：已知结果 <x-m>B</x-m> 发生，反推是哪个原因造成的。</p>
+        <div class="eg"><span class="q">例：两台机器生产同种零件，产量占比 60% 与 40%，次品率 1% 与 2%。任取一件是次品的概率为 <x-m>0.6\times 0.01+0.4\times 0.02=0.014</x-m>。若已知是次品，来自第二台的概率为 <x-m>\frac{0.4\times 0.02}{0.014}=\frac47</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s2">11.2 随机变量及其分布</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>随机变量 <x-m>X\sim B\left(4,\frac12\right)</x-m>，求 <x-m>P(X=2)</x-m>、<x-m>E(X)</x-m>、<x-m>D(X)</x-m>。</div><div class="qt-a"><p class="st">解：由二项分布公式，</p><p class="st"><x-m>P(X=2)=C_4^2\left(\frac12\right)^2\left(\frac12\right)^2</x-m></p><p class="st"><x-m>=6\times\frac1{16}=\frac38</x-m>。</p><p class="st"><x-m>E(X)=np=4\times\frac12=2</x-m>，</p><p class="st"><x-m>D(X)=np(1-p)=4\times\frac12\times\frac12=1</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>某零件次品率为 0.1，抽取 3 件，求次品数 <x-m>X</x-m> 的分布列。</div><div class="qt-a"><p class="st">解：<x-m>X\sim B(3,0.1)</x-m>。</p><p class="st"><x-m>P(X=0)=0.9^3=0.729</x-m>；</p><p class="st"><x-m>P(X=1)=3\times 0.1\times 0.9^2=0.243</x-m>；</p><p class="st"><x-m>P(X=2)=3\times 0.01\times 0.9=0.027</x-m>；</p><p class="st"><x-m>P(X=3)=0.001</x-m>。</p><p class="st">四项之和为 1，可作验算。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>10 件产品中有 3 件次品，任取 4 件，求恰有 1 件次品的概率。</div><div class="qt-a"><p class="st">解：这是超几何分布，</p><p class="st"><x-m>P=\frac{C_3^1C_7^3}{C_{10}^4}</x-m></p><p class="st"><x-m>=\frac{3\times 35}{210}=\frac12</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>X\sim N(2,1)</x-m>，求 <x-m>P(1\lt X\lt 3)</x-m>。</div><div class="qt-a"><p class="st">解：这里 <x-m>\mu=2</x-m>，<x-m>\sigma=1</x-m>，</p><p class="st">所求区间正是 <x-m>(\mu-\sigma,\mu+\sigma)</x-m>。</p><p class="st">由正态分布的 <x-m>3\sigma</x-m> 数据，</p><p class="st"><x-m>P=0.6827</x-m>。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">期望与方差<span class="lbl">核心</span></div>
+        <div class="fml"><x-m>E(X)=\sum_i x_ip_i,\qquad D(X)=\sum_i (x_i-E(X))^2p_i=E(X^2)-\left[E(X)\right]^2</x-m></div>
+        <div class="fml"><x-m>E(aX+b)=aE(X)+b,\qquad D(aX+b)=a^2D(X)</x-m></div>
+        <p class="note">期望是“加权平均”，方差是“偏离程度的加权平均”。第二条方差公式展开即可验证，它把平方的期望与期望的平方联系起来，计算更快。</p>
+        <p class="note">方差没有线性性质：<x-m>D(X+Y)\ne D(X)+D(Y)</x-m>，除非 <x-m>X,Y</x-m> 独立，此时才成立。</p>
+        <div class="eg"><span class="q">例：<x-m>X</x-m> 取 0,1,2，概率 <x-m>\frac15,\frac35,\frac15</x-m>。<x-m>E(X)=0+0.6+0.4=1</x-m>；<x-m>E(X^2)=0+0.6+0.8=1.4</x-m>；<x-m>D(X)=1.4-1=0.4</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">二项分布<span class="lbl">模型</span></div>
+        <div class="fml"><x-m>X\sim B(n,p):\quad P(X=k)=C_n^kp^k(1-p)^{n-k},\quad E(X)=np,\quad D(X)=np(1-p)</x-m></div>
+        <p class="note">三个前提：每次试验只有两个结果（成功/失败）；每次成功的概率 <x-m>p</x-m> 不变；各次试验相互独立。三者齐备才叫二项分布，缺一个就不能用。</p>
+        <p class="note d"><x-m>E(X)=np</x-m> 的来历可以一句话看完：把总成功次数拆成 <x-m>n</x-m> 个“第 <x-m>i</x-m> 次是否成功”的指示变量相加，每个的期望是 <x-m>p</x-m>，期望可加，所以总和是 <x-m>np</x-m>。这个拆法也解释了为什么方差是 <x-m>np(1-p)</x-m>：每个指示变量的方差是 <x-m>p(1-p)</x-m>，独立时方差可加。</p>
+        <p class="use"><span class="k">用在</span>射击命中次数、产品抽检（有放回）、独立重复试验。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">超几何分布<span class="lbl">模型</span></div>
+        <div class="fml"><x-m>P(X=k)=\frac{C_M^kC_{N-M}^{n-k}}{C_N^n},\qquad E(X)=\frac{nM}{N}</x-m></div>
+        <p class="note">场景是“不放回抽样”：<x-m>N</x-m> 件产品中有 <x-m>M</x-m> 件次品，抽 <x-m>n</x-m> 件，其中次品数为 <x-m>X</x-m>。与二项分布的区别就在“不放回”——抽走一件后总体变了，概率不再恒定。</p>
+        <p class="note">当 <x-m>N</x-m> 很大、<x-m>n</x-m> 相对很小时，超几何分布近似于二项分布（<x-m>p=\frac MN</x-m>），这是“用二项近似超几何”的依据。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">正态分布<span class="lbl">模型</span></div>
+        <div class="fml"><x-m>X\sim N(\mu,\sigma^2):\quad P(\mu-\sigma\lt X\lt\mu+\sigma)=0.6827</x-m></div>
+        <div class="fml"><x-m>P(\mu-2\sigma\lt X\lt\mu+2\sigma)=0.9545,\qquad P(\mu-3\sigma\lt X\lt\mu+3\sigma)=0.9973</x-m></div>
+        <figure class="fig">
+          <img src="assets/figs/normal.png" width="460" alt="数学图像 normal">
+          <figcaption>图 20　<x-m>\sigma</x-m> 决定“胖瘦”：<x-m>\sigma</x-m> 越小越集中在 <x-m>\mu</x-m> 附近，但三条曲线下的面积都是 1</figcaption>
+        </figure>
+        <p class="note">曲线关于 <x-m>x=\mu</x-m> 对称，在 <x-m>\mu</x-m> 处取最大值。这三个概率是“3σ 原则”的数值依据：落在 <x-m>3\sigma</x-m> 之外的概率不到 0.3%，通常视为小概率事件。</p>
+        <p class="use"><span class="k">用在</span>已知正态分布求区间概率，配合对称性：<x-m>P(X\lt\mu-a)=P(X\gt\mu+a)</x-m>，且 <x-m>P(X\lt\mu)=0.5</x-m>。</p>
+        <div class="eg"><span class="q">例：<x-m>X\sim N(100,16)</x-m>，则 <x-m>\sigma=4</x-m>，<x-m>P(96\lt X\lt 104)=0.6827</x-m>，<x-m>P(X\gt 108)=P(X\gt\mu+2\sigma)=\frac{1-0.9545}{2}\approx 0.0228</x-m>。</span></div>
+      </div>
+
+      <h3 class="sec" id="s3">11.3 统计</h3>
+
+      <details class="qbox">
+  <summary>典型题与变式 · 4 道</summary>
+  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求数据 1、2、3、4、5 的平均数与方差。</div><div class="qt-a"><p class="st">解：平均数</p><p class="st"><x-m>\bar x=\frac{1+2+3+4+5}{5}=3</x-m>。</p><p class="st">方差</p><p class="st"><x-m>s^2=\frac{(1-3)^2+(2-3)^2+0+(4-3)^2+(5-3)^2}{5}</x-m></p><p class="st"><x-m>=\frac{4+1+0+1+4}{5}=2</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求数据 2、4、6、8、10 的方差。</div><div class="qt-a"><p class="st">解：这组数据等于原数据乘 2，</p><p class="st">由 <x-m>D(aX)=a^2D(X)</x-m>，</p><p class="st">方差为 <x-m>2^2\times 2=8</x-m>。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知回归直线方程为 <x-m>\hat y=2x+1</x-m>，样本中心点为 <x-m>(3,7)</x-m>，验证是否一致。</div><div class="qt-a"><p class="st">解：把 <x-m>x=3</x-m> 代入，</p><p class="st"><x-m>\hat y=2\times 3+1=7</x-m>，</p><p class="st">与样本中心点的纵坐标相等。</p><p class="st">回归直线必过样本中心点，可作为验算。</p></div></div>
+  <div class="qt"><div class="qt-q"><span class="tag">变式</span>某 <x-m>2\times 2</x-m> 列联表中 <x-m>a=10,b=20,c=30,d=40</x-m>，求 <x-m>\chi^2</x-m>。</div><div class="qt-a"><p class="st">解：<x-m>n=100</x-m>，</p><p class="st"><x-m>\chi^2=\frac{100(10\times 40-20\times 30)^2}{30\times 60\times 40\times 70}</x-m></p><p class="st"><x-m>=\frac{100\times(-200)^2}{5040000}</x-m></p><p class="st"><x-m>=\frac{4\times 10^6}{5.04\times 10^6}\approx 0.794</x-m>。</p><p class="st">数值小于临界值，说明没有充分证据表明两者有关联。</p></div></div>
+</details>
+
+      
+
+      
+
+      <div class="item">
+        <div class="name">样本数字特征<span class="lbl">公式</span></div>
+        <div class="fml"><x-m>\bar x=\frac{1}{n}\sum_{i=1}^{n}x_i,\qquad s^2=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar x)^2</x-m></div>
+        <p class="note">平均数反映“中心位置”，方差（或标准差）反映“离散程度”。频率分布直方图中，用每个小矩形的面积作为频率：<x-m>\text{频率}=\text{组距}\times\text{高度}</x-m>，所有矩形面积之和为 1。</p>
+        <p class="note d">由直方图求中位数：找一条竖线，使左右两侧面积各为 0.5；求众数：最高的矩形中点；求平均数：每个矩形用“组中值 × 面积”求和。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">线性回归<span class="lbl">公式</span></div>
+        <div class="fml"><x-m>\hat b=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad \hat a=\bar y-\hat b\bar x</x-m></div>
+        <p class="note">回归直线必过样本中心点 <x-m>(\bar x,\bar y)</x-m>，这是最快验算 <x-m>\hat a</x-m> 的方法。分子是协方差的核心部分，分母是 <x-m>x</x-m> 的方差核心部分，所以 <x-m>\hat b</x-m> 的符号与相关系数 <x-m>r</x-m> 一致。</p>
+        <p class="note">相关系数 <x-m>r\in[-1,1]</x-m>，<x-m>|r|</x-m> 越接近 1 线性相关性越强。注意：相关不等于因果。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">独立性检验<span class="lbl">公式</span></div>
+        <div class="fml"><x-m>\chi^2=\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}</x-m></div>
+        <p class="note"><x-m>2\times 2</x-m> 列联表中的四个频数 <x-m>a,b,c,d</x-m>，<x-m>n=a+b+c+d</x-m>。算出 <x-m>\chi^2</x-m> 后与临界值比较：超过临界值就认为“两个分类变量有关联”，否则认为没有充分证据表明有关联。</p>
+        <p class="note">这里只能得出“有/没有充分证据”这样的统计结论，不能写成“两个变量必然有关”。</p>
+      </div>
+    </section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+  <a href="ch10.html">← 十 计数原理与二项式定理</a>
+  <a href="math.html">目录</a>
+  <a href="ch12.html">十二 二级结论与易错速查 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/math.js"></script>
+</body>
+</html>

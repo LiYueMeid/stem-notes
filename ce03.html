@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学反应原理 · 化学</title>
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">化学 · 化学反应原理</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ce01.html">C1</a><a href="ce02.html">C2</a><a href="ce03.html" class="on">C3</a><a href="ce04.html">C4</a><a href="ce05.html">C5</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">三</span>化学反应原理</h1>
+  <nav class="secnav"><a href="#s1">热化学与盖斯定律</a><a href="#s2">速率与化学平衡</a><a href="#s3">电离与水解</a><a href="#s4">电化学</a></nav>
+</div>
+<section class="ch">
+<p class="lead">这一章是化学里最像物理的部分。热化学解决能量变化，速率与平衡解决反应进行的快慢和限度，电离与水解是平衡在溶液中的具体形式，电化学则是把氧化还原拆成两半。</p>
+<p class="note flow">热、速率、平衡、电离、电化学，一条主线：能量与方向。</p>
+  <h3 class="sec" id="s1">3.1 热化学与盖斯定律</h3>
+  <div class="item">
+    <div class="name">反应热<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\Delta H=H_{\text{生成物}}-H_{\text{反应物}}</x-m></div>
+    <p class="note d">焓变等于生成物总焓减反应物总焓。</p>
+    <p class="note">ΔH<0 为放热；热化学方程式要标状态与符号。</p>
+    <p class="use"><span class="k">用在</span>写热化学方程式、判断吸放热。</p>
+    <div class="warn"><b>易错：</b>ΔH 的符号与方程式系数绑定，系数加倍 ΔH 也加倍。</div>
+  </div>
+  <div class="item">
+    <div class="name">盖斯定律<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\Delta H=\Delta H_1+\Delta H_2</x-m></div>
+    <p class="note d">反应热只与始态终态有关，与路径无关。</p>
+    <p class="note">把已知方程式加减拼出目标方程式，ΔH 同步加减。</p>
+    <p class="use"><span class="k">用在</span>已知几个反应热，求目标反应的反应热。</p>
+    <div class="warn"><b>易错：</b>方程式相减时 ΔH 也要相减，不要只改符号。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 ①C+O₂=CO₂，ΔH₁=−393.5 kJ/mol；②CO+½O₂=CO₂，ΔH₂=−283 kJ/mol。求 C+½O₂=CO 的 ΔH。</div><div class="qt-a"><p class="st">解：目标式 = ① − ②，</p><p class="st"><x-m>\Delta H=\Delta H_1-\Delta H_2</x-m></p><p class="st"><x-m>=-393.5-(-283)=-110.5\ \text{kJ/mol}</x-m>。</p><p class="st">结果为负，说明该反应放热。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 2H₂+O₂=2H₂O 的 ΔH 与 H₂+½O₂=H₂O 的 ΔH 关系。</div><div class="qt-a"><p class="st">解：前者系数是后者的 2 倍，</p><p class="st">所以 <x-m>\Delta H_{\text{前}}=2\Delta H_{\text{后}}</x-m>。</p><p class="st">热化学方程式的 ΔH 与系数成正比。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知某反应正反应放热，升温后平衡如何移动？</div><div class="qt-a"><p class="st">解：升温向吸热方向移动，</p><p class="st">正反应放热，逆反应吸热，</p><p class="st">所以平衡逆向移动。</p><p class="st">转化率降低。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断：催化剂能改变反应的 ΔH 吗？</div><div class="qt-a"><p class="st">解：不能。</p><p class="st">催化剂只降低活化能，改变反应速率，</p><p class="st">不改变始态与终态，</p><p class="st">所以 ΔH 不变。</p></div></div>
+  </details>
+  <h3 class="sec" id="s2">3.2 速率与化学平衡</h3>
+  <div class="item">
+    <div class="name">反应速率<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>v=\frac{\Delta c}{\Delta t}</x-m></div>
+    <p class="note d">单位时间内浓度的变化量。</p>
+    <p class="note">速率之比等于系数之比；固体与纯液体不写入速率表达式。</p>
+    <p class="use"><span class="k">用在</span>求平均速率、比较反应快慢。</p>
+    <div class="warn"><b>易错：</b>固体与纯液体不写入速率表达式，浓度视为常数。</div>
+  </div>
+  <div class="item">
+    <div class="name">平衡常数<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>K=\frac{[C]^c[D]^d}{[A]^a[B]^b}</x-m></div>
+    <p class="note d">生成物浓度幂之积比反应物浓度幂之积。</p>
+    <p class="note">K 只与温度有关；Q<K 时正向进行。</p>
+    <p class="use"><span class="k">用在</span>判断反应进行方向、计算转化率。</p>
+    <div class="warn"><b>易错：</b>K 只与温度有关，改变浓度或压强不改变 K。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>某反应 2A⇌B，2 s 内 A 的浓度由 1.0 mol/L 降到 0.4 mol/L，求 v(A) 与 v(B)。</div><div class="qt-a"><p class="st">解：<x-m>v(A)=\frac{0.6}{2}=0.3\ \text{mol/(L}\cdot\text{s)}</x-m>。</p><p class="st">速率之比等于系数之比，</p><p class="st"><x-m>v(B)=\frac12v(A)=0.15\ \text{mol/(L}\cdot\text{s)}</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>增大压强，2NO₂⇌N₂O₄ 平衡如何移动？</div><div class="qt-a"><p class="st">解：正反应气体分子数减少，</p><p class="st">增大压强向气体分子数少的方向移动，</p><p class="st">所以平衡正向移动。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>写出 N₂+3H₂⇌2NH₃ 的平衡常数表达式。</div><div class="qt-a"><p class="st">解：由定义，</p><p class="st"><x-m>K=\frac{[\text{NH}_3]^2}{[\text{N}_2][\text{H}_2]^3}</x-m>。</p><p class="st">固体与纯液体不写入。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>某时刻 Q=0.8，K=1.2，反应向哪个方向进行？</div><div class="qt-a"><p class="st">解：Q<K，</p><p class="st">说明生成物还不够多，</p><p class="st">反应向正方向进行，直到 Q=K。</p></div></div>
+  </details>
+  <h3 class="sec" id="s3">3.3 电离与水解</h3>
+  <div class="item">
+    <div class="name">弱电解质电离<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>K_a=\frac{[H^+][A^-]}{[HA]}</x-m></div>
+    <p class="note d">部分电离，存在电离平衡。</p>
+    <p class="note">Ka 越大酸性越强；稀释促进电离，但浓度减小。</p>
+    <p class="use"><span class="k">用在</span>比较酸性强弱、计算电离度。</p>
+    <div class="warn"><b>易错：</b>稀释促进电离，但离子浓度减小，pH 增大。</div>
+  </div>
+  <div class="item">
+    <div class="name">pH 与水解<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>pH=-\lg[H^+]</x-m></div>
+    <p class="note d">pH 由氢离子浓度决定，盐类水解改变溶液酸碱性。</p>
+    <p class="note">强酸强碱盐不水解；强酸弱碱盐水解显酸性。</p>
+    <p class="use"><span class="k">用在</span>计算溶液 pH、判断盐溶液酸碱性。</p>
+    <div class="warn"><b>易错：</b>强酸强碱盐不水解，不要套水解规律。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>0.01 mol/L 盐酸的 pH 是多少？</div><div class="qt-a"><p class="st">解：盐酸完全电离，</p><p class="st"><x-m>[H^+]=0.01\ \text{mol/L}</x-m>，</p><p class="st"><x-m>pH=-\lg 0.01=2</x-m>。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>0.01 mol/L 醋酸（Ka=1.8×10⁻⁵）的 pH 约为多少？</div><div class="qt-a"><p class="st">解：设电离出 <x-m>x</x-m>，</p><p class="st"><x-m>\frac{x^2}{0.01}\approx 1.8\times 10^{-5}</x-m>，</p><p class="st"><x-m>x\approx 4.2\times 10^{-4}</x-m>，</p><p class="st"><x-m>pH\approx 3.4</x-m>。</p><p class="st">弱酸只能部分电离，pH 比同浓度强酸大。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>Na₂CO₃ 溶液为什么显碱性？</div><div class="qt-a"><p class="st">解：碳酸根水解，</p><p class="st"><x-m>\text{CO}_3^{2-}+\text{H}_2\text{O}\rightleftharpoons\text{HCO}_3^-+\text{OH}^-</x-m>，</p><p class="st">产生 OH⁻，溶液显碱性。</p><p class="st">这是强碱弱酸盐的典型水解。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>稀释醋酸溶液，pH 如何变化？</div><div class="qt-a"><p class="st">解：稀释使 <x-m>[H^+]</x-m> 减小，</p><p class="st">所以 pH 增大，</p><p class="st">但增大得比同倍数稀释强酸慢，</p><p class="st">因为稀释促进电离。</p></div></div>
+  </details>
+  <h3 class="sec" id="s4">3.4 电化学</h3>
+  <div class="item">
+    <div class="name">原电池<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\text{负极}:\ \text{氧化反应}</x-m></div>
+    <p class="note d">把化学能转化为电能，负极氧化、正极还原。</p>
+    <p class="note">电子由负极经外电路流向正极；阳离子向正极移动。</p>
+    <p class="use"><span class="k">用在</span>判断正负极、写电极反应。</p>
+    <div class="warn"><b>易错：</b>电子由负极经外电路流向正极，溶液中阳离子向正极移动。</div>
+  </div>
+  <div class="item">
+    <div class="name">电解池<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\text{阳极}:\ \text{接电源正极}</x-m></div>
+    <p class="note d">把电能转化为化学能，阳极氧化、阴极还原。</p>
+    <p class="note">电解时阳极材料可能参与反应，要注意活泼电极。</p>
+    <p class="use"><span class="k">用在</span>判断阴阳极产物、计算电解产物量。</p>
+    <div class="warn"><b>易错：</b>阳极材料若是活泼金属，会先于溶液中的离子放电。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>铜锌原电池中，指出正负极并写出电极反应。</div><div class="qt-a"><p class="st">解：锌比铜活泼，锌为负极，</p><p class="st">负极：<x-m>\text{Zn}-2e^-=\text{Zn}^{2+}</x-m>；</p><p class="st">铜为正极，</p><p class="st">正极：<x-m>2\text{H}^++2e^-=\text{H}_2\uparrow</x-m>。</p><p class="st">电子由锌经导线流向铜。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>原电池中阳离子向哪一极移动？</div><div class="qt-a"><p class="st">解：阳离子向正极移动，</p><p class="st">因为正极发生还原反应，需要消耗阳离子。</p><p class="st">阴离子则向负极移动。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电解饱和食盐水，阳极产物是什么？</div><div class="qt-a"><p class="st">解：阳极接电源正极，发生氧化，</p><p class="st">氯离子先于氢氧根放电，</p><p class="st">产物为氯气：<x-m>2\text{Cl}^--2e^-=\text{Cl}_2\uparrow</x-m>。</p><p class="st">阴极产物为氢气与氢氧化钠。</p></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>为什么铁在潮湿空气中比在干燥空气中更易生锈？</div><div class="qt-a"><p class="st">解：潮湿空气中形成电解质溶液薄膜，</p><p class="st">铁、碳与溶液构成原电池，</p><p class="st">发生电化学腐蚀。</p><p class="st">干燥空气缺少电解质，腐蚀慢得多。</p></div></div>
+  </details>
+<nav class="pager">
+  <a href="ce02.html">← 上一章</a>
+  <a href="chemistry.html">化学目录</a>
+  <a href="ce04.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main></div>
+<script src="assets/math.js"></script>
+</body></html>
