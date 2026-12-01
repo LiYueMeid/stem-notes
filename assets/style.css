@@ -297,6 +297,12 @@ p.note.m::before{
   font-family:"Segoe UI","Microsoft YaHei",sans-serif;
 }
 .qt.stepmode .st.done{color:#8b97a4}
+
+/* ---- 数字搬运 ---- */
+.mv{display:inline-block; vertical-align:baseline}
+.qt.stepmode .mv[data-from]{opacity:0}
+.qt.stepmode .st.now .mv[data-from]{opacity:1; transition:opacity .45s .1s}
+.qt.stepmode .st.done .mv[data-from]{opacity:1}
 .page-head h1{font-size:34px; margin:0; color:var(--blue); letter-spacing:.02em; line-height:1.35;
   display:flex; align-items:baseline; gap:14px}
 .page-head h1 .n{font-size:15px; color:var(--red); border:1px solid #e0c9c3; background:#fbf3f0;
