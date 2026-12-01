@@ -276,9 +276,9 @@ p.note.m::before{
 /* ---- 逐步播放 ---- */
 .qt{position:relative}
 .stepbtn{
-  position:absolute; top:16px; right:0; z-index:2;
-  font:12px/1 "Segoe UI","Microsoft YaHei",sans-serif;
-  padding:4px 9px; border:1px solid var(--line); border-radius:5px;
+  display:block; width:max-content; margin:18px 0 2px auto; z-index:2;
+  font:12.5px/1 "Segoe UI","Microsoft YaHei",sans-serif;
+  padding:6px 14px; border:1px solid var(--line); border-radius:6px;
   background:#fff; color:var(--ink3); cursor:pointer; transition:all .15s;
 }
 .stepbtn:hover{background:#f3eee3; color:var(--blue); border-color:#d9cfba}

@@ -259,7 +259,7 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
       el.classList.add('on');
       idx++;
       btn.textContent = (idx >= sts.length) ? '收起' : '下一步';
-      el.scrollIntoView({block:'nearest', behavior:'smooth'});
+      btn.scrollIntoView({block:'nearest', behavior:'smooth'});
     }
     function reset(){
       qt.classList.remove('revealed');
