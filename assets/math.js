@@ -240,11 +240,11 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
 
 /* ---- 逐步推导播放器 ---- */
 (function(){
-  var SPEED = 950;
+  var SPEED = 1600;
   var list = [].slice.call(document.querySelectorAll('.qt'));
   if (!list.length) return;
   list.forEach(function(qt){
-    var sts = [].slice.call(qt.querySelectorAll('.qt-a .st'));
+    var sts = [].slice.call(qt.querySelectorAll('.qt-a > .st, .qt-a > .calc'));
     if (sts.length < 3) return;
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -301,8 +301,9 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
         return;
       }
       show(idx);
+      var d = sts[idx].classList.contains('calc') ? 2900 : 1600;
       idx++;
-      timer = setTimeout(tick, SPEED);
+      timer = setTimeout(tick, d);
     }
     function start(){
       clearAll();
