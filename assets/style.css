@@ -301,10 +301,10 @@ p.note.m::before{
 /* ---- 推导链 ---- */
 .calc{display:flex; flex-direction:column; align-items:center; margin:10px 0 16px; padding:6px 0}
 .calc .cl{font-size:16.5px; line-height:2.2; text-align:center}
-.calc .ar{position:relative; height:34px; text-align:center}
+.calc .ar{position:relative; text-align:center; padding:2px 0 8px}
 .calc .ar i{display:block; width:2px; height:26px; background:#9fb2c6; margin:0 auto}
 .calc .ar i::after{content:""; display:block; width:0; height:0; margin-left:-4px; border-left:5px solid transparent; border-right:5px solid transparent; border-top:8px solid #9fb2c6}
-.calc .ar span{position:absolute; left:50%; top:11px; transform:translateX(14px); font-size:12px; color:#7d8c9c; white-space:nowrap; background:var(--paper); padding:0 6px}
+.calc .ar span{display:block; margin:4px auto 0; max-width:86%; font-size:12px; line-height:1.6; color:#7d8c9c; white-space:normal; background:transparent; padding:0}
 @keyframes clIn{from{opacity:0; transform:translateY(-5px)} to{opacity:1; transform:none}}
 @keyframes arIn{from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:none}}
 

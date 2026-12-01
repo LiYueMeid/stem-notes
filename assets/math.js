@@ -244,7 +244,7 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
   if (!list.length) return;
   list.forEach(function(qt){
     var sts = [].slice.call(qt.querySelectorAll('.qt-a > .st, .qt-a > .calc'));
-    if (sts.length < 3) return;
+    if (sts.length < 2) return;
     qt.classList.add('folded');
     var btn = document.createElement('button');
     btn.type = 'button';
