@@ -188,7 +188,14 @@
   }
   window.__tex = tex;
   document.querySelectorAll('x-m').forEach(el=>{
-    const src=el.textContent;
+    let src = el.textContent;
+    if (window.katex){
+      src = src.replace(/\\gt(?![a-zA-Z])/g,'>').replace(/\\lt(?![a-zA-Z])/g,'<');
+      try{
+        el.innerHTML = katex.renderToString(src, {throwOnError:false, displayMode:false, output:'html'});
+        return;
+      }catch(e){ /* 落到自研渲染 */ }
+    }
     try{ el.innerHTML=tex(src); }catch(e){ console.warn(e,src); }
   });
 })();
