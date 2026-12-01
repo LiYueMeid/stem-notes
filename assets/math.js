@@ -257,6 +257,13 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
       qt.classList.add('revealed');
       var el = sts[idx];
       el.classList.add('on');
+      if (el.classList.contains('calc')){
+        var kids = [].slice.call(el.children);
+        kids.forEach(function(k){ k.style.opacity = '0'; });
+        kids.forEach(function(k, n){
+          setTimeout(function(){ k.style.opacity = '1'; }, 70 + n * 300);
+        });
+      }
       idx++;
       btn.textContent = (idx >= sts.length) ? '收起' : '下一步';
       btn.scrollIntoView({block:'nearest', behavior:'smooth'});
@@ -266,8 +273,9 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
       sts.forEach(function(s){
         s.classList.remove('on');
         if (s.classList.contains('calc')){
-          var kids = s.children;
-          for (var k = 0; k < kids.length; k++) kids[k].style.animationDelay = '';
+          [].slice.call(s.children).forEach(function(k){
+            k.style.opacity = '';
+          });
         }
       });
       idx = 0;

@@ -156,12 +156,12 @@ x-m.blocks{display:block; white-space:normal; text-align:center; line-height:2.1
   margin:0 .14em; line-height:1.28; font-size:.97em}
 .fr>.n{border-bottom:1px solid currentColor; padding:0 .26em}
 .fr>.d{padding:0 .22em}
-.sq{display:inline-block; vertical-align:middle; position:relative; margin:0 .06em}
-.sq>.rad{display:inline-block; border-top:1.2px solid currentColor; padding:0 .2em 0 .44em;
-  position:relative; margin-left:.04em}
-.sq>.rad::before{content:""; position:absolute; left:.11em; top:-.04em; bottom:0; width:1.2px;
-  background:currentColor; transform:skewX(-24deg); transform-origin:top left}
-.sq>.idx{font-size:.6em; vertical-align:.85em; margin-right:-.14em; position:relative; z-index:2}
+.sq{display:inline-block; vertical-align:middle; position:relative; margin:0 .04em; padding-left:.55em}
+.sq>.rad{display:inline-block; border-top:1.3px solid currentColor; padding:0 .18em 0 .06em;
+  position:relative}
+.sq::before{content:"√"; position:absolute; left:-.02em; top:-.08em; line-height:1;
+  font-size:1.02em; transform:scaleY(1.24); transform-origin:top left}
+.sq>.idx{font-size:.6em; vertical-align:.85em; margin-right:-.1em; position:relative; z-index:2}
 .tbl .fr, .note .fr, .eg .fr, .use .fr{font-size:.88em; vertical-align:-.42em}
 .tbl .sq, .note .sq, .eg .sq{font-size:.94em}
 sup,sub{font-size:.72em; line-height:0}
@@ -305,6 +305,7 @@ p.note.m::before{
 .calc .ar i{display:block; width:2px; height:26px; background:#9fb2c6; margin:0 auto}
 .calc .ar i::after{content:""; display:block; width:0; height:0; margin-left:-4px; border-left:5px solid transparent; border-right:5px solid transparent; border-top:8px solid #9fb2c6}
 .calc .ar span{display:block; margin:4px auto 0; max-width:86%; font-size:12px; line-height:1.6; color:#7d8c9c; white-space:normal; background:transparent; padding:0}
+.calc .cl, .calc .ar{transition:opacity .38s ease}
 @keyframes clIn{from{opacity:0; transform:translateY(-5px)} to{opacity:1; transform:none}}
 @keyframes arIn{from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:none}}
 
