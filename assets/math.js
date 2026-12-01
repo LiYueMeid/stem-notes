@@ -256,12 +256,6 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
     function reveal(){
       qt.classList.add('revealed');
       var el = sts[idx];
-      if (el.classList.contains('calc')){
-        var kids = el.children;
-        for (var k = 0; k < kids.length; k++){
-          kids[k].style.animationDelay = (0.05 + k * 0.34).toFixed(2) + 's';
-        }
-      }
       el.classList.add('on');
       idx++;
       btn.textContent = (idx >= sts.length) ? '收起' : '下一步';
