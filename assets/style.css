@@ -272,6 +272,23 @@ p.note.m::before{
 .qt-a .st.ans{color:var(--ink)}
 .qt-a .st.ans::before{content:"答　"; color:#9c3327; font-weight:600}
 .qt-a .st.calc{padding-left:14px; border-left:2px solid #e8dfcc; margin-left:2px}
+
+/* ---- 逐步播放 ---- */
+.qt{position:relative}
+.stepbtn{
+  position:absolute; top:16px; right:0; z-index:2;
+  font:12px/1 "Segoe UI","Microsoft YaHei",sans-serif;
+  padding:4px 9px; border:1px solid var(--line); border-radius:5px;
+  background:#fff; color:var(--ink3); cursor:pointer; transition:all .15s;
+}
+.stepbtn:hover{background:#f3eee3; color:var(--blue); border-color:#d9cfba}
+.qt-a .st{transition:opacity .32s ease}
+.qt.stepmode .st{opacity:0}
+.qt.stepmode .st.on{opacity:1}
+.qt-a .st.now{
+  color:var(--ink);
+  background:#fdf6e3; box-shadow:0 0 0 7px #fdf6e3; border-radius:2px;
+}
 .page-head h1{font-size:34px; margin:0; color:var(--blue); letter-spacing:.02em; line-height:1.35;
   display:flex; align-items:baseline; gap:14px}
 .page-head h1 .n{font-size:15px; color:var(--red); border:1px solid #e0c9c3; background:#fbf3f0;

@@ -237,3 +237,45 @@
 })();
 
 window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
+
+/* ---- 逐步推导播放器 ---- */
+(function(){
+  var list = [].slice.call(document.querySelectorAll('.qt'));
+  if (!list.length) return;
+  list.forEach(function(qt){
+    var sts = [].slice.call(qt.querySelectorAll('.qt-a .st'));
+    if (sts.length < 3) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stepbtn';
+    btn.textContent = '逐步';
+    qt.appendChild(btn);
+    var timer = null, idx = 0;
+
+    function clearAll(){
+      if (timer){ clearTimeout(timer); timer = null; }
+      qt.classList.remove('stepmode');
+      sts.forEach(function(s){ s.classList.remove('on','now'); });
+      btn.textContent = '逐步';
+    }
+    function step(){
+      if (idx >= sts.length){ timer = null; btn.textContent = '重播'; return; }
+      sts[idx].classList.add('on');
+      if (idx > 0) sts[idx-1].classList.remove('now');
+      sts[idx].classList.add('now');
+      idx++;
+      timer = setTimeout(step, 420);
+    }
+    function start(){
+      clearAll();
+      qt.classList.add('stepmode');
+      btn.textContent = '停止';
+      idx = 0;
+      timer = setTimeout(step, 140);
+    }
+    btn.addEventListener('click', function(){
+      if (timer || qt.classList.contains('stepmode')) clearAll();
+      else start();
+    });
+  });
+})();
