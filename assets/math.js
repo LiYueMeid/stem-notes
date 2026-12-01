@@ -238,95 +238,38 @@
 
 window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
 
-/* ---- 逐步推导播放器 ---- */
+/* ---- 逐步推导：默认折叠，点“下一步”逐行展开 ---- */
 (function(){
-  var SPEED = 1600;
   var list = [].slice.call(document.querySelectorAll('.qt'));
   if (!list.length) return;
   list.forEach(function(qt){
     var sts = [].slice.call(qt.querySelectorAll('.qt-a > .st, .qt-a > .calc'));
     if (sts.length < 3) return;
+    qt.classList.add('folded');
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'stepbtn';
-    btn.textContent = '逐步';
+    btn.textContent = '下一步';
     qt.appendChild(btn);
-    var timer = null, idx = 0, state = 'idle';
+    var idx = 0;
 
-    function clearAll(){
-      if (timer){ clearTimeout(timer); timer = null; }
-      qt.classList.remove('stepmode');
-      sts.forEach(function(s){ s.classList.remove('on','now','done'); });
-      qt.querySelectorAll('.mv[data-done]').forEach(function(el){ el.removeAttribute('data-done'); });
-      document.querySelectorAll('body > .mv-fly').forEach(function(el){ el.remove(); });
-      idx = 0;
-      state = 'idle';
-      btn.textContent = '逐步';
-    }
-    function mergeAnim(row){
-      var t = row.querySelector('.mv[data-from]');
-      if (!t || t.getAttribute('data-done')) return;
-      t.setAttribute('data-done','1');
-      var tr = t.getBoundingClientRect();
-      (t.getAttribute('data-from') || '').split(',').forEach(function(id){
-        var s = document.getElementById(id);
-        if (!s) return;
-        var r = s.getBoundingClientRect();
-        var c = s.cloneNode(true);
-        c.style.cssText = 'position:fixed;left:'+r.left+'px;top:'+r.top+'px;margin:0;'+
-                          'z-index:9999;pointer-events:none;transform-origin:center;'+
-                          'transition:transform .78s cubic-bezier(.45,0,.25,1),opacity .78s';
-        document.body.appendChild(c);
-        var dx = (tr.left + tr.width/2) - (r.left + r.width/2);
-        var dy = (tr.top + tr.height/2) - (r.top + r.height/2);
-        requestAnimationFrame(function(){
-          c.style.transform = 'translate('+dx+'px,'+dy+'px) scale(.4)';
-          c.style.opacity = '0.15';
-        });
-        setTimeout(function(){ if (c.parentNode) c.parentNode.removeChild(c); }, 820);
-      });
-    }
-    function show(i){
-      if (i > 0) sts[i-1].classList.remove('now');
-      sts[i].classList.add('on','now');
-      if (i > 0) sts[i-1].classList.add('done');
-      setTimeout(function(){ mergeAnim(sts[i]); }, 260);
-    }
-    function tick(){
-      if (idx >= sts.length){
-        timer = null; state = 'done';
-        sts[sts.length-1].classList.remove('now');
-        sts[sts.length-1].classList.add('done');
-        btn.textContent = '重播';
-        return;
-      }
-      show(idx);
-      var d = sts[idx].classList.contains('calc') ? 2900 : 1600;
+    function reveal(){
+      qt.classList.add('revealed');
+      var el = sts[idx];
+      el.classList.add('on');
       idx++;
-      timer = setTimeout(tick, d);
+      btn.textContent = (idx >= sts.length) ? '收起' : '下一步';
+      el.scrollIntoView({block:'nearest', behavior:'smooth'});
     }
-    function start(){
-      clearAll();
-      qt.classList.add('stepmode');
-      state = 'playing';
-      btn.textContent = '暂停';
-      tick();
-    }
-    function pause(){
-      if (timer){ clearTimeout(timer); timer = null; }
-      state = 'paused';
-      btn.textContent = '继续';
-    }
-    function resume(){
-      state = 'playing';
-      btn.textContent = '暂停';
-      timer = setTimeout(tick, 220);
+    function reset(){
+      qt.classList.remove('revealed');
+      sts.forEach(function(s){ s.classList.remove('on'); });
+      idx = 0;
+      btn.textContent = '下一步';
     }
     btn.addEventListener('click', function(){
-      if (state === 'idle') start();
-      else if (state === 'playing') pause();
-      else if (state === 'paused') resume();
-      else clearAll();
+      if (idx >= sts.length) reset();
+      else reveal();
     });
   });
 })();

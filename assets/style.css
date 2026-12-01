@@ -300,18 +300,29 @@ p.note.m::before{
 
 /* ---- 推导链 ---- */
 .calc{display:flex; flex-direction:column; align-items:center; margin:10px 0 16px; padding:6px 0}
-.calc .cl{font-size:16.5px; line-height:2.2; text-align:center; opacity:0; transition:opacity .5s ease}
-.calc .ar{position:relative; height:34px; text-align:center; opacity:0; transform:translateY(-8px); transition:opacity .45s ease, transform .45s ease}
+.calc .cl{font-size:16.5px; line-height:2.2; text-align:center; opacity:0}
+.calc.on .cl{animation:clIn .45s ease forwards}
+.calc .ar{position:relative; height:34px; text-align:center; opacity:0; transform:translateY(-8px)}
+.calc.on .ar{animation:arIn .4s ease forwards}
 .calc .ar i{display:block; width:2px; height:26px; background:#9fb2c6; margin:0 auto}
 .calc .ar i::after{content:""; display:block; width:0; height:0; margin-left:-4px; border-left:5px solid transparent; border-right:5px solid transparent; border-top:8px solid #9fb2c6}
 .calc .ar span{position:absolute; left:50%; top:11px; transform:translateX(14px); font-size:12px; color:#7d8c9c; white-space:nowrap; background:var(--paper); padding:0 6px}
-.calc.on .cl:nth-child(1){opacity:1; transition-delay:.2s}
-.calc.on .ar:nth-child(2){opacity:1; transform:none; transition-delay:.75s}
-.calc.on .cl:nth-child(3){opacity:1; transition-delay:1.1s}
-.calc.on .ar:nth-child(4){opacity:1; transform:none; transition-delay:1.65s}
-.calc.on .cl:nth-child(5){opacity:1; transition-delay:2s}
-.qt.stepmode .calc{opacity:0}
-.qt.stepmode .calc.on{opacity:1}
+.calc.on .cl:nth-child(1){animation-delay:.15s}
+.calc.on .ar:nth-child(2){animation-delay:.8s}
+.calc.on .cl:nth-child(3){animation-delay:1.15s}
+.calc.on .ar:nth-child(4){animation-delay:1.8s}
+.calc.on .cl:nth-child(5){animation-delay:2.15s}
+@keyframes clIn{from{opacity:0; transform:translateY(-5px)} to{opacity:1; transform:none}}
+@keyframes arIn{from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:none}}
+
+/* ---- 折叠与步进 ---- */
+.qt.folded .qt-a{display:none}
+.qt.folded.revealed .qt-a{display:block}
+.qt.folded .qt-a > .st,
+.qt.folded .qt-a > .calc{display:none}
+.qt.folded .qt-a > .st.on,
+.qt.folded .qt-a > .calc.on{display:block; animation:stIn .34s ease both}
+@keyframes stIn{from{opacity:0; transform:translateY(-5px)} to{opacity:1; transform:none}}
 
 /* ---- 数字搬运 ---- */
 .mv{display:inline-block; vertical-align:baseline}
