@@ -289,6 +289,14 @@ p.note.m::before{
   color:var(--ink);
   background:#fdf6e3; box-shadow:0 0 0 7px #fdf6e3; border-radius:2px;
 }
+.qt-a .st[data-op]::before{
+  content:attr(data-op);
+  display:inline-block; font-size:11px; line-height:1.6;
+  color:#7d8c9c; border:1px solid #dfd7c6; background:#fdfcf7;
+  border-radius:3px; padding:0 6px; margin-right:8px; vertical-align:1px;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+}
+.qt.stepmode .st.done{color:#8b97a4}
 .page-head h1{font-size:34px; margin:0; color:var(--blue); letter-spacing:.02em; line-height:1.35;
   display:flex; align-items:baseline; gap:14px}
 .page-head h1 .n{font-size:15px; color:var(--red); border:1px solid #e0c9c3; background:#fbf3f0;

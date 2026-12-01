@@ -240,6 +240,7 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
 
 /* ---- 逐步推导播放器 ---- */
 (function(){
+  var SPEED = 950;
   var list = [].slice.call(document.querySelectorAll('.qt'));
   if (!list.length) return;
   list.forEach(function(qt){
@@ -250,32 +251,55 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
     btn.className = 'stepbtn';
     btn.textContent = '逐步';
     qt.appendChild(btn);
-    var timer = null, idx = 0;
+    var timer = null, idx = 0, state = 'idle';
 
     function clearAll(){
       if (timer){ clearTimeout(timer); timer = null; }
       qt.classList.remove('stepmode');
-      sts.forEach(function(s){ s.classList.remove('on','now'); });
+      sts.forEach(function(s){ s.classList.remove('on','now','done'); });
+      idx = 0;
+      state = 'idle';
       btn.textContent = '逐步';
     }
-    function step(){
-      if (idx >= sts.length){ timer = null; btn.textContent = '重播'; return; }
-      sts[idx].classList.add('on');
-      if (idx > 0) sts[idx-1].classList.remove('now');
-      sts[idx].classList.add('now');
+    function show(i){
+      if (i > 0) sts[i-1].classList.remove('now');
+      sts[i].classList.add('on','now');
+      if (i > 0) sts[i-1].classList.add('done');
+    }
+    function tick(){
+      if (idx >= sts.length){
+        timer = null; state = 'done';
+        sts[sts.length-1].classList.remove('now');
+        sts[sts.length-1].classList.add('done');
+        btn.textContent = '重播';
+        return;
+      }
+      show(idx);
       idx++;
-      timer = setTimeout(step, 420);
+      timer = setTimeout(tick, SPEED);
     }
     function start(){
       clearAll();
       qt.classList.add('stepmode');
-      btn.textContent = '停止';
-      idx = 0;
-      timer = setTimeout(step, 140);
+      state = 'playing';
+      btn.textContent = '暂停';
+      tick();
+    }
+    function pause(){
+      if (timer){ clearTimeout(timer); timer = null; }
+      state = 'paused';
+      btn.textContent = '继续';
+    }
+    function resume(){
+      state = 'playing';
+      btn.textContent = '暂停';
+      timer = setTimeout(tick, 220);
     }
     btn.addEventListener('click', function(){
-      if (timer || qt.classList.contains('stepmode')) clearAll();
-      else start();
+      if (state === 'idle') start();
+      else if (state === 'playing') pause();
+      else if (state === 'paused') resume();
+      else clearAll();
     });
   });
 })();
