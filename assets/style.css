@@ -313,7 +313,8 @@ p.note.m::before{
   .bar-in>a[href$="search.html"]{font-size:12px !important}
   .wrap{padding:0 14px 70px}
   .page-head{padding:26px 0 16px}
-  .page-head h1{font-size:23px}
+  .page-head h1{font-size:23px; display:block}
+  .page-head h1 .n{display:inline-block; margin-bottom:8px}
   .page-head .lead{font-size:14.5px}
   .secnav a{font-size:12.5px; padding:3px 9px}
   .cards{grid-template-columns:1fr; gap:12px}
