@@ -597,6 +597,30 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<section class="ch hard">
+<h2 style="font-size:24px">进阶与压轴</h2>
+<p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
+<div class="item">
+<div class="name">中点弦：点差法<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>已知椭圆 <x-m>rac{x^2}{4}+y^2=1</x-m>，点 <x-m>P\left(1,rac12ight)</x-m> 是它的一条弦 <x-m>AB</x-m> 的中点。求直线 <x-m>AB</x-m> 的方程。</p>
+<div class="qt-a">
+<p class="st">设 <x-m>A(x_1,y_1)</x-m>、<x-m>B(x_2,y_2)</x-m>，两点都在椭圆上：<x-m>rac{x_1^2}{4}+y_1^2=1</x-m>，<x-m>rac{x_2^2}{4}+y_2^2=1</x-m>。</p>
+<p class="st">两式相减：<x-m>rac{(x_1-x_2)(x_1+x_2)}{4}+(y_1-y_2)(y_1+y_2)=0</x-m>。</p>
+<p class="st">由中点条件 <x-m>x_1+x_2=2</x-m>，<x-m>y_1+y_2=1</x-m>，代入得 <x-m>rac{x_1-x_2}{2}+(y_1-y_2)=0</x-m>。</p>
+<p class="st">于是斜率 <x-m>k=rac{y_1-y_2}{x_1-x_2}=-rac12</x-m>。</p>
+<p class="st">点斜式：<x-m>y-rac12=-rac12(x-1)</x-m>，即 <x-m>y=-rac12x+1</x-m>。代回验证，与椭圆的两个交点是 <x-m>(0,1)</x-m> 与 <x-m>(2,0)</x-m>，中点确实是 <x-m>P</x-m>。</p>
+<p class="st ans"><x-m>y=-rac12x+1</x-m>。中点弦一律点差法，比联立韦达快得多。</p>
+</div></div>
+<div class="item">
+<div class="name">焦点弦的长度<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>抛物线 <x-m>y^2=2px</x-m>（<x-m>p\gt 0</x-m>）的焦点为 <x-m>F</x-m>，斜率为 1 的直线过 <x-m>F</x-m> 交抛物线于 <x-m>A,B</x-m>，若 <x-m>|AB|=8</x-m>，求 <x-m>p</x-m>。</p>
+<div class="qt-a">
+<p class="st">过焦点的弦长与倾斜角有关：设直线倾斜角为 <x-m>\theta</x-m>，则 <x-m>|AB|=\frac{2p}{\sin^2\theta}</x-m>。</p>
+<p class="st">斜率 1 对应 <x-m>\theta=45^\circ</x-m>，<x-m>\sin^2\theta=\frac12</x-m>。</p>
+<p class="st">代入：<x-m>|AB|=4p=8</x-m>，得 <x-m>p=2</x-m>。</p>
+<p class="st ans"><x-m>p=2</x-m>。这个长度公式可以直接用，它是把通径 <x-m>2p</x-m> 改成 <x-m>\frac{2p}{\sin^2\theta}</x-m>，斜率越陡弦越短。</p>
+</div></div>
+</section>
 <nav class="pager">
   <a href="ch08.html">← 八 立体几何</a>
   <a href="math.html">目录</a>

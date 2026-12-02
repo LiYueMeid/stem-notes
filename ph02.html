@@ -135,6 +135,31 @@
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>求近地卫星的周期（R=6400 km，g=10）。</div><div class="qt-a"><div class="calc"><div class="cl">解：近地卫星，r ≈ R = 6.4×10⁶ m</div><div class="ar"><i></i><span>列向心力方程</span><span class="why">近地时万有引力近似等于 mg，直接用 g 比用 GM 方便</span></div><div class="cl">mg = m(4π²/T²)R</div><div class="ar"><i></i><span>解出 T</span><span class="why">m 约掉，T = 2π√(R/g)</span></div><div class="cl">T = 2π√(6.4×10⁶/10) ≈ 2π×800 s</div><div class="ar"><i></i><span>换算单位</span><span class="why">秒除以 60 换成分钟</span></div><div class="cl">≈ 84 min</div></div></div></div>
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>同质量的两颗卫星，轨道半径之比 1:4，求周期之比。</div><div class="qt-a"><div class="calc"><div class="cl">解：轨道半径比 1:4，求周期比</div><div class="ar"><i></i><span>用开普勒第三定律</span><span class="why">T² ∝ r³，所以 T ∝ r^(3/2)</span></div><div class="cl">T ∝ r^(3/2)</div><div class="ar"><i></i><span>代入比值</span><span class="why">半径 4 倍，周期是 4^(3/2) = 8 倍</span></div><div class="cl">T₁:T₂ = 1:8</div></div></div></div>
   </details>
+<section class="ch hard">
+<h2 style="font-size:24px">进阶与压轴</h2>
+<p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
+<div class="item">
+<div class="name">平抛的初速度与落地速度<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>从高 <x-m>5\,\mathrm{m}</x-m> 的塔顶水平抛出一球，落地点与抛出点的水平距离为 <x-m>10\,\mathrm{m}</x-m>，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求初速度与落地速度与水平方向的夹角。</p>
+<div class="qt-a">
+<p class="st">竖直方向自由落体定时间：<x-m>h=\frac12gt^2</x-m>，<x-m>t=\sqrt{\frac{2\times5}{10}}=1\,\mathrm{s}</x-m>。</p>
+<p class="st">水平方向匀速：<x-m>v_0=\frac{x}{t}=10\,\mathrm{m/s}</x-m>。</p>
+<p class="st">落地竖直分速度：<x-m>v_y=gt=10\,\mathrm{m/s}</x-m>。</p>
+<p class="st">与水平方向夹角 <x-m>\theta</x-m>：<x-m>\tan\theta=\frac{v_y}{v_0}=1</x-m>，<x-m>\theta=45^\circ</x-m>。</p>
+<p class="st ans"><x-m>v_0=10\,\mathrm{m/s}</x-m>，夹角 <x-m>45^\circ</x-m>。平抛的两个方向互不影响，分别算完再合成。</p>
+</div></div>
+<div class="item">
+<div class="name">圆锥摆的角速度<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>长 <x-m>L</x-m> 的轻绳一端固定，另一端系小球在水平面内做匀速圆周运动，绳与竖直方向夹角为 <x-m>\theta</x-m>。求小球的角速度与线速度。</p>
+<div class="qt-a">
+<p class="st">受力：重力 <x-m>mg</x-m> 竖直向下，绳拉力 <x-m>T</x-m> 沿绳向上。圆周在水平面内，加速度水平指向圆心。</p>
+<p class="st">竖直方向平衡：<x-m>T\cos\theta=mg</x-m>。</p>
+<p class="st">水平方向提供向心力：<x-m>T\sin\theta=m\omega^2r</x-m>，其中 <x-m>r=L\sin\theta</x-m>。</p>
+<p class="st">两式相除：<x-m>\tan\theta=\frac{\omega^2L\sin\theta}{g}</x-m>，得 <x-m>\omega=\sqrt{\frac{g}{L\cos\theta}}</x-m>。</p>
+<p class="st">线速度 <x-m>v=\omega L\sin\theta=\sin\theta\sqrt{\frac{gL}{\cos\theta}}</x-m>。</p>
+<p class="st ans"><x-m>\omega=\sqrt{\frac{g}{L\cos\theta}}</x-m>。注意半径是 <x-m>L\sin\theta</x-m>，不是绳长。</p>
+</div></div>
+</section>
 <nav class="pager">
   <a href="ph01.html">← 上一章</a>
   <a href="physics.html">物理目录</a>

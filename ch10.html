@@ -156,6 +156,31 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<section class="ch hard">
+<h2 style="font-size:24px">进阶与压轴</h2>
+<p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
+<div class="item">
+<div class="name">二项式中指定次数项<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>求 <x-m>\left(x^2+\frac1x\right)^6</x-m> 展开式中 <x-m>x^3</x-m> 项的系数。</p>
+<div class="qt-a">
+<p class="st">写出通项：第 <x-m>k+1</x-m> 项为 <x-m>C_6^k\,(x^2)^{6-k}\left(\frac1x\right)^{k}</x-m>。</p>
+<p class="st">整理指数：<x-m>x^{2(6-k)-k}=x^{12-3k}</x-m>。</p>
+<p class="st">要求 <x-m>12-3k=3</x-m>，得 <x-m>k=3</x-m>。</p>
+<p class="st">系数为 <x-m>C_6^3=20</x-m>。</p>
+<p class="st ans">系数是 20。先把通项的指数写成一个式子，再令它等于目标，比一项项展开稳。</p>
+</div></div>
+<div class="item">
+<div class="name">相邻与位置的双重限制<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>5 个人排成一排，甲、乙不相邻，且丙不在两端，共有多少种排法？</p>
+<div class="qt-a">
+<p class="st">丙的位置只有 2、3、4 三种，逐个计数比容斥更省事。</p>
+<p class="st">固定丙之后，剩下的 4 个位置排 4 个人，共 <x-m>4!=24</x-m> 种。</p>
+<p class="st">丙在 2 号位时，其余位置是 1、3、4、5，其中相邻的只有 3-4 和 4-5 两对。甲乙占据某一对：2 种选对 × 2（内部顺序）× 2（其余两人）= 8 种不合要求。</p>
+<p class="st">所以丙在 2 号位有 <x-m>24-8=16</x-m> 种。丙在 3 号位时，剩下的是 1、2、4、5，相邻的只有 1-2 和 4-5，同样是 8 种不合要求，也是 16 种。</p>
+<p class="st">丙在 4 号位与 2 号位对称，16 种。</p>
+<p class="st ans"><x-m>16\times3=48</x-m> 种。</p>
+</div></div>
+</section>
 <nav class="pager">
   <a href="ch09.html">← 九 解析几何</a>
   <a href="math.html">目录</a>
