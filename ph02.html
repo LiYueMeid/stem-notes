@@ -135,6 +135,16 @@
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>求近地卫星的周期（R=6400 km，g=10）。</div><div class="qt-a"><div class="calc"><div class="cl">解：近地卫星，r ≈ R = 6.4×10⁶ m</div><div class="ar"><i></i><span>列向心力方程</span><span class="why">近地时万有引力近似等于 mg，直接用 g 比用 GM 方便</span></div><div class="cl">mg = m(4π²/T²)R</div><div class="ar"><i></i><span>解出 T</span><span class="why">m 约掉，T = 2π√(R/g)</span></div><div class="cl">T = 2π√(6.4×10⁶/10) ≈ 2π×800 s</div><div class="ar"><i></i><span>换算单位</span><span class="why">秒除以 60 换成分钟</span></div><div class="cl">≈ 84 min</div></div></div></div>
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>同质量的两颗卫星，轨道半径之比 1:4，求周期之比。</div><div class="qt-a"><div class="calc"><div class="cl">解：轨道半径比 1:4，求周期比</div><div class="ar"><i></i><span>用开普勒第三定律</span><span class="why">T² ∝ r³，所以 T ∝ r^(3/2)</span></div><div class="cl">T ∝ r^(3/2)</div><div class="ar"><i></i><span>代入比值</span><span class="why">半径 4 倍，周期是 4^(3/2) = 8 倍</span></div><div class="cl">T₁:T₂ = 1:8</div></div></div></div>
   </details>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>平抛的两种落点</td><td>落在水平面还是斜面上</td><td>落水平面用竖直位移求时间；落斜面用位移方向</td><td>落斜面：<x-m>\tan\theta=\frac{y}{x}</x-m></td></tr>
+<tr><td>圆周运动临界</td><td>绳模型还是杆模型</td><td>绳最高点 <x-m>v\ge\sqrt{gR}</x-m>，杆可以为零</td><td>绳模型过最高点速度不能为零</td></tr>
+<tr><td>天体运动的三个量</td><td>已知 <x-m>M,R</x-m> 还是 <x-m>r</x-m></td><td>表面用 <x-m>g=\frac{GM}{R^2}</x-m>，轨道用 <x-m>v=\sqrt{\frac{GM}{r}}</x-m></td><td>近地卫星 <x-m>T=2\pi\sqrt{\frac{R}{g}}</x-m></td></tr>
+<tr><td>向心力的来源</td><td>受力分析后指向圆心的合力</td><td>不是额外的力，是已有力的合力</td><td>拱桥最高点：<x-m>mg-N=\frac{mv^2}{R}</x-m></td></tr>
+<tr><td>运动的分解</td><td>曲线运动怎么拆</td><td>平抛拆成水平匀速 + 竖直自由落体，互不影响</td><td>两个方向各自用直线运动公式</td></tr>
+</table></section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
