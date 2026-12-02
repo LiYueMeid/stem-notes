@@ -187,6 +187,21 @@
         <div class="name">辅助角公式<span class="lbl">核心</span></div>
         <div class="fml"><x-m>a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi),\qquad \tan\varphi=\frac{b}{a}</x-m></div>
         <p class="note d">依据：提出 <x-m>\sqrt{a^2+b^2}</x-m> 后，系数变成 <x-m>\left(\frac{a}{\sqrt{a^2+b^2}},\frac{b}{\sqrt{a^2+b^2}}\right)</x-m>，其平方和为 1，可以看作某个角 <x-m>\varphi</x-m> 的余弦与正弦，于是用和角公式合并。</p>
+        <details class="deriv">
+          <summary>完整推导</summary>
+          <div class="calc">
+            <div class="cl">目标：把 <x-m>a\sin x+b\cos x</x-m> 压成一个正弦</div>
+            <div class="ar"><i></i><span>提出模长</span><span class="why">两个系数相当于一个向量的分量，长度是 √(a²+b²)，先把它提出来</span></div>
+            <div class="cl"><x-m>=\sqrt{a^2+b^2}\left(\frac{a}{\sqrt{a^2+b^2}}\sin x+\frac{b}{\sqrt{a^2+b^2}}\cos x\right)</x-m></div>
+            <div class="ar"><i></i><span>归一化</span><span class="why">括号里两个系数平方和恰为 1，可以在单位圆上找一个角 φ 与之对应</span></div>
+            <div class="cl">令 <x-m>\cos\varphi=\frac{a}{\sqrt{a^2+b^2}}</x-m>，<x-m>\sin\varphi=\frac{b}{\sqrt{a^2+b^2}}</x-m></div>
+            <div class="ar"><i></i><span>用和角公式</span><span class="why">sin x cosφ + cos x sinφ 正是 sin(x+φ) 的展开式，倒着用</span></div>
+            <div class="cl"><x-m>=\sqrt{a^2+b^2}\,\sin(x+\varphi)</x-m></div>
+            <div class="ar"><i></i><span>定 φ</span><span class="why">两个式子相除得 tanφ = b/a，但象限要看 a、b 的符号</span></div>
+            <div class="cl"><x-m>\tan\varphi=\frac{b}{a}</x-m></div>
+          </div>
+          <p class="note">为什么说“倒着用”：和角公式是 sin(x+φ) = sinx cosφ + cosx sinφ，这里已知右边、要求左边，所以是逆用。φ 的象限由 (a, b) 落在哪个象限决定，这正是下面那条易错提醒的来历。</p>
+        </details>
         <figure class="fig">
           <img src="assets/figs/auxangle.png" width="520" alt="数学图像 auxangle">
           <figcaption>图 9　两条同频的波叠加后仍是同频正弦波，振幅变为 <x-m>\sqrt{a^2+b^2}</x-m>，初相由 <x-m>\tan\varphi=\frac{b}{a}</x-m> 决定</figcaption>

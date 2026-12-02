@@ -257,6 +257,19 @@ p.note.m::before{
 .qbox .tbl{margin:14px 0 18px}
 .qbox .tbl th{background:#f6f2e9}
 
+/* ---- 定理推导折叠块 ---- */
+.deriv{margin:10px 0 4px; border-left:2px solid var(--line2); padding-left:0}
+.deriv summary{
+  cursor:pointer; padding:6px 2px 6px 10px; font-size:13.5px; color:var(--blue);
+  list-style:none; display:flex; align-items:center; gap:7px; letter-spacing:.02em;
+}
+.deriv summary::-webkit-details-marker{display:none}
+.deriv summary::before{content:"▸"; color:var(--red); font-size:12px}
+.deriv[open] summary::before{content:"▾"}
+.deriv summary:hover{color:var(--red)}
+.deriv .calc{margin:2px 0 8px}
+.deriv .note{font-size:13.5px; color:#4a463d; line-height:1.95; margin:6px 0 8px 10px}
+
 /* ---- 题与变式 ---- */
 .qt{padding:18px 0 6px; border-top:1px dashed var(--line2)}
 .qt:first-of-type{border-top:none; padding-top:20px}
