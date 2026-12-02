@@ -371,6 +371,13 @@ p.note.m::before{
 .pager a:hover{background:#f1ece1; text-decoration:none}
 .pager a.dis{opacity:.35; pointer-events:none}
 
+
+/* ---- 图形：内嵌 SVG + 进入视口后描边 ---- */
+figure.fig svg.figsvg{display:block; margin:0 auto; max-width:100%; height:auto; background:#fff;
+  border:1px solid var(--line2); border-radius:6px; overflow:hidden}
+figure.fig svg.figsvg text{user-select:none}
+/* 描边动画由 figs.js 逐帧推 dashoffset；无 JS 时曲线是完整画好的 */
+
 @media (max-width:760px){
   .bar-in{flex-wrap:wrap; gap:8px; padding:8px 14px}
   .bar .search{display:none}
