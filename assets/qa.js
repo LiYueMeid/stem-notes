@@ -247,7 +247,7 @@
     btn.className = 'qa-btn';
     btn.type = 'button';
     btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<span class="ic"></span>问一问';
+    btn.innerHTML = '<span class="ic"></span><span class="lbl">问一问</span>';
 
     var panel = document.createElement('div');
     panel.className = 'qa-panel';

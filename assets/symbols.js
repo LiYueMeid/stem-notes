@@ -118,7 +118,7 @@
     btn.type = 'button';
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'symPanel');
-    btn.innerHTML = '<span class="ic">i</span>符号说明';
+    btn.innerHTML = '<span class="ic">i</span><span class="lbl">符号说明</span>';
 
     var panel = document.createElement('div');
     panel.className = 'sym-panel';
