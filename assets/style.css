@@ -401,6 +401,11 @@ figure.fig svg.figsvg text{user-select:none}
 @media (max-width:760px){ .figleg{font-size:11.5px; gap:4px 12px} }
 
 
+/* ---- 总复习页 ---- */
+.misul{margin:8px 0 20px; padding-left:0; list-style:none; columns:2; column-gap:34px}
+.misul li{margin:0 0 9px; font-size:14px; color:var(--ink2); line-height:1.85; break-inside:avoid}
+@media (max-width:760px){ .misul{columns:1} }
+
 /* ---- 压轴题库页 ---- */
 .htoc{display:flex; flex-wrap:wrap; gap:6px; margin:18px 0 6px}
 .htoc a{font-size:12.5px; color:var(--ink2); background:#f4efe4; border:1px solid var(--line2);
