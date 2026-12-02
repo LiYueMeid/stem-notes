@@ -295,7 +295,24 @@
       <div class="item">
         <div class="name">均值不等式<span class="lbl">核心</span></div>
         <div class="fml"><x-m>a,b\gt 0:\quad a+b\ge 2\sqrt{ab},\quad \text{当且仅当}\ a=b\ \text{时取等}</x-m></div>
-        <p class="note d">推导一行：<x-m>(\sqrt a-\sqrt b)^2\ge 0\Rightarrow a-2\sqrt{ab}+b\ge 0\Rightarrow a+b\ge 2\sqrt{ab}</x-m>。取等条件来自平方非负的取等条件，即 <x-m>\sqrt a=\sqrt b</x-m>。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">整个不等式只来自一件事：实数的平方非负。换不同的平方形式，就得到不同的证明路线。</p>
+          <div class="calc">
+            <div class="cl">目标：证明 <x-m>a+b\ge 2\sqrt{ab}</x-m></div>
+            <div class="ar"><i></i><span>起点</span><span class="why">任何实数的平方都不小于零，这是唯一的前提</span></div>
+            <div class="cl"><x-m>(\sqrt a-\sqrt b)^2\ge 0</x-m></div>
+            <div class="ar"><i></i><span>展开</span><span class="why">完全平方展开，中间项是 2√a·√b</span></div>
+            <div class="cl"><x-m>a-2\sqrt{ab}+b\ge 0</x-m></div>
+            <div class="ar"><i></i><span>移项</span><span class="why">把负项移到右边</span></div>
+            <div class="cl"><x-m>a+b\ge 2\sqrt{ab}</x-m></div>
+            <div class="ar"><i></i><span>读取等</span><span class="why">平方为零当且仅当底数为零，即 √a = √b，也就是 a = b</span></div>
+            <div class="cl">取等条件 <x-m>a=b</x-m></div>
+            <div class="ar"><i></i><span>换一条路线</span><span class="why">从 (a−b)² ≥ 0 出发，展开得 a²−2ab+b² ≥ 0，两边加 4ab 再开方，同样得到结论</span></div>
+            <div class="cl">两条路线等价</div>
+          </div>
+          <p class="note">为什么要求 a、b 为正：左边 a+b ≥ 2√(ab) 在 a、b 一正一负时不成立（右边无意义），两个都负时也不成立。所以“一正”不是可有可无的礼貌条件，而是不等式成立的前提。</p>
+        </details>
         <p class="use"><span class="k">用在</span>“和定求积最大”“积定求和最小”。用之前先确认三件事：一正（都是正数）、二定（和或积是定值）、三相等（能取到等号）。</p>
         <div class="eg"><span class="q">例：<x-m>x\gt 0</x-m>，求 <x-m>x+\frac{1}{x}</x-m> 的最小值。<x-m>x+\frac1x\ge 2\sqrt{x\cdot\frac1x}=2</x-m>，当 <x-m>x=1</x-m> 时取等，最小值为 2。</span></div>
         <div class="warn"><b>易错：</b>取等条件不成立时，最小值取不到，只能借函数单调性求端点。例如 <x-m>x\ge 2</x-m> 时 <x-m>x+\frac1x</x-m> 的最小值是 <x-m>\frac52</x-m>（在 <x-m>x=2</x-m> 处），不是 2。</div>

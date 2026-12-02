@@ -271,8 +271,27 @@
       <div class="item">
         <div class="name">点差法<span class="lbl">秒杀</span></div>
         <div class="fml"><x-m>\text{椭圆中点弦}:\quad k=-\frac{b^2x_0}{a^2y_0}\qquad \text{双曲线}:\quad k=\frac{b^2x_0}{a^2y_0}</x-m></div>
-        <p class="note">做法：设弦两端 <x-m>A(x_1,y_1),B(x_2,y_2)</x-m> 都在曲线上，两式相减，利用 <x-m>x_1-x_2</x-m>、<x-m>y_1-y_2</x-m> 构造斜率，再用中点坐标 <x-m>x_0=\frac{x_1+x_2}{2}</x-m> 化简。它避免了联立，但要注意检验所得直线与曲线确实有两个交点。</p>
-        <p class="note d">推导过程值得自己走一遍。把两点分别代入椭圆方程再相减：<x-m>\frac{x_1^2-x_2^2}{a^2}+\frac{y_1^2-y_2^2}{b^2}=0</x-m>。平方差分解后两边同除以 <x-m>x_1-x_2</x-m>，得 <x-m>\frac{x_1+x_2}{a^2}+k\cdot\frac{y_1+y_2}{b^2}=0</x-m>。代入中点 <x-m>x_0,y_0</x-m> 即得上式。整个过程只用了“点在曲线上”和“平方差公式”，没有解方程。</p>
+        <p class="note">做法：设弦两端都在曲线上，两式相减，利用差值构造斜率，再用中点坐标化简。它避免了联立，但要注意检验所得直线与曲线确实有两个交点。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">整个过程只用了“点在曲线上”和“平方差公式”，没有解方程。椭圆与双曲线只差一个符号，原因在方程本身的符号。</p>
+          <div class="calc">
+            <div class="cl">目标：已知弦中点 (x₀, y₀)，求弦的斜率 k</div>
+            <div class="ar"><i></i><span>设两端点</span><span class="why">两个端点都在椭圆上，所以都满足方程</span></div>
+            <div class="cl"><x-m>\frac{x_1^2}{a^2}+\frac{y_1^2}{b^2}=1</x-m>，<x-m>\frac{x_2^2}{a^2}+\frac{y_2^2}{b^2}=1</x-m></div>
+            <div class="ar"><i></i><span>两式相减</span><span class="why">消掉右边的 1，左边只剩平方差</span></div>
+            <div class="cl"><x-m>\frac{x_1^2-x_2^2}{a^2}+\frac{y_1^2-y_2^2}{b^2}=0</x-m></div>
+            <div class="ar"><i></i><span>平方差分解</span><span class="why">x₁²−x₂² = (x₁−x₂)(x₁+x₂)，y 同理</span></div>
+            <div class="cl"><x-m>\frac{(x_1-x_2)(x_1+x_2)}{a^2}+\frac{(y_1-y_2)(y_1+y_2)}{b^2}=0</x-m></div>
+            <div class="ar"><i></i><span>除以横向差</span><span class="why">两边同除 (x₁−x₂)，把纵向差与横向差凑成斜率</span></div>
+            <div class="cl"><x-m>\frac{x_1+x_2}{a^2}+k\cdot\frac{y_1+y_2}{b^2}=0</x-m></div>
+            <div class="ar"><i></i><span>换成中点</span><span class="why">x₁+x₂ = 2x₀，y₁+y₂ = 2y₀，两边的 2 一起约掉</span></div>
+            <div class="cl"><x-m>k=-\frac{b^2x_0}{a^2y_0}</x-m></div>
+            <div class="ar"><i></i><span>换成双曲线</span><span class="why">双曲线方程是减号，相减后符号翻转，结果变成正号</span></div>
+            <div class="cl"><x-m>k=\frac{b^2x_0}{a^2y_0}</x-m></div>
+          </div>
+          <p class="note">为什么必须回代检验：点差法只保证“若这样的弦存在，斜率必是这个值”，没有保证弦真的存在。中点在曲线外时算出的 k 对应一条与该曲线无交点的直线，所以必须把直线代回方程验 Δ &gt; 0。</p>
+        </details>
         <p class="use"><span class="k">用在</span>“已知中点求直线方程”“已知中点弦斜率求参数”。</p>
       </div>
 
