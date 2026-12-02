@@ -76,6 +76,7 @@
     <div class="fml"><x-m>K_a=\frac{[H^+][A^-]}{[HA]}</x-m></div>
     <p class="note d">部分电离，存在电离平衡。</p>
     <p class="note">Ka 越大酸性越强；稀释促进电离，但浓度减小。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">弱酸求 pH 的那个近似式 x²/c ≈ Ka 不是凭空来的，它来自“电离度很小”这一条判断，用之前要先确认条件成立。</p><div class="calc"><div class="cl">起点：<x-m>HA\rightleftharpoons H^++A^-</x-m>，浓度 c，设电离出 x</div><div class="ar"><i></i><span>列平衡式</span><span class="why">平衡时 [H⁺] = [A⁻] = x，[HA] = c − x</span></div><div class="cl"><x-m>K_a=\frac{x^2}{c-x}</x-m></div><div class="ar"><i></i><span>引入近似</span><span class="why">弱酸电离度很小，x 远小于 c，分母可近似为 c</span></div><div class="cl"><x-m>K_a\approx\frac{x^2}{c}\Rightarrow x=\sqrt{K_ac}</x-m></div><div class="ar"><i></i><span>求 pH</span><span class="why">x 就是 [H⁺]，取负对数</span></div><div class="cl"><x-m>pH\approx-\lg\sqrt{K_ac}=\frac12(pK_a-\lg c)</x-m></div><div class="ar"><i></i><span>检查条件</span><span class="why">要求 x/c &lt; 5% 左右，否则近似失效，必须解二次方程</span></div><div class="cl">电离度大时不能用近似</div><div class="ar"><i></i><span>看稀释的影响</span><span class="why">c 减小，由 x = √(Kac) 看 [H⁺] 减小，但电离度反而增大</span></div><div class="cl">稀释：pH 升高、电离度增大</div></div><p class="note">这条近似解释了为什么“稀释促进电离但 pH 增大”：电离度是比例，比例增大不代表浓度增大。c 减半时 x 只变成原来的 1/√2，所以 [H⁺] 还是变小了。</p></details>
     <p class="use"><span class="k">用在</span>比较酸性强弱、计算电离度。</p>
     <div class="warn"><b>易错：</b>稀释促进电离，但离子浓度减小，pH 增大。</div>
   </div>
