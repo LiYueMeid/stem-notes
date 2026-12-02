@@ -36,20 +36,10 @@ python -m http.server 8000
 
 ## 部署
 
-### 腾讯云 EdgeOne Pages（国内访问首选）
-
-1. 登录腾讯云控制台，进入 EdgeOne Pages，选择「从 Git 仓库导入」。
-2. 授权并选择本仓库，分支 `main`。
-3. 框架预设选「静态站点 / 无框架」，构建命令留空，输出目录填 `/`（仓库根即站点根）。
-4. 部署完成后会得到一个 `*.edgeone.app` 的默认域名，国内可直接访问。
-5. 如需自定义域名，在 EdgeOne 里绑定，并按提示完成备案与 CNAME 解析。
-
-> 默认域名的长期可用性没有实测数据，建议部署后自己验证一段时间。若绑定自定义域名，需先完成 ICP 备案。
-
-### GitHub Pages（境外访问、代码展示）
+### GitHub Pages
 
 仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支 `main`、目录 `/ (root)`，保存即可。
-站点地址为 `https://<用户名>.github.io/<仓库名>/`。国内访问 `github.io` 不稳定，仅作备份与代码展示。
+站点地址为 `https://<用户名>.github.io/<仓库名>/`。国内访问 `github.io` 不稳定。
 
 ## 内容说明
 
