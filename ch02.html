@@ -198,7 +198,26 @@
         <div class="fml"><x-m>a^m\cdot a^n=a^{m+n},\qquad \frac{a^m}{a^n}=a^{m-n},\qquad (a^m)^n=a^{mn},\qquad (ab)^n=a^nb^n</x-m></div>
         <div class="fml"><x-m>a^{-n}=\frac{1}{a^n},\qquad a^{\frac{m}{n}}=\sqrt[n]{a^m}\ (a\gt 0),\qquad a^0=1\ (a\ne 0)</x-m></div>
         <p class="note">分数指数幂的定义是为了让“指数律”在有理数范围内继续成立。注意 <x-m>\sqrt[n]{a^m}</x-m> 要求 <x-m>a\gt 0</x-m>，否则偶次根号无意义。</p>
-        <p class="note">负指数与零指数的来历：由 <x-m>a^n\cdot a^{-n}=a^0</x-m> 且 <x-m>a^0=1</x-m>（<x-m>a^n</x-m> 除以自己），可得 <x-m>a^{-n}=\frac{1}{a^n}</x-m>。所以要证一条指数律，把它还原成“同底数幂相乘”就行。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">整数指数幂的法则不是规定，而是从“连乘”这个定义数出来的；负指数和零指数则是为了让法则不出现例外而反过来定的。</p>
+          <div class="calc">
+            <div class="cl">起点：aⁿ 表示 n 个 a 相乘（n 为正整数）</div>
+            <div class="ar"><i></i><span>数个数</span><span class="why">aᵐ·aⁿ 就是 m 个 a 再乘 n 个 a，一共 m+n 个</span></div>
+            <div class="cl"><x-m>a^m\cdot a^n=a^{m+n}</x-m></div>
+            <div class="ar"><i></i><span>同理数除</span><span class="why">约掉 n 个 a，剩下 m−n 个</span></div>
+            <div class="cl"><x-m>\frac{a^m}{a^n}=a^{m-n}</x-m></div>
+            <div class="ar"><i></i><span>数重复的层</span><span class="why">(aᵐ)ⁿ 是 n 层，每层 m 个 a，总共 mn 个</span></div>
+            <div class="cl"><x-m>(a^m)^n=a^{mn}</x-m></div>
+            <div class="ar"><i></i><span>反推零指数</span><span class="why">法则要求 aⁿ/aⁿ = a⁰，而它本身就等于 1，所以只能定义 a⁰ = 1</span></div>
+            <div class="cl"><x-m>a^0=1</x-m>（a ≠ 0）</div>
+            <div class="ar"><i></i><span>反推负指数</span><span class="why">aⁿ·a⁻ⁿ = a⁰ = 1，所以 a⁻ⁿ 只能定义为 1/aⁿ</span></div>
+            <div class="cl"><x-m>a^{-n}=\frac{1}{a^n}</x-m></div>
+            <div class="ar"><i></i><span>反推分数指数</span><span class="why">要求 (a^(1/n))ⁿ = a¹，所以 a^(1/n) 必须是 a 的 n 次方根</span></div>
+            <div class="cl"><x-m>a^{\frac mn}=\sqrt[n]{a^m}</x-m>（a &gt; 0）</div>
+          </div>
+          <p class="note">注意最后一步为什么必须 a &gt; 0：偶次方根在实数范围内只对非负数有定义。若允许负数，(−8)^(1/3) 有意义但 (−8)^(1/2) 没有，“分数指数幂”就不再是一个对所有分母都成立的统一记号。</p>
+        </details>
         <div class="eg"><span class="q">例：化简 <x-m>\frac{a^{\frac12}\cdot a^{-\frac13}}{a^{\frac16}}</x-m>。分子指数相加、再减去分母指数：<x-m>\frac12-\frac13-\frac16=0</x-m>，故结果为 <x-m>a^0=1</x-m>（<x-m>a\gt 0</x-m>）。</span></div>
       </div>
 
@@ -206,9 +225,27 @@
         <div class="name">对数运算法则<span class="lbl">运算</span></div>
         <div class="fml"><x-m>\log_a(MN)=\log_a M+\log_a N,\qquad \log_a\frac{M}{N}=\log_a M-\log_a N</x-m></div>
         <div class="fml"><x-m>\log_a M^n=n\log_a M,\qquad \log_{a^n}M=\frac{1}{n}\log_a M</x-m></div>
-        <p class="note d">依据：对数是指数的逆运算。</p>
-        <p class="note"><x-m>\log_a(MN)=s</x-m> 意味着 <x-m>a^s=MN</x-m>，而 <x-m>M=a^p</x-m>、<x-m>N=a^q</x-m>，于是 <x-m>a^s=a^{p+q}</x-m>，由指数函数单调得 <x-m>s=p+q</x-m>。</p>
-        <p class="note">后面几条同理。</p>
+        <p class="note">四条法则的思路一致：把对数设成指数，用指数律，再取回对数。对数是指数的逆运算，所以对数的加对应真数的乘。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">关键在于“设对数”这一步：把 log 写成指数，问题就回到已经会证的指数律上。</p>
+          <div class="calc">
+            <div class="cl">目标：证明 <x-m>\log_a(MN)=\log_a M+\log_a N</x-m></div>
+            <div class="ar"><i></i><span>设对数</span><span class="why">把要证的对数设成字母，等价于一个指数式</span></div>
+            <div class="cl">设 <x-m>\log_a M=p</x-m>，<x-m>\log_a N=q</x-m>，即 <x-m>M=a^p</x-m>，<x-m>N=a^q</x-m></div>
+            <div class="ar"><i></i><span>真数相乘</span><span class="why">两个幂相乘，指数相加，这一步用的是指数律</span></div>
+            <div class="cl"><x-m>MN=a^p\cdot a^q=a^{p+q}</x-m></div>
+            <div class="ar"><i></i><span>取回对数</span><span class="why">两边取以 a 为底的对数，左端就是要求的那一项</span></div>
+            <div class="cl"><x-m>\log_a(MN)=p+q</x-m></div>
+            <div class="ar"><i></i><span>换回原记号</span><span class="why">p、q 就是刚才设的两个对数</span></div>
+            <div class="cl"><x-m>=\log_a M+\log_a N</x-m></div>
+            <div class="ar"><i></i><span>其余同理</span><span class="why">除法对应指数相减，乘方对应指数乘 n</span></div>
+            <div class="cl"><x-m>\log_a\frac{M}{N}=\log_a M-\log_a N</x-m>，<x-m>\log_a M^n=n\log_a M</x-m></div>
+            <div class="ar"><i></i><span>换底也同理</span><span class="why">设 log_a b = x，即 aˣ = b，两边取以 c 为底的对数解出 x</span></div>
+            <div class="cl"><x-m>\log_a b=\frac{\log_c b}{\log_c a}</x-m></div>
+          </div>
+          <p class="note">为什么没有 log(M+N) 的公式：真数相加无法还原成指数相加，两条路走不通。这不是“暂时没学”，而是根本没有这样一条恒等式。</p>
+        </details>
         <p class="warn"><b>易错：</b>没有 <x-m>\log_a(M+N)=\log_a M+\log_a N</x-m> 这种公式。对数的加法对应真数的乘法，不是加法。</p>
       </div>
 
