@@ -266,6 +266,58 @@
       T.text('nm-lab', S.X(0), S.Y(peak) - 10, 'σ = ' + sg.toFixed(2));
     },
 
+
+    /* ---- 物理/化学图 ---- */
+    vt: function (t, S, T) {
+      var tt = 0.2 + 2.8 * tri(t, 6), v = 0.4 + 1.4 * tt;
+      T.line('vt-t', S.X(tt), S.Y(0), S.X(tt), S.Y(5.2));
+      T.dot('vt-dot', S.X(tt), S.Y(v));
+      T.path('vt-area', 'M' + n1(S.X(0)) + ',' + n1(S.Y(0)) +
+        ' L' + n1(S.X(tt)) + ',' + n1(S.Y(0)) +
+        ' L' + n1(S.X(tt)) + ',' + n1(S.Y(v)) +
+        ' L' + n1(S.X(0)) + ',' + n1(S.Y(0.4)) + ' Z');
+    },
+
+    projectile: function (t, S, T) {
+      var x = 0.2 + 6.0 * tri(t, 6), y = 4.6 - 0.115 * x * x, vy = -0.23 * x;
+      T.dot('pj-dot', S.X(x), S.Y(y));
+      T.arrow('pj-vx', S.X(x), S.Y(y), S.X(x + 0.9), S.Y(y), 7);
+      T.arrow('pj-vy', S.X(x), S.Y(y), S.X(x), S.Y(y + vy * 1.1), 7);
+      T.arrow('pj-v', S.X(x), S.Y(y), S.X(x + 0.9), S.Y(y + vy * 1.1), 7);
+      T.text('pj-lvx', S.X(x + 0.95), S.Y(y) + 6, 'vx');
+      T.text('pj-lvy', S.X(x + 0.08), S.Y(y + vy * 0.55), 'vy');
+      T.text('pj-lv', S.X(x + 0.66), S.Y(y + vy * 0.5) - 12, 'v');
+    },
+
+    energy: function (t, S, T) {
+      var h = 0.3 + 4.1 * tri(t, 8);
+      T.line('en-guide', S.X(h), S.Y(0.3), S.X(h), S.Y(5.45));
+      T.dot('en-ep', S.X(h), S.Y(5.0 - h));
+      T.dot('en-ek', S.X(h), S.Y(0.4 + h));
+    },
+
+    pv: function (t, S, T) {
+      var V = 1.2 + 4.4 * tri(t, 8), p = 5.4 / V;
+      T.line('pv-gy', S.X(V), S.Y(0.3), S.X(V), S.Y(5.9));
+      T.line('pv-gx', S.X(0.3), S.Y(p), S.X(V), S.Y(p));
+      T.dot('pv-dot', S.X(V), S.Y(p));
+    },
+
+    rate: function (t, S, T) {
+      var tt = 0.3 + 9.0 * tri(t, 10);
+      var vf = 5.6 - 4.9 * (1 - Math.exp(-tt / 1.5));
+      var vr = 0.7 + 4.0 * (1 - Math.exp(-tt / 1.5));
+      T.line('rt-t', S.X(tt), S.Y(0.3), S.X(tt), S.Y(6.2));
+      T.dot('rt-a', S.X(tt), S.Y(vf));
+      T.dot('rt-b', S.X(tt), S.Y(vr));
+    },
+
+    trend: function (t, S, T) {
+      var pts = [[3, 5.6], [4, 4.7], [5, 4.2], [6, 3.6], [7, 3.2], [8, 3.0], [9, 2.8]];
+      var i = Math.floor(t / 0.9) % pts.length;
+      T.dot('tr-ring', S.X(pts[i][0]), S.Y(pts[i][1]));
+    },
+
     auxangle: function (t, S, T) {
       var ph = TAU * (t / 8);
       T.path('ax-sin', curveD(S, function (x) { return Math.sin(x - ph); }, -2.1 * PI, 2.1 * PI));
