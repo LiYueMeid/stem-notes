@@ -106,8 +106,25 @@
           <tr><td><x-m>y=\log_a x</x-m></td><td><x-m>y'=\frac{1}{x\ln a}</x-m></td><td>分母多一个 <x-m>\ln a</x-m></td></tr>
         </table>
         <p class="note">记法：<x-m>(x^n)'=nx^{n-1}</x-m> 是把指数搬到前面、指数减一；<x-m>e^x</x-m> 是唯一求导后不变的函数，这也解释了为什么自然对数 <x-m>\ln x</x-m> 的导数最简洁。</p>
-        <p class="note">幂函数那条可以从二项式展开看出来：<x-m>(x+\Delta x)^n-x^n=nx^{n-1}\Delta x+(\Delta x)^2</x-m> 的项，除以 <x-m>\Delta x</x-m> 后只剩 <x-m>nx^{n-1}</x-m> 加一个含 <x-m>\Delta x</x-m> 的尾巴，令 <x-m>\Delta x\to 0</x-m> 尾巴消失。所以“指数搬到前面”不是规定，而是展开式里第二项的系数。</p>
-        <p class="note">指数函数那条来自一个重要极限：<x-m>(a^x)'=a^x\lim_{h\to 0}\frac{a^h-1}{h}=a^x\ln a</x-m>。当 <x-m>a=e</x-m> 时 <x-m>\ln e=1</x-m>，系数变成 1，这就是 <x-m>e</x-m> 被称为“自然”的原因：它让求导公式最干净。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">这张表里只有少数几条需要理解来历，其余都是从它们推出来的。</p>
+          <div class="calc">
+            <div class="cl">起点：导数的定义 <x-m>y'=\lim_{\Delta x\to 0}\frac{f(x+\Delta x)-f(x)}{\Delta x}</x-m></div>
+            <div class="ar"><i></i><span>推幂函数</span><span class="why">用二项式展开，除一次 Δx 后只剩第二项系数</span></div>
+            <div class="cl"><x-m>(x^n)'=nx^{n-1}</x-m></div>
+            <div class="ar"><i></i><span>推正弦</span><span class="why">用和角公式展开 sin(x+Δx)，再取极限（需要 sinΔx/Δx → 1）</span></div>
+            <div class="cl"><x-m>(\sin x)'=\cos x</x-m></div>
+            <div class="ar"><i></i><span>推指数</span><span class="why">提出 aˣ，剩下的极限是 ln a，这个极限本身由 e 的定义得到</span></div>
+            <div class="cl"><x-m>(a^x)'=a^x\ln a</x-m></div>
+            <div class="ar"><i></i><span>定出 e</span><span class="why">e 就是让 ln a = 1 的那个底，所以 eˣ 求导后还是自己</span></div>
+            <div class="cl"><x-m>(e^x)'=e^x</x-m></div>
+            <div class="ar"><i></i><span>推对数</span><span class="why">由 ln x 的反函数是 eˣ，用反函数求导或直接取极限都可得</span></div>
+            <div class="cl"><x-m>(\ln x)'=\frac1x</x-m></div>
+          </div>
+          <p class="note">幂函数那条的完整理由：<x-m>(x+\Delta x)^n-x^n=nx^{n-1}\Delta x+(\Delta x)^2</x-m> 的项，除以 <x-m>\Delta x</x-m> 后只剩 <x-m>nx^{n-1}</x-m> 加一个含 <x-m>\Delta x</x-m> 的尾巴，令 <x-m>\Delta x\to 0</x-m> 尾巴消失。所以“指数搬到前面”不是规定，而是展开式里第二项的系数。</p>
+          <p class="note">e 被称为“自然”的原因也在这里：<x-m>(a^x)'=a^x\lim_{h\to 0}\frac{a^h-1}{h}</x-m>，只有取 <x-m>a=e</x-m> 时这个极限等于 1，求导公式才没有多余系数。</p>
+        </details>
       </div>
 
       <div class="item">
@@ -115,6 +132,24 @@
         <div class="fml"><x-m>(u\pm v)'=u'\pm v',\qquad (uv)'=u'v+uv',\qquad \left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}</x-m></div>
         <div class="fml"><x-m>y=f(g(x))\ \Rightarrow\ y'=f'(g(x))\cdot g'(x)</x-m></div>
         <p class="note">复合函数求导是“由外向内，层层剥开，再相乘”。例如 <x-m>y=\ln(2x+1)</x-m>，外层是 <x-m>\ln u</x-m>，内层 <x-m>u=2x+1</x-m>，故 <x-m>y'=\frac{1}{2x+1}\cdot 2=\frac{2}{2x+1}</x-m>。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">乘法法则和链式法则都能从导数定义直接推出来，只是代数整理的长短不同。</p>
+          <div class="calc">
+            <div class="cl">目标：求 (uv)' 与 f(g(x))'</div>
+            <div class="ar"><i></i><span>回到定义</span><span class="why">导数是差商的极限，所有法则都从它出发</span></div>
+            <div class="cl"><x-m>(uv)'=\lim\frac{u(x+h)v(x+h)-u(x)v(x)}{h}</x-m></div>
+            <div class="ar"><i></i><span>减去再加回</span><span class="why">插入中间项 uv(x+h)，把差分成两块，这是常用的配凑技巧</span></div>
+            <div class="cl"><x-m>=u'\cdot v+u\cdot v'</x-m></div>
+            <div class="ar"><i></i><span>写清含义</span><span class="why">一块是 u 变化带来的，一块是 v 变化带来的，两项各取一个导数</span></div>
+            <div class="cl"><x-m>(uv)'=u'v+uv'</x-m></div>
+            <div class="ar"><i></i><span>看链式法则</span><span class="why">写 y = f(u)、u = g(x)，则 Δy = Δy/Δu · Δu/Δx，两个差商相乘</span></div>
+            <div class="cl"><x-m>y'=f'(u)\cdot g'(x)</x-m></div>
+            <div class="ar"><i></i><span>解释“层层剥开”</span><span class="why">每剥一层就乘一个该层的导数，所以复合越深乘的因子越多</span></div>
+            <div class="cl">例：<x-m>\ln(2x+1)</x-m> 得 <x-m>\frac{1}{2x+1}\cdot 2</x-m></div>
+          </div>
+          <p class="note">严格说链式法则的证明要处理 Δu = 0 的情形，高中不展开；但“两个差商相乘”这个直观图像是对的，也足以解释为什么必须相乘而不是相加。</p>
+        </details>
         <p class="warn"><b>易错：</b>商的导数分子是 <x-m>u'v-uv'</x-m>，顺序不能反；积的导数不是 <x-m>u'v'</x-m>。</p>
       </div>
 
