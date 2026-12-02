@@ -160,13 +160,49 @@
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
 <h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
-<div class="item hitem"><div class="name">至少一名女生<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>从 5 名男生和 4 名女生中选 3 人，要求至少 1 名女生，有多少种选法？</p><div class="qt-a"><p class="st">“至少一名”用反面算最快：先算不设限制的全部选法 <x-m>C_9^3</x-m>。</p><p class="st"><x-m>C_9^3=\frac{9\times8\times7}{3\times2\times1}=84</x-m>。</p><p class="st">反面是“一个女生都没有”，即全从 5 名男生里选：<x-m>C_5^3=10</x-m>。</p><p class="st">相减：<x-m>84-10=74</x-m>。</p><p class="st ans">74 种。看到“至少”先想反面，比分类讨论快。</p></div></div>
-<div class="item hitem"><div class="name">有 0 的数字排列<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>用 0、1、2、3 组成没有重复数字的三位数，共有多少个？</p><div class="qt-a"><p class="st">三位数的首位不能是 0，所以首位只能从 1、2、3 里选，有 3 种。</p><p class="st">剩下两位从其余 3 个数中选 2 个排列：<x-m>A_3^2=6</x-m>。</p><p class="st">相乘：<x-m>3\times6=18</x-m>。</p><p class="st ans">18 个。含 0 的排列题，先处理“首位不能为 0”这个特殊位置。</p></div></div>
+<div class="item hitem"><div class="name">至少一名女生<span class="lbl">进阶</span></div><p class="qt-q"><span class="tag">题</span>从 5 名男生和 4 名女生中选 3 人，要求至少 1 名女生，有多少种选法？</p><div class="qt-a"><p class="st">“至少一名”用反面算最快：先算不设限制的全部选法 <x-m>C_9^3</x-m>。</p><p class="st"><x-m>C_9^3=\frac{9\times8\times7}{3\times2\times1}=84</x-m>。</p><p class="st">反面是“一个女生都没有”，即全从 5 名男生里选：<x-m>C_5^3=10</x-m>。</p><p class="st">相减：<x-m>84-10=74</x-m>。</p><p class="st ans">74 种。看到“至少”先想反面，比分类讨论快。</p></div></div>
+<div class="item hitem"><div class="name">有 0 的数字排列<span class="lbl">进阶</span></div><p class="qt-q"><span class="tag">题</span>用 0、1、2、3 组成没有重复数字的三位数，共有多少个？</p><div class="qt-a"><p class="st">三位数的首位不能是 0，所以首位只能从 1、2、3 里选，有 3 种。</p><p class="st">剩下两位从其余 3 个数中选 2 个排列：<x-m>A_3^2=6</x-m>。</p><p class="st">相乘：<x-m>3\times6=18</x-m>。</p><p class="st ans">18 个。含 0 的排列题，先处理“首位不能为 0”这个特殊位置。</p></div></div>
 <h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
 <div class="item hitem"><div class="name">二项式中指定次数项<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>求 <x-m>\left(x^2+\frac1x\right)^6</x-m> 展开式中 <x-m>x^3</x-m> 项的系数。</p><div class="qt-a"><p class="st">写出通项：第 <x-m>k+1</x-m> 项为 <x-m>C_6^k\,(x^2)^{6-k}\left(\frac1x\right)^{k}</x-m>。</p><p class="st">整理指数：<x-m>x^{2(6-k)-k}=x^{12-3k}</x-m>。</p><p class="st">要求 <x-m>12-3k=3</x-m>，得 <x-m>k=3</x-m>。</p><p class="st">系数为 <x-m>C_6^3=20</x-m>。</p><p class="st ans">系数是 20。先把通项的指数写成一个式子，再令它等于目标，比一项项展开稳。</p></div></div>
 <div class="item hitem"><div class="name">相邻与位置的双重限制<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>5 个人排成一排，甲、乙不相邻，且丙不在两端，共有多少种排法？</p><div class="qt-a"><p class="st">丙的位置只有 2、3、4 三种，逐个计数比容斥更省事。</p><p class="st">固定丙之后，剩下的 4 个位置排 4 个人，共 <x-m>4!=24</x-m> 种。</p><p class="st">丙在 2 号位时，其余位置是 1、3、4、5，其中相邻的只有 3-4 和 4-5 两对。甲乙占据某一对：2 种选对 × 2（内部顺序）× 2（其余两人）= 8 种不合要求。</p><p class="st">所以丙在 2 号位有 <x-m>24-8=16</x-m> 种。丙在 3 号位时，剩下的是 1、2、4、5，相邻的只有 1-2 和 4-5，同样是 8 种不合要求，也是 16 种。</p><p class="st">丙在 4 号位与 2 号位对称，16 种。</p><p class="st ans"><x-m>16\times3=48</x-m> 种。</p></div></div>
 <h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
-<div class="item hitem"><div class="name">二项式系数最大的项<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>求 <x-m>(1+x)^{10}</x-m> 展开式中系数最大的项。</p><div class="qt-a"><p class="st">展开后第 <x-m>r+1</x-m> 项的系数是组合数 <x-m>C_{10}^{r}</x-m>。</p><p class="st">组合数先增后减，中间那一项最大：<x-m>n=10</x-m> 时中间是 <x-m>r=5</x-m>。</p><p class="st">该项为 <x-m>C_{10}^{5}x^5</x-m>，系数 <x-m>C_{10}^5=252</x-m>。</p><p class="st ans">第 6 项 <x-m>252x^5</x-m>。若展开式是 <x-m>(a+b)^{10}</x-m> 且 <x-m>a,b</x-m> 不为 1，要比较相邻两项系数之比。</p></div></div>
+<div class="item hitem"><div class="name">二项式系数最大的项<span class="lbl">竞赛</span></div><p class="qt-q"><span class="tag">题</span>求 <x-m>(1+x)^{10}</x-m> 展开式中系数最大的项。</p><svg class="figsvg" data-name="mpascal" data-geo="36,26,402,230,-0.7,10.7,0,6.4" data-w="460" data-h="280" viewBox="0 0 460 280" width="460" height="280" role="img" aria-label="二项式系数先增后减"><rect x="0" y="0" width="460" height="280" fill="#ffffff"/><g class="fg"><line x1="43.1" y1="241.6" x2="430.9" y2="241.6" stroke="#33465c" stroke-width="1.20"/>
+<line x1="60.7" y1="241.6" x2="60.7" y2="240.9" stroke="#1f4e8c" stroke-width="8"/>
+<text x="60.7" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="60.7" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">0</text>
+<line x1="95.9" y1="241.6" x2="95.9" y2="234.2" stroke="#1f4e8c" stroke-width="8"/>
+<text x="95.9" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">10</text>
+<text x="95.9" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="131.2" y1="241.6" x2="131.2" y2="208.3" stroke="#1f4e8c" stroke-width="8"/>
+<text x="131.2" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">45</text>
+<text x="131.2" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="166.5" y1="241.6" x2="166.5" y2="152.6" stroke="#1f4e8c" stroke-width="8"/>
+<text x="166.5" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">120</text>
+<text x="166.5" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">3</text>
+<line x1="201.7" y1="241.6" x2="201.7" y2="85.9" stroke="#1f4e8c" stroke-width="8"/>
+<text x="201.7" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">210</text>
+<text x="201.7" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">4</text>
+<line x1="237" y1="241.6" x2="237" y2="54.7" stroke="#1f4e8c" stroke-width="8"/>
+<text x="237" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">252</text>
+<text x="237" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">5</text>
+<line x1="272.3" y1="241.6" x2="272.3" y2="85.9" stroke="#1f4e8c" stroke-width="8"/>
+<text x="272.3" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">210</text>
+<text x="272.3" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">6</text>
+<line x1="307.5" y1="241.6" x2="307.5" y2="152.6" stroke="#1f4e8c" stroke-width="8"/>
+<text x="307.5" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">120</text>
+<text x="307.5" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">7</text>
+<line x1="342.8" y1="241.6" x2="342.8" y2="208.3" stroke="#1f4e8c" stroke-width="8"/>
+<text x="342.8" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">45</text>
+<text x="342.8" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">8</text>
+<line x1="378.1" y1="241.6" x2="378.1" y2="234.2" stroke="#1f4e8c" stroke-width="8"/>
+<text x="378.1" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">10</text>
+<text x="378.1" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">9</text>
+<line x1="413.3" y1="241.6" x2="413.3" y2="240.9" stroke="#1f4e8c" stroke-width="8"/>
+<text x="413.3" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="413.3" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">10</text>
+<circle cx="237" cy="54.7" r="3.4" fill="#b83a2e"/>
+<text x="237" y="44" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#b83a2e" text-anchor="middle" dominant-baseline="central">第 6 项最大 252</text>
+<text x="16" y="266" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#8a97a8" text-anchor="start" dominant-baseline="central">横坐标是 r，纵坐标是组合数 C(10, r)</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>组合数 C(10,r)</span><span class="lgi"><i class="lgm dot" style="background:#b83a2e"></i>最大值</span></div><div class="qt-a"><p class="st">展开后第 <x-m>r+1</x-m> 项的系数是组合数 <x-m>C_{10}^{r}</x-m>。</p><p class="st">组合数先增后减，中间那一项最大：<x-m>n=10</x-m> 时中间是 <x-m>r=5</x-m>。</p><p class="st">该项为 <x-m>C_{10}^{5}x^5</x-m>，系数 <x-m>C_{10}^5=252</x-m>。</p><p class="st ans">第 6 项 <x-m>252x^5</x-m>。若展开式是 <x-m>(a+b)^{10}</x-m> 且 <x-m>a,b</x-m> 不为 1，要比较相邻两项系数之比。</p></div></div>
 </section>
 <a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
 <nav class="pager">
