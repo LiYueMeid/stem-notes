@@ -203,6 +203,16 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>夹角锐/钝</td><td>点积的符号</td><td>钝角要额外排除共线反向，锐角排除同向</td><td><x-m>a\cdot b\lt0</x-m> 且不共线 ⇒ 钝角</td></tr>
+<tr><td>投影</td><td><x-m>a</x-m> 在 <x-m>b</x-m> 上的投影</td><td><x-m>\frac{a\cdot b}{|b|}</x-m>，可以为负</td><td>投影为负说明夹角是钝角</td></tr>
+<tr><td>建系还是基底</td><td>图形有直角或正多边形就建系</td><td>坐标法算点积最稳；否则用基底表示</td><td>正方形上的点积题一律建系</td></tr>
+<tr><td>三点共线</td><td><x-m>\overrightarrow{OP}=x\overrightarrow{OA}+y\overrightarrow{OB}</x-m></td><td>共线当且仅当 <x-m>x+y=1</x-m></td><td>系数和为 1 是共线的判别式</td></tr>
+<tr><td>模的最值</td><td><x-m>|a+tb|</x-m> 型</td><td>平方后配方，或看成点到直线距离</td><td><x-m>|a+tb|_{\min}=\frac{\sqrt3}{2}</x-m>（<x-m>|a|=|b|=1</x-m>，夹角 60°）</td></tr>
+</table></section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>

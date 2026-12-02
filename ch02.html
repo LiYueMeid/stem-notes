@@ -621,6 +621,16 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>分段函数</td><td>先看自变量落在哪一段</td><td>代入对应表达式，求值和解方程都要先判区间</td><td><x-m>f(x)=|x-1|</x-m> 在 <x-m>x\lt1</x-m> 段是 <x-m>1-x</x-m></td></tr>
+<tr><td>含参二次在区间上的最值</td><td>对称轴在区间左、内、右三种位置</td><td>分类讨论轴的位置，或直接比较顶点与端点</td><td><x-m>x^2+2(a-1)x+2</x-m> 在 <x-m>(-\infty,4]</x-m> 递减 ⇒ <x-m>a\le-3</x-m></td></tr>
+<tr><td>奇偶性</td><td>定义域是否关于原点对称</td><td>不对称直接判非奇非偶，不要硬套 <x-m>f(-x)</x-m></td><td><x-m>f(x)=x+\frac1x</x-m> 是奇函数，定义域 <x-m>x\ne0</x-m> 对称</td></tr>
+<tr><td>单调性含参</td><td>能求导就求导，否则看对称轴或定义</td><td>导数的符号决定增减，注意定义域</td><td><x-m>f(x)=\ln x-x</x-m> 在 <x-m>(0,1)</x-m> 增、<x-m>(1,+\infty)</x-m> 减</td></tr>
+<tr><td>抽象函数</td><td>给出 <x-m>f(x+y)</x-m> 或 <x-m>f(xy)</x-m> 的关系</td><td>赋值法：代 0、1、<x-m>-x</x-m> 凑出定值与单调性</td><td><x-m>f(xy)=f(x)+f(y)</x-m>，<x-m>f(2)=-1</x-m> ⇒ <x-m>f(4)=-2</x-m></td></tr>
+</table></section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>

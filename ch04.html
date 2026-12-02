@@ -588,6 +588,16 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>给值求角</td><td><x-m>\sin</x-m> 或 <x-m>\cos</x-m> 给值，角在哪个象限</td><td>先定象限再定符号，两个解要分别验</td><td><x-m>\sin\alpha+\cos\alpha=\frac15</x-m> ⇒ <x-m>\tan\alpha=-\frac43</x-m></td></tr>
+<tr><td>解三角形两解</td><td><x-m>a\gt b</x-m> 时角 <x-m>A\gt B</x-m>，正弦给值可能有两解</td><td>解出 <x-m>\sin A</x-m> 后写两个角，用内角和与边角大小取舍</td><td><x-m>a=2,b=\sqrt2,A=45^\circ</x-m> 只剩 <x-m>B=30^\circ</x-m></td></tr>
+<tr><td>三角最值</td><td>表达式能化成 <x-m>A\sin(\omega x+\varphi)+B</x-m> 吗</td><td>能化就用振幅；不能化就换元或求导</td><td><x-m>2\sin x+\sin2x</x-m> 要在 <x-m>[0,2\pi]</x-m> 上求导找驻点</td></tr>
+<tr><td>图象变换</td><td>先平移还是先伸缩，<x-m>\omega</x-m> 是否提出</td><td>把 <x-m>\omega</x-m> 提出来再平移，括号里的量才对应平移距离</td><td><x-m>\sin(2x+\frac\pi3)</x-m> 左移的是 <x-m>\frac\pi6</x-m>，不是 <x-m>\frac\pi3</x-m></td></tr>
+<tr><td>辅助角</td><td><x-m>a\sin x+b\cos x</x-m> 型</td><td>合并成 <x-m>\sqrt{a^2+b^2}\sin(x+\varphi)</x-m></td><td><x-m>\sqrt3\sin x+\cos x=2\sin(x+\frac\pi6)</x-m></td></tr>
+</table></section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>

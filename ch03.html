@@ -418,6 +418,16 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>单调性含参</td><td>导数零点与给定区间端点的相对位置</td><td>导出零点后分“零点在区间左/内/右”三种讨论</td><td><x-m>f'(x)=3x^2-3</x-m> 的零点是 <x-m>\pm1</x-m></td></tr>
+<tr><td>极值与最值</td><td>极值只看局部，最值要看整段</td><td>闭区间必须把端点一起代入比较</td><td><x-m>x^3-3x</x-m> 在 <x-m>[0,2]</x-m> 的最大值是端点 <x-m>x=2</x-m> 处</td></tr>
+<tr><td>恒成立</td><td>能分离参数就分离</td><td>分离后转成求最值；不能分离就构造 <x-m>h=f-g</x-m> 求最小</td><td><x-m>f(x)\ge0</x-m> 恒成立 ⇒ <x-m>f_{\min}\ge0</x-m></td></tr>
+<tr><td>零点个数</td><td>极值符号 + 两端趋势</td><td>极值同号 1 个，异号 3 个，极值为 0 时减少一个</td><td><x-m>x^3-3x+a</x-m>：<x-m>-2\lt a\lt2</x-m> 时 3 个零点</td></tr>
+<tr><td>切线问题</td><td>“在点”与“过点”不同</td><td>过点要先设切点，再解切线方程联立</td><td>过 <x-m>(2,0)</x-m> 作 <x-m>y=x^3</x-m> 的切线，要先设切点</td></tr>
+</table></section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>

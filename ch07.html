@@ -276,6 +276,15 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>等比求和</td><td><x-m>q=1</x-m> 与 <x-m>q\ne1</x-m> 分开</td><td>不能直接套 <x-m>\frac{a_1(1-q^n)}{1-q}</x-m></td><td><x-m>q=-2</x-m> 时 <x-m>S_5=11</x-m>，与 <x-m>q=2</x-m> 的 31 不同</td></tr>
+<tr><td>由 <x-m>S_n</x-m> 求通项</td><td><x-m>n=1</x-m> 与 <x-m>n\ge2</x-m> 分开算</td><td><x-m>a_n=S_n-S_{n-1}</x-m> 只对 <x-m>n\ge2</x-m> 成立</td><td><x-m>S_n=n^2-2n</x-m> ⇒ <x-m>a_n=2n-3</x-m></td></tr>
+<tr><td>含参等差等比</td><td>公差为零、公比为零或为负</td><td>先讨论退化情况，再写通项</td><td><x-m>a_3=4</x-m> 时 <x-m>q</x-m> 有正负两解</td></tr>
+<tr><td>求和法选择</td><td>分母是乘积 / 等差乘等比</td><td>分母成积用裂项；等差乘等比用错位相减</td><td><x-m>\frac1{n(n+2)}</x-m> 裂项，<x-m>n\cdot2^n</x-m> 错位</td></tr>
+</table></section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>

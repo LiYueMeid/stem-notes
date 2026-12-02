@@ -156,6 +156,15 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>相邻 / 不相邻</td><td>“相邻”用捆绑，“不相邻”用插空</td><td>捆绑后视为一个整体，插空先排其余再看空位</td><td>5 人甲乙相邻有 <x-m>2\times4!=48</x-m> 种</td></tr>
+<tr><td>至少 / 至多</td><td>带“至少”“至多”</td><td>优先用反面：总数减去不满足的情况</td><td>至少 1 名女生 = 全部 − 全是男生</td></tr>
+<tr><td>含 0 的排列</td><td>数字里出现 0</td><td>首位不能为 0，先定首位再排其余</td><td>0,1,2,3 组成三位数有 18 个</td></tr>
+<tr><td>二项式</td><td>问常数项 / 指定次数 / 系数最大</td><td>写通项令指数等于目标；系数最大看相邻之比</td><td><x-m>(x^2+\frac1x)^6</x-m> 的 <x-m>x^3</x-m> 项系数是 20</td></tr>
+</table></section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>

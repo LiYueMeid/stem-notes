@@ -597,6 +597,16 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>斜率不存在</td><td>直线垂直于 <x-m>x</x-m> 轴</td><td>设 <x-m>x=m</x-m> 单独讨论，别用 <x-m>y=kx+b</x-m></td><td>过 <x-m>(2,1)</x-m> 的竖直线是 <x-m>x=2</x-m></td></tr>
+<tr><td>联立后退化</td><td>二次项系数可能为零</td><td>联立后先看二次项系数，再谈判别式</td><td>抛物线问题里 <x-m>k=0</x-m> 要单列</td></tr>
+<tr><td>弦长</td><td>直线与圆锥曲线交两点</td><td>韦达 + 弦长公式 <x-m>\sqrt{1+k^2}|x_1-x_2|</x-m></td><td>焦点弦还可用 <x-m>\frac{2p}{\sin^2\theta}</x-m></td></tr>
+<tr><td>中点弦</td><td>已知弦中点</td><td>点差法，直接得斜率</td><td><x-m>P(1,\frac12)</x-m> 处的弦斜率是 <x-m>-\frac12</x-m></td></tr>
+<tr><td>定点定值</td><td>题目要求证“过定点”或“为定值”</td><td>先取两个特殊位置猜出结果，再一般化证明</td><td>垂直条件常翻译成 <x-m>x_1x_2+y_1y_2=0</x-m></td></tr>
+</table></section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
