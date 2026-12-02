@@ -57,8 +57,27 @@
         <div class="name">定义、通项与求和<span class="lbl">核心</span></div>
         <div class="fml"><x-m>a_{n+1}-a_n=d\ (\text{常数}),\qquad a_n=a_1+(n-1)d</x-m></div>
         <div class="fml"><x-m>S_n=\frac{n(a_1+a_n)}{2}=na_1+\frac{n(n-1)}{2}d</x-m></div>
-        <p class="note">求和公式的推法（倒序相加）：<x-m>S_n=a_1+a_2+\cdots+a_n</x-m>，倒着写一遍再相加，每一对的和都是 <x-m>a_1+a_n</x-m>，共 <x-m>n</x-m> 对，故 <x-m>2S_n=n(a_1+a_n)</x-m>。</p>
-        <p class="note">第二个求和式说明：<x-m>S_n</x-m> 是关于 <x-m>n</x-m> 的二次函数且常数项为零，所以 <x-m>\frac{S_n}{n}</x-m> 是等差数列，公差为 <x-m>\frac d2</x-m>。</p>
+        <p class="note">求和公式有两个等价形式，第一个用首末项，第二个用首项和公差。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">倒序相加的思想：等差数列从两端往中间看是对称的，所以把数列倒着写一遍再和原式相加，每一对都相同。</p>
+          <div class="calc">
+            <div class="cl">目标：求 <x-m>S_n=a_1+a_2+\cdots+a_n</x-m></div>
+            <div class="ar"><i></i><span>正着写一遍</span><span class="why">先摆出原式</span></div>
+            <div class="cl"><x-m>S_n=a_1+a_2+\cdots+a_{n-1}+a_n</x-m></div>
+            <div class="ar"><i></i><span>倒着写一遍</span><span class="why">同样这 n 项，换个顺序写</span></div>
+            <div class="cl"><x-m>S_n=a_n+a_{n-1}+\cdots+a_2+a_1</x-m></div>
+            <div class="ar"><i></i><span>两式相加</span><span class="why">看对应位置的一对：a₁+aₙ、a₂+aₙ₋₁…由下标和相等的性质，每对都等于 a₁+aₙ</span></div>
+            <div class="cl"><x-m>2S_n=n(a_1+a_n)</x-m></div>
+            <div class="ar"><i></i><span>解出</span><span class="why">两边除以 2</span></div>
+            <div class="cl"><x-m>S_n=\frac{n(a_1+a_n)}{2}</x-m></div>
+            <div class="ar"><i></i><span>换成公差形式</span><span class="why">把 aₙ = a₁+(n−1)d 代进去整理</span></div>
+            <div class="cl"><x-m>S_n=na_1+\frac{n(n-1)}{2}d</x-m></div>
+            <div class="ar"><i></i><span>读结构</span><span class="why">第二个式子里 n 的最高次是二次且无常数项，所以 Sₙ 是关于 n 的二次函数</span></div>
+            <div class="cl"><x-m>\frac{S_n}{n}</x-m> 是等差数列，公差 <x-m>\frac d2</x-m></div>
+          </div>
+          <p class="note">倒序相加能成立，靠的是“下标和相等则项和相等”这条性质，也就是 a₁+aₙ = a₂+aₙ₋₁ = …。等比数列不能用这一招，因为对称的两项乘积才相等，加起来不相等，所以等比要用错位相减。</p>
+        </details>
         <div class="eg"><span class="q">例：<x-m>a_3=5</x-m>，<x-m>a_7=13</x-m>，则 <x-m>d=\frac{13-5}{7-3}=2</x-m>，<x-m>a_1=5-2\times 2=1</x-m>，<x-m>S_{10}=10\times 1+\frac{10\times 9}{2}\times 2=100</x-m>。</span></div>
       </div>
 
@@ -88,7 +107,24 @@
         <div class="name">定义、通项与求和<span class="lbl">核心</span></div>
         <div class="fml"><x-m>\frac{a_{n+1}}{a_n}=q\ (q\ne 0),\qquad a_n=a_1q^{n-1}</x-m></div>
         <div class="fml"><x-m>S_n=\begin{cases}na_1, & q=1 \\\\ \frac{a_1(1-q^n)}{1-q}=\frac{a_1-a_nq}{1-q}, & q\ne 1\end{cases}</x-m></div>
-        <p class="note">求和公式的推法（错位相减）：<x-m>S_n=a_1+a_1q+\cdots+a_1q^{n-1}</x-m>，两边乘 <x-m>q</x-m> 后错开一位相减，中间项相消，剩下首尾两项。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">错位相减的思想：等比数列的项之间是“乘同一个数”的关系，所以整体乘 q 后两项上下错开一位，相减时中间相消。</p>
+          <div class="calc">
+            <div class="cl">目标：求 <x-m>S_n=a_1+a_1q+\cdots+a_1q^{n-1}</x-m></div>
+            <div class="ar"><i></i><span>写出 Sₙ</span><span class="why">把 n 项依次摆出来</span></div>
+            <div class="cl"><x-m>S_n=a_1+a_1q+a_1q^2+\cdots+a_1q^{n-1}</x-m></div>
+            <div class="ar"><i></i><span>两边乘 q</span><span class="why">每一项的次数都升一，整体相对原式右移一位</span></div>
+            <div class="cl"><x-m>qS_n=a_1q+a_1q^2+\cdots+a_1q^n</x-m></div>
+            <div class="ar"><i></i><span>两式相减</span><span class="why">同次数的项一一对应相消，中间全部消掉</span></div>
+            <div class="cl"><x-m>(1-q)S_n=a_1-a_1q^n</x-m></div>
+            <div class="ar"><i></i><span>解出</span><span class="why">两边除以 1−q，这一步要求 q ≠ 1</span></div>
+            <div class="cl"><x-m>S_n=\frac{a_1(1-q^n)}{1-q}</x-m></div>
+            <div class="ar"><i></i><span>补上 q = 1</span><span class="why">q = 1 时分母为零，公式失效，此时每项都等于 a₁，和是 na₁</span></div>
+            <div class="cl">q = 1：<x-m>S_n=na_1</x-m></div>
+          </div>
+          <p class="note">q = 1 不是“特殊情况”，而是分母为零导致公式本身没有定义。所以含参等比求和必须分两类写，这不是谨慎，是公式的适用条件。</p>
+        </details>
         <p class="warn"><b>易错：</b>用求和公式前必须先判断 <x-m>q=1</x-m> 是否可能。含参等比数列求和，忘了分 <x-m>q=1</x-m> 与 <x-m>q\ne 1</x-m> 是最高频的失分点。</p>
         <div class="eg"><span class="q">例：<x-m>a_1=1</x-m>，<x-m>q=2</x-m>，<x-m>S_6=\frac{1(1-2^6)}{1-2}=63</x-m>。</span></div>
       </div>
