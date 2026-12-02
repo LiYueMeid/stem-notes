@@ -276,7 +276,7 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
-<section class="ch hard">
+<section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
 <div class="item">
@@ -300,7 +300,26 @@
 <p class="st">所以 <x-m>-S_n=2^{n+1}-2-n\cdot2^{n+1}</x-m>，即 <x-m>S_n=(n-1)2^{n+1}+2</x-m>。</p>
 <p class="st ans"><x-m>S_n=(n-1)2^{n+1}+2</x-m>。可以用 <x-m>n=1,2</x-m> 代回去验算。</p>
 </div></div>
+<div class="item">
+<div class="name">等比数列求和<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>等比数列 <x-m>\{a_n\}</x-m> 中，<x-m>a_1=1</x-m>，<x-m>a_3=4</x-m>，求前 5 项和 <x-m>S_5</x-m>。</p>
+<div class="qt-a">
+<p class="st">由 <x-m>a_3=a_1q^2</x-m> 得 <x-m>q^2=4</x-m>，<x-m>q=2</x-m> 或 <x-m>q=-2</x-m>。</p>
+<p class="st"><x-m>q=2</x-m> 时：<x-m>S_5=\frac{1(2^5-1)}{2-1}=31</x-m>。</p>
+<p class="st"><x-m>q=-2</x-m> 时：<x-m>S_5=\frac{1-(-2)^5}{1-(-2)}=\frac{33}{3}=11</x-m>。</p>
+<p class="st ans"><x-m>S_5=31</x-m> 或 <x-m>11</x-m>。等比数列求公比一定有两个解（除非题目限定正数）。</p>
+</div></div>
+<div class="item">
+<div class="name">由前 n 项和求通项<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>已知数列 <x-m>\{a_n\}</x-m> 的前 <x-m>n</x-m> 项和 <x-m>S_n=n^2-2n</x-m>，求 <x-m>a_n</x-m> 与 <x-m>a_1</x-m>。</p>
+<div class="qt-a">
+<p class="st">求通项的固定套路：<x-m>a_n=S_n-S_{n-1}</x-m>（<x-m>n\ge 2</x-m>）。</p>
+<p class="st"><x-m>a_n=(n^2-2n)-[(n-1)^2-2(n-1)]=2n-3</x-m>。</p>
+<p class="st">首项要单独验：<x-m>a_1=S_1=1-2=-1</x-m>，代 <x-m>n=1</x-m> 到 <x-m>2n-3</x-m> 也得 <x-m>-1</x-m>，两者一致。</p>
+<p class="st ans"><x-m>a_n=2n-3</x-m>，<x-m>a_1=-1</x-m>。首项必须单独检验，因为 <x-m>S_{n-1}</x-m> 在 <x-m>n=1</x-m> 时没有定义。</p>
+</div></div>
 </section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">23 章共 92 道进阶题，按章分组</span><span class="hb-go">进入合集 →</span></a>
 <nav class="pager">
   <a href="ch06.html">← 六 复数</a>
   <a href="math.html">目录</a>
@@ -314,6 +333,7 @@
 <script src="assets/figs.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 </body>
 </html>

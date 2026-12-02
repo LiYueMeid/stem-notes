@@ -101,7 +101,7 @@
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>电子以 10⁷ m/s 垂直进入场强 10³ V/m 的匀强电场，沿初速度方向前进 0.1 m，求偏移量。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 10⁷ m/s，L = 0.1 m，求偏移</div><div class="ar"><i></i><span>拆方向</span><span class="why">类平抛：水平匀速、竖直匀加速，两方向独立</span></div><div class="cl">水平：t = L/v₀ = 10⁻⁸ s</div><div class="ar"><i></i><span>求竖直位移</span><span class="why">竖直初速为零，y = ½at²</span></div><div class="cl">y = ½ × 1.76×10¹⁴ × 10⁻¹⁶</div><div class="ar"><i></i><span>算数值</span><span class="why">指数相乘后得 10⁻² 量级</span></div><div class="cl">y ≈ 8.8×10⁻³ m</div></div></div></div>
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>加速电压加倍，末速度变为原来的多少倍？</div><div class="qt-a"><div class="calc"><div class="cl">解：加速电压加倍，求速度的变化</div><div class="ar"><i></i><span>写速度公式</span><span class="why">由 qU = ½mv² 解出 v</span></div><div class="cl">v = √(2qU/m)</div><div class="ar"><i></i><span>看依赖</span><span class="why">v 与 U 的平方根成正比，不是正比</span></div><div class="cl">v ∝ √U</div><div class="ar"><i></i><span>代入倍数</span><span class="why">电压 2 倍，速度是 √2 倍</span></div><div class="cl">v 变为 √2 倍</div></div></div></div>
   </details>
-<section class="ch hard">
+<section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
 <div class="item">
@@ -123,7 +123,27 @@
 <p class="st">场强 <x-m>E=\frac{U}{d}=\frac{Q}{Cd}</x-m>，而 <x-m>C\propto\frac1d</x-m>，所以 <x-m>E</x-m> 与 <x-m>d</x-m> 无关。</p>
 <p class="st ans">电容减半、电压加倍、场强不变。断开电源意味着 <x-m>Q</x-m> 锁死，这是判断这类题的第一步。</p>
 </div></div>
+<div class="item">
+<div class="name">电场力做功与电势差<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>电荷 <x-m>q=2\times10^{-6}\,\mathrm{C}</x-m> 从 <x-m>A</x-m> 移到 <x-m>B</x-m>，电场力做功 <x-m>4\times10^{-4}\,\mathrm{J}</x-m>。求 <x-m>A,B</x-m> 两点间的电势差 <x-m>U_{AB}</x-m>。</p>
+<div class="qt-a">
+<p class="st">定义式：<x-m>W_{AB}=qU_{AB}</x-m>。</p>
+<p class="st"><x-m>U_{AB}=\frac{W_{AB}}{q}=\frac{4\times10^{-4}}{2\times10^{-6}}=200\,\mathrm{V}</x-m>。</p>
+<p class="st">电场力做正功，说明电荷顺着电场方向移动，<x-m>A</x-m> 点电势高于 <x-m>B</x-m> 点。</p>
+<p class="st ans"><x-m>U_{AB}=200\,\mathrm{V}</x-m>。负电荷时符号要特别小心，<x-m>W=qU</x-m> 里的 <x-m>q</x-m> 带符号。</p>
+</div></div>
+<div class="item">
+<div class="name">并联电路的分流<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>把 <x-m>6\,\Omega</x-m> 与 <x-m>3\,\Omega</x-m> 的两个电阻并联接在 <x-m>6\,\mathrm{V}</x-m> 的电源上，求总电流与各支路电流。</p>
+<div class="qt-a">
+<p class="st">并联总电阻：<x-m>\frac{1}{R}=\frac16+\frac13=\frac12</x-m>，<x-m>R=2\,\Omega</x-m>。</p>
+<p class="st">总电流 <x-m>I=\frac UR=\frac62=3\,\mathrm{A}</x-m>。</p>
+<p class="st">并联各支路电压相同，都是 <x-m>6\,\mathrm{V}</x-m>：<x-m>I_1=\frac66=1\,\mathrm{A}</x-m>，<x-m>I_2=\frac63=2\,\mathrm{A}</x-m>。</p>
+<p class="st">验算：<x-m>1+2=3\,\mathrm{A}</x-m>，与总电流一致。</p>
+<p class="st ans">总电流 <x-m>3\,\mathrm{A}</x-m>，支路 <x-m>1\,\mathrm{A}</x-m> 与 <x-m>2\,\mathrm{A}</x-m>。并联分流与电阻成反比，电阻小的一路电流大。</p>
+</div></div>
 </section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">23 章共 92 道进阶题，按章分组</span><span class="hb-go">进入合集 →</span></a>
 <nav class="pager">
   <a href="ph03.html">← 上一章</a>
   <a href="physics.html">物理目录</a>
@@ -135,5 +155,6 @@
 <script src="assets/math.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 </body></html>

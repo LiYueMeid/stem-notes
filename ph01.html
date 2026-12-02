@@ -118,7 +118,7 @@
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>电梯以 2 m/s² 向上加速，质量 50 kg 的人对地板的压力是多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：人 50 kg，电梯向上加速 2 m/s²</div><div class="ar"><i></i><span>定正方向</span><span class="why">取向上为正，加速度为正</span></div><div class="cl">向上为正</div><div class="ar"><i></i><span>列方程</span><span class="why">人受支持力 N 与重力 mg，合力向上</span></div><div class="cl">N − mg = ma</div><div class="ar"><i></i><span>求解</span><span class="why">N = m(g + a)，比重力大</span></div><div class="cl">N = 500 + 100 = 600 N，超重</div></div></div></div>
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>电梯以 2 m/s² 向下加速，人对地板的压力是多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：人 50 kg，电梯向下加速 2 m/s²</div><div class="ar"><i></i><span>定正方向</span><span class="why">改取向下为正，加速度为正、重力为正</span></div><div class="cl">向下为正</div><div class="ar"><i></i><span>列方程</span><span class="why">重力减支持力等于合外力</span></div><div class="cl">mg − N = ma</div><div class="ar"><i></i><span>求解</span><span class="why">N = m(g − a)，比重力小</span></div><div class="cl">N = 500 − 100 = 400 N，失重</div></div></div></div>
   </details>
-<section class="ch hard">
+<section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
 <div class="item">
@@ -140,7 +140,27 @@
 <p class="st">验算 <x-m>m_1</x-m>：<x-m>F-T=10-4=6\,\mathrm{N}</x-m>，<x-m>m_1a=3\times2=6\,\mathrm{N}</x-m>，对得上。</p>
 <p class="st ans"><x-m>a=2\,\mathrm{m/s^2}</x-m>，<x-m>T=4\,\mathrm{N}</x-m>。连接体一律先整体求加速度，再隔离求内力。</p>
 </div></div>
+<div class="item">
+<div class="name">自由落体与最后 1 秒<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>物体从 <x-m>45\,\mathrm{m}</x-m> 高处自由下落，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求落地时间与最后 1 秒内下落的距离。</p>
+<div class="qt-a">
+<p class="st">由 <x-m>h=\frac12gt^2</x-m> 得 <x-m>t=\sqrt{\frac{2h}{g}}=\sqrt{\frac{90}{10}}=3\,\mathrm{s}</x-m>。</p>
+<p class="st">前 2 秒下落 <x-m>\frac12\times10\times4=20\,\mathrm{m}</x-m>。</p>
+<p class="st">最后 1 秒（第 3 秒）下落 <x-m>45-20=25\,\mathrm{m}</x-m>。</p>
+<p class="st ans"><x-m>3\,\mathrm{s}</x-m>，最后 1 秒下落 <x-m>25\,\mathrm{m}</x-m>。“最后 1 秒”要用总位移减去前面位移，不能直接套 <x-m>\frac12gt^2</x-m>。</p>
+</div></div>
+<div class="item">
+<div class="name">用相邻位移差求加速度<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>物体做匀加速直线运动，第 1 秒内位移 2 m，第 3 秒内位移 6 m。求加速度与初速度。</p>
+<div class="qt-a">
+<p class="st">设初速度 <x-m>v_0</x-m>、加速度 <x-m>a</x-m>，第 1 秒位移 <x-m>v_0+\frac a2=2</x-m>。</p>
+<p class="st">第 3 秒位移等于前 3 秒减前 2 秒：<x-m>v_0+2.5a=6</x-m>。</p>
+<p class="st">两式相减：<x-m>2a=4</x-m>，<x-m>a=2\,\mathrm{m/s^2}</x-m>。</p>
+<p class="st">代回得 <x-m>v_0=1\,\mathrm{m/s}</x-m>。</p>
+<p class="st ans"><x-m>a=2\,\mathrm{m/s^2}</x-m>，<x-m>v_0=1\,\mathrm{m/s}</x-m>。相邻相等时间内的位移差为 <x-m>aT^2</x-m>，这题差 4，所以 <x-m>a=2</x-m>。</p>
+</div></div>
 </section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">23 章共 92 道进阶题，按章分组</span><span class="hb-go">进入合集 →</span></a>
 <nav class="pager">
   
   <a href="physics.html">物理目录</a>
@@ -153,5 +173,6 @@
 <script src="assets/figs.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 </body></html>

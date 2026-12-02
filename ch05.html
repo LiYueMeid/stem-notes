@@ -203,7 +203,7 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
-<section class="ch hard">
+<section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
 <div class="item">
@@ -211,10 +211,10 @@
 <p class="qt-q"><span class="tag">题</span>已知单位向量 <x-m>a,b</x-m> 的夹角为 <x-m>60^\circ</x-m>，<x-m>c=a+tb</x-m>（<x-m>t\in\mathbb{R}</x-m>）。求 <x-m>|c|</x-m> 的最小值及此时 <x-m>t</x-m>。</p>
 <div class="qt-a">
 <p class="st">模的问题一律先平方，把根号去掉：<x-m>|c|^2=(a+tb)^2=|a|^2+t^2|b|^2+2t\,a\cdot b</x-m>。</p>
-<p class="st">代入：<x-m>|a|=|b|=1</x-m>，<x-m>a\cdot b=\cos60^\circ=rac12</x-m>，得 <x-m>|c|^2=1+t^2+t</x-m>。</p>
-<p class="st">配方：<x-m>t^2+t+1=\left(t+rac12ight)^2+rac34</x-m>，最小值 <x-m>rac34</x-m> 在 <x-m>t=-rac12</x-m> 时取到。</p>
-<p class="st">开方得 <x-m>|c|_{\min}=rac{\sqrt3}{2}</x-m>。几何上就是动点 <x-m>a+tb</x-m> 落在过 <x-m>a</x-m> 且垂直于 <x-m>b</x-m> 的那条线上时离原点最近。</p>
-<p class="st ans"><x-m>|c|</x-m> 的最小值为 <x-m>rac{\sqrt3}{2}</x-m>，此时 <x-m>t=-rac12</x-m>。</p>
+<p class="st">代入：<x-m>|a|=|b|=1</x-m>，<x-m>a\cdot b=\cos60^\circ=\frac12</x-m>，得 <x-m>|c|^2=1+t^2+t</x-m>。</p>
+<p class="st">配方：<x-m>t^2+t+1=\left(t+\frac12\right)^2+\frac34</x-m>，最小值 <x-m>\frac34</x-m> 在 <x-m>t=-\frac12</x-m> 时取到。</p>
+<p class="st">开方得 <x-m>|c|_{\min}=\frac{\sqrt3}{2}</x-m>。几何上就是动点 <x-m>a+tb</x-m> 落在过 <x-m>a</x-m> 且垂直于 <x-m>b</x-m> 的那条线上时离原点最近。</p>
+<p class="st ans"><x-m>|c|</x-m> 的最小值为 <x-m>\frac{\sqrt3}{2}</x-m>，此时 <x-m>t=-\frac12</x-m>。</p>
 </div></div>
 <div class="item">
 <div class="name">正方形上的向量数量积<span class="lbl">压轴</span></div>
@@ -223,10 +223,31 @@
 <p class="st">动点题优先建系。取 <x-m>A(0,0)</x-m>、<x-m>B(1,0)</x-m>、<x-m>C(1,1)</x-m>、<x-m>D(0,1)</x-m>。</p>
 <p class="st"><x-m>P</x-m> 在 <x-m>CD</x-m> 上，可设 <x-m>P(t,1)</x-m>，<x-m>0\le t\le 1</x-m>。</p>
 <p class="st"><x-m>\overrightarrow{AP}=(t,1)</x-m>，<x-m>\overrightarrow{BP}=(t-1,1)</x-m>，点积 <x-m>t(t-1)+1=t^2-t+1</x-m>。</p>
-<p class="st">配方：<x-m>\left(t-rac12ight)^2+rac34</x-m>，在 <x-m>t=rac12</x-m>（即 <x-m>CD</x-m> 中点）处取到最小值。</p>
-<p class="st ans">最小值为 <x-m>rac34</x-m>。</p>
+<p class="st">配方：<x-m>\left(t-\frac12\right)^2+\frac34</x-m>，在 <x-m>t=\frac12</x-m>（即 <x-m>CD</x-m> 中点）处取到最小值。</p>
+<p class="st ans">最小值为 <x-m>\frac34</x-m>。</p>
+</div></div>
+<div class="item">
+<div class="name">垂直条件求坐标<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>已知 <x-m>a=(1,2)</x-m>，<x-m>b=(x,1)</x-m>。若 <x-m>(a+2b)\perp(2a-b)</x-m>，求 <x-m>x</x-m>。</p>
+<div class="qt-a">
+<p class="st">先算两个组合向量：<x-m>a+2b=(1+2x,4)</x-m>，<x-m>2a-b=(2-x,3)</x-m>。</p>
+<p class="st">垂直等价于点积为零：<x-m>(1+2x)(2-x)+4\times3=0</x-m>。</p>
+<p class="st">展开：<x-m>2-x+4x-2x^2+12=0</x-m>，即 <x-m>2x^2-3x-14=0</x-m>。</p>
+<p class="st">因式分解：<x-m>(2x-7)(x+2)=0</x-m>，得 <x-m>x=\frac72</x-m> 或 <x-m>x=-2</x-m>。</p>
+<p class="st ans"><x-m>x=\frac72</x-m> 或 <x-m>-2</x-m>。垂直就是点积为零，先把组合向量算出来再代。</p>
+</div></div>
+<div class="item">
+<div class="name">余弦定理求边与角<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>在 <x-m>\triangle ABC</x-m> 中，<x-m>AB=2</x-m>，<x-m>AC=3</x-m>，<x-m>\angle A=60^\circ</x-m>。求 <x-m>BC</x-m> 与 <x-m>\cos B</x-m>。</p>
+<div class="qt-a">
+<p class="st">余弦定理：<x-m>BC^2=AB^2+AC^2-2\cdot AB\cdot AC\cos A</x-m>。</p>
+<p class="st">代入：<x-m>4+9-2\times2\times3\times\frac12=13-6=7</x-m>，<x-m>BC=\sqrt7</x-m>。</p>
+<p class="st">再对 <x-m>\angle B</x-m> 用余弦定理：<x-m>\cos B=\frac{AB^2+BC^2-AC^2}{2\cdot AB\cdot BC}</x-m>。</p>
+<p class="st"><x-m>\cos B=\frac{4+7-9}{2\times2\times\sqrt7}=\frac{2}{4\sqrt7}=\frac{\sqrt7}{14}</x-m>。</p>
+<p class="st ans"><x-m>BC=\sqrt7</x-m>，<x-m>\cos B=\frac{\sqrt7}{14}</x-m>。已知两边夹角先求第三边，再求其余角最省。</p>
 </div></div>
 </section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">23 章共 92 道进阶题，按章分组</span><span class="hb-go">进入合集 →</span></a>
 <nav class="pager">
   <a href="ch04.html">← 四 三角函数与解三角形</a>
   <a href="math.html">目录</a>
@@ -240,6 +261,7 @@
 <script src="assets/figs.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 </body>
 </html>

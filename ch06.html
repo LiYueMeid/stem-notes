@@ -133,7 +133,7 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
-<section class="ch hard">
+<section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
 <div class="item">
@@ -147,16 +147,35 @@
 </div></div>
 <div class="item">
 <div class="name">z + 1/z 为实数<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>设 <x-m>z
-e 0</x-m>，若 <x-m>z+rac1z</x-m> 是实数，求复数 <x-m>z</x-m> 对应的点所满足的条件。</p>
+<p class="qt-q"><span class="tag">题</span>设 <x-m>z\ne 0</x-m>，若 <x-m>z+\frac1z</x-m> 是实数，求复数 <x-m>z</x-m> 对应的点所满足的条件。</p>
 <div class="qt-a">
-<p class="st">写成三角形式：<x-m>z=r(\cos	heta+i\sin	heta)</x-m>，<x-m>rac1z=rac1r(\cos	heta-i\sin	heta)</x-m>。</p>
-<p class="st">相加：<x-m>z+rac1z=\left(r+rac1right)\cos	heta+i\left(r-rac1right)\sin	heta</x-m>。</p>
-<p class="st">它是实数，等价于虚部为零：<x-m>\left(r-rac1right)\sin	heta=0</x-m>。</p>
-<p class="st">于是 <x-m>\sin	heta=0</x-m>（点落在实轴上）或 <x-m>r=1</x-m>（点在单位圆上）——两种情况都可能。</p>
+<p class="st">写成三角形式：<x-m>z=r(\cos\theta+i\sin\theta)</x-m>，<x-m>\frac1z=\frac1r(\cos\theta-i\sin\theta)</x-m>。</p>
+<p class="st">相加：<x-m>z+\frac1z=\left(r+\frac1r\right)\cos\theta+i\left(r-\frac1r\right)\sin\theta</x-m>。</p>
+<p class="st">它是实数，等价于虚部为零：<x-m>\left(r-\frac1r\right)\sin\theta=0</x-m>。</p>
+<p class="st">于是 <x-m>\sin\theta=0</x-m>（点落在实轴上）或 <x-m>r=1</x-m>（点在单位圆上）——两种情况都可能。</p>
 <p class="st ans"><x-m>z</x-m> 在实轴上（原点除外），或在单位圆上。只写单位圆会漏掉实轴这一支。</p>
 </div></div>
+<div class="item">
+<div class="name">复数的除法运算<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>化简 <x-m>\frac{(1+i)^2}{1-i}</x-m>。</p>
+<div class="qt-a">
+<p class="st">分子先算：<x-m>(1+i)^2=1+2i+i^2=2i</x-m>。</p>
+<p class="st">分母实数化：分子分母同乘 <x-m>1+i</x-m>，即 <x-m>\frac{2i(1+i)}{(1-i)(1+i)}</x-m>。</p>
+<p class="st">分母 <x-m>(1-i)(1+i)=2</x-m>，分子 <x-m>2i(1+i)=2i-2</x-m>。</p>
+<p class="st">结果 <x-m>\frac{2i-2}{2}=-1+i</x-m>。</p>
+<p class="st ans"><x-m>-1+i</x-m>。除法的固定动作是乘共轭，把分母变成实数。</p>
+</div></div>
+<div class="item">
+<div class="name">实系数方程的虚根<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>求方程 <x-m>x^2+2x+5=0</x-m> 的根，并求这两个根的模。</p>
+<div class="qt-a">
+<p class="st">判别式 <x-m>\Delta=4-20=-16\lt 0</x-m>，有一对共轭虚根。</p>
+<p class="st">求根公式：<x-m>x=\frac{-2\pm\sqrt{-16}}{2}=-1\pm2i</x-m>。</p>
+<p class="st">两个根的模相同：<x-m>|x|=\sqrt{(-1)^2+2^2}=\sqrt5</x-m>。</p>
+<p class="st ans">根是 <x-m>-1\pm2i</x-m>，模都是 <x-m>\sqrt5</x-m>。实系数方程的虚根成对出现，模相等。</p>
+</div></div>
 </section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">23 章共 92 道进阶题，按章分组</span><span class="hb-go">进入合集 →</span></a>
 <nav class="pager">
   <a href="ch05.html">← 五 平面向量</a>
   <a href="math.html">目录</a>
@@ -170,6 +189,7 @@ e 0</x-m>，若 <x-m>z+rac1z</x-m> 是实数，求复数 <x-m>z</x-m> 对应的
 <script src="assets/figs.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 </body>
 </html>

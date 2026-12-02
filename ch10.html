@@ -156,7 +156,7 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
-<section class="ch hard">
+<section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
 <div class="item">
@@ -180,7 +180,27 @@
 <p class="st">丙在 4 号位与 2 号位对称，16 种。</p>
 <p class="st ans"><x-m>16\times3=48</x-m> 种。</p>
 </div></div>
+<div class="item">
+<div class="name">至少一名女生<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>从 5 名男生和 4 名女生中选 3 人，要求至少 1 名女生，有多少种选法？</p>
+<div class="qt-a">
+<p class="st">“至少一名”用反面算最快：先算不设限制的全部选法 <x-m>C_9^3</x-m>。</p>
+<p class="st"><x-m>C_9^3=\frac{9\times8\times7}{3\times2\times1}=84</x-m>。</p>
+<p class="st">反面是“一个女生都没有”，即全从 5 名男生里选：<x-m>C_5^3=10</x-m>。</p>
+<p class="st">相减：<x-m>84-10=74</x-m>。</p>
+<p class="st ans">74 种。看到“至少”先想反面，比分类讨论快。</p>
+</div></div>
+<div class="item">
+<div class="name">有 0 的数字排列<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>用 0、1、2、3 组成没有重复数字的三位数，共有多少个？</p>
+<div class="qt-a">
+<p class="st">三位数的首位不能是 0，所以首位只能从 1、2、3 里选，有 3 种。</p>
+<p class="st">剩下两位从其余 3 个数中选 2 个排列：<x-m>A_3^2=6</x-m>。</p>
+<p class="st">相乘：<x-m>3\times6=18</x-m>。</p>
+<p class="st ans">18 个。含 0 的排列题，先处理“首位不能为 0”这个特殊位置。</p>
+</div></div>
 </section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">23 章共 92 道进阶题，按章分组</span><span class="hb-go">进入合集 →</span></a>
 <nav class="pager">
   <a href="ch09.html">← 九 解析几何</a>
   <a href="math.html">目录</a>
@@ -194,6 +214,7 @@
 <script src="assets/figs.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 </body>
 </html>

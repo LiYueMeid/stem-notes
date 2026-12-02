@@ -588,7 +588,7 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
-<section class="ch hard">
+<section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
 <div class="item">
@@ -612,7 +612,28 @@
 <p class="st"><x-m>C=180^\circ-30^\circ-A</x-m>：<x-m>A=60^\circ</x-m> 时 <x-m>C=90^\circ</x-m>；<x-m>A=120^\circ</x-m> 时 <x-m>C=30^\circ</x-m>。</p>
 <p class="st ans"><x-m>C=90^\circ</x-m> 或 <x-m>C=30^\circ</x-m>。已知两边一对角时，先算正弦再看大边对大角，决定取舍。</p>
 </div></div>
+<div class="item">
+<div class="name">正弦型函数的对称轴与增区间<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>已知 <x-m>f(x)=\sin\left(2x+\frac\pi6\right)</x-m>，求它的对称轴方程与单调递增区间。</p>
+<div class="qt-a">
+<p class="st">对称轴在正弦取到最值处：<x-m>2x+\frac\pi6=\frac\pi2+k\pi</x-m>。</p>
+<p class="st">解得 <x-m>x=\frac\pi6+\frac{k\pi}{2}</x-m>，<x-m>k\in\mathbb{Z}</x-m>。</p>
+<p class="st">递增区间：<x-m>-\frac\pi2+2k\pi\le 2x+\frac\pi6\le\frac\pi2+2k\pi</x-m>。</p>
+<p class="st">解出 <x-m>-\frac\pi3+k\pi\le x\le\frac\pi6+k\pi</x-m>。</p>
+<p class="st ans">对称轴 <x-m>x=\frac\pi6+\frac{k\pi}{2}</x-m>，增区间 <x-m>\left[-\frac\pi3+k\pi,\frac\pi6+k\pi\right]</x-m>。先把整体看成一个大角，再套正弦的结论。</p>
+</div></div>
+<div class="item">
+<div class="name">已知两边一对角求第三角<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>在 <x-m>\triangle ABC</x-m> 中，<x-m>a=2</x-m>，<x-m>b=\sqrt2</x-m>，<x-m>A=45^\circ</x-m>，求 <x-m>B</x-m>。</p>
+<div class="qt-a">
+<p class="st">用正弦定理：<x-m>\frac{a}{\sin A}=\frac{b}{\sin B}</x-m>。</p>
+<p class="st"><x-m>\sin B=\frac{b\sin A}{a}=\frac{\sqrt2\cdot\frac{\sqrt2}{2}}{2}=\frac12</x-m>。</p>
+<p class="st">所以 <x-m>B=30^\circ</x-m> 或 <x-m>150^\circ</x-m>。</p>
+<p class="st">检验：<x-m>B=150^\circ</x-m> 时 <x-m>A+B=195^\circ\gt 180^\circ</x-m>，三角形不存在，舍去。</p>
+<p class="st ans"><x-m>B=30^\circ</x-m>。这题只有一个解，和常见的两个解不同——所以每次都要代回检验内角和。</p>
+</div></div>
 </section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">23 章共 92 道进阶题，按章分组</span><span class="hb-go">进入合集 →</span></a>
 <nav class="pager">
   <a href="ch03.html">← 三 导数</a>
   <a href="math.html">目录</a>
@@ -626,6 +647,7 @@
 <script src="assets/figs.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 </body>
 </html>

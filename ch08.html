@@ -284,30 +284,50 @@
       </div>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
-<section class="ch hard">
+<section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
 <div class="item">
 <div class="name">截角正方体的体积与截面<span class="lbl">压轴</span></div>
 <p class="qt-q"><span class="tag">题</span>棱长为 2 的正方体，从一个顶点出发的三条棱上各取长度为 1 的点，过这三点截去一个三棱锥。求剩余几何体的体积，以及截面三角形的面积。</p>
 <div class="qt-a">
-<p class="st">截下的是三条侧棱两两垂直的三棱锥，体积 <x-m>V=rac13\cdotrac12\cdot1\cdot1\cdot1=rac16</x-m>。</p>
-<p class="st">正方体体积 8，剩余 <x-m>8-rac16=rac{47}{6}</x-m>。</p>
+<p class="st">截下的是三条侧棱两两垂直的三棱锥，体积 <x-m>V=\frac13\cdot\frac12\cdot1\cdot1\cdot1=\frac16</x-m>。</p>
+<p class="st">正方体体积 8，剩余 <x-m>8-\frac16=\frac{47}{6}</x-m>。</p>
 <p class="st">截面上三条边都是边长为 <x-m>\sqrt{1^2+1^2}=\sqrt2</x-m> 的正方形面上的对角线，所以截面是边长为 <x-m>\sqrt2</x-m> 的正三角形。</p>
-<p class="st">正三角形面积 <x-m>rac{\sqrt3}{4}(\sqrt2)^2=rac{\sqrt3}{2}</x-m>。</p>
-<p class="st ans">剩余体积 <x-m>rac{47}{6}</x-m>，截面面积 <x-m>rac{\sqrt3}{2}</x-m>。</p>
+<p class="st">正三角形面积 <x-m>\frac{\sqrt3}{4}(\sqrt2)^2=\frac{\sqrt3}{2}</x-m>。</p>
+<p class="st ans">剩余体积 <x-m>\frac{47}{6}</x-m>，截面面积 <x-m>\frac{\sqrt3}{2}</x-m>。</p>
 </div></div>
 <div class="item">
 <div class="name">体对角线与底面所成的角<span class="lbl">压轴</span></div>
 <p class="qt-q"><span class="tag">题</span>正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 的棱长为 1，求 <x-m>A_1C</x-m> 与底面 <x-m>ABCD</x-m> 所成角的正弦值。</p>
 <div class="qt-a">
-<p class="st"><x-m>A_1</x-m> 在底面的投影是 <x-m>A</x-m>，所以 <x-m>A_1C</x-m> 在底面上的投影是 <x-m>AC</x-m>，所求角就是 <x-m>ngle A_1CA</x-m>。</p>
+<p class="st"><x-m>A_1</x-m> 在底面的投影是 <x-m>A</x-m>，所以 <x-m>A_1C</x-m> 在底面上的投影是 <x-m>AC</x-m>，所求角就是 <x-m>\angle A_1CA</x-m>。</p>
 <p class="st">底面正方形对角线 <x-m>AC=\sqrt2</x-m>，竖直棱 <x-m>A_1A=1</x-m>。</p>
 <p class="st">直角三角形 <x-m>A_1AC</x-m> 中 <x-m>A_1C=\sqrt{1^2+(\sqrt2)^2}=\sqrt3</x-m>。</p>
-<p class="st">正弦为对边比斜边：<x-m>\sinngle A_1CA=rac{A_1A}{A_1C}=rac{1}{\sqrt3}=rac{\sqrt3}{3}</x-m>。</p>
-<p class="st ans"><x-m>rac{\sqrt3}{3}</x-m>。线面角先找投影，投影线一定在面内。</p>
+<p class="st">正弦为对边比斜边：<x-m>\sin\angle A_1CA=\frac{A_1A}{A_1C}=\frac{1}{\sqrt3}=\frac{\sqrt3}{3}</x-m>。</p>
+<p class="st ans"><x-m>\frac{\sqrt3}{3}</x-m>。线面角先找投影，投影线一定在面内。</p>
+</div></div>
+<div class="item">
+<div class="name">正四棱锥的二面角<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>正四棱锥底面边长为 2，高为 1。求侧面与底面所成二面角的正切值。</p>
+<div class="qt-a">
+<p class="st">取底面中心 <x-m>O</x-m> 与一条底边的中点 <x-m>M</x-m>，则 <x-m>OM</x-m> 是边心距，等于边长的一半，为 1。</p>
+<p class="st">顶点 <x-m>P</x-m> 在底面的投影是 <x-m>O</x-m>，所以 <x-m>PM\perp</x-m> 该底边，<x-m>\angle PMO</x-m> 就是二面角的平面角。</p>
+<p class="st">直角三角形 <x-m>POM</x-m> 中 <x-m>PO=1</x-m>，<x-m>OM=1</x-m>。</p>
+<p class="st"><x-m>\tan\angle PMO=\frac{PO}{OM}=1</x-m>，角为 <x-m>45^\circ</x-m>。</p>
+<p class="st ans">正切值为 1。二面角找平面角的口诀是“两垂直”：棱上取点，向两侧各作垂线。</p>
+</div></div>
+<div class="item">
+<div class="name">球的表面积与体积<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>球的表面积为 <x-m>36\pi</x-m>，求它的体积。</p>
+<div class="qt-a">
+<p class="st">表面积公式 <x-m>S=4\pi r^2=36\pi</x-m>，得 <x-m>r^2=9</x-m>，<x-m>r=3</x-m>。</p>
+<p class="st">体积公式 <x-m>V=\frac43\pi r^3</x-m>。</p>
+<p class="st">代入：<x-m>V=\frac43\pi\times27=36\pi</x-m>。</p>
+<p class="st ans"><x-m>36\pi</x-m>。球的表面积与体积都由半径决定，先求半径再代入。</p>
 </div></div>
 </section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">23 章共 92 道进阶题，按章分组</span><span class="hb-go">进入合集 →</span></a>
 <nav class="pager">
   <a href="ch07.html">← 七 数列</a>
   <a href="math.html">目录</a>
@@ -321,6 +341,7 @@
 <script src="assets/figs.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 </body>
 </html>

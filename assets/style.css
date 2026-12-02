@@ -400,6 +400,29 @@ figure.fig svg.figsvg text{user-select:none}
 }
 @media (max-width:760px){ .figleg{font-size:11.5px; gap:4px 12px} }
 
+
+/* ---- 压轴题入口 ---- */
+.hardbanner{
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  margin:34px 0 6px; padding:16px 20px; text-decoration:none;
+  background:#1f3a5f; color:#fff; border-radius:8px;
+  transition:background .15s;
+}
+.hardbanner:hover{background:#264a76; text-decoration:none}
+.hardbanner .hb-k{font-size:12px; letter-spacing:.18em; opacity:.75}
+.hardbanner .hb-t{font-size:16px; font-weight:600}
+.hardbanner .hb-go{margin-left:auto; font-size:13.5px; opacity:.9}
+.hcards{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; margin:14px 0 26px}
+.hcard{display:block; background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 18px; text-decoration:none; color:var(--ink)}
+.hcard:hover{border-color:#c7b79a; text-decoration:none}
+.hcard h3{margin:0 0 8px; font-size:16px; color:var(--blue)}
+.hlist{margin:0; padding-left:18px; color:var(--ink3); font-size:13px; line-height:1.9}
+.cw{position:relative}
+.cwer{position:absolute; right:12px; bottom:12px; font-size:12px; color:#9c3327;
+  background:#fbf3f0; border:1px solid #e6cfc8; border-radius:12px; padding:2px 9px; text-decoration:none}
+.cwer:hover{background:#f7e6e1; text-decoration:none}
+@media (max-width:760px){ .hardbanner .hb-go{margin-left:0} }
+
 @media (max-width:760px){
   .bar-in{flex-wrap:wrap; gap:8px; padding:8px 14px}
   .bar .search{display:block; order:8; flex:1 1 100%; max-width:none}

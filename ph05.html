@@ -118,7 +118,7 @@
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>断电自感时，灯泡为什么会闪亮一下？</div><div class="qt-a"><div class="calc"><div class="cl">解：断开电源瞬间灯泡闪亮</div><div class="ar"><i></i><span>看电流变化</span><span class="why">断电瞬间线圈中的电流骤减，变化率极大</span></div><div class="cl">ΔI/Δt 很大</div><div class="ar"><i></i><span>产生自感</span><span class="why">自感电动势 E = LΔI/Δt，与线圈形成回路</span></div><div class="cl">产生很大自感电动势</div><div class="ar"><i></i><span>维持电流</span><span class="why">自感电动势维持原有电流方向继续流动</span></div><div class="cl">电流经灯泡继续流</div><div class="ar"><i></i><span>解释现象</span><span class="why">瞬间电流可能大于原电流，所以闪亮</span></div><div class="cl">灯泡短暂闪亮</div></div></div></div>
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断：楞次定律说感应电流的磁场阻止磁通量变化，所以磁通量不变。</div><div class="qt-a"><div class="calc"><div class="cl">解：判断这个说法</div><div class="ar"><i></i><span>找关键词</span><span class="why">“阻止”与“阻碍”是两回事</span></div><div class="cl">说法把“阻碍”换成了“阻止”</div><div class="ar"><i></i><span>讲清区别</span><span class="why">阻碍只减缓变化，不能让它停下来</span></div><div class="cl">磁通量仍在变化</div><div class="ar"><i></i><span>反证</span><span class="why">若磁通量真的不变，就不会有感应电动势，也就没有感应电流</span></div><div class="cl">说法错误</div></div></div></div>
   </details>
-<section class="ch hard">
+<section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
 <div class="item">
@@ -141,7 +141,26 @@
 <p class="st">电功率：<x-m>P=IE=0.4\,\mathrm{W}</x-m>，等于克服安培力做功的功率 <x-m>Fv=0.1\times4=0.4\,\mathrm{W}</x-m>。</p>
 <p class="st ans"><x-m>0.4\,\mathrm{V}</x-m>、<x-m>1\,\mathrm{A}</x-m>、<x-m>0.1\,\mathrm{N}</x-m>、<x-m>0.4\,\mathrm{W}</x-m>。两条路径算出同一个功率，是检验有没有算错的好办法。</p>
 </div></div>
+<div class="item">
+<div class="name">安培力的大小<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>长 <x-m>0.2\,\mathrm{m}</x-m> 的直导线通有 <x-m>5\,\mathrm{A}</x-m> 电流，放在 <x-m>0.4\,\mathrm{T}</x-m> 的匀强磁场中，导线与磁场垂直。求安培力大小。</p>
+<div class="qt-a">
+<p class="st">安培力公式 <x-m>F=BIL\sin\theta</x-m>，<x-m>\theta</x-m> 是电流方向与磁场的夹角。</p>
+<p class="st">垂直时 <x-m>\sin\theta=1</x-m>，直接乘：<x-m>F=0.4\times5\times0.2</x-m>。</p>
+<p class="st"><x-m>F=0.4\,\mathrm{N}</x-m>。</p>
+<p class="st ans"><x-m>0.4\,\mathrm{N}</x-m>。若导线与磁场平行，安培力为零，这是判断方向的另一条线索。</p>
+</div></div>
+<div class="item">
+<div class="name">法拉第电磁感应定律<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>匝数 <x-m>n=100</x-m> 的线圈，穿过它的磁通量在 <x-m>0.1\,\mathrm{s}</x-m> 内从 <x-m>0.02\,\mathrm{Wb}</x-m> 均匀减小到 0。求线圈中的感应电动势。</p>
+<div class="qt-a">
+<p class="st">法拉第定律：<x-m>E=n\frac{\Delta\Phi}{\Delta t}</x-m>。</p>
+<p class="st"><x-m>\Delta\Phi=0.02\,\mathrm{Wb}</x-m>，<x-m>\Delta t=0.1\,\mathrm{s}</x-m>。</p>
+<p class="st"><x-m>E=100\times\frac{0.02}{0.1}=20\,\mathrm{V}</x-m>。</p>
+<p class="st ans"><x-m>20\,\mathrm{V}</x-m>。公式里的 <x-m>n</x-m> 只乘一次，很多题就错在把匝数漏掉。</p>
+</div></div>
 </section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">23 章共 92 道进阶题，按章分组</span><span class="hb-go">进入合集 →</span></a>
 <nav class="pager">
   <a href="ph04.html">← 上一章</a>
   <a href="physics.html">物理目录</a>
@@ -153,5 +172,6 @@
 <script src="assets/math.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 </body></html>

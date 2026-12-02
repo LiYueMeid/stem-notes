@@ -135,7 +135,7 @@
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>求近地卫星的周期（R=6400 km，g=10）。</div><div class="qt-a"><div class="calc"><div class="cl">解：近地卫星，r ≈ R = 6.4×10⁶ m</div><div class="ar"><i></i><span>列向心力方程</span><span class="why">近地时万有引力近似等于 mg，直接用 g 比用 GM 方便</span></div><div class="cl">mg = m(4π²/T²)R</div><div class="ar"><i></i><span>解出 T</span><span class="why">m 约掉，T = 2π√(R/g)</span></div><div class="cl">T = 2π√(6.4×10⁶/10) ≈ 2π×800 s</div><div class="ar"><i></i><span>换算单位</span><span class="why">秒除以 60 换成分钟</span></div><div class="cl">≈ 84 min</div></div></div></div>
     <div class="qt"><div class="qt-q"><span class="tag">变式</span>同质量的两颗卫星，轨道半径之比 1:4，求周期之比。</div><div class="qt-a"><div class="calc"><div class="cl">解：轨道半径比 1:4，求周期比</div><div class="ar"><i></i><span>用开普勒第三定律</span><span class="why">T² ∝ r³，所以 T ∝ r^(3/2)</span></div><div class="cl">T ∝ r^(3/2)</div><div class="ar"><i></i><span>代入比值</span><span class="why">半径 4 倍，周期是 4^(3/2) = 8 倍</span></div><div class="cl">T₁:T₂ = 1:8</div></div></div></div>
   </details>
-<section class="ch hard">
+<section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
 <div class="item">
@@ -159,7 +159,28 @@
 <p class="st">线速度 <x-m>v=\omega L\sin\theta=\sin\theta\sqrt{\frac{gL}{\cos\theta}}</x-m>。</p>
 <p class="st ans"><x-m>\omega=\sqrt{\frac{g}{L\cos\theta}}</x-m>。注意半径是 <x-m>L\sin\theta</x-m>，不是绳长。</p>
 </div></div>
+<div class="item">
+<div class="name">拱形桥最高点<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>质量 <x-m>1000\,\mathrm{kg}</x-m> 的汽车以 <x-m>10\,\mathrm{m/s}</x-m> 通过半径 <x-m>50\,\mathrm{m}</x-m> 的拱形桥最高点，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求车对桥面的压力。</p>
+<div class="qt-a">
+<p class="st">最高点处向心加速度竖直向下，合力提供向心力：<x-m>mg-N=\frac{mv^2}{R}</x-m>。</p>
+<p class="st">代入：<x-m>1000\times10-N=\frac{1000\times100}{50}=2000</x-m>。</p>
+<p class="st"><x-m>N=8000\,\mathrm{N}</x-m>。</p>
+<p class="st">由牛顿第三定律，车对桥面的压力也是 <x-m>8000\,\mathrm{N}</x-m>，小于重力，处于失重状态。</p>
+<p class="st ans"><x-m>8000\,\mathrm{N}</x-m>。桥面题先判断哪一侧提供向心力，凸面是 <x-m>mg-N</x-m>，凹面是 <x-m>N-mg</x-m>。</p>
+</div></div>
+<div class="item">
+<div class="name">同密度天体的重力加速度<span class="lbl">压轴</span></div>
+<p class="qt-q"><span class="tag">题</span>某星球半径是地球的一半，平均密度与地球相同。求该星球表面重力加速度与地球表面重力加速度之比。</p>
+<div class="qt-a">
+<p class="st">表面重力加速度由万有引力提供：<x-m>g=\frac{GM}{R^2}</x-m>。</p>
+<p class="st">把质量写成密度乘体积：<x-m>M=\rho\cdot\frac43\pi R^3</x-m>。</p>
+<p class="st">代入得 <x-m>g=\frac{4\pi G\rho R}{3}</x-m>，即密度相同时 <x-m>g</x-m> 与半径成正比。</p>
+<p class="st">半径是 <x-m>\frac12</x-m>，所以 <x-m>g</x-m> 也是 <x-m>\frac12</x-m>。</p>
+<p class="st ans">比值为 <x-m>1:2</x-m>。把 <x-m>M</x-m> 换成密度表达式，这类比例题就变简单了。</p>
+</div></div>
 </section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">23 章共 92 道进阶题，按章分组</span><span class="hb-go">进入合集 →</span></a>
 <nav class="pager">
   <a href="ph01.html">← 上一章</a>
   <a href="physics.html">物理目录</a>
@@ -172,5 +193,6 @@
 <script src="assets/figs.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 </body></html>
