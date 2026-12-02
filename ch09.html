@@ -159,6 +159,26 @@
           <figcaption>图 17　椭圆：到两焦点距离之和恒为 <x-m>2a</x-m>，<x-m>c^2=a^2-b^2</x-m></figcaption>
         </figure>
         <p class="note">离心率刻画“扁”的程度：<x-m>e\to 0</x-m> 越接近圆，<x-m>e\to 1</x-m> 越扁。求离心率的通法是列一个只含 <x-m>a,c</x-m> 的齐次方程，再解 <x-m>\frac ca</x-m>。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">从几何定义到标准方程只有一步：移项平方两次。b² = a² − c² 不是额外规定，而是化简过程中自然冒出来的。</p>
+          <div class="calc">
+            <div class="cl">起点：<x-m>|PF_1|+|PF_2|=2a</x-m>，焦点 <x-m>F_1(-c,0)</x-m>、<x-m>F_2(c,0)</x-m></div>
+            <div class="ar"><i></i><span>写成距离式</span><span class="why">用两点距离公式把两个绝对值展开</span></div>
+            <div class="cl"><x-m>\sqrt{(x+c)^2+y^2}+\sqrt{(x-c)^2+y^2}=2a</x-m></div>
+            <div class="ar"><i></i><span>移项再平方</span><span class="why">把一根根号单独留在一边，平方后另一根仍在，但可控</span></div>
+            <div class="cl"><x-m>a^2-cx=a\sqrt{(x-c)^2+y^2}</x-m></div>
+            <div class="ar"><i></i><span>再平方一次</span><span class="why">第二次平方后根号消失，得到含 x²、y² 的多项式</span></div>
+            <div class="cl"><x-m>(a^2-c^2)x^2+a^2y^2=a^2(a^2-c^2)</x-m></div>
+            <div class="ar"><i></i><span>发现多余常数</span><span class="why">a²−c² 这个组合反复出现，给它起名 b² 能让式子变简单</span></div>
+            <div class="cl">令 <x-m>b^2=a^2-c^2</x-m></div>
+            <div class="ar"><i></i><span>整理</span><span class="why">两边同除 a²b² 即得标准形式</span></div>
+            <div class="cl"><x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m></div>
+            <div class="ar"><i></i><span>看 b 的几何意义</span><span class="why">令 x = 0 得 y = ±b，所以 b 是短半轴，且 b² = a² − c²</span></div>
+            <div class="cl">b 是短半轴，<x-m>a^2=b^2+c^2</x-m></div>
+          </div>
+          <p class="note">这就是为什么 2a 必须大于 2c：只有 a &gt; c 时 a² − c² 才是正数，才能定义 b。取等时 b = 0，椭圆退化成线段；小于时 b² 为负，轨迹不存在。定义里那个不等式不是谨慎，是方程要有实数解的前提。</p>
+        </details>
       </div>
 
       <div class="item">
@@ -206,6 +226,24 @@
         <div class="name">渐近线与常见变形<span class="lbl">性质</span></div>
         <div class="fml"><x-m>\text{渐近线}:\quad y=\pm\frac ba x\iff \frac{x^2}{a^2}-\frac{y^2}{b^2}=0</x-m></div>
         <p class="note">渐近线方程就是把标准方程右边的 1 换成 0。反过来，已知渐近线 <x-m>y=\pm\frac ba x</x-m> 求双曲线，可设 <x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=\lambda\ (\lambda\ne 0)</x-m>，再由过某点定 <x-m>\lambda</x-m>。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">“把 1 换成 0”不是口诀，而是“远处看双曲线像哪两条直线”的直接结果。</p>
+          <div class="calc">
+            <div class="cl">起点：<x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=1</x-m></div>
+            <div class="ar"><i></i><span>解出 y</span><span class="why">把式子写成 y 关于 x 的显式，才能看 x 很大时的行为</span></div>
+            <div class="cl"><x-m>y=\pm\frac ba\sqrt{x^2-a^2}</x-m></div>
+            <div class="ar"><i></i><span>取远处极限</span><span class="why">当 |x| 远大于 a 时，x² − a² 与 x² 几乎相等</span></div>
+            <div class="cl"><x-m>y\approx\pm\frac ba x</x-m></div>
+            <div class="ar"><i></i><span>写严格版</span><span class="why">把 y 与直线的差取极限，可证明差值趋于零，这才是“渐近”的定义</span></div>
+            <div class="cl"><x-m>\lim_{x\to\infty}\left(y-\frac ba x\right)=0</x-m></div>
+            <div class="ar"><i></i><span>反看“换成 0”</span><span class="why">把 1 换成 0，正是“忽略常数项、只留二次项”的结果</span></div>
+            <div class="cl"><x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=0\Rightarrow y=\pm\frac ba x</x-m></div>
+            <div class="ar"><i></i><span>说明依据</span><span class="why">远处二次项占主导，常数 1 相比之下可以忽略，于是得到那两条直线</span></div>
+            <div class="cl">渐近线只由 a、b 决定</div>
+          </div>
+          <p class="note">这也解释了为什么共轭双曲线有相同的渐近线：交换 x² 与 y² 的位置只改变二次项的正负，而“让二次项为零”得到的直线方程不变。</p>
+        </details>
         <p class="note">等轴双曲线：<x-m>a=b</x-m>，渐近线 <x-m>y=\pm x</x-m>，离心率 <x-m>e=\sqrt2</x-m>。共轭双曲线 <x-m>\frac{y^2}{b^2}-\frac{x^2}{a^2}=1</x-m> 与原来有相同的渐近线。</p>
         <p class="note">焦点三角形面积 <x-m>S=\frac{b^2}{\tan\frac{\theta}{2}}=b^2\cot\frac{\theta}{2}</x-m>，与椭圆恰好互为倒数形式。</p>
       </div>

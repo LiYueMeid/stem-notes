@@ -282,6 +282,24 @@
         <p class="note"><b>先平移后伸缩</b>：左移 <x-m>|\varphi|</x-m> 得到 <x-m>\sin(x+\varphi)</x-m>，再横向压缩为原来的 <x-m>\frac{1}{\omega}</x-m>，得到 <x-m>\sin(\omega x+\varphi)</x-m>。</p>
         <p class="note"><b>先伸缩后平移</b>：先压缩得到 <x-m>\sin\omega x</x-m>，再左移 <x-m>\frac{|\varphi|}{\omega}</x-m>，得到 <x-m>\sin\left[\omega\left(x+\frac{\varphi}{\omega}\right)\right]=\sin(\omega x+\varphi)</x-m>。</p>
         <p class="warn"><b>易错：</b>“先伸缩后平移”时平移量是 <x-m>\frac{|\varphi|}{\omega}</x-m> 而不是 <x-m>|\varphi|</x-m>。这是最高频的丢分点之一。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">两条路径的差别只来自一件事：平移量作用在谁的身上。理解这一点，就不用背“先伸缩要除 ω”。</p>
+          <div class="calc">
+            <div class="cl">起点：<x-m>y=\sin x</x-m>，目标 <x-m>y=\sin(\omega x+\varphi)</x-m></div>
+            <div class="ar"><i></i><span>路径一：先平移</span><span class="why">直接对 x 做替换 x → x+φ，平移量就是 φ</span></div>
+            <div class="cl"><x-m>\sin x\to\sin(x+\varphi)</x-m>，左移 φ</div>
+            <div class="ar"><i></i><span>再压缩</span><span class="why">对整体做 x → ωx，这是横向压缩到 1/ω</span></div>
+            <div class="cl"><x-m>\sin(\omega x+\varphi)</x-m></div>
+            <div class="ar"><i></i><span>路径二：先压缩</span><span class="why">先做 x → ωx，得到 sin ωx</span></div>
+            <div class="cl"><x-m>\sin x\to\sin\omega x</x-m></div>
+            <div class="ar"><i></i><span>再平移</span><span class="why">此时要凑出 ωx+φ，必须替换 x → x+φ/ω，平移量被 ω 缩小了</span></div>
+            <div class="cl"><x-m>\sin\left[\omega\left(x+\frac{\varphi}{\omega}\right)\right]=\sin(\omega x+\varphi)</x-m></div>
+            <div class="ar"><i></i><span>说清本质</span><span class="why">平移量总是作用在“当前的 x”上，压缩后当前的 x 已经被放大 ω 倍，所以实际位移要除以 ω</span></div>
+            <div class="cl">先伸缩时平移量 = φ/ω</div>
+          </div>
+          <p class="note">同样的道理适用于一般函数：由 f(x) 到 f(ax+b)，如果先做 f(ax) 再平移，平移量是 b/a；如果先平移再伸缩，平移量是 b。判断方法是看“替换发生在哪一步”，而不是套口诀。</p>
+        </details>
       </div>
 
       <div class="item">

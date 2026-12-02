@@ -77,6 +77,26 @@
         <div class="fml"><x-m>P(B)=\sum_{i=1}^{n}P(A_i)P(B\mid A_i)\quad(A_i\ \text{为完备事件组})</x-m></div>
         <div class="fml"><x-m>P(A_i\mid B)=\frac{P(A_i)P(B\mid A_i)}{P(B)}</x-m></div>
         <p class="note">全概率公式是“分情况讨论再相加”：把样本空间按原因 <x-m>A_i</x-m> 切块，每块内算条件概率，再按权重相加。贝叶斯公式是它的逆用：已知结果 <x-m>B</x-m> 发生，反推是哪个原因造成的。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">三个公式其实只有一个来源：条件概率的定义式。全概率是把它反过来用，贝叶斯是再除一次。</p>
+          <div class="calc">
+            <div class="cl">起点：条件概率的<b>定义</b> <x-m>P(B\mid A)=\frac{P(AB)}{P(A)}</x-m></div>
+            <div class="ar"><i></i><span>移项即得乘法式</span><span class="why">两边同乘 P(A)</span></div>
+            <div class="cl"><x-m>P(AB)=P(A)P(B\mid A)</x-m></div>
+            <div class="ar"><i></i><span>把 B 切块</span><span class="why">B 可以按互斥的 A₁、A₂… 分成几块，各块不相交</span></div>
+            <div class="cl"><x-m>B=(B\cap A_1)\cup(B\cap A_2)\cup\cdots</x-m></div>
+            <div class="ar"><i></i><span>用可加性</span><span class="why">互斥事件的并的概率等于概率之和，这一步是全概率公式的关键</span></div>
+            <div class="cl"><x-m>P(B)=\sum P(A_i)P(B\mid A_i)</x-m></div>
+            <div class="ar"><i></i><span>反过来问</span><span class="why">已知 B 发生了，问是 A_i 造成的，就是求 P(A_i|B)</span></div>
+            <div class="cl"><x-m>P(A_i\mid B)=\frac{P(A_iB)}{P(B)}</x-m></div>
+            <div class="ar"><i></i><span>代入两条</span><span class="why">分子用乘法式展开，分母用全概率公式代入</span></div>
+            <div class="cl"><x-m>=\frac{P(A_i)P(B\mid A_i)}{\sum_j P(A_j)P(B\mid A_j)}</x-m></div>
+            <div class="ar"><i></i><span>说清关系</span><span class="why">贝叶斯不是新公式，是“条件概率定义 + 全概率公式”的组合</span></div>
+            <div class="cl">三步串成一条链</div>
+          </div>
+          <p class="note">独立性是另一条线：若 P(AB) = P(A)P(B)，则 P(B|A) = P(B)，即 A 发生与否不影响 B。所以“独立”的严格定义不是“互不相干”这种直觉说法，而是一个可以验证的等式。互斥与独立是两回事：互斥的两个事件（概率都非零）一定不独立。</p>
+        </details>
         <div class="eg"><span class="q">例：两台机器生产同种零件，产量占比 60% 与 40%，次品率 1% 与 2%。任取一件是次品的概率为 <x-m>0.6\times 0.01+0.4\times 0.02=0.014</x-m>。若已知是次品，来自第二台的概率为 <x-m>\frac{0.4\times 0.02}{0.014}=\frac47</x-m>。</span></div>
       </div>
 
