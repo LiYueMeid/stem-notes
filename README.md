@@ -22,6 +22,7 @@ search.html         全站搜索（211 条索引）
 assets/style.css    样式（含移动端适配）
 assets/math.js      迷你公式渲染器 + 页内搜索
 assets/figs.js      图形动画驱动（点滑动、割线趋近、波形传播等）
+assets/symbols.js   右下角「符号说明」挂件（记号表 + 图形约定）
 ```
 
 ## 本地预览
