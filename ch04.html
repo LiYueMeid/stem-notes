@@ -110,7 +110,23 @@
       <div class="item">
         <div class="name">同角三角函数关系<span class="lbl">恒等式</span></div>
         <div class="fml"><x-m>\sin^2\alpha+\cos^2\alpha=1,\qquad \tan\alpha=\frac{\sin\alpha}{\cos\alpha}\quad(\cos\alpha\ne 0)</x-m></div>
-        <p class="note">第一条来自单位圆上的勾股关系 <x-m>x^2+y^2=1</x-m>。已知一个三角函数值求其余两个时，用它加象限判断，注意开方时要分正负两种情况。</p>
+        <p class="note">第一条来自单位圆上的勾股关系，第二条来自正切的定义。已知一个三角函数值求其余两个时，用它加象限判断。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">两条关系都直接从单位圆定义读出，不需要额外记忆。</p>
+          <div class="calc">
+            <div class="cl">起点：角 α 的终边与单位圆交于 P(x, y)</div>
+            <div class="ar"><i></i><span>用定义</span><span class="why">单位圆定义里 sinα = y，cosα = x</span></div>
+            <div class="cl"><x-m>\sin\alpha=y</x-m>，<x-m>\cos\alpha=x</x-m></div>
+            <div class="ar"><i></i><span>用勾股</span><span class="why">P 在单位圆上，到原点距离恒为 1，所以 x²+y²=1</span></div>
+            <div class="cl"><x-m>\sin^2\alpha+\cos^2\alpha=1</x-m></div>
+            <div class="ar"><i></i><span>再读定义</span><span class="why">正切定义为纵坐标比横坐标</span></div>
+            <div class="cl"><x-m>\tan\alpha=\frac{y}{x}=\frac{\sin\alpha}{\cos\alpha}</x-m></div>
+            <div class="ar"><i></i><span>标出前提</span><span class="why">分母不能为零，所以 cosα ≠ 0，即 α ≠ π/2 + kπ</span></div>
+            <div class="cl">前提：<x-m>\cos\alpha\ne 0</x-m></div>
+          </div>
+          <p class="note">注意第一条对任意角都成立，第二条有定义域限制。做题时如果题目给的角正好使 cosα = 0，正切就不存在，不能用第二条。</p>
+        </details>
         <div class="eg"><span class="q">例：已知 <x-m>\sin\alpha=\frac35</x-m>，<x-m>\alpha</x-m> 为第二象限角，求 <x-m>\cos\alpha,\tan\alpha</x-m>。<x-m>\cos^2\alpha=1-\frac{9}{25}=\frac{16}{25}</x-m>，第二象限余弦为负，故 <x-m>\cos\alpha=-\frac45</x-m>，<x-m>\tan\alpha=-\frac34</x-m>。</span></div>
       </div>
 
@@ -366,14 +382,47 @@
         <div class="name">面积公式<span class="lbl">公式</span></div>
         <div class="fml"><x-m>S=\frac12 ab\sin C=\frac12 bc\sin A=\frac12 ca\sin B</x-m></div>
         <div class="fml"><x-m>S=\frac{abc}{4R}=pr=\sqrt{p(p-a)(p-b)(p-c)}\quad\left(p=\frac{a+b+c}{2}\right)</x-m></div>
-        <p class="note">第一个式子最常用：两边夹一角。后两个（外接圆式与海伦公式）在已知三边或已知 <x-m>R</x-m> 时更直接。海伦公式来自把 <x-m>\sin C</x-m> 用余弦定理换成三边。</p>
+        <p class="note">第一个式子最常用：两边夹一角。后两个（外接圆式与海伦公式）在已知三边或已知 <x-m>R</x-m> 时更直接。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">四个公式都是同一个底×高关系的变体，差别只在用哪组量表示高。</p>
+          <div class="calc">
+            <div class="cl">目标：三角形面积</div>
+            <div class="ar"><i></i><span>最原始的定义</span><span class="why">面积就是底乘高的一半，这是唯一的起点</span></div>
+            <div class="cl"><x-m>S=\frac12 a h</x-m></div>
+            <div class="ar"><i></i><span>把高换成边</span><span class="why">从 B 向 AC 作高，高 = c·sinA，因为 h 是 c 在垂直方向的投影</span></div>
+            <div class="cl"><x-m>S=\frac12 ac\sin B</x-m></div>
+            <div class="ar"><i></i><span>同理轮换</span><span class="why">换底换高，得到另外两个形式</span></div>
+            <div class="cl"><x-m>S=\frac12 ab\sin C=\frac12 bc\sin A</x-m></div>
+            <div class="ar"><i></i><span>导出外接圆式</span><span class="why">把 sinC = c/(2R) 代进 S = ½ab sinC，这是正弦定理的用法</span></div>
+            <div class="cl"><x-m>S=\frac{abc}{4R}</x-m></div>
+            <div class="ar"><i></i><span>导出海伦公式</span><span class="why">把 cosC 用余弦定理换成三边，再由 sin²C = 1 − cos²C 代入面积式，化简</span></div>
+            <div class="cl"><x-m>S=\sqrt{p(p-a)(p-b)(p-c)}</x-m></div>
+          </div>
+          <p class="note">海伦公式的推导只是代数化简，高中不做要求，但它的来源清楚：还是“底×高”，只是把高用三边表示到最彻底。内切圆形式 S = pr 同理，把面积拆成三个小三角形，每个的高都是 r。</p>
+        </details>
         <div class="eg"><span class="q">例：<x-m>a=2,b=3,C=60^\circ</x-m>，则 <x-m>S=\frac12\cdot 2\cdot 3\sin 60^\circ=\frac{3\sqrt3}{2}</x-m>。</span></div>
       </div>
 
       <div class="item">
         <div class="name">射影定理<span class="lbl">拓展</span></div>
         <div class="fml"><x-m>a=b\cos C+c\cos B</x-m></div>
-        <p class="note">几何意义：边 <x-m>a</x-m> 在另外两边上的投影之和。它可由正弦定理或余弦定理推出，在判断三角形形状、化简含 <x-m>\cos</x-m> 的边关系时很好用。</p>
+        <p class="note">几何意义：边 <x-m>a</x-m> 在另外两边上的投影之和。在判断三角形形状、化简含 <x-m>\cos</x-m> 的边关系时很好用。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">投影的说法最直观：把 a 这条边从两端分别投影到 b、c 所在的方向上。</p>
+          <div class="calc">
+            <div class="cl">目标：用 b、c、B、C 表示 a</div>
+            <div class="ar"><i></i><span>作高分割</span><span class="why">从 A 向 a 边作垂线，把 a 分成两段</span></div>
+            <div class="cl">a = 左段 + 右段</div>
+            <div class="ar"><i></i><span>用直角三角形</span><span class="why">在两侧的直角三角形里，邻边 = 斜边乘夹角余弦</span></div>
+            <div class="cl">左段 <x-m>=c\cos B</x-m>，右段 <x-m>=b\cos C</x-m></div>
+            <div class="ar"><i></i><span>合并</span><span class="why">两段相加就是整条边</span></div>
+            <div class="cl"><x-m>a=b\cos C+c\cos B</x-m></div>
+            <div class="ar"><i></i><span>说明边界</span><span class="why">钝角时某一段的余弦为负，投影落到延长线上，公式仍成立</span></div>
+            <div class="cl">对任意三角形都对</div>
+          </div>
+        </details>
       </div>
 
       <div class="item">
