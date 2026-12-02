@@ -27,12 +27,14 @@
     <div class="fml"><x-m>v=v_0+at\qquad x=v_0t+\frac12at^2\qquad v^2-v_0^2=2ax</x-m></div>
     <p class="note d">三个式子共用同一个前提：加速度恒定。</p>
     <p class="note">第三个式子不含时间 t，凡是题目不给时间也不问时间，优先用它。三个式子中任意知道三个量，就能求出另外两个。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">三个公式不是三条独立结论：第一条是定义直接变形，第二条是 v-t 图下的面积，第三条由前两条消去时间得到。</p><div class="calc"><div class="cl">起点：加速度的定义 <x-m>a=\frac{\Delta v}{\Delta t}</x-m></div><div class="ar"><i></i><span>直接变形</span><span class="why">把 Δv 写成 v−v₀、Δt 写成 t，移项即得第一条</span></div><div class="cl"><x-m>v=v_0+at</x-m></div><div class="ar"><i></i><span>看图象面积</span><span class="why">v-t 图是一条斜线，下方梯形面积就是位移</span></div><div class="cl"><x-m>x=\frac{v_0+v}{2}t</x-m></div><div class="ar"><i></i><span>代入第一条</span><span class="why">把 v = v₀+at 代进去，整理成含 t² 的形式</span></div><div class="cl"><x-m>x=v_0t+\frac12at^2</x-m></div><div class="ar"><i></i><span>消去时间</span><span class="why">从第一条解出 t = (v−v₀)/a，代入第二条</span></div><div class="cl"><x-m>x=\frac{v^2-v_0^2}{2a}</x-m></div><div class="ar"><i></i><span>变形</span><span class="why">两边乘 2a</span></div><div class="cl"><x-m>v^2-v_0^2=2ax</x-m></div></div><p class="note">这也解释了为什么第三条不含 t：它是把时间消掉后的结果。凡是“不涉及时间”的题，用它能一步到位，避免先解出 t 再代回。</p></details>
   </div>
   <div class="item">
     <div class="name">平均速度与中间速度<span class="lbl">公式</span></div>
     <div class="fml"><x-m>\bar v=\frac{x}{t}=\frac{v_0+v}{2}\qquad v_{\frac t2}=\bar v\qquad v_{\frac x2}=\sqrt{\frac{v_0^2+v^2}{2}}</x-m></div>
     <p class="note d">平均速度与中间时刻速度相等，但中间位置速度更大。</p>
     <p class="note">匀变速时平均速度等于中间时刻的速度，这是选择题的常见入口。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">两个“中间”容易混：中间时刻的速度与平均速度相同，中间位置的速度比它大。差别来自一个是按时间平分、一个是按位移平分。</p><div class="calc"><div class="cl">目标：比较 <x-m>v_{t/2}</x-m> 与 <x-m>v_{x/2}</x-m></div><div class="ar"><i></i><span>算平均速度</span><span class="why">由位移公式与梯形面积，平均速度等于 (v₀+v)/2</span></div><div class="cl"><x-m>\bar v=\frac{v_0+v}{2}</x-m></div><div class="ar"><i></i><span>算中间时刻</span><span class="why">t/2 时刻的速度由第一条公式直接得</span></div><div class="cl"><x-m>v_{t/2}=v_0+a\cdot\frac t2=\frac{2v_0+at}{2}=\frac{v_0+v}{2}</x-m></div><div class="ar"><i></i><span>两者相同</span><span class="why">所以匀变速时平均速度等于中间时刻速度，这是结论而非巧合</span></div><div class="cl"><x-m>v_{t/2}=\bar v</x-m></div><div class="ar"><i></i><span>算中间位置</span><span class="why">用不含时间的公式，位移取一半时的速度</span></div><div class="cl"><x-m>v_{x/2}=\sqrt{\frac{v_0^2+v^2}{2}}</x-m></div><div class="ar"><i></i><span>比较两者</span><span class="why">这是两个数的平方平均与算术平均，平方平均不小于算术平均</span></div><div class="cl"><x-m>v_{x/2}\ge v_{t/2}</x-m>，取等只在匀速或静止时</div></div><p class="note">为什么中间位置更快：前半段速度小、走得慢，所以“走到一半位置”用的时间超过总时间的一半，此时已经加速到比 t/2 时刻更高的速度。</p></details>
   </div>
   <div class="item">
     <div class="name">自由落体与竖直上抛<span class="lbl">公式</span></div>
