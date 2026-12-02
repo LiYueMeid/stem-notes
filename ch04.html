@@ -179,6 +179,25 @@
         <div class="fml"><x-m>\tan 2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}</x-m></div>
         <p class="note">三个余弦形式必须都会用：见到 <x-m>\cos^2\alpha</x-m> 用第一个，见到 <x-m>\sin^2\alpha</x-m> 用第三个。反过来的降幂公式是化简的关键一步：</p>
         <p class="note d">三个式子不是三条公式，是同一条的三种写法：在和角公式 <x-m>\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta</x-m> 里令 <x-m>\beta=\alpha</x-m>，得到 <x-m>\cos^2\alpha-\sin^2\alpha</x-m>；再用 <x-m>\sin^2\alpha+\cos^2\alpha=1</x-m> 消去一个，就得到另外两个。挑哪个，取决于题目里剩下的是正弦还是余弦。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">三条余弦形式来自同一条和角公式，只是消去不同的项；降幂公式则是把它们反解出来。这说明二倍角不是新公式，而是和角公式的特例。</p>
+          <div class="calc">
+            <div class="cl">起点：和角公式 <x-m>\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta</x-m></div>
+            <div class="ar"><i></i><span>令 β = α</span><span class="why">二倍角就是把和角公式的两个角取成同一个</span></div>
+            <div class="cl"><x-m>\sin 2\alpha=2\sin\alpha\cos\alpha</x-m></div>
+            <div class="ar"><i></i><span>余弦同理</span><span class="why">代进 cos(α+β) 的展开式</span></div>
+            <div class="cl"><x-m>\cos 2\alpha=\cos^2\alpha-\sin^2\alpha</x-m></div>
+            <div class="ar"><i></i><span>消去正弦</span><span class="why">用 sin²α = 1 − cos²α，把式子全换成余弦</span></div>
+            <div class="cl"><x-m>=2\cos^2\alpha-1</x-m></div>
+            <div class="ar"><i></i><span>消去余弦</span><span class="why">用 cos²α = 1 − sin²α，把式子全换成正弦</span></div>
+            <div class="cl"><x-m>=1-2\sin^2\alpha</x-m></div>
+            <div class="ar"><i></i><span>反解降幂</span><span class="why">把后两式移项，解出 sin²α 与 cos²α</span></div>
+            <div class="cl"><x-m>\sin^2\alpha=\frac{1-\cos 2\alpha}{2}</x-m>，<x-m>\cos^2\alpha=\frac{1+\cos 2\alpha}{2}</x-m></div>
+            <div class="ar"><i></i><span>正切</span><span class="why">tan2α = sin2α / cos2α，分子分母同除 cos²α</span></div>
+            <div class="cl"><x-m>\tan 2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}</x-m></div>
+          </div>
+        </details>
         <div class="fml"><x-m>\sin^2\alpha=\frac{1-\cos 2\alpha}{2},\qquad \cos^2\alpha=\frac{1+\cos 2\alpha}{2}</x-m></div>
         <p class="use"><span class="k">用在</span>把二次的三角函数降成一次，才能合并成 <x-m>A\sin(\omega x+\varphi)</x-m> 的形式。</p>
       </div>
@@ -186,9 +205,9 @@
       <div class="item">
         <div class="name">辅助角公式<span class="lbl">核心</span></div>
         <div class="fml"><x-m>a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi),\qquad \tan\varphi=\frac{b}{a}</x-m></div>
-        <p class="note d">依据：提出 <x-m>\sqrt{a^2+b^2}</x-m> 后，系数变成 <x-m>\left(\frac{a}{\sqrt{a^2+b^2}},\frac{b}{\sqrt{a^2+b^2}}\right)</x-m>，其平方和为 1，可以看作某个角 <x-m>\varphi</x-m> 的余弦与正弦，于是用和角公式合并。</p>
         <details class="deriv">
-          <summary>完整推导</summary>
+          <summary>推导与依据</summary>
+          <p class="note">依据：提出 <x-m>\sqrt{a^2+b^2}</x-m> 后，系数变成 <x-m>\left(\frac{a}{\sqrt{a^2+b^2}},\frac{b}{\sqrt{a^2+b^2}}\right)</x-m>，其平方和为 1，可以看作某个角 <x-m>\varphi</x-m> 的余弦与正弦，于是用和角公式合并。</p>
           <div class="calc">
             <div class="cl">目标：把 <x-m>a\sin x+b\cos x</x-m> 压成一个正弦</div>
             <div class="ar"><i></i><span>提出模长</span><span class="why">两个系数相当于一个向量的分量，长度是 √(a²+b²)，先把它提出来</span></div>
@@ -291,7 +310,26 @@
         <div class="name">正弦定理<span class="lbl">核心</span></div>
         <div class="fml"><x-m>\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R</x-m></div>
         <p class="note"><x-m>R</x-m> 是外接圆半径。比值 <x-m>2R</x-m> 的存在让“边”和“角的正弦”可以整体互换：<x-m>a=2R\sin A</x-m>。这是边角互化的唯一通道。</p>
-        <p class="note d">为什么比值恰好是外接圆直径：把三角形放进它的外接圆，边 <x-m>a</x-m> 对应圆周角 <x-m>A</x-m>，由圆周角定理，同弧所对的圆心角是 <x-m>2A</x-m>。再从圆心向 <x-m>a</x-m> 作垂线，半弦长是 <x-m>R\sin A</x-m>，所以 <x-m>a=2R\sin A</x-m>。三个角都这样做，就得到整条正弦定理，而且顺便证明了比值恒等于 <x-m>2R</x-m>。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">为什么比值恰好是外接圆直径：把三角形放进它的外接圆，边 <x-m>a</x-m> 对应圆周角 <x-m>A</x-m>，由圆周角定理，同弧所对的圆心角是 <x-m>2A</x-m>。再从圆心向 <x-m>a</x-m> 作垂线，半弦长是 <x-m>R\sin A</x-m>，所以 <x-m>a=2R\sin A</x-m>。三个角都这样做，就得到整条正弦定理。</p>
+          <div class="calc">
+            <div class="cl">目标：证明 <x-m>\frac{a}{\sin A}</x-m> 是常数</div>
+            <div class="ar"><i></i><span>放进外接圆</span><span class="why">三角形三顶点都在圆上，边就成了弦</span></div>
+            <div class="cl">边 a 是圆的一条弦，对应圆周角 A</div>
+            <div class="ar"><i></i><span>用圆周角定理</span><span class="why">同弧所对的圆心角是圆周角的两倍</span></div>
+            <div class="cl">圆心角 = 2A</div>
+            <div class="ar"><i></i><span>从圆心作垂线</span><span class="why">垂线平分弦，得到直角三角形，斜边是半径 R</span></div>
+            <div class="cl">半弦长 = <x-m>R\sin A</x-m></div>
+            <div class="ar"><i></i><span>弦长翻倍</span><span class="why">半弦乘 2 就是整条弦</span></div>
+            <div class="cl"><x-m>a=2R\sin A</x-m></div>
+            <div class="ar"><i></i><span>三个角同理</span><span class="why">同样的推理对 b、c 各做一遍，R 是同一个外接圆半径</span></div>
+            <div class="cl"><x-m>\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R</x-m></div>
+            <div class="ar"><i></i><span>说明用处</span><span class="why">比值相同意味着边与对角的正弦成比例，可以整体互换</span></div>
+            <div class="cl"><x-m>a=2R\sin A</x-m> 即边角互化</div>
+          </div>
+          <p class="note">边界：这条推理默认三角形是锐角三角形。钝角时圆周角定理的表述要改成“圆心角 = 360° − 2A”，但正弦值不变，结论照样成立，所以正弦定理对任意三角形都对。</p>
+        </details>
         <p class="use"><span class="k">用在</span>已知两角一边、已知两边及其中一边的对角（注意可能有两解）、把边的关系式整体换成角的关系式。</p>
         <div class="eg"><span class="q">例：<x-m>\triangle ABC</x-m> 中 <x-m>a=2</x-m>，<x-m>A=30^\circ</x-m>，<x-m>B=45^\circ</x-m>，求 <x-m>b</x-m>。由 <x-m>\frac{b}{\sin 45^\circ}=\frac{2}{\sin 30^\circ}</x-m> 得 <x-m>b=2\sqrt2</x-m>。</span></div>
       </div>
@@ -300,7 +338,26 @@
         <div class="name">余弦定理<span class="lbl">核心</span></div>
         <div class="fml"><x-m>a^2=b^2+c^2-2bc\cos A,\qquad \cos A=\frac{b^2+c^2-a^2}{2bc}</x-m></div>
         <p class="note">正弦定理只能处理“边与对角”的配对，一旦出现三边关系或已知两边夹角，就必须用余弦定理。它是勾股定理的推广：当 <x-m>A=90^\circ</x-m> 时退化为 <x-m>a^2=b^2+c^2</x-m>。</p>
-        <p class="note d">用向量一步推出来：<x-m>\vec{BC}=\vec{AC}-\vec{AB}</x-m>，两边平方得 <x-m>|\vec{BC}|^2=|\vec{AC}|^2+|\vec{AB}|^2-2\vec{AC}\cdot\vec{AB}</x-m>，把 <x-m>\vec{AC}\cdot\vec{AB}</x-m> 换成 <x-m>bc\cos A</x-m> 就是余弦定理。这也说明余弦定理与“数量积”是同一件事，只是换了说法。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">用向量一步推出来，说明余弦定理与“数量积”是同一件事，只是换了说法。</p>
+          <div class="calc">
+            <div class="cl">目标：用 b、c、A 表示 a²</div>
+            <div class="ar"><i></i><span>构造闭合回路</span><span class="why">从 B 到 C 可以绕 A 走，向量表示就是减法</span></div>
+            <div class="cl"><x-m>\vec{BC}=\vec{AC}-\vec{AB}</x-m></div>
+            <div class="ar"><i></i><span>两边平方</span><span class="why">向量平方就是自身数量积，展开时要出现交叉项</span></div>
+            <div class="cl"><x-m>|\vec{BC}|^2=|\vec{AC}|^2+|\vec{AB}|^2-2\vec{AC}\cdot\vec{AB}</x-m></div>
+            <div class="ar"><i></i><span>换数量积</span><span class="why">数量积的定义是模之积乘夹角余弦，夹角正是 A</span></div>
+            <div class="cl"><x-m>\vec{AC}\cdot\vec{AB}=bc\cos A</x-m></div>
+            <div class="ar"><i></i><span>代回</span><span class="why">|BC| = a，|AC| = b，|AB| = c</span></div>
+            <div class="cl"><x-m>a^2=b^2+c^2-2bc\cos A</x-m></div>
+            <div class="ar"><i></i><span>退化检验</span><span class="why">A = 90° 时 cosA = 0，交叉项消失，回到勾股定理</span></div>
+            <div class="cl">A = 90° 时 <x-m>a^2=b^2+c^2</x-m></div>
+            <div class="ar"><i></i><span>反解出角</span><span class="why">把 a² 移项，除以 2bc 就得到求角的版本</span></div>
+            <div class="cl"><x-m>\cos A=\frac{b^2+c^2-a^2}{2bc}</x-m></div>
+          </div>
+          <p class="note">注意交叉项前面的负号来自“减法”：如果把向量写成加法，负号就会消失，得到的是双曲余弦的公式。这个负号正是欧氏几何与双曲几何的分界。</p>
+        </details>
         <p class="use"><span class="k">用在</span>已知三边求角、已知两边及夹角求第三边、判断三角形形状。</p>
         <div class="eg"><span class="q">例：三边 <x-m>a=3,b=5,c=7</x-m>，求最大角。<x-m>\cos C=\frac{9+25-49}{2\cdot 3\cdot 5}=-\frac12</x-m>，故 <x-m>C=120^\circ</x-m>。</span></div>
       </div>
