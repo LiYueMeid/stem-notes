@@ -411,6 +411,11 @@ figure.fig svg.figsvg text{user-select:none}
 .hsec .hback{margin-left:auto; font-size:12.5px; color:var(--ink3); font-weight:400}
 .hsec .hback:hover{color:var(--blue)}
 .hitem{border-top:1px dashed var(--line2); padding-top:14px}
+.qt-q svg{display:block; margin:12px auto; max-width:100%; height:auto;
+  background:#fff; border:1px solid var(--line2); border-radius:6px}
+.item .figleg{margin-top:2px}
+.lvhead{margin:26px 0 4px; font-size:17px; color:var(--blue); display:flex; align-items:baseline; gap:12px}
+.lvhead span{font-size:12.5px; color:var(--ink3); font-weight:400}
 
 /* ---- 压轴题入口 ---- */
 .hardbanner{

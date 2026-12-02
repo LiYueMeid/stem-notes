@@ -103,47 +103,17 @@
   </details>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
-<p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
-<div class="item">
-<div class="name">闭合电路的全套计算<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>电源电动势 <x-m>12\,\mathrm{V}</x-m>，内阻 <x-m>1\,\Omega</x-m>，外接定值电阻 <x-m>R=5\,\Omega</x-m>。求电流、路端电压、电源输出功率与效率。</p>
-<div class="qt-a">
-<p class="st">闭合电路欧姆定律：<x-m>I=\frac{E}{R+r}=\frac{12}{6}=2\,\mathrm{A}</x-m>。</p>
-<p class="st">路端电压：<x-m>U=IR=10\,\mathrm{V}</x-m>（也可写成 <x-m>E-Ir=12-2=10</x-m>）。</p>
-<p class="st">输出功率：<x-m>P_{\text{出}}=UI=20\,\mathrm{W}</x-m>；电源总功率 <x-m>P_{\text{总}}=EI=24\,\mathrm{W}</x-m>。</p>
-<p class="st">效率 <x-m>\eta=\frac{P_{\text{出}}}{P_{\text{总}}}=\frac{R}{R+r}=\frac56\approx83.3\%</x-m>。</p>
-<p class="st ans"><x-m>2\,\mathrm{A}</x-m>、<x-m>10\,\mathrm{V}</x-m>、<x-m>20\,\mathrm{W}</x-m>、约 <x-m>83.3\%</x-m>。外电阻越大，效率越高。</p>
-</div></div>
-<div class="item">
-<div class="name">断开电源后改变板间距<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>平行板电容器充电后与电源断开，保持电荷量不变，把两极板间距增大为原来的 2 倍。电容、电压、板间电场强度各如何变化？</p>
-<div class="qt-a">
-<p class="st">电容由结构决定：<x-m>C=\frac{\varepsilon S}{4\pi kd}</x-m>，<x-m>d</x-m> 变 2 倍则 <x-m>C</x-m> 减半。</p>
-<p class="st">电荷量 <x-m>Q</x-m> 不变，由 <x-m>U=\frac{Q}{C}</x-m> 得电压变为原来的 2 倍。</p>
-<p class="st">场强 <x-m>E=\frac{U}{d}=\frac{Q}{Cd}</x-m>，而 <x-m>C\propto\frac1d</x-m>，所以 <x-m>E</x-m> 与 <x-m>d</x-m> 无关。</p>
-<p class="st ans">电容减半、电压加倍、场强不变。断开电源意味着 <x-m>Q</x-m> 锁死，这是判断这类题的第一步。</p>
-</div></div>
-<div class="item">
-<div class="name">电场力做功与电势差<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>电荷 <x-m>q=2\times10^{-6}\,\mathrm{C}</x-m> 从 <x-m>A</x-m> 移到 <x-m>B</x-m>，电场力做功 <x-m>4\times10^{-4}\,\mathrm{J}</x-m>。求 <x-m>A,B</x-m> 两点间的电势差 <x-m>U_{AB}</x-m>。</p>
-<div class="qt-a">
-<p class="st">定义式：<x-m>W_{AB}=qU_{AB}</x-m>。</p>
-<p class="st"><x-m>U_{AB}=\frac{W_{AB}}{q}=\frac{4\times10^{-4}}{2\times10^{-6}}=200\,\mathrm{V}</x-m>。</p>
-<p class="st">电场力做正功，说明电荷顺着电场方向移动，<x-m>A</x-m> 点电势高于 <x-m>B</x-m> 点。</p>
-<p class="st ans"><x-m>U_{AB}=200\,\mathrm{V}</x-m>。负电荷时符号要特别小心，<x-m>W=qU</x-m> 里的 <x-m>q</x-m> 带符号。</p>
-</div></div>
-<div class="item">
-<div class="name">并联电路的分流<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>把 <x-m>6\,\Omega</x-m> 与 <x-m>3\,\Omega</x-m> 的两个电阻并联接在 <x-m>6\,\mathrm{V}</x-m> 的电源上，求总电流与各支路电流。</p>
-<div class="qt-a">
-<p class="st">并联总电阻：<x-m>\frac{1}{R}=\frac16+\frac13=\frac12</x-m>，<x-m>R=2\,\Omega</x-m>。</p>
-<p class="st">总电流 <x-m>I=\frac UR=\frac62=3\,\mathrm{A}</x-m>。</p>
-<p class="st">并联各支路电压相同，都是 <x-m>6\,\mathrm{V}</x-m>：<x-m>I_1=\frac66=1\,\mathrm{A}</x-m>，<x-m>I_2=\frac63=2\,\mathrm{A}</x-m>。</p>
-<p class="st">验算：<x-m>1+2=3\,\mathrm{A}</x-m>，与总电流一致。</p>
-<p class="st ans">总电流 <x-m>3\,\mathrm{A}</x-m>，支路 <x-m>1\,\mathrm{A}</x-m> 与 <x-m>2\,\mathrm{A}</x-m>。并联分流与电阻成反比，电阻小的一路电流大。</p>
-</div></div>
+<p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
+<h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
+<div class="item hitem"><div class="name">电场力做功与电势差<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>电荷 <x-m>q=2\times10^{-6}\,\mathrm{C}</x-m> 从 <x-m>A</x-m> 移到 <x-m>B</x-m>，电场力做功 <x-m>4\times10^{-4}\,\mathrm{J}</x-m>。求 <x-m>A,B</x-m> 两点间的电势差 <x-m>U_{AB}</x-m>。</p><div class="qt-a"><p class="st">定义式：<x-m>W_{AB}=qU_{AB}</x-m>。</p><p class="st"><x-m>U_{AB}=\frac{W_{AB}}{q}=\frac{4\times10^{-4}}{2\times10^{-6}}=200\,\mathrm{V}</x-m>。</p><p class="st">电场力做正功，说明电荷顺着电场方向移动，<x-m>A</x-m> 点电势高于 <x-m>B</x-m> 点。</p><p class="st ans"><x-m>U_{AB}=200\,\mathrm{V}</x-m>。负电荷时符号要特别小心，<x-m>W=qU</x-m> 里的 <x-m>q</x-m> 带符号。</p></div></div>
+<div class="item hitem"><div class="name">并联电路的分流<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>把 <x-m>6\,\Omega</x-m> 与 <x-m>3\,\Omega</x-m> 的两个电阻并联接在 <x-m>6\,\mathrm{V}</x-m> 的电源上，求总电流与各支路电流。</p><div class="qt-a"><p class="st">并联总电阻：<x-m>\frac{1}{R}=\frac16+\frac13=\frac12</x-m>，<x-m>R=2\,\Omega</x-m>。</p><p class="st">总电流 <x-m>I=\frac UR=\frac62=3\,\mathrm{A}</x-m>。</p><p class="st">并联各支路电压相同，都是 <x-m>6\,\mathrm{V}</x-m>：<x-m>I_1=\frac66=1\,\mathrm{A}</x-m>，<x-m>I_2=\frac63=2\,\mathrm{A}</x-m>。</p><p class="st">验算：<x-m>1+2=3\,\mathrm{A}</x-m>，与总电流一致。</p><p class="st ans">总电流 <x-m>3\,\mathrm{A}</x-m>，支路 <x-m>1\,\mathrm{A}</x-m> 与 <x-m>2\,\mathrm{A}</x-m>。并联分流与电阻成反比，电阻小的一路电流大。</p></div></div>
+<h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
+<div class="item hitem"><div class="name">闭合电路的全套计算<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>电源电动势 <x-m>12\,\mathrm{V}</x-m>，内阻 <x-m>1\,\Omega</x-m>，外接定值电阻 <x-m>R=5\,\Omega</x-m>。求电流、路端电压、电源输出功率与效率。</p><div class="qt-a"><p class="st">闭合电路欧姆定律：<x-m>I=\frac{E}{R+r}=\frac{12}{6}=2\,\mathrm{A}</x-m>。</p><p class="st">路端电压：<x-m>U=IR=10\,\mathrm{V}</x-m>（也可写成 <x-m>E-Ir=12-2=10</x-m>）。</p><p class="st">输出功率：<x-m>P_{\text{出}}=UI=20\,\mathrm{W}</x-m>；电源总功率 <x-m>P_{\text{总}}=EI=24\,\mathrm{W}</x-m>。</p><p class="st">效率 <x-m>\eta=\frac{P_{\text{出}}}{P_{\text{总}}}=\frac{R}{R+r}=\frac56\approx83.3\%</x-m>。</p><p class="st ans"><x-m>2\,\mathrm{A}</x-m>、<x-m>10\,\mathrm{V}</x-m>、<x-m>20\,\mathrm{W}</x-m>、约 <x-m>83.3\%</x-m>。外电阻越大，效率越高。</p></div></div>
+<div class="item hitem"><div class="name">断开电源后改变板间距<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>平行板电容器充电后与电源断开，保持电荷量不变，把两极板间距增大为原来的 2 倍。电容、电压、板间电场强度各如何变化？</p><div class="qt-a"><p class="st">电容由结构决定：<x-m>C=\frac{\varepsilon S}{4\pi kd}</x-m>，<x-m>d</x-m> 变 2 倍则 <x-m>C</x-m> 减半。</p><p class="st">电荷量 <x-m>Q</x-m> 不变，由 <x-m>U=\frac{Q}{C}</x-m> 得电压变为原来的 2 倍。</p><p class="st">场强 <x-m>E=\frac{U}{d}=\frac{Q}{Cd}</x-m>，而 <x-m>C\propto\frac1d</x-m>，所以 <x-m>E</x-m> 与 <x-m>d</x-m> 无关。</p><p class="st ans">电容减半、电压加倍、场强不变。断开电源意味着 <x-m>Q</x-m> 锁死，这是判断这类题的第一步。</p></div></div>
+<h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
+<div class="item hitem"><div class="name">加速后进入磁场的半径<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>电子经电压 <x-m>U</x-m> 加速后垂直进入磁感应强度为 <x-m>B</x-m> 的匀强磁场。若电压变为原来的 4 倍，轨迹半径变为原来的多少倍？</p><div class="qt-a"><p class="st">加速过程：<x-m>eU=\frac12mv^2</x-m>，得 <x-m>v=\sqrt{\frac{2eU}{m}}</x-m>。</p><p class="st">磁场中：<x-m>R=\frac{mv}{eB}</x-m>。</p><p class="st">代入速度：<x-m>R=\frac{1}{B}\sqrt{\frac{2mU}{e}}</x-m>，与 <x-m>\sqrt U</x-m> 成正比。</p><p class="st">电压变 4 倍，半径变 <x-m>\sqrt4=2</x-m> 倍。</p><p class="st ans">2 倍。加速器里半径与电压的平方根成正比，这是质谱仪能分辨粒子的基础。</p></div></div>
 </section>
-<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">92 道压轴题，全在一页，带解析</span><span class="hb-go">看题目 →</span></a>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
 <nav class="pager">
   <a href="ph03.html">← 上一章</a>
   <a href="physics.html">物理目录</a>

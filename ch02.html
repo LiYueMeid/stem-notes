@@ -623,49 +623,17 @@
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
-<p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
-<div class="item">
-<div class="name">抽象函数：单调性与不等式<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>函数 <x-m>f(x)</x-m> 定义在 <x-m>(0,+\infty)</x-m> 上，满足 <x-m>f(xy)=f(x)+f(y)</x-m>；当 <x-m>x\gt 1</x-m> 时 <x-m>f(x)\lt 0</x-m>，且 <x-m>f(2)=-1</x-m>。(1) 判断 <x-m>f</x-m> 的单调性；(2) 解不等式 <x-m>f(x)+f(x-3)\ge -2</x-m>。</p>
-<div class="qt-a">
-<p class="st">(1) 设 <x-m>0\lt x_1\lt x_2</x-m>，则 <x-m>\frac{x_2}{x_1}\gt 1</x-m>。由 <x-m>f(x_2)=f\left(x_1\cdot\frac{x_2}{x_1}\right)=f(x_1)+f\left(\frac{x_2}{x_1}\right)</x-m>，第二项为负，故 <x-m>f(x_2)\lt f(x_1)</x-m>，在 <x-m>(0,+\infty)</x-m> 上单调递减。</p>
-<p class="st">(2) 先凑常数：<x-m>f(4)=f(2)+f(2)=-2</x-m>。</p>
-<p class="st">左端合并：<x-m>f(x)+f(x-3)=f(x(x-3))</x-m>。原不等式变成 <x-m>f(x(x-3))\ge f(4)</x-m>。</p>
-<p class="st">单调递减把函数值比大小翻成自变量比大小：<x-m>x(x-3)\le 4</x-m>，同时定义域要求 <x\gt 0</x-m> 且 <x-m>x-3\gt 0</x-m>，即 <x-m>x\gt 3</x-m>。</p>
-<p class="st">解 <x-m>x^2-3x-4\le 0</x-m> 得 <x-m>-1\le x\le 4</x-m>，与 <x-m>x\gt 3</x-m> 取交集。</p>
-<p class="st ans"><x-m>x\in(3,4]</x-m>。定义域那一步不能省，忘了就是超范围解。</p>
-</div></div>
-<div class="item">
-<div class="name">奇偶性与周期性<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span><x-m>f(x)</x-m> 是定义在 <x-m>\mathbb{R}</x-m> 上的奇函数，且 <x-m>f(x+1)=-f(x)</x-m>；当 <x-m>0\le x\le 1</x-m> 时 <x-m>f(x)=x</x-m>。求 <x-m>f(7.5)</x-m>，并写出 <x-m>f(x)</x-m> 在 <x-m>[3,4]</x-m> 上的解析式。</p>
-<div class="qt-a">
-<p class="st">先确定周期：<x-m>f(x+2)=-f(x+1)=f(x)</x-m>，所以 <x-m>2</x-m> 是周期。</p>
-<p class="st"><x-m>f(7.5)=f(7.5-6)=f(1.5)=f(-0.5+2)=f(-0.5)</x-m>。由奇函数，<x-m>f(-0.5)=-f(0.5)=-0.5</x-m>。</p>
-<p class="st">再求 <x-m>[3,4]</x-m> 上的表达式。对 <x-m>x\in[3,4]</x-m>，令 <x-m>u=x-4\in[-1,0]</x-m>，周期为 <x-m>2</x-m>，所以 <x-m>f(x)=f(u)</x-m>。</p>
-<p class="st"><x-m>u\in[-1,0]</x-m> 时 <x-m>-u\in[0,1]</x-m>，可用已知区间：<x-m>f(u)=-f(-u)=-(-u)=u</x-m>。</p>
-<p class="st">代回：<x-m>f(x)=x-4</x-m>，<x-m>x\in[3,4]</x-m>。</p>
-<p class="st ans"><x-m>f(7.5)=-\frac12</x-m>；<x-m>x\in[3,4]</x-m> 时 <x-m>f(x)=x-4</x-m>。</p>
-</div></div>
-<div class="item">
-<div class="name">二次函数在区间上递减<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>函数 <x-m>f(x)=x^2+2(a-1)x+2</x-m> 在 <x-m>(-\infty,4]</x-m> 上单调递减，求 <x-m>a</x-m> 的取值范围。</p>
-<div class="qt-a">
-<p class="st">开口向上，对称轴左侧递减、右侧递增。</p>
-<p class="st">对称轴 <x-m>x=-(a-1)=1-a</x-m>。</p>
-<p class="st">要在整个 <x-m>(-\infty,4]</x-m> 上递减，对称轴必须落在 4 的右侧（可取等）：<x-m>1-a\ge 4</x-m>。</p>
-<p class="st ans"><x-m>a\le -3</x-m>。等号能取，因为对称轴正好在端点时，区间仍是递减段。</p>
-</div></div>
-<div class="item">
-<div class="name">对勾函数求值域<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>求 <x-m>f(x)=x+\frac1x</x-m> 在 <x-m>(0,2]</x-m> 上的值域。</p>
-<div class="qt-a">
-<p class="st">先求导：<x-m>f'(x)=1-\frac{1}{x^2}</x-m>，在 <x-m>(0,1)</x-m> 为负，在 <x-m>(1,+\infty)</x-m> 为正。</p>
-<p class="st">所以 <x-m>f</x-m> 在 <x-m>(0,1)</x-m> 递减、在 <x-m>(1,2]</x-m> 递增，最小值在 <x-m>x=1</x-m>：<x-m>f(1)=2</x-m>。</p>
-<p class="st">再看两端：<x-m>x\to 0^+</x-m> 时 <x-m>f\to+\infty</x-m>；<x-m>x=2</x-m> 时 <x-m>f(2)=2.5</x-m>。</p>
-<p class="st ans">值域是 <x-m>[2,+\infty)</x-m>。最小值 2，但上不封顶——不是 [2,2.5]，因为 <x-m>x</x-m> 无限接近 0 时函数值无限增大。</p>
-</div></div>
+<p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
+<h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
+<div class="item hitem"><div class="name">二次函数在区间上递减<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>函数 <x-m>f(x)=x^2+2(a-1)x+2</x-m> 在 <x-m>(-\infty,4]</x-m> 上单调递减，求 <x-m>a</x-m> 的取值范围。</p><div class="qt-a"><p class="st">开口向上，对称轴左侧递减、右侧递增。</p><p class="st">对称轴 <x-m>x=-(a-1)=1-a</x-m>。</p><p class="st">要在整个 <x-m>(-\infty,4]</x-m> 上递减，对称轴必须落在 4 的右侧（可取等）：<x-m>1-a\ge 4</x-m>。</p><p class="st ans"><x-m>a\le -3</x-m>。等号能取，因为对称轴正好在端点时，区间仍是递减段。</p></div></div>
+<div class="item hitem"><div class="name">对勾函数求值域<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>求 <x-m>f(x)=x+\frac1x</x-m> 在 <x-m>(0,2]</x-m> 上的值域。</p><div class="qt-a"><p class="st">先求导：<x-m>f'(x)=1-\frac{1}{x^2}</x-m>，在 <x-m>(0,1)</x-m> 为负，在 <x-m>(1,+\infty)</x-m> 为正。</p><p class="st">所以 <x-m>f</x-m> 在 <x-m>(0,1)</x-m> 递减、在 <x-m>(1,2]</x-m> 递增，最小值在 <x-m>x=1</x-m>：<x-m>f(1)=2</x-m>。</p><p class="st">再看两端：<x-m>x\to 0^+</x-m> 时 <x-m>f\to+\infty</x-m>；<x-m>x=2</x-m> 时 <x-m>f(2)=2.5</x-m>。</p><p class="st ans">值域是 <x-m>[2,+\infty)</x-m>。最小值 2，但上不封顶——不是 [2,2.5]，因为 <x-m>x</x-m> 无限接近 0 时函数值无限增大。</p></div></div>
+<h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
+<div class="item hitem"><div class="name">抽象函数：单调性与不等式<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>函数 <x-m>f(x)</x-m> 定义在 <x-m>(0,+\infty)</x-m> 上，满足 <x-m>f(xy)=f(x)+f(y)</x-m>；当 <x-m>x\gt 1</x-m> 时 <x-m>f(x)\lt 0</x-m>，且 <x-m>f(2)=-1</x-m>。(1) 判断 <x-m>f</x-m> 的单调性；(2) 解不等式 <x-m>f(x)+f(x-3)\ge -2</x-m>。</p><div class="qt-a"><p class="st">(1) 设 <x-m>0\lt x_1\lt x_2</x-m>，则 <x-m>\frac{x_2}{x_1}\gt 1</x-m>。由 <x-m>f(x_2)=f\left(x_1\cdot\frac{x_2}{x_1}\right)=f(x_1)+f\left(\frac{x_2}{x_1}\right)</x-m>，第二项为负，故 <x-m>f(x_2)\lt f(x_1)</x-m>，在 <x-m>(0,+\infty)</x-m> 上单调递减。</p><p class="st">(2) 先凑常数：<x-m>f(4)=f(2)+f(2)=-2</x-m>。</p><p class="st">左端合并：<x-m>f(x)+f(x-3)=f(x(x-3))</x-m>。原不等式变成 <x-m>f(x(x-3))\ge f(4)</x-m>。</p><p class="st">单调递减把函数值比大小翻成自变量比大小：<x-m>x(x-3)\le 4</x-m>，同时定义域要求 <x\gt 0</x-m> 且 <x-m>x-3\gt 0</x-m>，即 <x-m>x\gt 3</x-m>。</p><p class="st">解 <x-m>x^2-3x-4\le 0</x-m> 得 <x-m>-1\le x\le 4</x-m>，与 <x-m>x\gt 3</x-m> 取交集。</p><p class="st ans"><x-m>x\in(3,4]</x-m>。定义域那一步不能省，忘了就是超范围解。</p></div></div>
+<div class="item hitem"><div class="name">奇偶性与周期性<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span><x-m>f(x)</x-m> 是定义在 <x-m>\mathbb{R}</x-m> 上的奇函数，且 <x-m>f(x+1)=-f(x)</x-m>；当 <x-m>0\le x\le 1</x-m> 时 <x-m>f(x)=x</x-m>。求 <x-m>f(7.5)</x-m>，并写出 <x-m>f(x)</x-m> 在 <x-m>[3,4]</x-m> 上的解析式。</p><div class="qt-a"><p class="st">先确定周期：<x-m>f(x+2)=-f(x+1)=f(x)</x-m>，所以 <x-m>2</x-m> 是周期。</p><p class="st"><x-m>f(7.5)=f(7.5-6)=f(1.5)=f(-0.5+2)=f(-0.5)</x-m>。由奇函数，<x-m>f(-0.5)=-f(0.5)=-0.5</x-m>。</p><p class="st">再求 <x-m>[3,4]</x-m> 上的表达式。对 <x-m>x\in[3,4]</x-m>，令 <x-m>u=x-4\in[-1,0]</x-m>，周期为 <x-m>2</x-m>，所以 <x-m>f(x)=f(u)</x-m>。</p><p class="st"><x-m>u\in[-1,0]</x-m> 时 <x-m>-u\in[0,1]</x-m>，可用已知区间：<x-m>f(u)=-f(-u)=-(-u)=u</x-m>。</p><p class="st">代回：<x-m>f(x)=x-4</x-m>，<x-m>x\in[3,4]</x-m>。</p><p class="st ans"><x-m>f(7.5)=-\frac12</x-m>；<x-m>x\in[3,4]</x-m> 时 <x-m>f(x)=x-4</x-m>。</p></div></div>
+<h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
+<div class="item hitem"><div class="name">对称性与单调性解不等式<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>函数 <x-m>f(x)</x-m> 满足 <x-m>f(2-x)=f(x)</x-m>，且在 <x-m>[1,+\infty)</x-m> 上递增。解不等式 <x-m>f(2x-1)\lt f(x+1)</x-m>。</p><div class="qt-a"><p class="st"><x-m>f(2-x)=f(x)</x-m> 说明图象关于直线 <x-m>x=1</x-m> 对称。</p><p class="st">对称加上右侧递增，等价于比“到对称轴的距离”：离轴越远函数值越大。</p><p class="st">所以 <x-m>f(2x-1)\lt f(x+1)</x-m> 等价于 <x-m>|(2x-1)-1|\lt |(x+1)-1|</x-m>。</p><p class="st">即 <x-m>|2x-2|\lt |x|</x-m>，两边平方：<x-m>4x^2-8x+4\lt x^2</x-m>，化简 <x-m>3x^2-8x+4\lt 0</x-m>。</p><p class="st">解得 <x-m>\frac23\lt x\lt 2</x-m>。</p><p class="st ans"><x-m>\left(\frac23,2\right)</x-m>。轴对称函数比大小，一律换成比较到轴的距离。</p></div></div>
 </section>
-<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">92 道压轴题，全在一页，带解析</span><span class="hb-go">看题目 →</span></a>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
 <nav class="pager">
   <a href="ch01.html">← 一 集合、逻辑与不等式</a>
   <a href="math.html">目录</a>

@@ -420,51 +420,17 @@
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
-<p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
-<div class="item">
-<div class="name">恒成立反求参数的最大值<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>设 <x-m>f(x)=e^x-1-x-ax^2</x-m>。若对一切 <x-m>x\ge 0</x-m> 都有 <x-m>f(x)\ge 0</x-m>，求 <x-m>a</x-m> 的最大值。</p>
-<div class="qt-a">
-<p class="st">先看端点：<x-m>f(0)=0</x-m>，所以曲线必须从原点开始往右上走，否则立刻取负。</p>
-<p class="st">求导：<x-m>f'(x)=e^x-1-2ax</x-m>，同样 <x-m>f'(0)=0</x-m>。</p>
-<p class="st">先证 <x-m>a\le\frac12</x-m> 时成立。用 <x-m>e^x\ge 1+x</x-m>（<x-m>x\ge 0</x-m>）：<x-m>f'(x)\ge x-2ax=x(1-2a)\ge 0</x-m>，于是 <x-m>f</x-m> 在 <x-m>[0,+\infty)</x-m> 上不减，<x-m>f(x)\ge f(0)=0</x-m>。</p>
-<p class="st">再证 <x-m>a\gt\frac12</x-m> 时不成立。此时 <x-m>f'(x)=x+\frac{x^2}{2}+o(x^2)-2ax=x(1-2a)+O(x^2)</x-m>，当 <x-m>x\gt 0</x-m> 足够小时为负，<x-m>f</x-m> 从原点右侧就开始下降，取到负值，条件被破坏。</p>
-<p class="st ans"><x-m>a</x-m> 的最大值为 <x-m>\frac12</x-m>。这一步的分界正是 <x-m>e^x</x-m> 展开到二阶时 <x-m>\frac{x^2}{2}</x-m> 的系数。</p>
-</div></div>
-<div class="item">
-<div class="name">三次函数零点的个数讨论<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>讨论 <x-m>f(x)=x^3-3x+a</x-m> 的零点个数。</p>
-<div class="qt-a">
-<p class="st">求导定单调：<x-m>f'(x)=3x^2-3=3(x-1)(x+1)</x-m>。在 <x-m>(-\infty,-1)</x-m> 增，在 <x-m>(-1,1)</x-m> 减，在 <x-m>(1,+\infty)</x-m> 增。</p>
-<p class="st">两个关键值：极大值 <x-m>f(-1)=2+a</x-m>，极小值 <x-m>f(1)=a-2</x-m>。三次函数两端分别趋向 <x-m>-\infty</x-m> 与 <x-m>+\infty</x-m>，零点个数只看这两个极值的正负。</p>
-<p class="st"><x-m>a\gt 2</x-m>：极小值也大于零，曲线只在 <x-m>x\lt -1</x-m> 段穿一次，1 个零点。</p>
-<p class="st"><x-m>a=2</x-m>：极大值为零（<x-m>x=-1</x-m> 是切点），再加右侧一个，2 个零点。</p>
-<p class="st"><x-m>-2\lt a\lt 2</x-m>：极大值正、极小值负，三段各穿一次，3 个零点。</p>
-<p class="st"><x-m>a=-2</x-m>：极小值为零（<x-m>x=1</x-m> 处相切），加上左侧一个，2 个零点。</p>
-<p class="st"><x-m>a\lt -2</x-m>：极大值也小于零，只在 <x-m>x\gt 1</x-m> 段穿一次，1 个零点。</p>
-<p class="st ans"><x-m>a\gt 2</x-m> 或 <x-m>a\lt -2</x-m> 时 1 个；<x-m>a=\pm 2</x-m> 时 2 个；<x-m>-2\lt a\lt 2</x-m> 时 3 个。</p>
-</div></div>
-<div class="item">
-<div class="name">闭区间上的最值<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>求 <x-m>f(x)=x^3-3x</x-m> 在 <x-m>[0,2]</x-m> 上的最大值与最小值。</p>
-<div class="qt-a">
-<p class="st">求导：<x-m>f'(x)=3x^2-3=3(x-1)(x+1)</x-m>，在 <x-m>[0,2]</x-m> 内只有驻点 <x-m>x=1</x-m>。</p>
-<p class="st">在 <x-m>(0,1)</x-m> 上导数负，在 <x-m>(1,2)</x-m> 上导数正，所以 <x-m>x=1</x-m> 是极小值点，<x-m>f(1)=-2</x-m>。</p>
-<p class="st">闭区间上的最值只能在驻点和端点取：<x-m>f(0)=0</x-m>，<x-m>f(1)=-2</x-m>，<x-m>f(2)=2</x-m>。</p>
-<p class="st ans">最大值 2（在 <x-m>x=2</x-m>），最小值 <x-m>-2</x-m>（在 <x-m>x=1</x-m>）。极大值不一定最大，端点要单独算。</p>
-</div></div>
-<div class="item">
-<div class="name">含对数的单调性与极值<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>求 <x-m>f(x)=\ln x-x</x-m> 的单调区间与极值。</p>
-<div class="qt-a">
-<p class="st">定义域 <x-m>x\gt 0</x-m>，这一点先写，后面全在定义域内讨论。</p>
-<p class="st">求导：<x-m>f'(x)=\frac1x-1=\frac{1-x}{x}</x-m>。</p>
-<p class="st">在 <x-m>(0,1)</x-m> 上导数正，在 <x-m>(1,+\infty)</x-m> 上导数负，所以先增后减。</p>
-<p class="st">极大值 <x-m>f(1)=\ln 1-1=-1</x-m>，没有极小值。</p>
-<p class="st ans">增区间 <x-m>(0,1)</x-m>，减区间 <x-m>(1,+\infty)</x-m>，极大值 <x-m>-1</x-m>。</p>
-</div></div>
+<p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
+<h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
+<div class="item hitem"><div class="name">闭区间上的最值<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>求 <x-m>f(x)=x^3-3x</x-m> 在 <x-m>[0,2]</x-m> 上的最大值与最小值。</p><div class="qt-a"><p class="st">求导：<x-m>f'(x)=3x^2-3=3(x-1)(x+1)</x-m>，在 <x-m>[0,2]</x-m> 内只有驻点 <x-m>x=1</x-m>。</p><p class="st">在 <x-m>(0,1)</x-m> 上导数负，在 <x-m>(1,2)</x-m> 上导数正，所以 <x-m>x=1</x-m> 是极小值点，<x-m>f(1)=-2</x-m>。</p><p class="st">闭区间上的最值只能在驻点和端点取：<x-m>f(0)=0</x-m>，<x-m>f(1)=-2</x-m>，<x-m>f(2)=2</x-m>。</p><p class="st ans">最大值 2（在 <x-m>x=2</x-m>），最小值 <x-m>-2</x-m>（在 <x-m>x=1</x-m>）。极大值不一定最大，端点要单独算。</p></div></div>
+<div class="item hitem"><div class="name">含对数的单调性与极值<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>求 <x-m>f(x)=\ln x-x</x-m> 的单调区间与极值。</p><div class="qt-a"><p class="st">定义域 <x-m>x\gt 0</x-m>，这一点先写，后面全在定义域内讨论。</p><p class="st">求导：<x-m>f'(x)=\frac1x-1=\frac{1-x}{x}</x-m>。</p><p class="st">在 <x-m>(0,1)</x-m> 上导数正，在 <x-m>(1,+\infty)</x-m> 上导数负，所以先增后减。</p><p class="st">极大值 <x-m>f(1)=\ln 1-1=-1</x-m>，没有极小值。</p><p class="st ans">增区间 <x-m>(0,1)</x-m>，减区间 <x-m>(1,+\infty)</x-m>，极大值 <x-m>-1</x-m>。</p></div></div>
+<h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
+<div class="item hitem"><div class="name">恒成立反求参数的最大值<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>设 <x-m>f(x)=e^x-1-x-ax^2</x-m>。若对一切 <x-m>x\ge 0</x-m> 都有 <x-m>f(x)\ge 0</x-m>，求 <x-m>a</x-m> 的最大值。</p><div class="qt-a"><p class="st">先看端点：<x-m>f(0)=0</x-m>，所以曲线必须从原点开始往右上走，否则立刻取负。</p><p class="st">求导：<x-m>f'(x)=e^x-1-2ax</x-m>，同样 <x-m>f'(0)=0</x-m>。</p><p class="st">先证 <x-m>a\le\frac12</x-m> 时成立。用 <x-m>e^x\ge 1+x</x-m>（<x-m>x\ge 0</x-m>）：<x-m>f'(x)\ge x-2ax=x(1-2a)\ge 0</x-m>，于是 <x-m>f</x-m> 在 <x-m>[0,+\infty)</x-m> 上不减，<x-m>f(x)\ge f(0)=0</x-m>。</p><p class="st">再证 <x-m>a\gt\frac12</x-m> 时不成立。此时 <x-m>f'(x)=x+\frac{x^2}{2}+o(x^2)-2ax=x(1-2a)+O(x^2)</x-m>，当 <x-m>x\gt 0</x-m> 足够小时为负，<x-m>f</x-m> 从原点右侧就开始下降，取到负值，条件被破坏。</p><p class="st ans"><x-m>a</x-m> 的最大值为 <x-m>\frac12</x-m>。这一步的分界正是 <x-m>e^x</x-m> 展开到二阶时 <x-m>\frac{x^2}{2}</x-m> 的系数。</p></div></div>
+<div class="item hitem"><div class="name">三次函数零点的个数讨论<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>讨论 <x-m>f(x)=x^3-3x+a</x-m> 的零点个数。</p><div class="qt-a"><p class="st">求导定单调：<x-m>f'(x)=3x^2-3=3(x-1)(x+1)</x-m>。在 <x-m>(-\infty,-1)</x-m> 增，在 <x-m>(-1,1)</x-m> 减，在 <x-m>(1,+\infty)</x-m> 增。</p><p class="st">两个关键值：极大值 <x-m>f(-1)=2+a</x-m>，极小值 <x-m>f(1)=a-2</x-m>。三次函数两端分别趋向 <x-m>-\infty</x-m> 与 <x-m>+\infty</x-m>，零点个数只看这两个极值的正负。</p><p class="st"><x-m>a\gt 2</x-m>：极小值也大于零，曲线只在 <x-m>x\lt -1</x-m> 段穿一次，1 个零点。</p><p class="st"><x-m>a=2</x-m>：极大值为零（<x-m>x=-1</x-m> 是切点），再加右侧一个，2 个零点。</p><p class="st"><x-m>-2\lt a\lt 2</x-m>：极大值正、极小值负，三段各穿一次，3 个零点。</p><p class="st"><x-m>a=-2</x-m>：极小值为零（<x-m>x=1</x-m> 处相切），加上左侧一个，2 个零点。</p><p class="st"><x-m>a\lt -2</x-m>：极大值也小于零，只在 <x-m>x\gt 1</x-m> 段穿一次，1 个零点。</p><p class="st ans"><x-m>a\gt 2</x-m> 或 <x-m>a\lt -2</x-m> 时 1 个；<x-m>a=\pm 2</x-m> 时 2 个；<x-m>-2\lt a\lt 2</x-m> 时 3 个。</p></div></div>
+<h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
+<div class="item hitem"><div class="name">指数不等式恒成立<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>若对一切 <x-m>x\gt 0</x-m> 都有 <x-m>e^x\ge ax</x-m>，求 <x-m>a</x-m> 的最大值。</p><div class="qt-a"><p class="st">分离参数：<x-m>a\le\frac{e^x}{x}</x-m>，问题变成求右边的最小值。</p><p class="st">设 <x-m>g(x)=\frac{e^x}{x}</x-m>，求导 <x-m>g'(x)=\frac{e^x(x-1)}{x^2}</x-m>。</p><p class="st">在 <x-m>(0,1)</x-m> 上导数负，在 <x-m>(1,+\infty)</x-m> 上正，最小值在 <x-m>x=1</x-m>，<x-m>g(1)=e</x-m>。</p><p class="st ans"><x-m>a</x-m> 的最大值是 <x-m>e</x-m>。这条结论的几何意义是 <x-m>y=ex</x-m> 恰好是 <x-m>y=e^x</x-m> 在 <x-m>(0,1)</x-m> 处的切线。</p></div></div>
 </section>
-<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">92 道压轴题，全在一页，带解析</span><span class="hb-go">看题目 →</span></a>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
 <nav class="pager">
   <a href="ch02.html">← 二 函数</a>
   <a href="math.html">目录</a>

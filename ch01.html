@@ -482,49 +482,17 @@
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
-<p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
-<div class="item">
-<div class="name">含参二次不等式恒成立<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>若不等式 <x-m>ax^2-2x+a-1\lt 0</x-m> 对任意实数 <x-m>x</x-m> 都成立，求 <x-m>a</x-m> 的取值范围。</p>
-<div class="qt-a">
-<p class="st">先看二次项系数能不能为零。若 <x-m>a=0</x-m>，原式变成 <x-m>-2x-1\lt 0</x-m>，等价于 <x-m>x\gt -\frac12</x-m>，不是对任意 <x-m>x</x-m> 都成立，舍去。</p>
-<p class="st">所以必须是二次不等式，且开口向下、判别式小于零：<x-m>a\lt 0</x-m> 且 <x-m>\Delta=4-4a(a-1)\lt 0</x-m>。</p>
-<p class="st">解 <x-m>\Delta\lt 0</x-m>：<x-m>a^2-a-1\gt 0</x-m>，得 <x-m>a\lt \frac{1-\sqrt5}{2}</x-m> 或 <x-m>a\gt \frac{1+\sqrt5}{2}</x-m>。</p>
-<p class="st">与 <x-m>a\lt 0</x-m> 取交集，只剩 <x-m>a\lt \frac{1-\sqrt5}{2}</x-m>。</p>
-<p class="st ans"><x-m>a\in\left(-\infty,\frac{1-\sqrt5}{2}\right)</x-m>。</p>
-</div></div>
-<div class="item">
-<div class="name">存在性命题为假<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>命题 <x-m>p</x-m>：存在 <x-m>x\in[1,3]</x-m>，使 <x-m>x^2-2ax+3\lt 0</x-m>。若 <x-m>p</x-m> 是假命题，求 <x-m>a</x-m> 的取值范围。</p>
-<div class="qt-a">
-<p class="st"><x-m>p</x-m> 为假，等于说对任意 <x-m>x\in[1,3]</x-m> 都有 <x-m>x^2-2ax+3\ge 0</x-m>。</p>
-<p class="st">分离参数：<x-m>2a\le x+\frac3x</x-m> 在 <x-m>[1,3]</x-m> 上恒成立，所以 <x-m>2a</x-m> 不超过 <x-m>x+\frac3x</x-m> 的最小值。</p>
-<p class="st"><x-m>x+\frac3x</x-m> 在 <x-m>(0,\sqrt3)</x-m> 上递减、在 <x-m>(\sqrt3,+\infty)</x-m> 上递增，最小值在 <x-m>x=\sqrt3</x-m> 处，为 <x-m>2\sqrt3</x-m>。</p>
-<p class="st">于是 <x-m>2a\le 2\sqrt3</x-m>，即 <x-m>a\le\sqrt3</x-m>。</p>
-<p class="st ans"><x-m>a\in(-\infty,\sqrt3]</x-m>。注意“存在”的否定是“任意”，符号写反是这类题最常见的错。</p>
-</div></div>
-<div class="item">
-<div class="name">集合交集非空<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>已知集合 <x-m>A=\{x\mid a-1\lt x\lt a+2\}</x-m>，<x-m>B=\{x\mid 1\lt x\lt 4\}</x-m>。若 <x-m>A\cap B\ne\varnothing</x-m>，求 <x-m>a</x-m> 的取值范围。</p>
-<div class="qt-a">
-<p class="st"><x-m>A</x-m> 是开区间 <x-m>(a-1,a+2)</x-m>，<x-m>B=(1,4)</x-m>，两个开区间有公共点。</p>
-<p class="st">两个区间不相交的两种情况是“<x-m>A</x-m> 整个在 <x-m>B</x-m> 左边”或“整个在右边”，所以相交的条件就是把这两种排除掉。</p>
-<p class="st">相交等价于 <x-m>a-1\lt 4</x-m> 且 <x-m>a+2\gt 1</x-m>。</p>
-<p class="st">解出 <x-m>a\lt 5</x-m> 且 <x-m>a\gt -1</x-m>。</p>
-<p class="st ans"><x-m>-1\lt a\lt 5</x-m>。端点能不能取等要看区间开闭，这里两端都开，边界处撞不上。</p>
-</div></div>
-<div class="item">
-<div class="name">绝对值不等式恒成立<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>若不等式 <x-m>|x-1|+|x+2|\ge a</x-m> 对一切实数 <x-m>x</x-m> 都成立，求 <x-m>a</x-m> 的最大值。</p>
-<div class="qt-a">
-<p class="st">左边是两个距离之和：<x-m>x</x-m> 到 <x-m>1</x-m> 与到 <x-m>-2</x-m> 的距离。</p>
-<p class="st">由三角不等式，两个距离之和不小于两点之间的距离 <x-m>|1-(-2)|=3</x-m>。</p>
-<p class="st">当 <x-m>x\in[-2,1]</x-m> 时等号成立，所以左边的最小值是 3。</p>
-<p class="st">恒成立要求 <x-m>a</x-m> 不超过最小值，即 <x-m>a\le 3</x-m>。</p>
-<p class="st ans"><x-m>a</x-m> 的最大值是 3。这类题先找最小值，再让参数不超过它。</p>
-</div></div>
+<p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
+<h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
+<div class="item hitem"><div class="name">集合交集非空<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>已知集合 <x-m>A=\{x\mid a-1\lt x\lt a+2\}</x-m>，<x-m>B=\{x\mid 1\lt x\lt 4\}</x-m>。若 <x-m>A\cap B\ne\varnothing</x-m>，求 <x-m>a</x-m> 的取值范围。</p><div class="qt-a"><p class="st"><x-m>A</x-m> 是开区间 <x-m>(a-1,a+2)</x-m>，<x-m>B=(1,4)</x-m>，两个开区间有公共点。</p><p class="st">两个区间不相交的两种情况是“<x-m>A</x-m> 整个在 <x-m>B</x-m> 左边”或“整个在右边”，所以相交的条件就是把这两种排除掉。</p><p class="st">相交等价于 <x-m>a-1\lt 4</x-m> 且 <x-m>a+2\gt 1</x-m>。</p><p class="st">解出 <x-m>a\lt 5</x-m> 且 <x-m>a\gt -1</x-m>。</p><p class="st ans"><x-m>-1\lt a\lt 5</x-m>。端点能不能取等要看区间开闭，这里两端都开，边界处撞不上。</p></div></div>
+<div class="item hitem"><div class="name">绝对值不等式恒成立<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>若不等式 <x-m>|x-1|+|x+2|\ge a</x-m> 对一切实数 <x-m>x</x-m> 都成立，求 <x-m>a</x-m> 的最大值。</p><div class="qt-a"><p class="st">左边是两个距离之和：<x-m>x</x-m> 到 <x-m>1</x-m> 与到 <x-m>-2</x-m> 的距离。</p><p class="st">由三角不等式，两个距离之和不小于两点之间的距离 <x-m>|1-(-2)|=3</x-m>。</p><p class="st">当 <x-m>x\in[-2,1]</x-m> 时等号成立，所以左边的最小值是 3。</p><p class="st">恒成立要求 <x-m>a</x-m> 不超过最小值，即 <x-m>a\le 3</x-m>。</p><p class="st ans"><x-m>a</x-m> 的最大值是 3。这类题先找最小值，再让参数不超过它。</p></div></div>
+<h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
+<div class="item hitem"><div class="name">含参二次不等式恒成立<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>若不等式 <x-m>ax^2-2x+a-1\lt 0</x-m> 对任意实数 <x-m>x</x-m> 都成立，求 <x-m>a</x-m> 的取值范围。</p><div class="qt-a"><p class="st">先看二次项系数能不能为零。若 <x-m>a=0</x-m>，原式变成 <x-m>-2x-1\lt 0</x-m>，等价于 <x-m>x\gt -\frac12</x-m>，不是对任意 <x-m>x</x-m> 都成立，舍去。</p><p class="st">所以必须是二次不等式，且开口向下、判别式小于零：<x-m>a\lt 0</x-m> 且 <x-m>\Delta=4-4a(a-1)\lt 0</x-m>。</p><p class="st">解 <x-m>\Delta\lt 0</x-m>：<x-m>a^2-a-1\gt 0</x-m>，得 <x-m>a\lt \frac{1-\sqrt5}{2}</x-m> 或 <x-m>a\gt \frac{1+\sqrt5}{2}</x-m>。</p><p class="st">与 <x-m>a\lt 0</x-m> 取交集，只剩 <x-m>a\lt \frac{1-\sqrt5}{2}</x-m>。</p><p class="st ans"><x-m>a\in\left(-\infty,\frac{1-\sqrt5}{2}\right)</x-m>。</p></div></div>
+<div class="item hitem"><div class="name">存在性命题为假<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>命题 <x-m>p</x-m>：存在 <x-m>x\in[1,3]</x-m>，使 <x-m>x^2-2ax+3\lt 0</x-m>。若 <x-m>p</x-m> 是假命题，求 <x-m>a</x-m> 的取值范围。</p><div class="qt-a"><p class="st"><x-m>p</x-m> 为假，等于说对任意 <x-m>x\in[1,3]</x-m> 都有 <x-m>x^2-2ax+3\ge 0</x-m>。</p><p class="st">分离参数：<x-m>2a\le x+\frac3x</x-m> 在 <x-m>[1,3]</x-m> 上恒成立，所以 <x-m>2a</x-m> 不超过 <x-m>x+\frac3x</x-m> 的最小值。</p><p class="st"><x-m>x+\frac3x</x-m> 在 <x-m>(0,\sqrt3)</x-m> 上递减、在 <x-m>(\sqrt3,+\infty)</x-m> 上递增，最小值在 <x-m>x=\sqrt3</x-m> 处，为 <x-m>2\sqrt3</x-m>。</p><p class="st">于是 <x-m>2a\le 2\sqrt3</x-m>，即 <x-m>a\le\sqrt3</x-m>。</p><p class="st ans"><x-m>a\in(-\infty,\sqrt3]</x-m>。注意“存在”的否定是“任意”，符号写反是这类题最常见的错。</p></div></div>
+<h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
+<div class="item hitem"><div class="name">恒成立求参数<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>若对任意 <x-m>x\in[1,2]</x-m> 都有 <x-m>x^2-ax+1\le 0</x-m>，求 <x-m>a</x-m> 的取值范围。</p><div class="qt-a"><p class="st">把参数分离出来：<x-m>ax\ge x^2+1</x-m>，即 <x-m>a\ge x+\frac1x</x-m> 在 <x-m>[1,2]</x-m> 上恒成立。</p><p class="st">所以 <x-m>a</x-m> 不小于 <x-m>x+\frac1x</x-m> 在 <x-m>[1,2]</x-m> 上的最大值。</p><p class="st">该函数在 <x-m>[1,2]</x-m> 上递增（导数 <x-m>1-\frac{1}{x^2}\ge 0</x-m>），最大值在 <x-m>x=2</x-m> 处：<x-m>2+\frac12=\frac52</x-m>。</p><p class="st ans"><x-m>a\ge\frac52</x-m>。恒成立求参，先分离再看端点哪个是最大（最小）值。</p></div></div>
 </section>
-<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">92 道压轴题，全在一页，带解析</span><span class="hb-go">看题目 →</span></a>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
 <nav class="pager">
   
   <a href="math.html">目录</a>

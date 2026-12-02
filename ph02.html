@@ -137,50 +137,26 @@
   </details>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
-<p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
-<div class="item">
-<div class="name">平抛的初速度与落地速度<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>从高 <x-m>5\,\mathrm{m}</x-m> 的塔顶水平抛出一球，落地点与抛出点的水平距离为 <x-m>10\,\mathrm{m}</x-m>，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求初速度与落地速度与水平方向的夹角。</p>
-<div class="qt-a">
-<p class="st">竖直方向自由落体定时间：<x-m>h=\frac12gt^2</x-m>，<x-m>t=\sqrt{\frac{2\times5}{10}}=1\,\mathrm{s}</x-m>。</p>
-<p class="st">水平方向匀速：<x-m>v_0=\frac{x}{t}=10\,\mathrm{m/s}</x-m>。</p>
-<p class="st">落地竖直分速度：<x-m>v_y=gt=10\,\mathrm{m/s}</x-m>。</p>
-<p class="st">与水平方向夹角 <x-m>\theta</x-m>：<x-m>\tan\theta=\frac{v_y}{v_0}=1</x-m>，<x-m>\theta=45^\circ</x-m>。</p>
-<p class="st ans"><x-m>v_0=10\,\mathrm{m/s}</x-m>，夹角 <x-m>45^\circ</x-m>。平抛的两个方向互不影响，分别算完再合成。</p>
-</div></div>
-<div class="item">
-<div class="name">圆锥摆的角速度<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>长 <x-m>L</x-m> 的轻绳一端固定，另一端系小球在水平面内做匀速圆周运动，绳与竖直方向夹角为 <x-m>\theta</x-m>。求小球的角速度与线速度。</p>
-<div class="qt-a">
-<p class="st">受力：重力 <x-m>mg</x-m> 竖直向下，绳拉力 <x-m>T</x-m> 沿绳向上。圆周在水平面内，加速度水平指向圆心。</p>
-<p class="st">竖直方向平衡：<x-m>T\cos\theta=mg</x-m>。</p>
-<p class="st">水平方向提供向心力：<x-m>T\sin\theta=m\omega^2r</x-m>，其中 <x-m>r=L\sin\theta</x-m>。</p>
-<p class="st">两式相除：<x-m>\tan\theta=\frac{\omega^2L\sin\theta}{g}</x-m>，得 <x-m>\omega=\sqrt{\frac{g}{L\cos\theta}}</x-m>。</p>
-<p class="st">线速度 <x-m>v=\omega L\sin\theta=\sin\theta\sqrt{\frac{gL}{\cos\theta}}</x-m>。</p>
-<p class="st ans"><x-m>\omega=\sqrt{\frac{g}{L\cos\theta}}</x-m>。注意半径是 <x-m>L\sin\theta</x-m>，不是绳长。</p>
-</div></div>
-<div class="item">
-<div class="name">拱形桥最高点<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>质量 <x-m>1000\,\mathrm{kg}</x-m> 的汽车以 <x-m>10\,\mathrm{m/s}</x-m> 通过半径 <x-m>50\,\mathrm{m}</x-m> 的拱形桥最高点，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求车对桥面的压力。</p>
-<div class="qt-a">
-<p class="st">最高点处向心加速度竖直向下，合力提供向心力：<x-m>mg-N=\frac{mv^2}{R}</x-m>。</p>
-<p class="st">代入：<x-m>1000\times10-N=\frac{1000\times100}{50}=2000</x-m>。</p>
-<p class="st"><x-m>N=8000\,\mathrm{N}</x-m>。</p>
-<p class="st">由牛顿第三定律，车对桥面的压力也是 <x-m>8000\,\mathrm{N}</x-m>，小于重力，处于失重状态。</p>
-<p class="st ans"><x-m>8000\,\mathrm{N}</x-m>。桥面题先判断哪一侧提供向心力，凸面是 <x-m>mg-N</x-m>，凹面是 <x-m>N-mg</x-m>。</p>
-</div></div>
-<div class="item">
-<div class="name">同密度天体的重力加速度<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>某星球半径是地球的一半，平均密度与地球相同。求该星球表面重力加速度与地球表面重力加速度之比。</p>
-<div class="qt-a">
-<p class="st">表面重力加速度由万有引力提供：<x-m>g=\frac{GM}{R^2}</x-m>。</p>
-<p class="st">把质量写成密度乘体积：<x-m>M=\rho\cdot\frac43\pi R^3</x-m>。</p>
-<p class="st">代入得 <x-m>g=\frac{4\pi G\rho R}{3}</x-m>，即密度相同时 <x-m>g</x-m> 与半径成正比。</p>
-<p class="st">半径是 <x-m>\frac12</x-m>，所以 <x-m>g</x-m> 也是 <x-m>\frac12</x-m>。</p>
-<p class="st ans">比值为 <x-m>1:2</x-m>。把 <x-m>M</x-m> 换成密度表达式，这类比例题就变简单了。</p>
-</div></div>
+<p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
+<h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
+<div class="item hitem"><div class="name">拱形桥最高点<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>质量 <x-m>1000\,\mathrm{kg}</x-m> 的汽车以 <x-m>10\,\mathrm{m/s}</x-m> 通过半径 <x-m>50\,\mathrm{m}</x-m> 的拱形桥最高点，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求车对桥面的压力。</p><div class="qt-a"><p class="st">最高点处向心加速度竖直向下，合力提供向心力：<x-m>mg-N=\frac{mv^2}{R}</x-m>。</p><p class="st">代入：<x-m>1000\times10-N=\frac{1000\times100}{50}=2000</x-m>。</p><p class="st"><x-m>N=8000\,\mathrm{N}</x-m>。</p><p class="st">由牛顿第三定律，车对桥面的压力也是 <x-m>8000\,\mathrm{N}</x-m>，小于重力，处于失重状态。</p><p class="st ans"><x-m>8000\,\mathrm{N}</x-m>。桥面题先判断哪一侧提供向心力，凸面是 <x-m>mg-N</x-m>，凹面是 <x-m>N-mg</x-m>。</p></div></div>
+<div class="item hitem"><div class="name">同密度天体的重力加速度<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>某星球半径是地球的一半，平均密度与地球相同。求该星球表面重力加速度与地球表面重力加速度之比。</p><div class="qt-a"><p class="st">表面重力加速度由万有引力提供：<x-m>g=\frac{GM}{R^2}</x-m>。</p><p class="st">把质量写成密度乘体积：<x-m>M=\rho\cdot\frac43\pi R^3</x-m>。</p><p class="st">代入得 <x-m>g=\frac{4\pi G\rho R}{3}</x-m>，即密度相同时 <x-m>g</x-m> 与半径成正比。</p><p class="st">半径是 <x-m>\frac12</x-m>，所以 <x-m>g</x-m> 也是 <x-m>\frac12</x-m>。</p><p class="st ans">比值为 <x-m>1:2</x-m>。把 <x-m>M</x-m> 换成密度表达式，这类比例题就变简单了。</p></div></div>
+<h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
+<div class="item hitem"><div class="name">平抛的初速度与落地速度<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>从高 <x-m>5\,\mathrm{m}</x-m> 的塔顶水平抛出一球，落地点与抛出点的水平距离为 <x-m>10\,\mathrm{m}</x-m>，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求初速度与落地速度与水平方向的夹角。</p><div class="qt-a"><p class="st">竖直方向自由落体定时间：<x-m>h=\frac12gt^2</x-m>，<x-m>t=\sqrt{\frac{2\times5}{10}}=1\,\mathrm{s}</x-m>。</p><p class="st">水平方向匀速：<x-m>v_0=\frac{x}{t}=10\,\mathrm{m/s}</x-m>。</p><p class="st">落地竖直分速度：<x-m>v_y=gt=10\,\mathrm{m/s}</x-m>。</p><p class="st">与水平方向夹角 <x-m>\theta</x-m>：<x-m>\tan\theta=\frac{v_y}{v_0}=1</x-m>，<x-m>\theta=45^\circ</x-m>。</p><p class="st ans"><x-m>v_0=10\,\mathrm{m/s}</x-m>，夹角 <x-m>45^\circ</x-m>。平抛的两个方向互不影响，分别算完再合成。</p></div></div>
+<div class="item hitem"><div class="name">圆锥摆的角速度<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>长 <x-m>L</x-m> 的轻绳一端固定，另一端系小球在水平面内做匀速圆周运动，绳与竖直方向夹角为 <x-m>\theta</x-m>。求小球的角速度与线速度。</p><div class="qt-a"><p class="st">受力：重力 <x-m>mg</x-m> 竖直向下，绳拉力 <x-m>T</x-m> 沿绳向上。圆周在水平面内，加速度水平指向圆心。</p><p class="st">竖直方向平衡：<x-m>T\cos\theta=mg</x-m>。</p><p class="st">水平方向提供向心力：<x-m>T\sin\theta=m\omega^2r</x-m>，其中 <x-m>r=L\sin\theta</x-m>。</p><p class="st">两式相除：<x-m>\tan\theta=\frac{\omega^2L\sin\theta}{g}</x-m>，得 <x-m>\omega=\sqrt{\frac{g}{L\cos\theta}}</x-m>。</p><p class="st">线速度 <x-m>v=\omega L\sin\theta=\sin\theta\sqrt{\frac{gL}{\cos\theta}}</x-m>。</p><p class="st ans"><x-m>\omega=\sqrt{\frac{g}{L\cos\theta}}</x-m>。注意半径是 <x-m>L\sin\theta</x-m>，不是绳长。</p></div></div>
+<h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
+<div class="item hitem"><div class="name">从斜面上平抛<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>小球从倾角 <x-m>37^\circ</x-m> 的斜面顶端水平抛出，初速度 <x-m>5\,\mathrm{m/s}</x-m>，最后落在斜面上，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求飞行时间。</p><svg class="figsvg" data-name="ramp" data-geo="36,26,412,250,0,9.4,0,5.2" data-w="470" data-h="300" viewBox="0 0 470 300" width="470" height="300" role="img" aria-label="从斜面顶端平抛"><rect x="0" y="0" width="470" height="300" fill="#ffffff"/><g class="fg"><path d="M57.9,64.5 L323.9,284.4" fill="none" stroke="#33465c" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<line x1="57.9" y1="64.5" x2="57.9" y2="256.8" stroke="#33465c" stroke-width="1.20"/>
+<line x1="57.9" y1="64.5" x2="412.9" y2="64.5" stroke="#c9d2de" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="57.9" cy="64.5" r="3.4" fill="#22303f"/>
+<text x="63.2" y="53.9" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#22303f" text-anchor="start" dominant-baseline="central">抛出点</text>
+<path d="M60.1,64.5 L62.2,64.5 L64.3,64.6 L66.3,64.7 L68.4,64.8 L70.5,65 L72.6,65.2 L74.7,65.4 L76.8,65.6 L78.8,65.9 L80.9,66.2 L83,66.5 L85.1,66.9 L87.2,67.2 L89.2,67.7 L91.3,68.1 L93.4,68.6 L95.5,69.1 L97.6,69.6 L99.6,70.1 L101.7,70.7 L103.8,71.3 L105.9,71.9 L108,72.6 L110.1,73.3 L112.1,74 L114.2,74.8 L116.3,75.5 L118.4,76.4 L120.5,77.2 L122.5,78 L124.6,78.9 L126.7,79.9 L128.8,80.8 L130.9,81.8 L132.9,82.8 L135,83.8 L137.1,84.9 L139.2,85.9 L141.3,87.1 L143.3,88.2 L145.4,89.4 L147.5,90.6 L149.6,91.8 L151.7,93.1 L153.8,94.3 L155.8,95.7 L157.9,97 L160,98.4 L162.1,99.8 L164.2,101.2 L166.2,102.6 L168.3,104.1 L170.4,105.6 L172.5,107.2 L174.6,108.7 L176.6,110.3 L178.7,111.9 L180.8,113.6 L182.9,115.3 L185,117 L187,118.7 L189.1,120.5 L191.2,122.3 L193.3,124.1 L195.4,125.9 L197.5,127.8 L199.5,129.7 L201.6,131.6 L203.7,133.6 L205.8,135.6 L207.9,137.6 L209.9,139.7 L212,141.7 L214.1,143.8 L216.2,146 L218.3,148.1 L220.3,150.3 L222.4,152.5 L224.5,154.8 L226.6,157 L228.7,159.3 L230.7,161.6 L232.8,164 L234.9,166.4 L237,168.8 L239.1,171.2 L241.2,173.7 L243.2,176.2 L245.3,178.7 L247.4,181.3 L249.5,183.8 L251.6,186.5 L253.6,189.1 L255.7,191.8 L257.8,194.5 L259.9,197.2 L262,199.9 L264,202.7 L266.1,205.5 L268.2,208.3 L270.3,211.2 L272.4,214.1 L274.4,217 L276.5,220 L278.6,222.9 L280.7,225.9 L282.8,229 L284.9,232 L286.9,235.1 L289,238.2 L291.1,241.4 L293.2,244.5 L295.3,247.7 L297.3,251 L299.4,254.2 L301.5,257.5 L303.6,260.8 L305.7,264.2 L307.7,267.5" fill="none" stroke="#1f4e8c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<g class="arw" stroke="#1d7a56" stroke-width="1.80" stroke-linecap="round"><line x1="57.9" y1="64.5" x2="103.9" y2="64.5"/><path class="hd" d="M103.9,64.5 L95.9,60.9 L95.9,68.1 Z" fill="#1d7a56" stroke="none"/></g>
+<text x="84.2" y="56.8" font-family="'Times New Roman',Times,serif" font-size="11" fill="#1d7a56" text-anchor="middle" dominant-baseline="central" font-style="italic">v0</text>
+<text x="193.8" y="160.6" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#1f4e8c" text-anchor="start" dominant-baseline="central">轨迹落回斜面</text>
+<text x="20" y="286" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#8a97a8" text-anchor="start" dominant-baseline="central">位移方向沿斜面：tan 37° = y / x</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#33465c"></i>斜面</span><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>平抛轨迹</span><span class="lgi"><i class="lgm dot" style="background:#22303f"></i>抛出点</span><span class="lgi"><i class="lgm seg" style="background:#1d7a56"></i>初速度</span></div><div class="qt-a"><p class="st">设飞行时间 <x-m>t</x-m>，水平位移 <x-m>x=v_0t</x-m>，竖直位移 <x-m>y=\frac12gt^2</x-m>。</p><p class="st">落在斜面上意味着位移方向沿斜面：<x-m>\tan 37^\circ=\frac{y}{x}</x-m>。</p><p class="st">代入：<x-m>\frac34=\frac{5t^2}{5t}=\frac{t}{2}</x-m>。</p><p class="st">得 <x-m>t=1.5\,\mathrm{s}</x-m>。</p><p class="st ans"><x-m>1.5\,\mathrm{s}</x-m>。落到斜面上的题，用位移方向而不是速度方向列式。</p></div></div>
 </section>
-<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">92 道压轴题，全在一页，带解析</span><span class="hb-go">看题目 →</span></a>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
 <nav class="pager">
   <a href="ph01.html">← 上一章</a>
   <a href="physics.html">物理目录</a>

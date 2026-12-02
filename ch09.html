@@ -599,49 +599,17 @@
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
-<p class="note">这两道比本节其余题高一档，用到的还是前面那套工具，只是要多绕一步。先自己做，再对解析。</p>
-<div class="item">
-<div class="name">中点弦：点差法<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>已知椭圆 <x-m>\frac{x^2}{4}+y^2=1</x-m>，点 <x-m>P\left(1,\frac12\right)</x-m> 是它的一条弦 <x-m>AB</x-m> 的中点。求直线 <x-m>AB</x-m> 的方程。</p>
-<div class="qt-a">
-<p class="st">设 <x-m>A(x_1,y_1)</x-m>、<x-m>B(x_2,y_2)</x-m>，两点都在椭圆上：<x-m>\frac{x_1^2}{4}+y_1^2=1</x-m>，<x-m>\frac{x_2^2}{4}+y_2^2=1</x-m>。</p>
-<p class="st">两式相减：<x-m>\frac{(x_1-x_2)(x_1+x_2)}{4}+(y_1-y_2)(y_1+y_2)=0</x-m>。</p>
-<p class="st">由中点条件 <x-m>x_1+x_2=2</x-m>，<x-m>y_1+y_2=1</x-m>，代入得 <x-m>\frac{x_1-x_2}{2}+(y_1-y_2)=0</x-m>。</p>
-<p class="st">于是斜率 <x-m>k=\frac{y_1-y_2}{x_1-x_2}=-\frac12</x-m>。</p>
-<p class="st">点斜式：<x-m>y-\frac12=-\frac12(x-1)</x-m>，即 <x-m>y=-\frac12x+1</x-m>。代回验证，与椭圆的两个交点是 <x-m>(0,1)</x-m> 与 <x-m>(2,0)</x-m>，中点确实是 <x-m>P</x-m>。</p>
-<p class="st ans"><x-m>y=-\frac12x+1</x-m>。中点弦一律点差法，比联立韦达快得多。</p>
-</div></div>
-<div class="item">
-<div class="name">焦点弦的长度<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>抛物线 <x-m>y^2=2px</x-m>（<x-m>p\gt 0</x-m>）的焦点为 <x-m>F</x-m>，斜率为 1 的直线过 <x-m>F</x-m> 交抛物线于 <x-m>A,B</x-m>，若 <x-m>|AB|=8</x-m>，求 <x-m>p</x-m>。</p>
-<div class="qt-a">
-<p class="st">过焦点的弦长与倾斜角有关：设直线倾斜角为 <x-m>\theta</x-m>，则 <x-m>|AB|=\frac{2p}{\sin^2\theta}</x-m>。</p>
-<p class="st">斜率 1 对应 <x-m>\theta=45^\circ</x-m>，<x-m>\sin^2\theta=\frac12</x-m>。</p>
-<p class="st">代入：<x-m>|AB|=4p=8</x-m>，得 <x-m>p=2</x-m>。</p>
-<p class="st ans"><x-m>p=2</x-m>。这个长度公式可以直接用，它是把通径 <x-m>2p</x-m> 改成 <x-m>\frac{2p}{\sin^2\theta}</x-m>，斜率越陡弦越短。</p>
-</div></div>
-<div class="item">
-<div class="name">圆上点到直线的距离<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>求圆 <x-m>x^2+y^2=4</x-m> 上的点到直线 <x-m>3x+4y-12=0</x-m> 距离的最小值。</p>
-<div class="qt-a">
-<p class="st">圆心到直线的距离：<x-m>d=\frac{|3\times0+4\times0-12|}{\sqrt{3^2+4^2}}=\frac{12}{5}=2.4</x-m>。</p>
-<p class="st">圆的半径 <x-m>r=2</x-m>，<x-m>d\gt r</x-m>，说明圆与直线相离。</p>
-<p class="st">圆上点到直线的最近距离是 <x-m>d-r</x-m>。</p>
-<p class="st"><x-m>2.4-2=0.4=\frac25</x-m>。</p>
-<p class="st ans">最小值 <x-m>\frac25</x-m>。相离时最近 <x-m>d-r</x-m>、最远 <x-m>d+r</x-m>，先把位置关系判清楚。</p>
-</div></div>
-<div class="item">
-<div class="name">双曲线的离心率与渐近线<span class="lbl">压轴</span></div>
-<p class="qt-q"><span class="tag">题</span>双曲线 <x-m>\frac{x^2}{4}-\frac{y^2}{5}=1</x-m>，求它的离心率与渐近线方程。</p>
-<div class="qt-a">
-<p class="st">标准形式里 <x-m>a^2=4</x-m>，<x-m>b^2=5</x-m>，所以 <x-m>a=2</x-m>，<x-m>b=\sqrt5</x-m>。</p>
-<p class="st"><x-m>c^2=a^2+b^2=9</x-m>，<x-m>c=3</x-m>。</p>
-<p class="st">离心率 <x-m>e=\frac ca=\frac32</x-m>。</p>
-<p class="st">焦点在 <x-m>x</x-m> 轴上，渐近线 <x-m>y=\pm\frac bax=\pm\frac{\sqrt5}{2}x</x-m>。</p>
-<p class="st ans"><x-m>e=\frac32</x-m>，渐近线 <x-m>y=\pm\frac{\sqrt5}{2}x</x-m>。注意双曲线是 <x-m>c^2=a^2+b^2</x-m>，和椭圆不同。</p>
-</div></div>
+<p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
+<h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
+<div class="item hitem"><div class="name">圆上点到直线的距离<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>求圆 <x-m>x^2+y^2=4</x-m> 上的点到直线 <x-m>3x+4y-12=0</x-m> 距离的最小值。</p><div class="qt-a"><p class="st">圆心到直线的距离：<x-m>d=\frac{|3\times0+4\times0-12|}{\sqrt{3^2+4^2}}=\frac{12}{5}=2.4</x-m>。</p><p class="st">圆的半径 <x-m>r=2</x-m>，<x-m>d\gt r</x-m>，说明圆与直线相离。</p><p class="st">圆上点到直线的最近距离是 <x-m>d-r</x-m>。</p><p class="st"><x-m>2.4-2=0.4=\frac25</x-m>。</p><p class="st ans">最小值 <x-m>\frac25</x-m>。相离时最近 <x-m>d-r</x-m>、最远 <x-m>d+r</x-m>，先把位置关系判清楚。</p></div></div>
+<div class="item hitem"><div class="name">双曲线的离心率与渐近线<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>双曲线 <x-m>\frac{x^2}{4}-\frac{y^2}{5}=1</x-m>，求它的离心率与渐近线方程。</p><div class="qt-a"><p class="st">标准形式里 <x-m>a^2=4</x-m>，<x-m>b^2=5</x-m>，所以 <x-m>a=2</x-m>，<x-m>b=\sqrt5</x-m>。</p><p class="st"><x-m>c^2=a^2+b^2=9</x-m>，<x-m>c=3</x-m>。</p><p class="st">离心率 <x-m>e=\frac ca=\frac32</x-m>。</p><p class="st">焦点在 <x-m>x</x-m> 轴上，渐近线 <x-m>y=\pm\frac bax=\pm\frac{\sqrt5}{2}x</x-m>。</p><p class="st ans"><x-m>e=\frac32</x-m>，渐近线 <x-m>y=\pm\frac{\sqrt5}{2}x</x-m>。注意双曲线是 <x-m>c^2=a^2+b^2</x-m>，和椭圆不同。</p></div></div>
+<h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
+<div class="item hitem"><div class="name">中点弦：点差法<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>已知椭圆 <x-m>\frac{x^2}{4}+y^2=1</x-m>，点 <x-m>P\left(1,\frac12\right)</x-m> 是它的一条弦 <x-m>AB</x-m> 的中点。求直线 <x-m>AB</x-m> 的方程。</p><div class="qt-a"><p class="st">设 <x-m>A(x_1,y_1)</x-m>、<x-m>B(x_2,y_2)</x-m>，两点都在椭圆上：<x-m>\frac{x_1^2}{4}+y_1^2=1</x-m>，<x-m>\frac{x_2^2}{4}+y_2^2=1</x-m>。</p><p class="st">两式相减：<x-m>\frac{(x_1-x_2)(x_1+x_2)}{4}+(y_1-y_2)(y_1+y_2)=0</x-m>。</p><p class="st">由中点条件 <x-m>x_1+x_2=2</x-m>，<x-m>y_1+y_2=1</x-m>，代入得 <x-m>\frac{x_1-x_2}{2}+(y_1-y_2)=0</x-m>。</p><p class="st">于是斜率 <x-m>k=\frac{y_1-y_2}{x_1-x_2}=-\frac12</x-m>。</p><p class="st">点斜式：<x-m>y-\frac12=-\frac12(x-1)</x-m>，即 <x-m>y=-\frac12x+1</x-m>。代回验证，与椭圆的两个交点是 <x-m>(0,1)</x-m> 与 <x-m>(2,0)</x-m>，中点确实是 <x-m>P</x-m>。</p><p class="st ans"><x-m>y=-\frac12x+1</x-m>。中点弦一律点差法，比联立韦达快得多。</p></div></div>
+<div class="item hitem"><div class="name">焦点弦的长度<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>抛物线 <x-m>y^2=2px</x-m>（<x-m>p\gt 0</x-m>）的焦点为 <x-m>F</x-m>，斜率为 1 的直线过 <x-m>F</x-m> 交抛物线于 <x-m>A,B</x-m>，若 <x-m>|AB|=8</x-m>，求 <x-m>p</x-m>。</p><div class="qt-a"><p class="st">过焦点的弦长与倾斜角有关：设直线倾斜角为 <x-m>\theta</x-m>，则 <x-m>|AB|=\frac{2p}{\sin^2\theta}</x-m>。</p><p class="st">斜率 1 对应 <x-m>\theta=45^\circ</x-m>，<x-m>\sin^2\theta=\frac12</x-m>。</p><p class="st">代入：<x-m>|AB|=4p=8</x-m>，得 <x-m>p=2</x-m>。</p><p class="st ans"><x-m>p=2</x-m>。这个长度公式可以直接用，它是把通径 <x-m>2p</x-m> 改成 <x-m>\frac{2p}{\sin^2\theta}</x-m>，斜率越陡弦越短。</p></div></div>
+<h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
+<div class="item hitem"><div class="name">直线与抛物线的垂直条件<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>直线 <x-m>y=kx+1</x-m> 与抛物线 <x-m>y^2=4x</x-m> 交于 <x-m>A,B</x-m> 两点，且 <x-m>OA\perp OB</x-m>，求 <x-m>k</x-m>。</p><div class="qt-a"><p class="st">联立：把直线代入抛物线得 <x-m>k^2x^2+(2k-4)x+1=0</x-m>。</p><p class="st">设交点横坐标 <x-m>x_1,x_2</x-m>，由韦达定理 <x-m>x_1x_2=\frac{1}{k^2}</x-m>。</p><p class="st">纵坐标之积：<x-m>y_1y_2=(kx_1+1)(kx_2+1)=k^2x_1x_2+k(x_1+x_2)+1</x-m>。</p><p class="st">代入 <x_m>x_1+x_2=\frac{4-2k}{k^2}</x_m>，得 <x-m>y_1y_2=1+\frac{4-2k}{k}+1=\frac4k</x-m>。</p><p class="st"><x-m>OA\perp OB</x-m> 等价于 <x-m>x_1x_2+y_1y_2=0</x-m>，即 <x-m>\frac{1}{k^2}+\frac4k=0</x-m>。</p><p class="st">解得 <x-m>k=-\frac14</x-m>。</p><p class="st ans"><x-m>k=-\frac14</x-m>。垂直条件优先翻译成“横纵坐标乘积之和为零”，比求斜率省一半计算。</p></div></div>
 </section>
-<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">92 道压轴题，全在一页，带解析</span><span class="hb-go">看题目 →</span></a>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
 <nav class="pager">
   <a href="ch08.html">← 八 立体几何</a>
   <a href="math.html">目录</a>
