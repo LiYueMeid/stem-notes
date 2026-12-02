@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学综合题 · 高中理科手册</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">综合题 · 数学</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+</div></header>
+<div class="wrap"><main>
+<div class="page-head"><h1>数学综合题</h1>
+<p class="lead">6 道大题，每题跨两到三个模块。做法和单章题一样，难点在于要自己判断该调哪一章的工具。</p>
+<nav class="secnav"><a href="comp.html">← 三科综合题</a></nav></div>
+<section class="ch"><div class="item hitem"><div class="name">1. 数列 + 不等式放缩<span class="lbl">综合</span></div><p class="qt-q"><span class="tag">题</span>证明对任意正整数 <x-m>n</x-m>，都有 <x-m>1+\frac{1}{2^2}+\frac{1}{3^2}+\cdots+\frac{1}{n^2}\lt 2</x-m>。</p><div class="qt-a"><p class="st">第一项单独留着，从第二项开始放缩。</p><p class="st">对 <x-m>k\ge 2</x-m>，有 <x-m>\frac{1}{k^2}\lt\frac{1}{k(k-1)}=\frac{1}{k-1}-\frac{1}{k}</x-m>。</p><p class="st">于是 <x-m>S_n\lt 1+\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+\left(\frac{1}{n-1}-\frac1n\right)</x-m>。</p><p class="st">中间项全部抵消，剩下 <x-m>1+1-\frac1n=2-\frac1n\lt2</x-m>。</p><p class="st ans">放缩时把 <x-m>k^2</x-m> 换成 <x-m>k(k-1)</x-m>，是为了能裂项相消；这一步的方向必须让和变大，否则证不出上界。</p></div></div>
+<div class="item hitem"><div class="name">2. 导数 + 不等式<span class="lbl">综合</span></div><p class="qt-q"><span class="tag">题</span>已知 <x-m>f(x)=\ln x-x+1</x-m>。(1) 求 <x-m>f</x-m> 的最大值；(2) 证明当 <x-m>x\gt0</x-m> 且 <x-m>x\ne1</x-m> 时，<x-m>\ln x\lt x-1</x-m>；(3) 说明 (2) 的几何意义。</p><div class="qt-a"><p class="st">定义域 <x-m>x\gt0</x-m>，<x-m>f'(x)=\frac1x-1</x-m>。</p><p class="st">在 <x-m>(0,1)</x-m> 上导数正，在 <x-m>(1,+\infty)</x-m> 上负，所以 <x-m>f</x-m> 在 <x-m>x=1</x-m> 取最大值 <x-m>f(1)=0</x-m>。</p><p class="st">由最大值是 0 得对一切 <x-m>x\gt0</x-m> 有 <x-m>\ln x-x+1\le0</x-m>，即 <x-m>\ln x\le x-1</x-m>。</p><p class="st">等号只在 <x-m>x=1</x-m> 处成立，所以 <x-m>x\ne1</x-m> 时严格小于。</p><p class="st">(3) 几何意义：曲线 <x-m>y=\ln x</x-m> 始终在它的切线 <x-m>y=x-1</x-m> 下方，切点为 <x-m>(1,0)</x-m>。</p><p class="st ans">最大值 0；这条不等式就是“切线放缩”的原型。</p></div></div>
+<div class="item hitem"><div class="name">3. 解析几何 + 向量<span class="lbl">综合</span></div><p class="qt-q"><span class="tag">题</span>椭圆 <x-m>\frac{x^2}{4}+y^2=1</x-m> 的一条弦 <x-m>AB</x-m> 的中点为 <x-m>M</x-m>，求直线 <x-m>AB</x-m> 的斜率与 <x-m>OM</x-m> 的斜率之积。</p><div class="qt-a"><p class="st">设 <x-m>A(x_1,y_1),B(x_2,y_2)</x-m>，两点都在椭圆上，作差得 <x-m>\frac{(x_1-x_2)(x_1+x_2)}{4}+(y_1-y_2)(y_1+y_2)=0</x-m>。</p><p class="st">把 <x-m>x_1+x_2=2x_M</x-m>、<x-m>y_1+y_2=2y_M</x-m> 代入。</p><p class="st">整理得 <x-m>\frac{x_M}{4}+k_{AB}\,y_M=0</x-m>，即 <x-m>k_{AB}=-\frac{x_M}{4y_M}</x-m>。</p><p class="st">而 <x-m>k_{OM}=\frac{y_M}{x_M}</x-m>，相乘得 <x-m>k_{AB}\cdot k_{OM}=-\frac14</x-m>。</p><p class="st ans">乘积恒为 <x-m>-\frac14</x-m>，与弦的位置无关。椭圆的中点弦都有这个定值，圆是 <x-m>-1</x-m>。</p></div></div>
+<div class="item hitem"><div class="name">4. 立体几何 + 空间向量<span class="lbl">综合</span></div><p class="qt-q"><span class="tag">题</span>正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 的棱长为 2，求异面直线 <x-m>A_1B</x-m> 与 <x-m>B_1C</x-m> 所成的角。</p><div class="qt-a"><p class="st">建系：<x-m>A(0,0,0)</x-m>，<x-m>B(2,0,0)</x-m>，<x-m>C(2,2,0)</x-m>，<x-m>A_1(0,0,2)</x-m>，<x-m>B_1(2,0,2)</x-m>。</p><p class="st"><x-m>\overrightarrow{A_1B}=(2,0,-2)</x-m>，<x-m>\overrightarrow{B_1C}=(0,2,-2)</x-m>。</p><p class="st">点积 <x-m>2\times0+0\times2+(-2)\times(-2)=4</x-m>。</p><p class="st">两向量模都是 <x-m>2\sqrt2</x-m>，所以 <x-m>\cos\theta=\frac{4}{8}=\frac12</x-m>。</p><p class="st ans">所成角为 <x-m>60^\circ</x-m>。异面直线所成角取锐角，算出的余弦若为负要取绝对值。</p></div></div>
+<div class="item hitem"><div class="name">5. 三角 + 实际测量<span class="lbl">综合</span></div><p class="qt-q"><span class="tag">题</span>在平地上 <x-m>A</x-m> 点测得塔顶的仰角为 <x-m>30^\circ</x-m>，向塔走近 <x-m>20\,\mathrm{m}</x-m> 到 <x-m>B</x-m> 点，测得仰角为 <x-m>45^\circ</x-m>。求塔高（<x-m>\sqrt3\approx1.73</x-m>）。</p><div class="qt-a"><p class="st">设塔高 <x-m>h</x-m>，塔底为 <x-m>O</x-m>，则 <x-m>AO=\frac{h}{\tan30^\circ}=\sqrt3h</x-m>，<x-m>BO=\frac{h}{\tan45^\circ}=h</x-m>。</p><p class="st">两点在同一条直线上，<x-m>AO-BO=20</x-m>。</p><p class="st">代入：<x-m>\sqrt3h-h=20</x-m>，<x-m>h(\sqrt3-1)=20</x-m>。</p><p class="st">分母有理化：<x-m>h=\frac{20}{\sqrt3-1}=10(\sqrt3+1)\approx27.3\,\mathrm{m}</x-m>。</p><p class="st ans">约 <x-m>27.3\,\mathrm{m}</x-m>。两次观测必须在同一条竖直平面内，否则不能直接相减。</p></div></div>
+<div class="item hitem"><div class="name">6. 概率 + 计数<span class="lbl">综合</span></div><p class="qt-q"><span class="tag">题</span>从 1,2,3,4,5 中任取三个不同的数组成三位数。(1) 共有多少个？(2) 其中能被 3 整除的有多少个？</p><div class="qt-a"><p class="st">(1) 从 5 个数里选 3 个排列：<x-m>A_5^3=5\times4\times3=60</x-m> 个。</p><p class="st">(2) 被 3 整除等价于各位数字之和被 3 整除。按除以 3 的余数分组：余 0 的是 {3}，余 1 的是 {1,4}，余 2 的是 {2,5}。</p><p class="st">三数之和余 0 只有两类：0+1+2，以及 0+0+0、1+1+1、2+2+2。后三类各自凑不齐三个数，只剩 0+1+2。</p><p class="st">从余 0 组取 3，余 1 组两个取一个，余 2 组两个取一个：<x-m>1\times2\times2=4</x-m> 组。</p><p class="st">每组三个数字可排 <x-m>3!=6</x-m> 种，合计 <x-m>4\times6=24</x-m> 个。</p><p class="st ans">60 个、24 个。整除判定先降成“数字和”，再按余数分类，比逐个试除快。</p></div></div></section>
+</main></div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+</body></html>

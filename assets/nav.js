@@ -79,7 +79,7 @@
     drawer.innerHTML = '<div class="hd"><b>目录</b><button class="x" type="button" aria-label="关闭">×</button></div>' +
       '<div class="nav-body"></div>' +
       '<div class="nav-foot"><a href="index.html">首页</a><a href="search.html">全站搜索</a>' +
-      '<a href="review.html">总复习</a><a href="hard.html">压轴题</a></div>';
+      '<a href="review.html">总复习</a><a href="comp.html">综合题</a><a href="hard.html">压轴题</a></div>';
 
     document.body.appendChild(btn);
     document.body.appendChild(mask);
