@@ -137,6 +137,24 @@
         <div class="name">法向量的求法<span class="lbl">核心</span></div>
         <div class="fml"><x-m>\vec n=(x,y,z):\quad \vec n\cdot\vec{AB}=0,\ \vec n\cdot\vec{AC}=0</x-m></div>
         <p class="note">在平面内任取两个不共线的向量 <x-m>\vec{AB},\vec{AC}</x-m>，与法向量点乘都为零，得到两个方程三个未知数。令其中一个为 1（或其他方便的值），解出另外两个。法向量不唯一，但方向只有正反两种。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">为什么两个方程够用：法向量只关心方向，长度可以任意，所以三个未知量里有一个是自由的。</p>
+          <div class="calc">
+            <div class="cl">目标：求平面 ABC 的一个法向量</div>
+            <div class="ar"><i></i><span>用定义</span><span class="why">法向量垂直于平面内的一切向量，所以与任取的两条都点乘为零</span></div>
+            <div class="cl"><x-m>\vec n\cdot\vec{AB}=0</x-m>，<x-m>\vec n\cdot\vec{AC}=0</x-m></div>
+            <div class="ar"><i></i><span>数一数未知量</span><span class="why">两个方程、三个未知数，解不唯一</span></div>
+            <div class="cl">解集是一条直线（一维）</div>
+            <div class="ar"><i></i><span>说明为什么不唯一</span><span class="why">法向量乘任意非零常数仍是法向量，长度无关紧要</span></div>
+            <div class="cl">只需定方向，可自由取一个分量</div>
+            <div class="ar"><i></i><span>取一个方便值</span><span class="why">令某个分量为 1（或 −1），避开分数，解出另外两个</span></div>
+            <div class="cl">得一个具体的 <x-m>\vec n</x-m></div>
+            <div class="ar"><i></i><span>验证</span><span class="why">把解出的 n 代回两个点乘式，都应为零</span></div>
+            <div class="cl">两个式子都为 0 才算对</div>
+          </div>
+          <p class="note">什么时候不能令某分量为 1：如果那个分量本来是 0，令 1 会得到错误结果。判断方法是先随意解，看哪个分量不为零，再取它；或者直接令 z = −1 这类固定值，解完若出现矛盾就换一个。</p>
+        </details>
         <div class="eg"><span class="q">例：平面内取 <x-m>\vec{AB}=(1,0,1)</x-m>，<x-m>\vec{AC}=(0,1,1)</x-m>。设 <x-m>\vec n=(x,y,z)</x-m>，则 <x-m>x+z=0</x-m>，<x-m>y+z=0</x-m>。令 <x-m>z=-1</x-m> 得 <x-m>\vec n=(1,1,-1)</x-m>。</span></div>
       </div>
 
@@ -145,7 +163,25 @@
         <div class="fml"><x-m>\text{线线角}\ \theta:\quad \cos\theta=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|},\ \theta\in\left[0,\frac{\pi}{2}\right]</x-m></div>
         <div class="fml"><x-m>\text{线面角}\ \theta:\quad \sin\theta=\frac{|\vec a\cdot\vec n|}{|\vec a||\vec n|},\ \theta\in\left[0,\frac{\pi}{2}\right]</x-m></div>
         <div class="fml"><x-m>\text{二面角}\ \theta:\quad \cos\theta=\frac{\vec n_1\cdot\vec n_2}{|\vec n_1||\vec n_2|},\ \theta\in[0,\pi]</x-m></div>
-        <p class="note d">为什么线面角用正弦：直线与平面所成角，是直线与它在平面内投影的夹角，而这个角与直线和法线夹角互余，所以正弦变余弦、余弦变正弦。</p>
+        <p class="note">三个公式共用同一句话：线与线、线与面、面与面之间的夹角，都化归成“方向向量与法向量的夹角”。差别只在用余弦还是正弦、要不要取绝对值。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">三条公式都来自同一个向量夹角公式，差别只是“取哪一个角作参照”。</p>
+          <div class="calc">
+            <div class="cl">起点：向量夹角公式 <x-m>\cos\langle\vec a,\vec b\rangle=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}</x-m></div>
+            <div class="ar"><i></i><span>线线角</span><span class="why">两条直线的方向向量夹角可能是锐角也可能是钝角，但所成角只取锐角</span></div>
+            <div class="cl"><x-m>\cos\theta=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}</x-m>，加绝对值把钝角折成锐角</div>
+            <div class="ar"><i></i><span>线面角先找参照</span><span class="why">线与面所成角是线与它投影的夹角，而投影方向垂直于法向量</span></div>
+            <div class="cl">设线与法向量夹角为 φ，则 <x-m>\theta=\frac{\pi}{2}-\varphi</x-m></div>
+            <div class="ar"><i></i><span>换成正弦</span><span class="why">互余的两个角，一个的余弦等于另一个的正弦</span></div>
+            <div class="cl"><x-m>\sin\theta=\cos\varphi=\frac{|\vec a\cdot\vec n|}{|\vec a||\vec n|}</x-m></div>
+            <div class="ar"><i></i><span>二面角</span><span class="why">两个半平面的夹角直接对应两个法向量的夹角，但要区分锐钝</span></div>
+            <div class="cl"><x-m>\cos\theta=\frac{\vec n_1\cdot\vec n_2}{|\vec n_1||\vec n_2|}</x-m>，不加绝对值</div>
+            <div class="ar"><i></i><span>说明差别</span><span class="why">线线角与线面角只取锐角，所以能加绝对值；二面角可以取到钝角，绝对值会抹掉信息</span></div>
+            <div class="cl">二面角必须结合图形定符号</div>
+          </div>
+          <p class="note">这就是为什么二面角最容易错：前两个角的范围是 [0, π/2]，取绝对值不会丢信息；二面角的范围是 [0, π]，取绝对值就把钝角当成锐角了。</p>
+        </details>
         <p class="note">二面角要注意锐钝：算出 <x-m>\cos\theta</x-m> 后，必须结合图形判断是锐角还是钝角。若无法判断，可用“在二面角内取一点，看向两个面的方向”辅助判断。</p>
       </div>
 
