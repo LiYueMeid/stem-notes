@@ -147,6 +147,49 @@
 <tr><td>功率的两种</td><td>平均还是瞬时</td><td><x-m>P=\frac{W}{t}</x-m> 是平均，<x-m>P=Fv</x-m> 是瞬时</td><td>机车启动用 <x-m>P=Fv</x-m></td></tr>
 <tr><td>机车启动</td><td>恒定功率还是恒定加速度</td><td>恒定功率：<x-m>a</x-m> 减小直到匀速；恒定加速度：功率先增后恒定</td><td>最大速度都是 <x-m>v=\frac{P}{f}</x-m></td></tr>
 </table></section>
+<section class="ch opslist">
+<h2 style="font-size:22px">应用题与操作题</h2>
+<p class="note">应用题是把公式放回真实场景，操作题是实验与流程题。两类都不考技巧，考的是条件是否看全、步骤是否漏项。</p>
+<div class="item hitem">
+<div class="name">安全气囊为什么有用<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>汽车以 <x-m>20\,\mathrm{m/s}</x-m> 撞墙，司机质量 <x-m>60\,\mathrm{kg}</x-m>。有气囊时作用时间 <x-m>0.2\,\mathrm{s}</x-m>，无气囊时 <x-m>0.02\,\mathrm{s}</x-m>。求两种情况下司机受到的平均作用力。</p>
+<div class="qt-a">
+<p class="st">动量变化量相同：<x-m>\Delta p=mv=60\times20=1200\,\mathrm{kg\cdot m/s}</x-m>。</p>
+<p class="st">由动量定理 <x-m>F=\frac{\Delta p}{\Delta t}</x-m>。</p>
+<p class="st">有气囊：<x-m>F=\frac{1200}{0.2}=6000\,\mathrm{N}</x-m>；无气囊：<x-m>\frac{1200}{0.02}=60000\,\mathrm{N}</x-m>。</p>
+<p class="st ans">相差 10 倍。气囊的作用是延长作用时间，从而减小作用力。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">起重机的功率<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>起重机把 <x-m>2\,\mathrm{t}</x-m> 的货物在 <x-m>10\,\mathrm{s}</x-m> 内匀速吊高 <x-m>10\,\mathrm{m}</x-m>，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求起重机的平均功率，并说明若改为匀加速吊起功率怎么变。</p>
+<div class="qt-a">
+<p class="st">货物质量 <x-m>2000\,\mathrm{kg}</x-m>，重力 <x-m>2\times10^4\,\mathrm{N}</x-m>。</p>
+<p class="st">匀速时拉力等于重力，做功 <x-m>W=2\times10^4\times10=2\times10^5\,\mathrm{J}</x-m>。</p>
+<p class="st">平均功率 <x-m>P=\frac{W}{t}=2\times10^4\,\mathrm{W}</x-m>。</p>
+<p class="st">匀加速吊起时拉力大于重力，且速度增大，瞬时功率随时间增大。</p>
+<p class="st ans">平均 <x-m>20\,\mathrm{kW}</x-m>；加速阶段功率更大。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">验证机械能守恒<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>用自由落体装置验证机械能守恒，说明纸带的选取与数据处理。</p>
+<div class="qt-a">
+<p class="st">安装：打点计时器竖直固定，纸带穿过限位孔，重物靠近打点计时器。</p>
+<p class="st">操作：先接通电源，再释放纸带。</p>
+<p class="st">选纸带：选点迹清晰、第 1、2 点间距接近 2 mm 的那条（说明初速度接近零）。</p>
+<p class="st">算数据：测某点到起点的距离 <x-m>h</x-m>，用 <x-m>v=\frac{s_{n+1}-s_{n-1}}{2T}</x-m> 求该点速度。</p>
+<p class="st">结论：比较 <x-m>mgh</x-m> 与 <x-m>\frac12mv^2</x-m>，前者略大是因为摩擦与空气阻力。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">验证动量守恒<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>用气垫导轨验证动量守恒，说明为什么它比在水平面上做更可靠。</p>
+<div class="qt-a">
+<p class="st">气垫导轨用气流把滑块托起，几乎消除摩擦力，合外力更接近零。</p>
+<p class="st">用光电门测两个滑块经过的时间，得到各自速度。</p>
+<p class="st">碰撞前后分别测速度，验证 <x-m>m_1v_1+m_2v_2=m_1v_1'+m_2v_2'</x-m>。</p>
+<p class="st">在粗糙水平面上做，摩擦冲量不可忽略，守恒条件不成立。</p>
+<p class="st ans">导轨消除了摩擦，动量守恒的条件更干净；数据也更稳定。</p>
+</div></div>
+</section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>

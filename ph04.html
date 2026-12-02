@@ -111,6 +111,48 @@
 <tr><td>闭合电路</td><td>外电阻变化时各量怎么变</td><td>先看总电阻，再算总电流，最后看路端电压</td><td><x-m>R=r</x-m> 时输出功率最大</td></tr>
 <tr><td>场强的叠加</td><td>多个电荷在同一点</td><td>矢量合成，先定方向再合成大小</td><td>等量异种电荷中垂线上场强方向一致</td></tr>
 </table></section>
+<section class="ch opslist">
+<h2 style="font-size:22px">应用题与操作题</h2>
+<p class="note">应用题是把公式放回真实场景，操作题是实验与流程题。两类都不考技巧，考的是条件是否看全、步骤是否漏项。</p>
+<div class="item hitem">
+<div class="name">家庭电路为什么会跳闸<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>家庭电路中同时接入多个大功率电器时空气开关会跳闸。用闭合电路的知识解释。</p>
+<div class="qt-a">
+<p class="st">各用电器并联，接入越多总电阻越小。</p>
+<p class="st">干路电流 <x-m>I=\frac{U}{R_{\text{总}}}</x-m> 增大。</p>
+<p class="st">导线发热与 <x-m>I^2R</x-m> 成正比，电流过大时导线温度升高，有起火风险。</p>
+<p class="st">空气开关在电流超过额定值时断开，起保护作用。</p>
+<p class="st ans">并联电器越多总电阻越小、干路电流越大。保险丝与空开都是按电流动作的。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">闪光灯里的电容器<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>相机闪光灯用电池给电容器充电，再由电容器瞬间放电点亮灯管。为什么不经电池直接点亮？</p>
+<div class="qt-a">
+<p class="st">电池的额定输出功率有限，直接点亮功率不够，闪光偏暗。</p>
+<p class="st">电容充电时把能量慢慢存起来：<x-m>E=\frac12CU^2</x-m>。</p>
+<p class="st">放电时间极短，瞬时功率 <x-m>P=\frac{E}{t}</x-m> 可以很大。</p>
+<p class="st ans">电容器起“慢慢存、瞬间放”的作用。容量越大、电压越高，闪得越亮。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">伏安法测电阻的内外接选择<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>用伏安法测一个约 <x-m>5\,\Omega</x-m> 的电阻，电压表内阻约 <x-m>3\,\mathrm{k\Omega}</x-m>，电流表内阻约 <x-m>0.1\,\Omega</x-m>。应选内接还是外接？</p>
+<div class="qt-a">
+<p class="st">比较两个比值：<x-m>\frac{R}{R_A}=\frac{5}{0.1}=50</x-m>，<x-m>\frac{R_V}{R}=\frac{3000}{5}=600</x-m>。</p>
+<p class="st">小电阻用电流表外接（电压表跨在电阻两端），大电阻用内接。</p>
+<p class="st">判断依据：<x-m>R\ll\sqrt{R_AR_V}</x-m> 时选外接，这里 <x-m>\sqrt{0.1\times3000}\approx17\,\Omega\gg5</x-m>。</p>
+<p class="st ans">选外接。外接时电压表分流带来的误差比电流表分压小。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">测电源的电动势与内阻<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>用电压表、电流表、滑动变阻器测干电池的电动势与内阻，说明数据处理方法。</p>
+<div class="qt-a">
+<p class="st">按图连接，滑动变阻器调到最大阻值再闭合开关。</p>
+<p class="st">改变阻值，记录多组 <x-m>(U,I)</x-m>，至少 5 组。</p>
+<p class="st">作 <x-m>U</x-m>-<x-m>I</x-m> 图，由 <x-m>U=E-Ir</x-m> 知纵轴截距是 <x-m>E</x-m>，斜率绝对值是 <x-m>r</x-m>。</p>
+<p class="st">注意：电流不宜过大，通电时间要短，避免电池内阻随温度变化。</p>
+<p class="st ans">画 <x-m>U</x-m>-<x-m>I</x-m> 图取截距与斜率，比逐组代数计算更稳。</p>
+</div></div>
+</section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>

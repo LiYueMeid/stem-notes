@@ -128,6 +128,49 @@
 <tr><td>连接体</td><td>几个物体加速度相同</td><td>先整体求 <x-m>a</x-m>，再隔离求内力</td><td><x-m>m_1,m_2</x-m> 用绳连，<x-m>T=\frac{m_2}{m_1+m_2}F</x-m></td></tr>
 <tr><td>摩擦力的方向</td><td>相对运动或相对运动趋势的方向</td><td>与相对运动方向相反，不是与运动方向相反</td><td>传送带上物块比带快，摩擦向后</td></tr>
 </table></section>
+<section class="ch opslist">
+<h2 style="font-size:22px">应用题与操作题</h2>
+<p class="note">应用题是把公式放回真实场景，操作题是实验与流程题。两类都不考技巧，考的是条件是否看全、步骤是否漏项。</p>
+<div class="item hitem">
+<div class="name">安全车距怎么算<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>汽车以 <x-m>20\,\mathrm{m/s}</x-m> 行驶，司机反应时间 <x-m>0.5\,\mathrm{s}</x-m>，刹车加速度 <x-m>8\,\mathrm{m/s^2}</x-m>。求从发现情况到停下的总距离。</p>
+<div class="qt-a">
+<p class="st">反应时间内车还在匀速走：<x-m>s_1=20\times0.5=10\,\mathrm{m}</x-m>。</p>
+<p class="st">刹车距离由 <x-m>v^2=2as</x-m> 得 <x-m>s_2=\frac{20^2}{2\times8}=25\,\mathrm{m}</x-m>。</p>
+<p class="st">总距离 <x-m>35\,\mathrm{m}</x-m>，所以安全车距至少留 40 m。</p>
+<p class="st ans"><x-m>35\,\mathrm{m}</x-m>。反应距离与车速成正比，刹车距离与车速平方成正比——雨天限速就是这个道理。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">电梯里的体重计<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>质量 <x-m>60\,\mathrm{kg}</x-m> 的人站在电梯里的体重计上，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求电梯以 <x-m>2\,\mathrm{m/s^2}</x-m> 向上加速、匀速、向上减速三种情况下体重计的读数。</p>
+<div class="qt-a">
+<p class="st">读数等于支持力 <x-m>N</x-m>，由牛顿第二定律 <x-m>N-mg=ma</x-m>（向上为正）。</p>
+<p class="st">向上加速 <x-m>a=2</x-m>：<x-m>N=600+120=720\,\mathrm{N}</x-m>，超重。</p>
+<p class="st">匀速 <x-m>a=0</x-m>：<x-m>N=600\,\mathrm{N}</x-m>，等于重力。</p>
+<p class="st">向上减速 <x-m>a=-2</x-m>：<x-m>N=600-120=480\,\mathrm{N}</x-m>，失重。</p>
+<p class="st ans">720 N、600 N、480 N。判断超重失重只看加速度方向，与速度方向无关。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">用打点计时器测加速度<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>用打点计时器研究匀变速直线运动，纸带上的点距依次为 <x-m>s_1,s_2,\dots</x-m>，相邻计数点间隔 <x-m>T=0.1\,\mathrm{s}</x-m>。写出测加速度的步骤与算法。</p>
+<div class="qt-a">
+<p class="st">器材与固定：把打点计时器固定在长木板一端，纸带穿过限位孔，先接通电源再释放小车。</p>
+<p class="st">取点：舍去开头密集的点，从某点开始每 5 个间隔取一个计数点，则 <x-m>T=0.1\,\mathrm{s}</x-m>。</p>
+<p class="st">测量：用刻度尺量各段位移 <x-m>s_1,\dots,s_6</x-m>，注意读数估读到毫米下一位。</p>
+<p class="st">算加速度：用逐差法 <x-m>a=\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}</x-m>，比只用两段误差小。</p>
+<p class="st ans">先通电后放车、舍密集点、逐差法求 <x-m>a</x-m>。电源频率 50 Hz 时刻点间隔为 0.02 s。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">平衡摩擦力这一步<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>在“探究加速度与力、质量的关系”实验中，为什么要把长木板一端垫高？怎样判断已经平衡好？</p>
+<div class="qt-a">
+<p class="st">目的：让重力的下滑分量抵消小车所受的摩擦，使绳的拉力近似等于小车所受合外力。</p>
+<p class="st">做法：不挂砝码盘，把长木板不带滑轮的一端垫高，轻推小车。</p>
+<p class="st">判断：纸带上打出的点间距均匀（小车做匀速运动），说明摩擦已被平衡。</p>
+<p class="st">注意：平衡后不能再改变小车质量对应的垫高角度，且 <x-m>m_{\text{砝码}}\ll M_{\text{小车}}</x-m> 时绳张力才近似等于砝码重力。</p>
+<p class="st ans">垫高到轻推小车能匀速。这一步没做好，图线不过原点。</p>
+</div></div>
+</section>
 <section class="ch hard" id="hard">
 <h2 style="font-size:24px">进阶与压轴</h2>
 <p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
