@@ -402,13 +402,19 @@ figure.fig svg.figsvg text{user-select:none}
 
 @media (max-width:760px){
   .bar-in{flex-wrap:wrap; gap:8px; padding:8px 14px}
-  .bar .search{display:none}
+  .bar .search{display:block; order:8; flex:1 1 100%; max-width:none}
+  .bar .search input{width:100%}
+  /* 长公式在窄屏上可横向滑动，避免整页被撑出横向滚动 */
+  .fml{overflow-x:auto; overflow-y:hidden; padding-bottom:4px}
+  .calc .cl{overflow-x:auto; overflow-y:hidden}
+  main x-m{display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle}
+  main x-m .katex{white-space:nowrap}
   .bar .crumb{font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:42vw}
   .bar .home{font-size:14px}
   .chips{order:9; flex-basis:100%; flex-wrap:nowrap; overflow-x:auto; padding-bottom:1px}
   .chips::-webkit-scrollbar{display:none}
   .chips a{flex:0 0 auto; width:24px; height:24px; font-size:12px}
-  .bar-in>a[href$="search.html"]{font-size:12px !important}
+  .bar-in>a[href$="search.html"]{font-size:12px !important; flex:0 0 auto; margin-left:auto; white-space:nowrap}
   .wrap{padding:0 14px 70px}
   .page-head{padding:26px 0 16px}
   .page-head h1{font-size:23px; display:block}
