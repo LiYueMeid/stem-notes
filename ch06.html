@@ -66,6 +66,26 @@
         <div class="fml"><x-m>(a+bi)(c+di)=(ac-bd)+(ad+bc)i</x-m></div>
         <div class="fml"><x-m>\frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{c^2+d^2}</x-m></div>
         <p class="note">乘法按多项式展开，遇到 <x-m>i^2</x-m> 换成 <x-m>-1</x-m>。除法的关键是“分母实数化”：分子分母同乘分母的共轭 <x-m>c-di</x-m>，分母变成 <x-m>c^2+d^2</x-m>。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">四条运算都不需要背：加法是合并同类项，乘法是多项式展开，除法是想办法把分母变成实数。复数乘法与平面向量的旋转是同一件事。</p>
+          <div class="calc">
+            <div class="cl">起点：<x-m>z=a+bi</x-m>，<x-m>i^2=-1</x-m></div>
+            <div class="ar"><i></i><span>加法合并</span><span class="why">实部与实部、虚部与虚部各自相加，i 当作字母看待</span></div>
+            <div class="cl"><x-m>(a+bi)+(c+di)=(a+c)+(b+d)i</x-m></div>
+            <div class="ar"><i></i><span>乘法展开</span><span class="why">像多项式一样逐项相乘，出现 i² 的地方换成 −1</span></div>
+            <div class="cl"><x-m>ac+adi+bci+bdi^2=(ac-bd)+(ad+bc)i</x-m></div>
+            <div class="ar"><i></i><span>找除法的障碍</span><span class="why">分母是复数，无法直接写成 a+bi 的标准形</span></div>
+            <div class="cl">需要把分母变成实数</div>
+            <div class="ar"><i></i><span>用共轭</span><span class="why">(c+di)(c−di)=c²+d²，交叉项相消、i² 变 −1，正好是实数</span></div>
+            <div class="cl"><x-m>\frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{c^2+d^2}</x-m></div>
+            <div class="ar"><i></i><span>看几何意义</span><span class="why">复数写成模与辐角后，乘法就是“模相乘、角相加”</span></div>
+            <div class="cl"><x-m>|z_1z_2|=|z_1||z_2|</x-m>，辐角相加</div>
+            <div class="ar"><i></i><span>验证特例</span><span class="why">乘 i 相当于模不变、辐角加 90°，所以是绕原点逆时针转 90°</span></div>
+            <div class="cl"><x-m>i\cdot 1=i</x-m>，即旋转 90°</div>
+          </div>
+          <p class="note">为什么共轭能消掉虚部：c+di 与 c−di 的乘积是 c²−(di)² = c²+d²，因为 i² = −1 把减号翻成了加号。这一步与“分母有理化”用的是同一个套路，只是把 √ 换成了 i。</p>
+        </details>
         <p class="note">乘法公式不要背，直接展开：<x-m>(a+bi)(c+di)=ac+adi+bci+bdi^2</x-m>，把 <x-m>i^2</x-m> 换成 <x-m>-1</x-m>，实部就是 <x-m>ac-bd</x-m>。几何上，乘法相当于“把向量按 <x-m>c+di</x-m> 的辐角转一下，再乘上它的模”，<x-m>i</x-m> 乘一个数就是绕原点逆时针转 <x-m>90^\circ</x-m>。</p>
         <div class="eg"><span class="q">例：<x-m>\frac{1+i}{1-i}=\frac{(1+i)^2}{(1-i)(1+i)}=\frac{2i}{2}=i</x-m>。</span></div>
       </div>

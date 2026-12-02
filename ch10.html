@@ -119,6 +119,26 @@
         <div class="fml"><x-m>(a+b)^n=C_n^0a^n+C_n^1a^{n-1}b+\cdots+C_n^rb^{r}a^{n-r}+\cdots+C_n^nb^n</x-m></div>
         <div class="fml"><x-m>T_{r+1}=C_n^r\,a^{n-r}b^r\qquad(r=0,1,\dots,n)</x-m></div>
         <p class="note c">注意通项下标是 <x-m>r+1</x-m>：第 <x-m>r+1</x-m> 项对应 <x-m>b</x-m> 的指数是 <x-m>r</x-m>。所有“求某一项”“求某项系数”的题，都是先写通项，再让指数等于目标值，解出 <x-m>r</x-m>。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">二项式定理不是背出来的，是“每个括号里选一个”数出来的，这也解释了为什么系数是组合数。</p>
+          <div class="calc">
+            <div class="cl">起点：<x-m>(a+b)^n</x-m> 就是 n 个 (a+b) 相乘</div>
+            <div class="ar"><i></i><span>看展开的过程</span><span class="why">每乘一个括号，要从 a 或 b 里挑一个乘进去</span></div>
+            <div class="cl">n 个括号，每个有两种选法</div>
+            <div class="ar"><i></i><span>合并同类项</span><span class="why">最终每一项都是 a 与 b 的乘积，只差各取了多少个</span></div>
+            <div class="cl">结果形如 <x-m>a^{n-r}b^r</x-m></div>
+            <div class="ar"><i></i><span>数一数有多少个</span><span class="why">要让 b 出现 r 次，就是从 n 个括号里挑出 r 个选 b，其余选 a</span></div>
+            <div class="cl">这种项共有 <x-m>C_n^r</x-m> 个</div>
+            <div class="ar"><i></i><span>写成一整条</span><span class="why">把 r 从 0 到 n 全部加起来，就是展开式</span></div>
+            <div class="cl"><x-m>(a+b)^n=\sum_{r=0}^{n}C_n^r a^{n-r}b^r</x-m></div>
+            <div class="ar"><i></i><span>读通项</span><span class="why">第 r+1 项就是 r 对应的那一项，r 从 0 开始数，所以项号比 r 大 1</span></div>
+            <div class="cl"><x-m>T_{r+1}=C_n^r a^{n-r}b^r</x-m></div>
+            <div class="ar"><i></i><span>验证特例</span><span class="why">令 a = b = 1，左边是 2ⁿ，右边是所有二项式系数之和</span></div>
+            <div class="cl"><x-m>C_n^0+C_n^1+\cdots+C_n^n=2^n</x-m></div>
+          </div>
+          <p class="note">这也解释了“二项式系数”和“项的系数”为什么不同：C_n^r 只数“挑法有几种”，如果 a、b 本身带数字系数（比如 2x 里的 2），乘进去才是那一项真正的系数。</p>
+        </details>
         <div class="warn"><b>易错：</b>“第 4 项的二项式系数”与“第 4 项的系数”不是一回事。二项式系数是 <x-m>C_n^r</x-m>，系数还要乘上 <x-m>a,b</x-m> 自带的数字系数。</div>
         <div class="eg"><span class="q">例：求 <x-m>\left(2x-\frac{1}{x}\right)^6</x-m> 的常数项。通项 <x-m>T_{r+1}=C_6^r(2x)^{6-r}\left(-\frac1x\right)^r=C_6^r2^{6-r}(-1)^rx^{6-2r}</x-m>，令 <x-m>6-2r=0</x-m> 得 <x-m>r=3</x-m>，常数项为 <x-m>C_6^3\cdot 2^3\cdot(-1)^3=-160</x-m>。</span></div>
       </div>
