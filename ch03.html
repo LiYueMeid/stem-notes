@@ -209,6 +209,24 @@
         <div class="name">导数与单调性<span class="lbl">核心</span></div>
         <div class="fml"><x-m>f'(x)\gt 0\ \text{于区间}\ I\ \Rightarrow\ f\ \text{在}\ I\ \text{上递增};\qquad f'(x)\lt 0\ \Rightarrow\ \text{递减}</x-m></div>
         <p class="note">充分不必要：<x-m>f</x-m> 递增只能推出 <x-m>f'(x)\ge 0</x-m>，不能推出严格大于零。反例 <x-m>f(x)=x^3</x-m> 在 <x-m>R</x-m> 上递增，但 <x-m>f'(0)=0</x-m>。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">为什么会想到用导数判断单调：导数就是瞬时变化率，正表示“此刻在往上走”。严格证明要用拉格朗日中值定理，高中只要求理解这条逻辑。</p>
+          <div class="calc">
+            <div class="cl">目标：说明 f′ &gt; 0 为何能推出递增</div>
+            <div class="ar"><i></i><span>回到定义</span><span class="why">递增就是任取 x₁ &lt; x₂ 都有 f(x₁) &lt; f(x₂)</span></div>
+            <div class="cl">要证 <x-m>f(x_2)-f(x_1)\gt 0</x-m></div>
+            <div class="ar"><i></i><span>用中值定理</span><span class="why">在 [x₁, x₂] 上存在一点 ξ，使差商等于 f′(ξ)</span></div>
+            <div class="cl"><x-m>f(x_2)-f(x_1)=f'(\xi)(x_2-x_1)</x-m></div>
+            <div class="ar"><i></i><span>判两个因子</span><span class="why">x₂ − x₁ &gt; 0，而 f′(ξ) &gt; 0 由题设，两者皆正</span></div>
+            <div class="cl">乘积为正，故递增</div>
+            <div class="ar"><i></i><span>看反方向</span><span class="why">递增只要求差商 ≥ 0，允许个别点导数为零，所以推不回严格大于</span></div>
+            <div class="cl">递增 ⇏ f′ &gt; 0</div>
+            <div class="ar"><i></i><span>看反例</span><span class="why">x³ 在 0 处切线水平，但整体一直往上走</span></div>
+            <div class="cl"><x-m>f(x)=x^3</x-m>，<x-m>f'(0)=0</x-m></div>
+          </div>
+          <p class="note">这条逻辑解释了为什么“已知单调求参数”时边界要写 ≥ 或 ≤：要的是 f′ 不反号，而不是处处为正。但也要验证取等时导数为零的点是否只是孤立点——如果一整段都为零，函数在那段是常数，严格递增就不成立。</p>
+        </details>
         <p class="note">所以“已知单调求参数”时，边界要用 <x-m>\ge</x-m> 或 <x-m>\le</x-m>，并且验证取等时导数是否只在孤立点为零。</p>
         <p class="use"><span class="k">用在</span>求单调区间、比较大小、证明不等式、求最值。步骤固定：定义域 → 求导 → 解 <x-m>f'(x)=0</x-m> → 列表判号 → 写结论。</p>
       </div>
@@ -216,7 +234,25 @@
       <div class="item">
         <div class="name">极值的判定<span class="lbl">核心</span></div>
         <div class="fml"><x-m>f'(x_0)=0\ \text{且}\ f'\ \text{在}\ x_0\ \text{左正右负}\ \Rightarrow\ \text{极大值};\ \text{左负右正}\ \Rightarrow\ \text{极小值}</x-m></div>
-        <p class="note"><x-m>f'(x_0)=0</x-m> 只是必要条件，不是充分条件。<x-m>x^3</x-m> 在 0 处导数为零但两侧同号，不是极值点。所以必须检查导数符号是否发生改变。</p>
+        <p class="note"><x-m>f'(x_0)=0</x-m> 只是必要条件，不是充分条件。所以必须检查导数符号是否发生改变。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">极值的判定本质上是“单调方向有没有掉头”，而方向由导数的符号决定。</p>
+          <div class="calc">
+            <div class="cl">目标：判断 x₀ 是不是极值点</div>
+            <div class="ar"><i></i><span>必要条件</span><span class="why">若 x₀ 是极值点且可导，则切线水平，导数为零（费马引理）</span></div>
+            <div class="cl"><x-m>f'(x_0)=0</x-m></div>
+            <div class="ar"><i></i><span>说明不够</span><span class="why">导数为零只表示“此刻停了一下”，不表示掉头</span></div>
+            <div class="cl">还需看两侧符号</div>
+            <div class="ar"><i></i><span>左正右负</span><span class="why">左边在增、右边在减，说明这一点是峰</span></div>
+            <div class="cl">极大值</div>
+            <div class="ar"><i></i><span>左负右正</span><span class="why">左边在减、右边在增，这一点是谷</span></div>
+            <div class="cl">极小值</div>
+            <div class="ar"><i></i><span>两侧同号</span><span class="why">没有掉头，只是斜率短暂为零，例如 x³ 在 0 处</span></div>
+            <div class="cl">不是极值点</div>
+          </div>
+          <p class="note">二阶导数是另一种判法：f″(x₀) &gt; 0 是极小，f″(x₀) &lt; 0 是极大，f″(x₀) = 0 时判不了，还得回到一阶导看符号。所以二阶判别方便但不是万能的。</p>
+        </details>
         <figure class="fig">
           <img src="assets/figs/cubic.png" width="480" alt="数学图像 cubic">
           <figcaption>图 7　三次函数与其导函数的对照：<x-m>f'(x)</x-m> 的零点就是 <x-m>f(x)</x-m> 的极值点横坐标，<x-m>f'</x-m> 的正负对应 <x-m>f</x-m> 的增减</figcaption>
