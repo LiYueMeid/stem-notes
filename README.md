@@ -23,6 +23,8 @@ assets/style.css    样式（含移动端适配）
 assets/math.js      迷你公式渲染器 + 页内搜索
 assets/figs.js      图形动画驱动（点滑动、割线趋近、波形传播等）
 assets/symbols.js   右下角「符号说明」挂件（记号表 + 图形约定）
+assets/qa.js        右下角「问一问」站内检索问答（点开才载入索引）
+assets/qa-index.js  问答索引：233 条，由页面内容自动生成，不联网
 ```
 
 ## 本地预览
