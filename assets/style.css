@@ -330,6 +330,9 @@ p.note.m::before{
 .qt.folded .qt-a > .calc{display:none}
 .qt.folded .qt-a > .st.on,
 .qt.folded .qt-a > .calc.on{display:block; animation:stIn .34s ease both}
+/* 单条推导链内部分步：链内的行与箭头逐组出现 */
+.qt.folded .calc.gstep > *{display:none}
+.qt.folded .calc.gstep > *.on{display:block}
 @keyframes stIn{from{opacity:0; transform:translateY(-5px)} to{opacity:1; transform:none}}
 
 /* ---- 数字搬运 ---- */

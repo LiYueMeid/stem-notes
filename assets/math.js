@@ -250,8 +250,34 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
   var list = [].slice.call(document.querySelectorAll('.qt'));
   if (!list.length) return;
   list.forEach(function(qt){
-    var sts = [].slice.call(qt.querySelectorAll('.qt-a > .st, .qt-a > .calc'));
-    if (sts.length < 2) return;
+    var direct = [].slice.call(qt.querySelectorAll('.qt-a > .st, .qt-a > .calc'));
+    if (!direct.length) return;
+    var steps = [];   /* 每一步是若干元素组成的数组，一次性显示 */
+
+    if (direct.length === 1 && direct[0].classList.contains('calc')){
+      /* 只有一个推导链：把它内部的「公式行 + 箭头」配成一步 */
+      var calcEl = direct[0];
+      var kids = [].slice.call(calcEl.children);
+      kids.forEach(function(k){
+        if (k.classList.contains('cl')) steps.push([k]);
+        else if (k.classList.contains('ar') && steps.length) steps[steps.length-1].push(k);
+        else if (steps.length) steps[steps.length-1].push(k);
+        else steps.push([k]);
+      });
+      if (steps.length < 2) return;
+      calcEl.classList.add('gstep');
+    } else {
+      if (direct.length < 2) return;
+      direct.forEach(function(d){
+        if (d.classList.contains('calc')){
+          steps.push([].slice.call(d.children));
+          d.classList.add('gstep');
+        } else {
+          steps.push([d]);
+        }
+      });
+    }
+
     qt.classList.add('folded');
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -262,34 +288,25 @@ window.scrollToTop = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
 
     function reveal(){
       qt.classList.add('revealed');
-      var el = sts[idx];
-      el.classList.add('on');
-      if (el.classList.contains('calc')){
-        var kids = [].slice.call(el.children);
-        kids.forEach(function(k){ k.style.opacity = '0'; });
-        kids.forEach(function(k, n){
-          setTimeout(function(){ k.style.opacity = '1'; }, 70 + n * 300);
-        });
-      }
+      var group = steps[idx] || [];
+      group.forEach(function(k){ k.classList.add('on'); k.style.opacity = '0'; });
+      group.forEach(function(k, n){
+        setTimeout(function(){ k.style.opacity = '1'; }, 60 + n * 160);
+      });
       idx++;
-      btn.textContent = (idx >= sts.length) ? '收起' : '下一步';
+      btn.textContent = (idx >= steps.length) ? '收起' : '下一步';
       btn.scrollIntoView({block:'nearest', behavior:'smooth'});
     }
     function reset(){
       qt.classList.remove('revealed');
-      sts.forEach(function(s){
-        s.classList.remove('on');
-        if (s.classList.contains('calc')){
-          [].slice.call(s.children).forEach(function(k){
-            k.style.opacity = '';
-          });
-        }
+      steps.forEach(function(group){
+        group.forEach(function(k){ k.classList.remove('on'); k.style.opacity = ''; });
       });
       idx = 0;
       btn.textContent = '下一步';
     }
     btn.addEventListener('click', function(){
-      if (idx >= sts.length) reset();
+      if (idx >= steps.length) reset();
       else reveal();
     });
   });
