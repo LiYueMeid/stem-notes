@@ -99,6 +99,26 @@
         <div class="fml"><x-m>E(X)=\sum_i x_ip_i,\qquad D(X)=\sum_i (x_i-E(X))^2p_i=E(X^2)-\left[E(X)\right]^2</x-m></div>
         <div class="fml"><x-m>E(aX+b)=aE(X)+b,\qquad D(aX+b)=a^2D(X)</x-m></div>
         <p class="note">期望是“加权平均”，方差是“偏离程度的加权平均”。第二条方差公式展开即可验证，它把平方的期望与期望的平方联系起来，计算更快。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">两条性质都能从定义直接推出，不需要背，推法本身也就是计算时用的化简手法。</p>
+          <div class="calc">
+            <div class="cl">起点：<x-m>D(X)=\sum(x_i-E(X))^2p_i</x-m></div>
+            <div class="ar"><i></i><span>展开平方</span><span class="why">把完全平方拆成三项</span></div>
+            <div class="cl"><x-m>=\sum x_i^2p_i-2E(X)\sum x_ip_i+\left[E(X)\right]^2\sum p_i</x-m></div>
+            <div class="ar"><i></i><span>认出各项</span><span class="why">第一项是 E(X²)，第二项的求和是 E(X)，第三项的求和为 1</span></div>
+            <div class="cl"><x-m>=E(X^2)-2\left[E(X)\right]^2+\left[E(X)\right]^2</x-m></div>
+            <div class="ar"><i></i><span>合并</span><span class="why">后两项同类，这就是计算方差更快的公式</span></div>
+            <div class="cl"><x-m>D(X)=E(X^2)-\left[E(X)\right]^2</x-m></div>
+            <div class="ar"><i></i><span>看线性变换</span><span class="why">期望是求和，和里每个 ax+b 可以提出来</span></div>
+            <div class="cl"><x-m>E(aX+b)=aE(X)+b</x-m></div>
+            <div class="ar"><i></i><span>再看方差</span><span class="why">平移不改变偏离程度，所以 b 消失；缩放 a 倍，偏离也放大 a 倍，平方后是 a²</span></div>
+            <div class="cl"><x-m>D(aX+b)=a^2D(X)</x-m></div>
+            <div class="ar"><i></i><span>说明为什么不能加</span><span class="why">两个变量的波动可能互相抵消，相加后方差不等于方差之和</span></div>
+            <div class="cl">只有独立时 <x-m>D(X+Y)=D(X)+D(Y)</x-m></div>
+          </div>
+          <p class="note">“平移不改变方差、缩放按平方改变方差”这句话解释了 D(aX+b) 为什么只有 a²：b 是整体平移，数据之间的间隔没变，波动自然没变。</p>
+        </details>
         <p class="note">方差没有线性性质：<x-m>D(X+Y)\ne D(X)+D(Y)</x-m>，除非 <x-m>X,Y</x-m> 独立，此时才成立。</p>
         <div class="eg"><span class="q">例：<x-m>X</x-m> 取 0,1,2，概率 <x-m>\frac15,\frac35,\frac15</x-m>。<x-m>E(X)=0+0.6+0.4=1</x-m>；<x-m>E(X^2)=0+0.6+0.8=1.4</x-m>；<x-m>D(X)=1.4-1=0.4</x-m>。</span></div>
       </div>

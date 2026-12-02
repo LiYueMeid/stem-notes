@@ -222,6 +222,24 @@
         <div class="fml"><x-m>\text{长方体：}2R=\sqrt{a^2+b^2+c^2},\qquad \text{正方体：}R=\frac{\sqrt3}{2}a</x-m></div>
         <div class="fml"><x-m>\text{正四面体：}R=\frac{\sqrt6}{4}a,\qquad r=\frac{\sqrt6}{12}a,\qquad h=\frac{\sqrt6}{3}a</x-m></div>
         <p class="note">长方体（含正方体）的外接球球心就是体对角线中点，直径是体对角线长，这是“补形法”的依据：三棱锥若有三个面两两垂直，可以补成一个长方体，外接球不变。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">外接球的关键永远是“球心在哪”。长方体最特殊：球心一眼可见，所以其余模型都往它身上靠。</p>
+          <div class="calc">
+            <div class="cl">目标：求长方体外接球的半径</div>
+            <div class="ar"><i></i><span>找球心</span><span class="why">长方体八个顶点到中心距离相等，所以中心就是球心</span></div>
+            <div class="cl">球心 = 体对角线中点</div>
+            <div class="ar"><i></i><span>求半径</span><span class="why">球心到顶点的距离就是半径，等于体对角线的一半</span></div>
+            <div class="cl"><x-m>2R=\sqrt{a^2+b^2+c^2}</x-m></div>
+            <div class="ar"><i></i><span>推正方体</span><span class="why">令 a = b = c，体对角线是 √3·a</span></div>
+            <div class="cl"><x-m>R=\frac{\sqrt3}{2}a</x-m></div>
+            <div class="ar"><i></i><span>为什么能补形</span><span class="why">三棱锥若三面两两垂直，补成长方体后顶点仍是原来几个，外接球不变</span></div>
+            <div class="cl">补形后直接用体对角线</div>
+            <div class="ar"><i></i><span>内切球同理</span><span class="why">内切球心到各面距离都等于 r，把体积分成若干小锥体</span></div>
+            <div class="cl"><x-m>V=\frac13rS_{\text{全}}</x-m></div>
+          </div>
+          <p class="note">为什么正四面体不能用体对角线：它没有对角线中点这个天然球心，必须靠“球心在高的四分之一处”这条性质，所以 R 的公式要单独推。高中不要求推导，直接记结论即可。</p>
+        </details>
         <p class="note">内切球用等体积法：<x-m>V=\frac13 r S_{\text{全}}</x-m>，因为球心到每个面的距离都是 <x-m>r</x-m>，把几何体分成若干个以球心为顶点、各面为底的小锥体。</p>
         <div class="eg"><span class="q">例：棱长为 2 的正方体外接球半径 <x-m>R=\frac{\sqrt3}{2}\cdot 2=\sqrt3</x-m>，表面积 <x-m>4\pi R^2=12\pi</x-m>。</span></div>
       </div>
