@@ -24,21 +24,29 @@ main x-m.scr{display:block; margin:6px 0; overflow-x:auto; padding-bottom:2px}
 
 /* 图放大 */
 .figzoom{
-  position:fixed; inset:0; z-index:200; background:rgba(20,18,14,.97);
+  position:fixed; inset:0; z-index:9999; background:#141210;
   display:none; flex-direction:column; padding:10px 0 0;
 }
 .figzoom.on{display:flex}
 .figzoom .bar2{
-  display:flex; align-items:center; gap:10px; padding:0 14px 8px; color:#e9e3d6;
-  font:13px/1 "Segoe UI","Microsoft YaHei",sans-serif;
+  display:flex; align-items:center; gap:10px; padding:8px 14px 10px; color:#e9e3d6;
+  font:13px/1 "Segoe UI","Microsoft YaHei",sans-serif; flex:none;
+  position:relative; z-index:2; background:#141210;
+}
+.figzoom .bar2 span{
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
 }
 .figzoom .bar2 span{opacity:.75}
 .figzoom .bar2 button{
-  margin-left:auto; border:1px solid rgba(255,255,255,.35); background:none; color:#f3eee3;
-  border-radius:16px; padding:5px 12px; font:12px/1 inherit; cursor:pointer;
+  margin-left:auto; flex:none; border:none; background:#f3eee3;
+  color:#141210; border-radius:16px; padding:7px 16px; font:12px/1 inherit; cursor:pointer;
 }
 .figzoom .body{
-  flex:1; overflow:auto; -webkit-overflow-scrolling:touch; padding:6px 10px 24px; text-align:center;
+  flex:1; overflow:auto; -webkit-overflow-scrolling:touch; padding:10px 10px 28px;
+  text-align:center; position:relative; z-index:1; min-height:0;
+}
+.figzoom img{
+  display:block; margin:0 auto; max-width:none; height:auto; border-radius:8px; background:#fffdf8;
 }
 .figzoom svg{
   display:block; width:auto; height:auto; max-width:none; background:#fffdf8; border-radius:8px; margin:0 auto;
@@ -56,7 +64,7 @@ main x-m.scr{display:block; margin:6px 0; overflow-x:auto; padding-bottom:2px}
   function buildZoom() {
     var box = document.createElement('div');
     box.className = 'figzoom';
-    box.innerHTML = '<div class="bar2"><span>双指放大查看，或左右滑动</span>' +
+    box.innerHTML = '<div class="bar2"><span>图片较大，可双指缩放或左右滑动</span>' +
       '<button type="button">关闭</button></div><div class="body"></div>';
     document.body.appendChild(box);
     var body = box.querySelector('.body');
@@ -64,28 +72,48 @@ main x-m.scr{display:block; margin:6px 0; overflow-x:auto; padding-bottom:2px}
     function close() {
       box.classList.remove('on');
       body.innerHTML = '';
+      document.body.style.overflow = '';
     }
-    box.querySelector('button').addEventListener('click', close);
-    box.querySelector('.bar2').addEventListener('click', function (e) {
-      if (e.target.tagName === 'DIV') close();
+    box.querySelector('button').addEventListener('click', function (e) {
+      e.stopPropagation();
+      close();
+    });
+    // 点图片以外的空白区域关闭
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target === body) close();
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') close();
     });
 
     document.addEventListener('click', function (e) {
-      if (!isNarrow()) return;
-      var fig = e.target.closest && e.target.closest('figure.fig svg.figsvg');
+      var fig = e.target.closest && e.target.closest('figure.fig, figure.gfig');
       if (!fig) return;
-      var ns = 'http://www.w3.org/2000/svg';
-      var clone = fig.cloneNode(true);
-      var w = +fig.getAttribute('width') || 460;
-      // 放大到 1.6 倍原始宽度，手机上比原图清楚
-      clone.setAttribute('width', String(Math.round(w * 1.6)));
-      clone.setAttribute('height', String(Math.round((+fig.getAttribute('height') || 340) * 1.6)));
+      var media = fig.querySelector('svg.figsvg, svg.gsvg, img');
+      if (!media) return;
+      // 点在放大层自身上时直接交给关闭逻辑
+      if (e.target.closest('.figzoom')) return;
+      var clone = media.cloneNode(true);
+      if (media.tagName.toLowerCase() === 'img') {
+        var nw = media.naturalWidth || 900;
+        clone.removeAttribute('width');
+        clone.removeAttribute('height');
+        clone.style.maxWidth = 'none';
+        clone.style.width = Math.min(nw, 1600) + 'px';
+        clone.style.height = 'auto';
+      } else {
+        var vb = media.viewBox && media.viewBox.baseVal;
+        var w = (vb && vb.width) || (+media.getAttribute('width')) || 460;
+        var h = (vb && vb.height) || (+media.getAttribute('height')) || 340;
+        // 放大到 1.6 倍原始宽度，手机上比原图清楚
+        clone.setAttribute('width', String(Math.round(w * 1.6)));
+        clone.setAttribute('height', String(Math.round(h * 1.6)));
+        clone.style.maxWidth = 'none';
+      }
       body.innerHTML = '';
       body.appendChild(clone);
       box.classList.add('on');
+      document.body.style.overflow = 'hidden';
       e.preventDefault();
     });
   }
