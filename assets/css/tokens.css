@@ -23,6 +23,11 @@
   --glow-2:rgba(88,140,182,.24);
   --glow-3:rgba(168,124,136,.18);
 
+  /* ---- 深色入口横幅 ---- */
+  --banner-bg:linear-gradient(135deg,#2a4f7d 0%,#18314f 100%);
+  --banner-fg:#ffffff;
+  --banner-line:rgba(255,255,255,.10);
+
   /* ---- 间距刻度：4 的倍数 ---- */
   --s1:4px;  --s2:8px;  --s3:12px; --s4:16px;
   --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
@@ -80,6 +85,10 @@
   --glow-1:rgba(126,104,196,.20);
   --glow-2:rgba(58,132,172,.16);
   --glow-3:rgba(196,120,110,.10);
+
+  --banner-bg:linear-gradient(135deg,#2b3d57 0%,#18222f 100%);
+  --banner-fg:#e8ecf2;
+  --banner-line:rgba(255,255,255,.08);
 
   --sh-1:0 1px 2px rgba(0,0,0,.30), 0 6px 14px -8px rgba(0,0,0,.50);
   --sh-2:0 2px 4px rgba(0,0,0,.32), 0 14px 30px -16px rgba(0,0,0,.58);
