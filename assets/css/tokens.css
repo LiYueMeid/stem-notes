@@ -30,10 +30,10 @@
 
   /* ---- 学科主题色 ---- */
   --c-math:#2f5d8a; --c-math-soft:rgba(47,93,138,.12);
-  --c-phy:#21707a;  --c-phy-soft:rgba(33,112,122,.12);
-  --c-chem:#2b7a4e; --c-chem-soft:rgba(43,122,78,.12);
-  --c-jp:#6a4f8f;   --c-jp-soft:rgba(106,79,143,.12);
-  --c-geo:#8a6a2f;  --c-geo-soft:rgba(138,106,47,.12);
+  --c-phy:#8b7fc9;  --c-phy-soft:rgba(139,127,201,.15);
+  --c-chem:#6a4f8f; --c-chem-soft:rgba(106,79,143,.13);
+  --c-jp:#b38a45;   --c-jp-soft:rgba(179,138,69,.15);
+  --c-geo:#2b7a4e;  --c-geo-soft:rgba(43,122,78,.12);
 
   /* ---- 间距刻度：4 的倍数 ---- */
   --s1:4px;  --s2:8px;  --s3:12px; --s4:16px;
@@ -99,10 +99,10 @@
 
   /* 深色下学科色提亮，保证在暗底上可读 */
   --c-math:#86aede; --c-math-soft:rgba(134,174,222,.16);
-  --c-phy:#6cc0c4;  --c-phy-soft:rgba(108,192,196,.16);
-  --c-chem:#74c795; --c-chem-soft:rgba(116,199,149,.16);
-  --c-jp:#b092d6;   --c-jp-soft:rgba(176,146,214,.16);
-  --c-geo:#d6b171;  --c-geo-soft:rgba(214,177,113,.16);
+  --c-phy:#b9aaee;  --c-phy-soft:rgba(185,170,238,.18);
+  --c-chem:#b092d6; --c-chem-soft:rgba(176,146,214,.16);
+  --c-jp:#ddc27e;   --c-jp-soft:rgba(221,194,126,.18);
+  --c-geo:#74c795;  --c-geo-soft:rgba(116,199,149,.16);
 
   --sh-1:0 1px 2px rgba(0,0,0,.30), 0 6px 14px -8px rgba(0,0,0,.50);
   --sh-2:0 2px 4px rgba(0,0,0,.32), 0 14px 30px -16px rgba(0,0,0,.58);
