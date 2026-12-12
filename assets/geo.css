@@ -12,9 +12,10 @@
 .item>.name+.fml::before{content:"核心"}
 
 /* 配图 */
-figure.gfig{margin:22px 0 26px;padding:14px 14px 10px;background:#fff;border:1px solid var(--line);
+figure.gfig{margin:26px 0 30px;padding:14px 14px 10px;background:#fff;border:1px solid var(--line);
             border-radius:6px;text-align:center}
-figure.gfig img{max-width:100%;height:auto;border-radius:3px;display:block;margin:0 auto}
+figure.gfig img{max-width:min(100%,720px);height:auto;border-radius:3px;display:block;margin:0 auto}
+figure.gfig svg{display:block;margin:0 auto;max-width:100%;height:auto}
 figure.gfig figcaption{margin-top:10px;font-size:13px;color:var(--ink3);line-height:1.8;text-align:left}
 figure.gfig figcaption .src{display:block;font-size:11.5px;color:#a8a29a;margin-top:3px}
 figure.gfig.wide{padding:10px}
