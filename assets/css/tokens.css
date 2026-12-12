@@ -34,6 +34,9 @@
   --c-chem:#6a4f8f; --c-chem-soft:rgba(106,79,143,.13);
   --c-jp:#b38a45;   --c-jp-soft:rgba(179,138,69,.15);
   --c-geo:#2b7a4e;  --c-geo-soft:rgba(43,122,78,.12);
+  --c-cn:#b23c2b;   --c-cn-soft:rgba(178,60,43,.13);
+  --c-en:#cf8a2e;   --c-en-soft:rgba(207,138,46,.15);
+  --c-bio:#6f9a52;  --c-bio-soft:rgba(111,154,82,.15);
 
   /* ---- 间距刻度：4 的倍数 ---- */
   --s1:4px;  --s2:8px;  --s3:12px; --s4:16px;
@@ -103,6 +106,9 @@
   --c-chem:#b092d6; --c-chem-soft:rgba(176,146,214,.16);
   --c-jp:#ddc27e;   --c-jp-soft:rgba(221,194,126,.18);
   --c-geo:#74c795;  --c-geo-soft:rgba(116,199,149,.16);
+  --c-cn:#e2897a;   --c-cn-soft:rgba(226,137,122,.18);
+  --c-en:#e9bf76;   --c-en-soft:rgba(233,191,118,.18);
+  --c-bio:#a6d08a;  --c-bio-soft:rgba(166,208,138,.18);
 
   --sh-1:0 1px 2px rgba(0,0,0,.30), 0 6px 14px -8px rgba(0,0,0,.50);
   --sh-2:0 2px 4px rgba(0,0,0,.32), 0 14px 30px -16px rgba(0,0,0,.58);

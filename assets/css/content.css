@@ -373,6 +373,9 @@ body:not([class*="subj-"]) .cards .card:nth-child(2){--ac:var(--c-phy);  --ac-so
 body:not([class*="subj-"]) .cards .card:nth-child(3){--ac:var(--c-chem); --ac-soft:var(--c-chem-soft)}
 body:not([class*="subj-"]) .cards .card:nth-child(4){--ac:var(--c-jp);   --ac-soft:var(--c-jp-soft)}
 body:not([class*="subj-"]) .cards .card:nth-child(5){--ac:var(--c-geo);  --ac-soft:var(--c-geo-soft)}
+body:not([class*="subj-"]) .cards .card:nth-child(6){--ac:var(--c-cn);   --ac-soft:var(--c-cn-soft)}
+body:not([class*="subj-"]) .cards .card:nth-child(7){--ac:var(--c-en);   --ac-soft:var(--c-en-soft)}
+body:not([class*="subj-"]) .cards .card:nth-child(8){--ac:var(--c-bio);  --ac-soft:var(--c-bio-soft)}
 .card:hover{
   border-color:var(--line);
   transform:translateY(-3px);
@@ -428,6 +431,9 @@ body.subj-phy{--ac:var(--c-phy);   --ac-soft:var(--c-phy-soft)}
 body.subj-chem{--ac:var(--c-chem); --ac-soft:var(--c-chem-soft)}
 body.subj-jp{--ac:var(--c-jp);     --ac-soft:var(--c-jp-soft)}
 body.subj-geo{--ac:var(--c-geo);   --ac-soft:var(--c-geo-soft)}
+body.subj-cn{--ac:var(--c-cn);    --ac-soft:var(--c-cn-soft)}
+body.subj-en{--ac:var(--c-en);    --ac-soft:var(--c-en-soft)}
+body.subj-bio{--ac:var(--c-bio);  --ac-soft:var(--c-bio-soft)}
 
 body[class*="subj-"] .chips a.on{background:var(--ac); border-color:var(--ac)}
 body[class*="subj-"] h3.sec::before{background:var(--ac)}
