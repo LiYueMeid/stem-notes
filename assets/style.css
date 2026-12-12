@@ -28,6 +28,13 @@
   --banner-fg:#ffffff;
   --banner-line:rgba(255,255,255,.10);
 
+  /* ---- 学科主题色 ---- */
+  --c-math:#2f5d8a; --c-math-soft:rgba(47,93,138,.12);
+  --c-phy:#21707a;  --c-phy-soft:rgba(33,112,122,.12);
+  --c-chem:#2b7a4e; --c-chem-soft:rgba(43,122,78,.12);
+  --c-jp:#6a4f8f;   --c-jp-soft:rgba(106,79,143,.12);
+  --c-geo:#8a6a2f;  --c-geo-soft:rgba(138,106,47,.12);
+
   /* ---- 间距刻度：4 的倍数 ---- */
   --s1:4px;  --s2:8px;  --s3:12px; --s4:16px;
   --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
@@ -89,6 +96,13 @@
   --banner-bg:linear-gradient(135deg,#2b3d57 0%,#18222f 100%);
   --banner-fg:#e8ecf2;
   --banner-line:rgba(255,255,255,.08);
+
+  /* 深色下学科色提亮，保证在暗底上可读 */
+  --c-math:#86aede; --c-math-soft:rgba(134,174,222,.16);
+  --c-phy:#6cc0c4;  --c-phy-soft:rgba(108,192,196,.16);
+  --c-chem:#74c795; --c-chem-soft:rgba(116,199,149,.16);
+  --c-jp:#b092d6;   --c-jp-soft:rgba(176,146,214,.16);
+  --c-geo:#d6b171;  --c-geo-soft:rgba(214,177,113,.16);
 
   --sh-1:0 1px 2px rgba(0,0,0,.30), 0 6px 14px -8px rgba(0,0,0,.50);
   --sh-2:0 2px 4px rgba(0,0,0,.32), 0 14px 30px -16px rgba(0,0,0,.58);
@@ -645,18 +659,30 @@ p.note.m::before{
   border-radius:var(--r-lg);
   box-shadow:var(--sh-1), var(--card-inset);
   padding:var(--s5);
+  position:relative; overflow:hidden;
   text-decoration:none; color:var(--ink);
   transition:border-color var(--dur-2) var(--ease),
              transform var(--dur-2) var(--ease),
              box-shadow var(--dur-2) var(--ease);
 }
+/* 学科色：顶部一条渐隐色带，点亮左上角 */
+.card::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:3px;
+  background:linear-gradient(90deg, var(--ac,var(--red)), transparent 72%);
+  opacity:.9;
+}
+.cards .card:nth-child(1){--ac:var(--c-math); --ac-soft:var(--c-math-soft)}
+.cards .card:nth-child(2){--ac:var(--c-phy);  --ac-soft:var(--c-phy-soft)}
+.cards .card:nth-child(3){--ac:var(--c-chem); --ac-soft:var(--c-chem-soft)}
+.cards .card:nth-child(4){--ac:var(--c-jp);   --ac-soft:var(--c-jp-soft)}
+.cards .card:nth-child(5){--ac:var(--c-geo);  --ac-soft:var(--c-geo-soft)}
 .card:hover{
   border-color:var(--line);
   transform:translateY(-3px);
   box-shadow:var(--sh-hover), var(--card-inset);
   text-decoration:none;
 }
-.card .no{font-size:var(--fs-xs); color:var(--red); letter-spacing:.12em; font-weight:600}
+.card .no{font-size:var(--fs-xs); color:var(--ac,var(--red)); letter-spacing:.12em; font-weight:700}
 .card h3{margin:var(--s2) 0 var(--s2); font-size:var(--fs-lg); color:var(--ink); font-weight:700; letter-spacing:-.01em}
 .card p{margin:0; font-size:13.5px; color:var(--ink3); line-height:1.7}
 .card .meta{margin-top:var(--s3); font-size:12px; color:var(--ink3); display:flex; gap:var(--s3); flex-wrap:wrap}
@@ -697,7 +723,23 @@ figure.fig svg.figsvg text{user-select:none}
 }
 @media (max-width:760px){ .figleg{font-size:11.5px; gap:4px 12px} }
 
+/* ============================================================
+   学科主题色（由 dist 按文件名给 body 挂 subj-* 类）
+   ============================================================ */
+body.subj-math{--ac:var(--c-math); --ac-soft:var(--c-math-soft)}
+body.subj-phy{--ac:var(--c-phy);   --ac-soft:var(--c-phy-soft)}
+body.subj-chem{--ac:var(--c-chem); --ac-soft:var(--c-chem-soft)}
+body.subj-jp{--ac:var(--c-jp);     --ac-soft:var(--c-jp-soft)}
+body.subj-geo{--ac:var(--c-geo);   --ac-soft:var(--c-geo-soft)}
 
+body[class*="subj-"] .chips a.on{background:var(--ac); border-color:var(--ac)}
+body[class*="subj-"] h3.sec::before{background:var(--ac)}
+body[class*="subj-"] .item>.name .lbl{color:var(--ac); border-color:var(--ac-soft)}
+body[class*="subj-"] .item:hover{border-color:var(--ac-soft)}
+body[class*="subj-"] .page-head h1 .n{
+  color:var(--ac); background:var(--ac-soft); border-color:var(--ac-soft);
+}
+body[class*="subj-"] .secnav a:hover{color:var(--ac); border-color:var(--ac-soft)}
 /* ============================================================
    专题页层 · 总复习 / 压轴题库 / 入口横幅 / 移动端 / 打印
    ============================================================ */

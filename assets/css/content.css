@@ -355,18 +355,30 @@ p.note.m::before{
   border-radius:var(--r-lg);
   box-shadow:var(--sh-1), var(--card-inset);
   padding:var(--s5);
+  position:relative; overflow:hidden;
   text-decoration:none; color:var(--ink);
   transition:border-color var(--dur-2) var(--ease),
              transform var(--dur-2) var(--ease),
              box-shadow var(--dur-2) var(--ease);
 }
+/* 学科色：顶部一条渐隐色带，点亮左上角 */
+.card::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:3px;
+  background:linear-gradient(90deg, var(--ac,var(--red)), transparent 72%);
+  opacity:.9;
+}
+.cards .card:nth-child(1){--ac:var(--c-math); --ac-soft:var(--c-math-soft)}
+.cards .card:nth-child(2){--ac:var(--c-phy);  --ac-soft:var(--c-phy-soft)}
+.cards .card:nth-child(3){--ac:var(--c-chem); --ac-soft:var(--c-chem-soft)}
+.cards .card:nth-child(4){--ac:var(--c-jp);   --ac-soft:var(--c-jp-soft)}
+.cards .card:nth-child(5){--ac:var(--c-geo);  --ac-soft:var(--c-geo-soft)}
 .card:hover{
   border-color:var(--line);
   transform:translateY(-3px);
   box-shadow:var(--sh-hover), var(--card-inset);
   text-decoration:none;
 }
-.card .no{font-size:var(--fs-xs); color:var(--red); letter-spacing:.12em; font-weight:600}
+.card .no{font-size:var(--fs-xs); color:var(--ac,var(--red)); letter-spacing:.12em; font-weight:700}
 .card h3{margin:var(--s2) 0 var(--s2); font-size:var(--fs-lg); color:var(--ink); font-weight:700; letter-spacing:-.01em}
 .card p{margin:0; font-size:13.5px; color:var(--ink3); line-height:1.7}
 .card .meta{margin-top:var(--s3); font-size:12px; color:var(--ink3); display:flex; gap:var(--s3); flex-wrap:wrap}
@@ -407,4 +419,20 @@ figure.fig svg.figsvg text{user-select:none}
 }
 @media (max-width:760px){ .figleg{font-size:11.5px; gap:4px 12px} }
 
+/* ============================================================
+   学科主题色（由 dist 按文件名给 body 挂 subj-* 类）
+   ============================================================ */
+body.subj-math{--ac:var(--c-math); --ac-soft:var(--c-math-soft)}
+body.subj-phy{--ac:var(--c-phy);   --ac-soft:var(--c-phy-soft)}
+body.subj-chem{--ac:var(--c-chem); --ac-soft:var(--c-chem-soft)}
+body.subj-jp{--ac:var(--c-jp);     --ac-soft:var(--c-jp-soft)}
+body.subj-geo{--ac:var(--c-geo);   --ac-soft:var(--c-geo-soft)}
 
+body[class*="subj-"] .chips a.on{background:var(--ac); border-color:var(--ac)}
+body[class*="subj-"] h3.sec::before{background:var(--ac)}
+body[class*="subj-"] .item>.name .lbl{color:var(--ac); border-color:var(--ac-soft)}
+body[class*="subj-"] .item:hover{border-color:var(--ac-soft)}
+body[class*="subj-"] .page-head h1 .n{
+  color:var(--ac); background:var(--ac-soft); border-color:var(--ac-soft);
+}
+body[class*="subj-"] .secnav a:hover{color:var(--ac); border-color:var(--ac-soft)}
