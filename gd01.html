@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地球与地图 · 地理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/geo.css">
+  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中地理</a>
+  <span class="crumb">一 地球与地图</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">一</span>地球与地图</h1>
+  <nav class="secnav"><a href="#s1">经纬网与时区</a><a href="#s2">地球运动与正午太阳高度</a><a href="#s3">等高线判读</a></nav>
+</div>
+<section class="ch">
+<p class="lead">地理的第一道门槛是把球面画成平面。经纬网回答“在哪”，时间回答“什么时候”，等高线回答“前面是上坡还是下坡”。这三样都是判读题，靠的是规则，不是记忆。</p>
+<p class="note flow">先记住一句话：所有计算题，第一步都是找参照——参照经线、参照纬度、参照等高线。</p>
+
+  <h3 class="sec" id="s1">1.1 经纬网与时区</h3>
+
+  <div class="item">
+    <div class="name">经纬度定位<span class="lbl">判读</span></div>
+    <div class="fml">纬度看南北，经度看东西；向北增大为北纬，向东增大为东经</div>
+    <p class="g-pr"><span class="gk">原理</span>纬度是某点与地心连线同赤道面的夹角，经度是本初子午面与该点所在经线面的夹角。两个角互不相干，所以纬度只管南北，经度只管东西，合起来一个点就唯一了。</p>
+    <p class="g-cd"><span class="gk">条件</span>纬度范围 0°–90°，经度 0°–180°。图上有时不给“东经”“西经”，只给度数。</p>
+    <p class="g-use"><span class="gk">判读</span>看数值增大的方向：向右（向东）增大的是东经，向左增大的是西经；向上（向北）增大的是北纬，向下增大的是南纬。</p>
+    <p class="g-tm"><span class="gk">模板</span>①读出度数 ②看增大方向定南北纬、东西经 ③两点连线，看是否跨赤道、跨本初子午线。判断半球用“20°W 向东到 160°E 是东半球”，别用 0° 和 180°。</p>
+    <div class="warn"><b>易错：</b>赤道是 0° 纬线，本初子午线是 0° 经线，两者互相垂直，差 90°。把“0° 纬线”写成“0° 经线”，后面的半球判断全错。</div>
+  </div>
+
+  <div class="item">
+    <div class="name">地方时与区时<span class="lbl">计算</span></div>
+    <div class="fml"><x-m>15^\circ=1\ \text{h},\qquad 1^\circ=4\ \text{min}</x-m></div>
+    <p class="g-pr"><span class="gk">原理</span>地球自西向东转，东边先见到日出，所以同一时刻越往东地方时越早。经度差 15°，时间差正好 1 小时。</p>
+    <p class="g-cd"><span class="gk">条件</span>地方时按经度算，区时按时区算。区时取该时区中央经线的地方时；中央经线 = 时区号 × 15°。北京时间是东八区区时，即 120°E 的地方时。</p>
+    <p class="g-use"><span class="gk">判读</span>题里出现“某地几点起飞、飞了几小时、落地时当地几点”，先换成同一参照（通常换成出发地时刻），再加减飞行时间。</p>
+    <p class="g-tm"><span class="gk">模板</span>①求经度差（同经度相加、异经度相减）②除以 15 换成小时 ③所求地在东边加、在西边减 ④跨日界线另算日期。</p>
+    <div class="warn"><b>易错：</b>“东加西减”的东是相对已知地说的，不是相对东半球；十二区东西各跨 7.5°，不是各跨 15°，中央经线仍是 180°。</div>
+  </div>
+
+  <div class="item">
+    <div class="name">两条日界线<span class="lbl">判读</span></div>
+    <div class="fml">自西向东越过 180° 减一天，自东向西加一天</div>
+    <p class="g-pr"><span class="gk">原理</span>日期有两条界线：一条是人为规定的 180° 经线（国际日期变更线），一条是自然形成的“地方时 0 时”的经线。新的一天从 0 时经线开始，向东一直到 180°。</p>
+    <p class="g-cd"><span class="gk">条件</span>180° 经线为了不分割同一个国家，在几处弯折，所以它不等于日界线；0 时经线随地球自转天天移动。</p>
+    <p class="g-use"><span class="gk">判读</span>问“全球今天占几分之几”，就找 0 时经线，量它到 180° 的经度差。</p>
+    <p class="g-tm"><span class="gk">模板</span>①由已知时刻推出 0 时经线 ②算 0 时经线到 180° 的经度跨度 ③除以 360° 即今日占比。</p>
+    <div class="warn"><b>易错：</b>过日界线只改日期、不改时刻；把 180° 经线直接当日期线，遇到弯折处就会差一天。</div>
+  </div>
+
+<figure class="gfig"><img src="assets/geo/time-zone.png" alt="世界时区图" width="900"><figcaption>图 1.1　世界时区划分：同一时区内统一用中央经线的时间，所以图上每个竖条内部时刻相同。<span class="src">图片来源：Wikimedia Commons，World Time Zones Map，公有领域</span></figcaption></figure>
+
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>当 120°E 的地方时为 12:00 时，45°W 的地方时是几点？</div><div class="qt-a">
+      <p class="st">解：两地经度差 120° + 45° = 165°，跨东西两侧，用相加。</p>
+      <p class="st">165° ÷ 15° = 11 小时。</p>
+      <p class="st">45°W 在 120°E 的西边，时刻更晚，用减：12:00 − 11:00 = 1:00。</p>
+      <p class="st ans">1:00。</p>
+    </div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>同一时刻，45°W 所在时区的区时是几点？</div><div class="qt-a">
+      <p class="st">解：45° ÷ 15° = 3，属西三区，中央经线正好是 45°W。</p>
+      <p class="st">中央经线的地方时就是该区区时，所以区时与地方时相同。</p>
+      <p class="st ans">1:00。</p>
+    </div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>一架飞机 8:00 从北京（120°E）起飞，飞行 3 小时后到达伦敦（0° 经线），到达时伦敦当地是几点？</div><div class="qt-a">
+      <p class="st">解：先把“8:00”换成伦敦时刻。两地差 8 个时区，伦敦在西，减 8 小时，起飞时伦敦为 0:00。</p>
+      <p class="st">再加飞行时间 3 小时。</p>
+      <p class="st ans">3:00。</p>
+    </div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>当 120°E 为 12:00 时，全球属于“今天”的范围占几分之几？</div><div class="qt-a">
+      <p class="st">解：先找 0 时经线。120°E 与 0 时相差 12 小时，即 180°，且 0 时经线在它西边，为 60°W。</p>
+      <p class="st">新的一天从 60°W 向东到 180°，跨 240°。</p>
+      <p class="st">240° ÷ 360° = 2/3。</p>
+      <p class="st ans">2/3。</p>
+    </div></div>
+  </details>
+
+  <h3 class="sec" id="s2">1.2 地球运动与正午太阳高度</h3>
+
+  <div class="item">
+    <div class="name">黄赤交角<span class="lbl">原理</span></div>
+    <div class="fml"><x-m>23^\circ26'</x-m>，地轴与黄道面成 <x-m>66^\circ34'</x-m></div>
+    <p class="g-pr"><span class="gk">原理</span>地轴是斜的。它和黄道面（公转轨道面）的夹角是 66°34′，和轨道面垂线的夹角才是 23°26′，这个角叫黄赤交角。正因为斜着转，太阳直射点才会在南北回归线之间来回移动，四季和五带都从这里来。</p>
+    <p class="g-cd"><span class="gk">条件</span>交角不变时：回归线纬度 = 交角，极圈纬度 = 90° − 交角。交角若变大，热带和寒带同时扩大，温带缩小。</p>
+    <p class="g-use"><span class="gk">判读</span>题目问“直射点范围”“极昼极夜范围”“五带界线变了没有”，都先回到这个角。</p>
+    <p class="g-tm"><span class="gk">模板</span>交角→回归线纬度；90° − 交角→极圈纬度；交角变化→热带寒带同向变、温带反向变。</p>
+    <div class="warn"><b>易错：</b>66°34′ 是地轴与黄道面的夹角，23°26′ 才是黄赤交角，两数互余。题目给“地轴倾角 66°34′”，别顺手当成交角代进公式。</div>
+  </div>
+
+  <div class="item">
+    <div class="name">正午太阳高度<span class="lbl">计算</span></div>
+    <div class="fml"><x-m>H=90^\circ-|\varphi-\delta|</x-m></div>
+    <p class="g-pr"><span class="gk">原理</span>太阳光是平行光，落到球面上，纬度每差 1°，正午太阳高度就少 1°。所以只需知道“当地纬度”和“直射点纬度”，两者差多少，就用 90° 减多少。</p>
+    <p class="g-cd"><span class="gk">条件</span>φ 是当地纬度（北正南负），δ 是太阳直射点纬度（北正南负）。算出来 H ≥ 0 才有太阳，H 为负说明正午太阳还在地平线以下，即极夜。</p>
+    <p class="g-use"><span class="gk">判读</span>算楼间距、算太阳能板倾角、判断影子长短与朝向、判断某地是否出现极昼，都用它。</p>
+    <p class="g-tm"><span class="gk">模板</span>①写出 |φ − δ| ②90° 减去它 ③再看正午太阳在正南还是正北（直射点在当地以南，太阳在正南）。</p>
+    <div class="warn"><b>易错：</b>代的是纬度差，不是纬度之和。南半球纬度要带负号，δ 在南半球也带负号，符号一丢，冬至夏至就颠倒。</div>
+  </div>
+
+  <div class="item">
+    <div class="name">昼夜长短与日出方位<span class="lbl">判读</span></div>
+    <div class="fml">昼长 = （12 − 日出时刻）× 2</div>
+    <p class="g-pr"><span class="gk">原理</span>太阳直射哪个半球，哪个半球就昼长夜短，而且纬度越高昼越长。昼夜长短的差别，本质是晨昏线切割纬线圈的比例在变。</p>
+    <p class="g-cd"><span class="gk">条件</span>极昼范围 = 90° − |δ|。二分日全球昼夜等长，日出正东、日落正西；赤道上全年昼夜等长。</p>
+    <p class="g-use"><span class="gk">判读</span>给日出日落时刻求昼长，或反过来；判断日出方位（直射北半球时东北升、西北落）。</p>
+    <p class="g-tm"><span class="gk">模板</span>直射半球→昼长夜短；纬度越高→昼越长；日出方位看直射点所在半球，北半球夏季东北、冬季东南。</p>
+    <div class="warn"><b>易错：</b>“昼长 = 日落 − 日出”算出的是白昼总长，别拿它当半天；正午 12 时是昼的中点，日出、日落关于 12 时对称。</div>
+  </div>
+
+<figure class="gfig"><img src="assets/geo/solar-geometry.jpg" alt="太阳高度角几何关系" width="900"><figcaption>图 1.2　太阳高度角的几何关系：θ<sub>z</sub> 是天顶角，太阳高度 H 与它互余，所以 H 越小影子越长。<span class="src">图片来源：Wikimedia Commons，Solar geometry，CC BY-SA 4.0，作者 Ruben.nunez.judez</span></figcaption></figure>
+
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>北京（约 40°N）夏至日的正午太阳高度是多少？</div><div class="qt-a">
+      <p class="st">解：夏至日太阳直射北回归线，δ = 23°26′。</p>
+      <p class="st">纬度差 |40° − 23°26′| = 16°34′。</p>
+      <p class="st">H = 90° − 16°34′ = 73°26′。</p>
+      <p class="st ans">约 73°26′。</p>
+    </div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>北京冬至日的正午太阳高度是多少？</div><div class="qt-a">
+      <p class="st">解：冬至日 δ = −23°26′，代入时带负号。</p>
+      <p class="st">纬度差 |40° − (−23°26′)| = 63°26′。</p>
+      <p class="st">H = 90° − 63°26′ = 26°34′。</p>
+      <p class="st ans">约 26°34′。</p>
+    </div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>某地夏至日正午太阳高度为 90°，该地纬度是多少？</div><div class="qt-a">
+      <p class="st">解：H = 90° 说明太阳正当头，该地就在直射点上。</p>
+      <p class="st">夏至日直射点在北回归线。</p>
+      <p class="st ans">23°26′N。</p>
+    </div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>北半球某地冬至日正午太阳高度为 30°，前排楼高 30 m，要保证后排一楼正午有阳光，两楼间距至少多少米？</div><div class="qt-a">
+      <p class="st">解：冬至日太阳最低，这一天不挡，全年都不挡。</p>
+      <p class="st">影长 L = 楼高 ÷ tan H = 30 ÷ tan 30°。</p>
+      <p class="st">tan 30° ≈ 0.577，L ≈ 52 m。</p>
+      <p class="st ans">约 52 m。</p>
+    </div></div>
+  </details>
+
+  <h3 class="sec" id="s3">1.3 等高线判读</h3>
+
+  <div class="item">
+    <div class="name">等高线的基本判读<span class="lbl">判读</span></div>
+    <div class="fml">线密坡陡，线疏坡缓；凸低为脊，凸高为谷</div>
+    <p class="g-pr"><span class="gk">原理</span>等高线是把海拔相同的点连成的线。同一幅图上等高距固定，相邻两条线的高差相同，所以线越挤，说明同样的水平距离内高差越大，坡就越陡。</p>
+    <p class="g-cd"><span class="gk">条件</span>等高线一般不相交，只有陡崖处重合。山脊是分水岭，山谷是集水线。</p>
+    <p class="g-use"><span class="gk">判读</span>判断地形部位、找河流、选坝址、看坡度陡缓，全从这四条来。</p>
+    <p class="g-tm"><span class="gk">模板</span>等高线凸向低处→山脊；凸向高处→山谷；几条线重合→陡崖；闭合圈内低外高→盆地，内高外低→山顶。</p>
+    <div class="warn"><b>易错：</b>河流只画在山谷里，山脊上不会有河。看到“山脊上有河流”的选项，直接排除。</div>
+  </div>
+
+  <div class="item">
+    <div class="name">陡崖的相对高度<span class="lbl">计算</span></div>
+    <div class="fml"><x-m>(n-1)d\le \Delta H<(n+1)d</x-m></div>
+    <p class="g-pr"><span class="gk">原理</span>n 条等高线在陡崖处重合，崖顶最多比最高那条线高不到一个等高距，崖底最多比最低那条线低不到一个等高距，两头各放宽 d，就成了这个范围。</p>
+    <p class="g-cd"><span class="gk">条件</span>n 是重合的等高线条数，d 是等高距；只适用于陡崖，别拿去算普通坡地。</p>
+    <p class="g-use"><span class="gk">判读</span>题目问“陡崖相对高度可能是”，把选项逐个代入范围检验。</p>
+    <p class="g-tm"><span class="gk">模板</span>数出重合条数 n，乘等高距 d，（n−1）d 是下限，（n+1）d 是上限，上限不取等号。</p>
+    <div class="warn"><b>易错：</b>范围是“大于等于下限、小于上限”，写成“小于等于上限”会把边界值算进去。</div>
+  </div>
+
+  <div class="item">
+    <div class="name">比例尺<span class="lbl">计算</span></div>
+    <div class="fml">比例尺 = 图上距离 ÷ 实际距离</div>
+    <p class="g-pr"><span class="gk">原理</span>比例尺是长度之比。图上 1 cm 代表实地多少，就是分母那个数。分母越小，比例尺越大，同样的图幅能画下的实地范围越小、内容越细。</p>
+    <p class="g-cd"><span class="gk">条件</span>比例尺只对长度成立。面积要按长度比的平方换算：图幅放大到 2 倍，面积是原来的 4 倍。</p>
+    <p class="g-use"><span class="gk">判读</span>算两点距离、比较两幅图谁更详细、判断图幅缩放后的面积。</p>
+    <p class="g-tm"><span class="gk">模板</span>距离 = 图上距离 × 分母；比较详略看分母，分母小者详；缩放面积按平方算。</p>
+    <div class="warn"><b>易错：</b>1:50000 的图上 2 cm 是 1 km，不是 100 m。换算时 cm 先变 m 再变 km，别少除一个 100。</div>
+  </div>
+
+<figure class="gfig"><img src="assets/geo/topo.png" alt="等高线地形图示例" width="600"><figcaption>图 1.3　一幅真实的等高线地形图：棕色线是等高线，线挤的地方是陡坡，蓝色是河流，河流一定走在山谷里。<span class="src">图片来源：Wikimedia Commons，Topographic map example，美国地质调查局（USGS），公有领域</span></figcaption></figure>
+
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>某地等高距为 50 m，陡崖处有 4 条等高线重合，陡崖的相对高度可能是多少？</div><div class="qt-a">
+      <p class="st">解：n = 4，d = 50，代入 (n−1)d ≤ ΔH &lt; (n+1)d。</p>
+      <p class="st">下限 3 × 50 = 150 m，上限 5 × 50 = 250 m。</p>
+      <p class="st">所以相对高度在 150 m 到 250 m 之间，不含 250 m。</p>
+      <p class="st ans">150 m ≤ ΔH &lt; 250 m。</p>
+    </div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>等高线图中，一条河流两侧的等高线都向高处凸出，河流流向与等高线凸出方向是什么关系？</div><div class="qt-a">
+      <p class="st">解：河流在谷地里，山谷的等高线凸向高处。</p>
+      <p class="st">水往低处流，所以河流流向与等高线凸出方向相反。</p>
+      <p class="st ans">相反。</p>
+    </div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>要在河谷上修一座水库，坝址选在何处最省工？</div><div class="qt-a">
+      <p class="st">解：坝址要窄，工程量才小；上游要宽，才装得下水。</p>
+      <p class="st">等高线密集的河谷出口处，谷窄、两岸陡，正好符合。</p>
+      <p class="st ans">选在河谷出口的峡谷处（等高线密集处），上游有开阔的盆地或谷地蓄水。</p>
+    </div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>比例尺为 1:50000 的地图上，甲、乙两村图上距离 2 cm，实际距离是多少？</div><div class="qt-a">
+      <p class="st">解：实际距离 = 2 cm × 50000 = 100000 cm。</p>
+      <p class="st">100000 cm = 1000 m = 1 km。</p>
+      <p class="st ans">1 km。</p>
+    </div></div>
+  </details>
+</section>
+<nav class="pager">
+  <a href="geography.html">地理目录</a>
+  <a href="gd02.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main></div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+</body></html>

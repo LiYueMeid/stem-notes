@@ -1,0 +1,39 @@
+/* 地理板块：条目四块（原理 / 条件 / 判读 / 模板）与图片版式 */
+.g-pr,.g-cd,.g-tm,.g-use{margin:0 0 14px;font-size:15.6px;line-height:1.95;color:var(--ink2)}
+.g-pr:last-child,.g-cd:last-child,.g-tm:last-child{margin-bottom:0}
+.gk{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:#fff;background:#9c8a66;
+    border-radius:3px;padding:1px 7px;margin-right:9px;vertical-align:1.5px;white-space:nowrap}
+.g-cd .gk{background:#7d8c9c}
+.g-tm .gk{background:#1f4e8c}
+.g-use .gk{background:#1d7a56}
+.g-tm{border-left:2px solid #cdd9e8;background:#f6f9fd;padding:10px 14px;border-radius:0 4px 4px 0}
+.g-use{border-left:2px solid #cadedd;background:#f5faf8;padding:10px 14px;border-radius:0 4px 4px 0}
+
+.item>.name+.fml::before{content:"核心"}
+
+/* 配图 */
+figure.gfig{margin:22px 0 26px;padding:14px 14px 10px;background:#fff;border:1px solid var(--line);
+            border-radius:6px;text-align:center}
+figure.gfig img{max-width:100%;height:auto;border-radius:3px;display:block;margin:0 auto}
+figure.gfig figcaption{margin-top:10px;font-size:13px;color:var(--ink3);line-height:1.8;text-align:left}
+figure.gfig figcaption .src{display:block;font-size:11.5px;color:#a8a29a;margin-top:3px}
+figure.gfig.wide{padding:10px}
+figure.gfig.wide img{width:100%}
+
+/* 题目里的材料 */
+.mat{background:#faf7f0;border:1px solid var(--line2);border-radius:5px;padding:12px 16px;
+     margin:0 0 12px;font-size:14.6px;line-height:2;color:var(--ink2)}
+.mat b{color:var(--ink)}
+.q-ask{margin:0 0 4px}
+.q-ask .no{color:#9c3327;font-weight:600;margin-right:4px}
+
+/* 小表格：对比类知识 */
+table.gt{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:14.4px;line-height:1.85}
+table.gt th,table.gt td{border:1px solid var(--line2);padding:8px 11px;vertical-align:top;text-align:left}
+table.gt th{background:#f6f2e9;font-weight:600;color:var(--ink)}
+table.gt td b{color:var(--ink)}
+@media(max-width:700px){
+  table.gt{display:block;overflow-x:auto}
+  table.gt th,table.gt td{min-width:110px}
+  figure.gfig{padding:10px}
+}
