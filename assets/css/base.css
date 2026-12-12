@@ -1,96 +1,75 @@
 /* ============================================================
-   骨架层 · 顶栏 / 版心 / 页头 / 章节标题 / 导语
+   骨架层 · 悬浮顶栏 / 版心 / 页头 / 章节标题 / 导语
    只放结构性规则；组件观感放 content.css，专题页放 pages.css。
    数值一律引用 tokens.css 的刻度。
    ============================================================ */
 
-/* ---------- 顶栏：输入框 ---------- */
-.search{
-  flex:1; max-width:420px; position:relative;
+/* ---------- 顶栏：悬浮玻璃胶囊 ---------- */
+.bar{
+  position:sticky; top:14px; z-index:60;
+  max-width:1180px; margin:14px auto 0;
+  border-radius:var(--r-pill);
+  background:var(--glass);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-line);
+  box-shadow:var(--sh-2);
+  transition:box-shadow var(--dur-2) var(--ease),
+             border-color var(--dur-2) var(--ease),
+             background-color var(--dur-2) var(--ease);
 }
+.bar.is-scrolled{
+  box-shadow:var(--sh-3);
+  border-color:var(--line);
+}
+.bar-in{
+  max-width:1180px; margin:0 auto; padding:10px 12px 10px 20px;
+  display:flex; align-items:center; gap:var(--s3);
+}
+.bar .home{
+  font-weight:700; color:var(--blue); letter-spacing:.03em;
+  font-size:var(--fs-md); white-space:nowrap;
+}
+.bar .home span{color:var(--red)}
+.bar .crumb{font-size:var(--fs-sm); color:var(--ink3); white-space:nowrap}
+.bar .spacer{flex:1}
+
+/* 搜索框 */
+.search{flex:1; max-width:320px; position:relative}
 .search input{
-  width:100%; padding:var(--s2) var(--s3) var(--s2) 34px;
-  border:1px solid var(--line); border-radius:var(--r-pill);
-  background:#fff; font-size:14px; color:var(--ink); outline:none;
-  font-family:inherit;
+  width:100%; padding:9px 14px 9px 36px;
+  border:1px solid var(--line2); border-radius:var(--r-pill);
+  background:var(--glass-2); color:var(--ink); outline:none;
+  font-size:14px; font-family:inherit;
   transition:border-color var(--dur-2) var(--ease),
              box-shadow var(--dur-2) var(--ease),
              background-color var(--dur-2) var(--ease);
 }
 .search input::placeholder{color:var(--ink3)}
 .search input:focus{
-  border-color:#c3ccd8; box-shadow:0 0 0 4px rgba(31,58,95,.07);
+  background:var(--card); border-color:var(--line);
+  box-shadow:0 0 0 4px rgba(31,58,95,.08);
 }
-.search svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.4}
-
-/* ---------- 版心：收窄成阅读栏 ---------- */
-body{padding-top:0}
-main{min-width:0; padding-top:var(--s1)}
-.wrap{display:block; max-width:760px; margin:0 auto; padding:0 var(--s6) 110px}
-
-/* ---------- 页头 ---------- */
-.page-head{padding:var(--s8) 0 var(--s5); border-bottom:1px solid var(--line); margin-bottom:0}
-
-/* ---------- 导语块 ---------- */
-.intro{
-  background:var(--card); border:1px solid var(--line2); border-radius:var(--r-md);
-  padding:var(--s5) var(--s5); margin:var(--s6) 0 var(--s3);
-  font-size:var(--fs-md); color:var(--ink2); line-height:var(--lh-snug);
-}
-.intro p{margin:0 0 var(--s3)}
-.intro p:last-child{margin:0}
-
-/* ---------- 章节标题 ---------- */
-section.ch{padding-top:var(--s8); scroll-margin-top:88px}
-.wrap section.ch{padding-top:var(--s7)}
-section.ch>h2{
-  font-size:var(--fs-3xl); margin:0 0 var(--s3); color:var(--blue);
-  font-weight:750; letter-spacing:-.012em; line-height:var(--lh-tight);
-  display:flex; align-items:baseline; gap:var(--s3);
-}
-section.ch>.lead{
-  color:var(--ink2); font-size:17px; margin:0 0 var(--s5);
-  max-width:44em; line-height:var(--lh-body);
-}
-.wrap section.ch>.lead:first-child{margin-top:0}
-
-h3.sec{
-  font-size:var(--fs-xl); margin:var(--s8) 0 var(--s3); color:var(--ink);
-  font-weight:700; letter-spacing:-.008em; line-height:var(--lh-tight);
-  padding-left:var(--s3); border-left:3px solid var(--red);
-}
-h4.sub{
-  font-size:var(--fs-md); margin:var(--s5) 0 var(--s1); color:var(--gold);
-  font-weight:600; letter-spacing:.04em;
+.search svg{
+  position:absolute; left:13px; top:50%; transform:translateY(-50%);
+  opacity:.45; color:var(--ink2);
 }
 
-/* ================= 顶栏条 ================= */
-.bar{
-  position:sticky; top:0; z-index:60;
-  background:rgba(251,250,246,.88);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);
-  backdrop-filter:blur(14px) saturate(160%);
-  border-bottom:1px solid transparent;
-  transition:border-color var(--dur-2) var(--ease),
-             background-color var(--dur-2) var(--ease),
-             box-shadow var(--dur-2) var(--ease);
+/* 主题切换按钮（由 fx.js 注入） */
+.theme-btn{
+  flex:none; width:36px; height:36px;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid var(--line2); border-radius:var(--r-pill);
+  background:var(--glass-2); color:var(--ink2);
+  cursor:pointer; padding:0;
+  transition:background-color var(--dur-1) var(--ease),
+             color var(--dur-1) var(--ease),
+             border-color var(--dur-1) var(--ease),
+             transform var(--dur-1) var(--ease);
 }
-.bar.is-scrolled{
-  border-bottom-color:var(--line);
-  box-shadow:0 1px 0 rgba(29,39,51,.03), 0 6px 20px -14px rgba(29,39,51,.28);
-}
-.bar-in{
-  max-width:1180px; margin:0 auto; padding:var(--s3) var(--s5);
-  display:flex; align-items:center; gap:var(--s3);
-}
-.bar .home{
-  font-weight:700; color:var(--blue); letter-spacing:.04em;
-  font-size:var(--fs-md); white-space:nowrap;
-}
-.bar .home span{color:var(--red)}
-.bar .crumb{font-size:var(--fs-sm); color:var(--ink3); white-space:nowrap}
-.bar .spacer{flex:1}
-.bar .search{max-width:300px}
+.theme-btn:hover{background:var(--card); color:var(--ink); border-color:var(--line)}
+.theme-btn:active{transform:scale(.94)}
+.theme-btn svg{width:17px; height:17px; display:block}
 
 /* ---------- 章节切换芯片 ---------- */
 .chips{display:flex; gap:var(--s1); flex-wrap:wrap}
@@ -104,7 +83,77 @@ h4.sub{
              background-color var(--dur-1) var(--ease),
              border-color var(--dur-1) var(--ease);
 }
-.chips a:hover{color:var(--ink); background:#f0ece3; text-decoration:none}
+.chips a:hover{color:var(--ink); background:var(--glass-2); text-decoration:none}
 .chips a.on{
   background:var(--blue); border-color:var(--blue); color:#fff; font-weight:600;
+  box-shadow:var(--sh-1);
+}
+
+/* ---------- 版心 ---------- */
+body{padding-top:0}
+main{min-width:0; padding-top:var(--s4)}
+.wrap{
+  display:block; max-width:var(--measure); margin:0 auto;
+  padding:0 var(--s6) 120px;
+}
+
+/* ---------- 页头：大字浮在底上，不套卡片 ---------- */
+.page-head{padding:var(--s8) 0 var(--s5)}
+.page-head h1{
+  font-size:var(--fs-4xl); margin:0; color:var(--ink);
+  font-weight:750; letter-spacing:-.02em; line-height:1.2;
+  display:flex; align-items:baseline; gap:var(--s3); flex-wrap:wrap;
+}
+.page-head h1 .n{
+  font-size:var(--fs-xs); color:var(--red); letter-spacing:.12em; font-weight:600;
+  padding:3px 11px; border-radius:var(--r-pill);
+  background:rgba(163,52,41,.10); border:1px solid rgba(163,52,41,.18);
+}
+.page-head .lead{
+  margin:var(--s4) 0 0; color:var(--ink2);
+  font-size:17px; line-height:var(--lh-body); max-width:42em;
+}
+
+/* ---------- 导语：一块玻璃卡 ---------- */
+.intro{
+  background:var(--glass);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-line);
+  border-radius:var(--r-card);
+  box-shadow:var(--sh-card), var(--card-inset);
+  padding:var(--s5) var(--s6);
+  margin:var(--s6) 0 var(--s4);
+  font-size:var(--fs-md); color:var(--ink2); line-height:var(--lh-snug);
+}
+.intro p{margin:0 0 var(--s3)}
+.intro p:last-child{margin:0}
+.intro b{color:var(--ink)}
+
+/* ---------- 章节标题 ---------- */
+section.ch{padding-top:var(--s7); scroll-margin-top:96px}
+.wrap section.ch{padding-top:var(--s6)}
+section.ch>h2{
+  font-size:var(--fs-2xl); margin:0 0 var(--s4); color:var(--ink);
+  font-weight:750; letter-spacing:-.015em; line-height:var(--lh-tight);
+  display:flex; align-items:baseline; gap:var(--s3);
+}
+section.ch>.lead{
+  color:var(--ink2); font-size:17px; margin:0 0 var(--s5);
+  max-width:42em; line-height:var(--lh-body);
+}
+.wrap section.ch>.lead:first-child{margin-top:0}
+
+h3.sec{
+  font-size:var(--fs-xl); margin:var(--s6) 0 var(--s3); color:var(--ink);
+  font-weight:700; letter-spacing:-.01em; line-height:var(--lh-tight);
+  display:flex; align-items:baseline; gap:var(--s2);
+}
+h3.sec::before{
+  content:""; flex:none; width:4px; height:1em; border-radius:var(--r-pill);
+  background:var(--red); transform:translateY(.06em);
+}
+h4.sub{
+  font-size:var(--fs-md); margin:var(--s5) 0 var(--s1); color:var(--gold);
+  font-weight:600; letter-spacing:.04em;
 }

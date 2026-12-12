@@ -2,33 +2,48 @@
 :root{ --bleed:920px; --bleed-cards:940px }
 
 /* ---------- 条目 ---------- */
-.item{padding:var(--s7) 0 var(--s6); border-bottom:1px solid var(--line2)}
-.item:last-child{border-bottom:none}
+/* ---------- 条目：一张浮起来的白卡 ---------- */
+.item{
+  background:var(--card);
+  border:1px solid var(--line2);
+  border-radius:var(--r-card);
+  box-shadow:var(--sh-card), var(--card-inset);
+  padding:var(--s6);
+  margin:0 0 var(--s4);
+  transition:box-shadow var(--dur-3) var(--ease),
+             transform var(--dur-3) var(--ease),
+             border-color var(--dur-3) var(--ease);
+}
+.item:hover{
+  box-shadow:var(--sh-hover), var(--card-inset);
+  border-color:var(--line);
+}
+.item:last-child{margin-bottom:0}
 .item>.name{
   font-weight:700; font-size:var(--fs-lg); color:var(--ink);
-  margin-bottom:var(--s4); line-height:var(--lh-snug); letter-spacing:-.01em;
+  margin-bottom:var(--s3); line-height:var(--lh-snug); letter-spacing:-.012em;
 }
 .item>.name .lbl{
   font-weight:500; font-size:11.5px; color:var(--ink3); margin-left:var(--s2);
-  padding:2px 9px; border-radius:var(--r-pill); background:#f2ede4;
-  border:none; vertical-align:.16em; letter-spacing:.06em;
+  padding:2px 10px; border-radius:var(--r-pill); background:var(--card-2);
+  border:1px solid var(--line2); vertical-align:.16em; letter-spacing:.06em;
 }
 
-/* 公式块 */
+/* 公式块：卡片里的浅色内嵌块，不再出栏（卡片已够宽） */
 .fml{
-  width:min(var(--bleed), calc(100vw - 80px));
-  margin-block:var(--s5);
-  margin-inline:calc((100% - min(var(--bleed), 100vw - 80px)) / 2);
-  background:linear-gradient(180deg,#fbf8f1 0%,#f4f0e7 100%);
-  border:1px solid var(--line2); border-left:3px solid #cbb78f;
-  border-radius:var(--r-lg);
+  width:auto;
+  margin-block:var(--s4);
+  margin-inline:0;
+  background:var(--card-2);
+  border:1px solid var(--line2);
+  border-radius:var(--r-md);
   padding:var(--s5);
   overflow-x:auto; overflow-y:hidden;
-  font-size:19px; color:#13202e; line-height:1.95;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+  font-size:19px; color:var(--ink); line-height:1.95;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
 }
 .fml.center{text-align:center}
-.fml.sm{font-size:var(--fs-md); padding:var(--s4); border-radius:var(--r-md)}
+.fml.sm{font-size:var(--fs-md); padding:var(--s4); border-radius:var(--r-sm)}
 .fml .cond{color:var(--ink3); font-size:var(--fs-sm); margin-left:var(--s3); white-space:nowrap}
 
 /* 说明段落 */
@@ -57,30 +72,44 @@ p.note em{font-style:normal; color:var(--red); font-weight:600}
 .eg .a{color:var(--ink2)}
 .eg .a em{font-style:normal; color:var(--green); font-weight:600}
 
-/* 表格 */
-.tbl{width:min(var(--bleed), calc(100vw - 80px)); border-collapse:collapse; margin-block:var(--s5) var(--s3);
-  margin-inline:calc((100% - min(var(--bleed), 100vw - 80px)) / 2);
-  font-size:15px; background:#fff;
-  line-height:1.78}
+/* 表格：卡片内的无竖线数据表 */
+.tbl{
+  width:100%; border-collapse:collapse;
+  margin-block:var(--s4) var(--s3); margin-inline:0;
+  font-size:15px; line-height:1.78;
+  background:transparent;
+  border-radius:var(--r-sm);
+  overflow:hidden;
+}
 .tbl th,.tbl td{
   border:none; border-bottom:1px solid var(--line2);
   padding:var(--s3) var(--s4); text-align:left; vertical-align:middle;
 }
+.tbl tr:first-child th:first-child{border-top-left-radius:var(--r-sm)}
+.tbl tr:first-child th:last-child{border-top-right-radius:var(--r-sm)}
 .tbl th{
-  background:#f4f0e6; color:var(--ink2); font-weight:600; font-size:13px;
+  background:var(--card-2); color:var(--ink2); font-weight:600; font-size:13px;
   letter-spacing:.04em; border-bottom:1px solid var(--line);
 }
 .tbl tr:last-child td{border-bottom:none}
-.tbl tbody tr,.tbl tr{transition:background-color var(--dur-1) var(--ease)}
-.tbl tr:hover td{background:#fbf8f2}
-.tbl tr.hl:hover td{background:#fdf9ef}
+.tbl tr{transition:background-color var(--dur-1) var(--ease)}
+.tbl tr:hover td{background:var(--card-2)}
 .tbl td.c,.tbl th.c{text-align:center}
-.tbl .hl td{background:#fdf9ef}
+.tbl .hl td{background:rgba(138,106,31,.07)}
 
 /* 图 */
-figure.fig{margin:30px 0; text-align:center}
-figure.fig img{max-width:100%; height:auto; border:1px solid var(--line2); border-radius:6px; background:#fff}
-figure.fig figcaption{font-size:13px; color:var(--ink3); margin-top:10px; line-height:1.8}
+figure.fig{
+  margin:var(--s5) 0; padding:var(--s4);
+  text-align:center;
+  background:var(--card-2);
+  border:1px solid var(--line2);
+  border-radius:var(--r-md);
+}
+figure.fig img{
+  max-width:100%; height:auto; border:none; border-radius:var(--r-sm);
+  background:transparent;
+}
+figure.fig figcaption{font-size:13px; color:var(--ink3); margin-top:var(--s3); line-height:1.7}
 .figs-row{display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin:16px 0}
 .figs-row figure{margin:0; flex:1 1 300px; max-width:420px}
 
@@ -168,13 +197,19 @@ p.note.m::before{
   border-radius:var(--r-pill); padding:0 9px; margin-right:var(--s2); vertical-align:.12em;
 }
 
-/* ---- 折叠题型面板 ---- */
+/* ---- 折叠题型面板：玻璃小卡 ---- */
 .qbox{
-  border:1px solid var(--line2); border-radius:var(--r-lg); background:#fdfcf8;
-  margin:var(--s3) 0 var(--s5); padding:0 var(--s5);
-  transition:border-color var(--dur-2) var(--ease);
+  background:var(--glass-2);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-line);
+  border-radius:var(--r-lg);
+  box-shadow:var(--sh-1), var(--card-inset);
+  margin:var(--s4) 0 var(--s5); padding:0 var(--s5);
+  transition:box-shadow var(--dur-2) var(--ease),
+             border-color var(--dur-2) var(--ease);
 }
-.qbox:hover{border-color:#ded4c2}
+.qbox:hover{box-shadow:var(--sh-2); border-color:var(--line)}
 .qbox summary{
   cursor:pointer; padding:var(--s4) 0; font-size:14px; color:var(--blue);
   font-weight:600; letter-spacing:.02em; list-style:none;
@@ -214,9 +249,14 @@ p.note.m::before{
 .deriv .calc{margin:var(--s1) 0 var(--s2)}
 .deriv .note{font-size:13.5px; color:#4a463d; line-height:1.95; margin:var(--s2) 0 var(--s2) var(--s3)}
 
-/* ---- 题与变式 ---- */
-.qt{padding:var(--s5) 0 var(--s2); border-top:1px solid var(--line2)}
-.qt:first-of-type{border-top:none; padding-top:var(--s4)}
+/* ---- 题与变式：卡片内的浅底分区 ---- */
+.qt{
+  background:var(--card-2);
+  border:none; border-radius:var(--r-md);
+  padding:var(--s4) var(--s5) var(--s2);
+  margin:0 0 var(--s3);
+}
+.qt:first-of-type{margin-top:var(--s3)}
 .qt-q{font-size:16px; color:var(--ink); line-height:1.95; margin-bottom:var(--s3)}
 .qt-q .tag{
   display:inline-flex; align-items:center; height:22px;
@@ -290,33 +330,46 @@ p.note.m::before{
 .qt.stepmode .mv[data-from]{opacity:0}
 .qt.stepmode .st.now .mv[data-from]{opacity:1; transition:opacity .45s .1s}
 .qt.stepmode .st.done .mv[data-from]{opacity:1}
-.page-head h1{font-size:34px; margin:0; color:var(--blue); letter-spacing:.02em; line-height:1.35;
-  display:flex; align-items:baseline; gap:14px}
-.page-head h1 .n{font-size:15px; color:var(--red); border:1px solid #e0c9c3; background:#fbf3f0;
-  padding:2px 9px; border-radius:3px; font-weight:600; letter-spacing:.1em}
-.page-head .lead{margin:14px 0 0; color:var(--ink2); font-size:16px; max-width:760px}
-.secnav{margin:22px 0 0; display:flex; gap:8px; flex-wrap:wrap}
-.secnav a{font-size:13.5px; color:var(--ink2); background:#f4efe4; border:1px solid var(--line2);
-  padding:4px 11px; border-radius:20px}
-.secnav a:hover{background:#ece5d6; text-decoration:none}
+/* 页头样式统一在 base.css，这里只留副导航 */
+.secnav{margin:var(--s5) 0 0; display:flex; gap:var(--s2); flex-wrap:wrap}
+.secnav a{
+  font-size:var(--fs-sm); color:var(--ink2);
+  background:var(--glass-2); border:1px solid var(--line2);
+  padding:5px 13px; border-radius:var(--r-pill);
+  transition:background-color var(--dur-1) var(--ease),
+             color var(--dur-1) var(--ease),
+             border-color var(--dur-1) var(--ease);
+}
+.secnav a:hover{background:var(--card); color:var(--ink); border-color:var(--line); text-decoration:none}
 
-.site{margin-top:40px}
+.site{margin-top:var(--s7)}
 .cards{
-  width:min(var(--bleed-cards), calc(100vw - 80px));
-  margin-block:22px 10px;
-  margin-inline:calc((100% - min(var(--bleed-cards), 100vw - 80px)) / 2);
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:16px;
+  width:100%;
+  margin-block:var(--s5) var(--s3);
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:var(--s4);
 }
 .card{
-  display:block; background:#fff; border:1px solid var(--line); border-radius:8px;
-  padding:20px 22px; text-decoration:none; color:var(--ink);
-  transition:border-color .15s, transform .15s, box-shadow .15s;
+  display:block; background:var(--card);
+  border:1px solid var(--line2);
+  border-radius:var(--r-lg);
+  box-shadow:var(--sh-1), var(--card-inset);
+  padding:var(--s5);
+  text-decoration:none; color:var(--ink);
+  transition:border-color var(--dur-2) var(--ease),
+             transform var(--dur-2) var(--ease),
+             box-shadow var(--dur-2) var(--ease);
 }
-.card:hover{border-color:#c7b79a; transform:translateY(-2px); box-shadow:0 8px 22px rgba(60,50,30,.07); text-decoration:none}
-.card .no{font-size:13px; color:var(--red); letter-spacing:.12em; font-weight:600}
-.card h3{margin:8px 0 6px; font-size:19px; color:var(--blue); font-weight:700}
-.card p{margin:0; font-size:14px; color:var(--ink3); line-height:1.7}
-.card .meta{margin-top:12px; font-size:12.5px; color:var(--ink3); display:flex; gap:14px}
+.card:hover{
+  border-color:var(--line);
+  transform:translateY(-3px);
+  box-shadow:var(--sh-hover), var(--card-inset);
+  text-decoration:none;
+}
+.card .no{font-size:var(--fs-xs); color:var(--red); letter-spacing:.12em; font-weight:600}
+.card h3{margin:var(--s2) 0 var(--s2); font-size:var(--fs-lg); color:var(--ink); font-weight:700; letter-spacing:-.01em}
+.card p{margin:0; font-size:13.5px; color:var(--ink3); line-height:1.7}
+.card .meta{margin-top:var(--s3); font-size:12px; color:var(--ink3); display:flex; gap:var(--s3); flex-wrap:wrap}
 
 .pager{display:flex; justify-content:space-between; gap:16px; margin:60px 0 0; padding-top:26px;
   border-top:1px solid var(--line)}

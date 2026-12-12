@@ -4,6 +4,46 @@
    指针静止后光斑自动淡出并停掉 rAF，不吃常驻性能。 */
 (function () {
   var doc = document;
+  var root = doc.documentElement;
+
+  /* ---------- 深 / 浅色主题 ---------- */
+  var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.2A8.6 8.6 0 1 1 9.8 3.6a6.9 6.9 0 0 0 10.6 10.6z"/></svg>';
+
+  function currentTheme() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function syncIcon() {
+    var btn = doc.querySelector('.theme-btn');
+    if (!btn) return;
+    var dark = currentTheme() === 'dark';
+    btn.innerHTML = dark ? SUN : MOON;
+    btn.setAttribute('aria-label', dark ? '切换到浅色' : '切换到深色');
+    btn.setAttribute('title', dark ? '切换到浅色' : '切换到深色');
+  }
+
+  function setTheme(t, remember) {
+    if (t === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    if (remember) {
+      try { localStorage.setItem('theme', t); } catch (e) {}
+    }
+    syncIcon();
+  }
+
+  (function mountThemeBtn() {
+    var barIn = doc.querySelector('.bar-in');
+    if (!barIn || doc.querySelector('.theme-btn')) { syncIcon(); return; }
+    var btn = doc.createElement('button');
+    btn.className = 'theme-btn';
+    btn.type = 'button';
+    barIn.appendChild(btn);
+    btn.addEventListener('click', function () {
+      setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+    });
+    syncIcon();
+  })();
 
   /* ---------- 顶栏滚动联动 ---------- */
   var bar = doc.querySelector('.bar');
@@ -68,28 +108,38 @@
   var ripples = [];
   var running = false;
 
+  function glowColor(alpha) {
+    var dark = currentTheme() === 'dark';
+    var base = dark ? '150,185,230' : '31,58,95';
+    var k = dark ? 0.085 : 0.055;
+    return 'rgba(' + base + ',' + (k * alpha).toFixed(4) + ')';
+  }
+
   function drawGlow(alpha) {
     x += (tx - x) * 0.09;
     y += (ty - y) * 0.09;
     var g = cx.createRadialGradient(x, y, 0, x, y, R);
-    g.addColorStop(0, 'rgba(31,58,95,' + (0.055 * alpha).toFixed(4) + ')');
-    g.addColorStop(0.5, 'rgba(31,58,95,' + (0.022 * alpha).toFixed(4) + ')');
+    g.addColorStop(0, glowColor(alpha));
+    g.addColorStop(0.5, glowColor(alpha * 0.4));
     g.addColorStop(1, 'rgba(31,58,95,0)');
     cx.fillStyle = g;
     cx.fillRect(0, 0, W, H);
   }
 
   function drawRipples() {
+    var dark = currentTheme() === 'dark';
+    var base = dark ? '150,185,230' : '31,58,95';
+    var k = dark ? 0.20 : 0.15;
     for (var i = ripples.length - 1; i >= 0; i--) {
       var r = ripples[i];
       r.t += 1;
       var p = r.t / r.dur;
       if (p >= 1) { ripples.splice(i, 1); continue; }
       var rad = 16 + p * 88;
-      var a = (1 - p) * 0.15;
+      var a = (1 - p) * k;
       var rg = cx.createRadialGradient(r.x, r.y, 0, r.x, r.y, rad);
-      rg.addColorStop(0, 'rgba(31,58,95,' + a.toFixed(3) + ')');
-      rg.addColorStop(1, 'rgba(31,58,95,0)');
+      rg.addColorStop(0, 'rgba(' + base + ',' + a.toFixed(3) + ')');
+      rg.addColorStop(1, 'rgba(' + base + ',0)');
       cx.fillStyle = rg;
       cx.beginPath();
       cx.arc(r.x, r.y, rad, 0, 6.2832);

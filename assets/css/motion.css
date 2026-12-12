@@ -38,11 +38,9 @@ a, button, summary, .chips a, .card {
 }
 
 /* ---- 4. 光标 / 触摸微光层 ----
-   压在最底层：html 铺底色、body 透明，#fx 用负 z-index 落在正文之下，
-   正文永远不会被盖住；canvas 本身 pointer-events:none，不拦点击。 */
-html{background:var(--bg)}
-body{background:transparent}
-
+   压在最底层：底色与光斑铺在 html（见 tokens），body 透明，
+   #fx 用负 z-index 正好落在底与正文之间，正文永远不会被盖住；
+   canvas 本身 pointer-events:none，不拦点击。 */
 #fx{
   position: fixed; inset: 0;
   width: 100%; height: 100%;

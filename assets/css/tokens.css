@@ -1,15 +1,29 @@
 /* ============================================================
    设计变量层 · 唯一主题入口
-   规则：组件层（base/content/pages）不许写魔法数字，一律引用这里。
-   换肤、调密度、加动效，只改本文件。
+   两套主题：浅色（默认）与 [data-theme="dark"]。
+   组件层不许写魔法数字，一律引用这里。
    ============================================================ */
 :root{
-  /* ---- 颜色：纸感中性 ---- */
-  --ink:#1d2733; --ink2:#3d4956; --ink3:#6b7885;
-  --line:#e2dbcf; --line2:#efe9de; --bg:#fbfaf6; --card:#f7f4ec;
-  --blue:#1f3a5f; --red:#9c3327; --green:#22684a; --gold:#8a6a1f;
+  color-scheme: light;
 
-  /* ---- 间距刻度：4 的倍数，只用这几档 ---- */
+  /* ---- 颜色：纸感中性 ---- */
+  --ink:#1a1f28; --ink2:#46505e; --ink3:#7d8894;
+  --line:rgba(22,30,42,.10); --line2:rgba(22,30,42,.06);
+  --bg:#f1eee7; --card:#ffffff; --card-2:#faf8f4;
+  --blue:#1e3a5f; --red:#a33429; --green:#1f6a4a; --gold:#8a6a1f;
+
+  /* ---- 玻璃层 ---- */
+  --glass:rgba(255,255,255,.72);
+  --glass-2:rgba(255,255,255,.55);
+  --glass-line:rgba(255,255,255,.65);
+  --glass-blur:blur(24px) saturate(180%);
+
+  /* ---- 背景光斑 ---- */
+  --glow-1:rgba(186,150,88,.34);
+  --glow-2:rgba(88,140,182,.24);
+  --glow-3:rgba(168,124,136,.18);
+
+  /* ---- 间距刻度：4 的倍数 ---- */
   --s1:4px;  --s2:8px;  --s3:12px; --s4:16px;
   --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
 
@@ -20,29 +34,89 @@
   /* ---- 行高 ---- */
   --lh-tight:1.35; --lh-snug:1.62; --lh-body:1.95; --lh-loose:2.1;
 
-  /* ---- 圆角 ---- */
-  --r-xs:4px; --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:20px; --r-pill:999px;
+  /* ---- 圆角：整体偏大，卡片感 ---- */
+  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:20px; --r-xl:26px;
+  --r-card:22px; --r-pill:999px;
 
-  /* ---- 阴影：低透明度多层，不糊黑 ---- */
-  --sh-1:0 1px 2px rgba(29,39,51,.04), 0 1px 3px rgba(29,39,51,.04);
-  --sh-2:0 2px 6px rgba(29,39,51,.05), 0 6px 16px rgba(29,39,51,.05);
-  --sh-3:0 4px 12px rgba(29,39,51,.07), 0 16px 40px rgba(29,39,51,.07);
+  /* ---- 阴影：多层柔和，浮起来但不糊 ---- */
+  --sh-1:0 1px 2px rgba(22,30,42,.05), 0 6px 14px -8px rgba(22,30,42,.16);
+  --sh-2:0 2px 4px rgba(22,30,42,.05), 0 14px 30px -16px rgba(22,30,42,.24);
+  --sh-3:0 3px 6px rgba(22,30,42,.06), 0 24px 48px -22px rgba(22,30,42,.30);
+  --sh-card:
+    0 1px 2px rgba(22,30,42,.04),
+    0 12px 28px -14px rgba(22,30,42,.20),
+    0 36px 64px -40px rgba(22,30,42,.30);
+  --sh-hover:
+    0 2px 4px rgba(22,30,42,.05),
+    0 18px 38px -16px rgba(22,30,42,.26),
+    0 48px 80px -44px rgba(22,30,42,.34);
+  --card-inset:inset 0 1px 0 rgba(255,255,255,.9);
 
-  /* ---- 动效：统一缓动与时长，别处不许自造 ---- */
+  /* ---- 动效 ---- */
   --ease:cubic-bezier(.22,.61,.36,1);
   --ease-out:cubic-bezier(.16,1,.3,1);
   --dur-1:140ms; --dur-2:220ms; --dur-3:360ms; --dur-4:520ms;
 
   /* ---- 版心 ---- */
-  --measure:920px;
-  --gutter:30px;
+  --measure:940px;
+  --gutter:24px;
 }
+
+/* ============================================================
+   深色主题
+   ============================================================ */
+[data-theme="dark"]{
+  color-scheme: dark;
+
+  --ink:#e8ecf2; --ink2:#b3bcc7; --ink3:#838e9c;
+  --line:rgba(255,255,255,.11); --line2:rgba(255,255,255,.07);
+  --bg:#0e1013; --card:#191d23; --card-2:#1f242b;
+  --blue:#94b7dd; --red:#e28d7f; --green:#7fc7a6; --gold:#d8bc84;
+
+  --glass:rgba(28,32,38,.72);
+  --glass-2:rgba(28,32,38,.55);
+  --glass-line:rgba(255,255,255,.10);
+
+  --glow-1:rgba(126,104,196,.20);
+  --glow-2:rgba(58,132,172,.16);
+  --glow-3:rgba(196,120,110,.10);
+
+  --sh-1:0 1px 2px rgba(0,0,0,.30), 0 6px 14px -8px rgba(0,0,0,.50);
+  --sh-2:0 2px 4px rgba(0,0,0,.32), 0 14px 30px -16px rgba(0,0,0,.58);
+  --sh-3:0 3px 6px rgba(0,0,0,.34), 0 24px 48px -22px rgba(0,0,0,.64);
+  --sh-card:
+    0 1px 2px rgba(0,0,0,.30),
+    0 12px 28px -14px rgba(0,0,0,.52),
+    0 36px 64px -40px rgba(0,0,0,.62);
+  --sh-hover:
+    0 2px 4px rgba(0,0,0,.32),
+    0 18px 38px -16px rgba(0,0,0,.58),
+    0 48px 80px -44px rgba(0,0,0,.68);
+  --card-inset:inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* ---- 全局底 ----
+   底色与光斑铺在 html 上，body 保持透明：
+   这样 #fx 微光层（z-index:-1）正好落在底与正文之间。 */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(58vw 44vw at 12% -6%, var(--glow-1) 0%, transparent 62%),
+    radial-gradient(52vw 42vw at 96% 8%, var(--glow-2) 0%, transparent 60%),
+    radial-gradient(60vw 50vw at 50% 108%, var(--glow-3) 0%, transparent 64%);
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+}
 body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font:16.5px/2.1 "Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font:16.5px/1.95 "Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
+  background:transparent;
 }
 a{color:var(--blue); text-decoration:none}
 a:hover{text-decoration:underline}
