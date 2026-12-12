@@ -1,0 +1,16 @@
+
+:root{
+  --ink:#1d2733; --ink2:#3d4956; --ink3:#6b7885;
+  --line:#e2dbcf; --line2:#efe9de; --bg:#fbfaf6; --card:#f7f4ec;
+  --blue:#1f3a5f; --red:#9c3327; --green:#22684a; --gold:#8a6a1f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16.5px/2.1 "Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue); text-decoration:none}
+a:hover{text-decoration:underline}
+
