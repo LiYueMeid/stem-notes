@@ -816,9 +816,9 @@ figure.fig svg.figsvg text{user-select:none}
   .bar-in{flex-wrap:wrap; gap:var(--s2); padding:10px 12px}
   .bar .home{font-size:14px}
   .bar .crumb{font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:42vw}
-  .bar .search{display:block; order:8; flex:1 1 100%; max-width:none}
+  .bar .search{display:block; order:8; flex:1 1 100%; max-width:none; min-width:0}
   .bar .search input{width:100%}
-  .chips{order:9; flex-basis:100%; flex-wrap:nowrap; overflow-x:auto; padding-bottom:1px}
+  .chips{order:9; flex-basis:100%; flex-wrap:nowrap; overflow-x:auto; padding-bottom:1px; min-width:0}
   .chips::-webkit-scrollbar{display:none}
   .chips a{flex:0 0 auto; min-width:26px; height:26px; font-size:12px}
   .theme-btn{width:32px; height:32px}
