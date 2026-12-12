@@ -70,6 +70,68 @@
   } catch (e) {}
   if (reduce) return;
 
+  /* ---------- 滚动进场 ----------
+     首屏内的元素完全不动；视口外的块先挂 .rv，进入视口后转 .rv-in。
+     三层兜底（观察器 + 滚动扫描 + 3 秒强制），任何一层失效都不会让内容消失。 */
+  (function reveal() {
+    var nodes = doc.querySelectorAll('.item, .card, .intro, .qbox, .hardbanner');
+    if (!nodes.length) return;
+
+    var vh = window.innerHeight || 800;
+    var pending = [];
+    var idx = 0;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.getBoundingClientRect().top < vh * 1.02) continue;
+      el.style.setProperty('--rv-i', Math.min(idx, 5));
+      el.classList.add('rv');
+      pending.push(el);
+      idx += 1;
+    }
+    if (!pending.length) return;
+
+    function show(el) {
+      if (el.classList.contains('rv-in')) return;
+      el.classList.add('rv-in');
+      el.classList.add('rv-done');
+    }
+
+    function sweep() {
+      var h = window.innerHeight || 800;
+      for (var j = 0; j < pending.length; j++) {
+        var e = pending[j];
+        if (e.getBoundingClientRect().top < h * 0.94) show(e);
+      }
+      var rest = [];
+      for (var k = 0; k < pending.length; k++) {
+        if (!pending[k].classList.contains('rv-in')) rest.push(pending[k]);
+      }
+      pending = rest;
+      if (!pending.length) window.removeEventListener('scroll', onScroll);
+    }
+
+    var timer = null;
+    function onScroll() {
+      if (timer) return;
+      timer = setTimeout(function () { timer = null; sweep(); }, 120);
+    }
+
+    if ('IntersectionObserver' in window) {
+      try {
+        var observer = new IntersectionObserver(function (entries) {
+          for (var n = 0; n < entries.length; n++) {
+            if (entries[n].isIntersecting) show(entries[n].target);
+          }
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+        for (var m = 0; m < pending.length; m++) observer.observe(pending[m]);
+      } catch (err) {}
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    setTimeout(sweep, 3000);
+  })();
+
   /* ---------- 设备类型 ---------- */
   var fine = false;
   try {

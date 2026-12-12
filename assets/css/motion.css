@@ -6,19 +6,23 @@
    ============================================================ */
 
 /* ---- 1. 滚动进场 ----
-   只给确定比视口矮的块用，避免超长元素在 view() 时间轴上卡住不显示。 */
-@supports (animation-timeline: view()) {
-  :where(.qbox, figure.fig, .card) {
-    animation: rv-in linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 26%;
-  }
+   默认可见；只有 JS 打上 .rv 才进入待入场态，随后 .rv-in 播放。
+   脚本没跑起来时卡片照常显示，不会隐身。 */
+.rv{
+  opacity:0;
+  transform:translateY(18px) scale(.986);
+  will-change:opacity, transform;
 }
+.rv.rv-in{
+  opacity:1;
+  transform:none;
+  transition:
+    opacity .55s var(--ease-out),
+    transform .7s var(--ease-out);
+  transition-delay:calc(var(--rv-i, 0) * 45ms);
+}
+.rv.rv-done{will-change:auto}
 
-@keyframes rv-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: none; }
-}
 
 /* ---- 2. 跨页转场 ---- */
 @view-transition { navigation: auto; }
