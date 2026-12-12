@@ -672,11 +672,12 @@ p.note.m::before{
   background:linear-gradient(90deg, var(--ac,var(--red)), transparent 72%);
   opacity:.9;
 }
-.cards .card:nth-child(1){--ac:var(--c-math); --ac-soft:var(--c-math-soft)}
-.cards .card:nth-child(2){--ac:var(--c-phy);  --ac-soft:var(--c-phy-soft)}
-.cards .card:nth-child(3){--ac:var(--c-chem); --ac-soft:var(--c-chem-soft)}
-.cards .card:nth-child(4){--ac:var(--c-jp);   --ac-soft:var(--c-jp-soft)}
-.cards .card:nth-child(5){--ac:var(--c-geo);  --ac-soft:var(--c-geo-soft)}
+/* 首页五科卡片：按顺序给色。学科目录页不走这里，直接用 body 上的学科色 */
+body:not([class*="subj-"]) .cards .card:nth-child(1){--ac:var(--c-math); --ac-soft:var(--c-math-soft)}
+body:not([class*="subj-"]) .cards .card:nth-child(2){--ac:var(--c-phy);  --ac-soft:var(--c-phy-soft)}
+body:not([class*="subj-"]) .cards .card:nth-child(3){--ac:var(--c-chem); --ac-soft:var(--c-chem-soft)}
+body:not([class*="subj-"]) .cards .card:nth-child(4){--ac:var(--c-jp);   --ac-soft:var(--c-jp-soft)}
+body:not([class*="subj-"]) .cards .card:nth-child(5){--ac:var(--c-geo);  --ac-soft:var(--c-geo-soft)}
 .card:hover{
   border-color:var(--line);
   transform:translateY(-3px);
