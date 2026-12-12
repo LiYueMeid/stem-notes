@@ -841,7 +841,10 @@ body[class*="subj-"] .secnav a:hover{color:var(--ac); border-color:var(--ac-soft
 .hcard h3{margin:0 0 var(--s2); font-size:16px; color:var(--ink); font-weight:700}
 .hlist{margin:0; padding-left:var(--s4); color:var(--ink3); font-size:13px; line-height:1.85}
 
-.cw{position:relative}
+/* 卡片外层要承担网格的等高：让 .cw 撑满行高，里面的 .card 再填满 .cw，
+   否则同一行卡片只有外层等高、卡片本身还是内容高度，会高低不齐。 */
+.cw{position:relative; display:flex; flex-direction:column}
+.cw > .card{flex:1 1 auto; width:100%}
 .cwer{
   position:absolute; right:var(--s5); bottom:var(--s5);
   display:inline-flex; align-items:center; gap:4px;
