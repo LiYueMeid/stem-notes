@@ -144,8 +144,10 @@
   .chips{order:9; flex-basis:100%; flex-wrap:nowrap; overflow-x:auto; padding-bottom:1px; min-width:0}
   .chips::-webkit-scrollbar{display:none}
   .chips a{flex:0 0 auto; min-width:26px; height:26px; font-size:12px}
-  .theme-btn{width:32px; height:32px}
-  .theme-btn svg{width:15px; height:15px}
+  .theme-btn{width:48px; height:28px}
+  .theme-btn .tb-thumb{width:20px; height:20px}
+  [data-theme="dark"] .theme-btn .tb-thumb{transform:translateX(20px)}
+  .theme-btn svg{width:11px; height:11px}
 
   .wrap{padding:0 14px 80px}
   .page-head{padding:var(--s6) 0 var(--s5)}

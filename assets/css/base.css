@@ -13,13 +13,13 @@
   -webkit-backdrop-filter:var(--glass-blur);
   backdrop-filter:var(--glass-blur);
   border:1px solid var(--glass-line);
-  box-shadow:var(--sh-2);
+  box-shadow:var(--glass-shadow), var(--glass-hi), var(--glass-edge);
   transition:box-shadow var(--dur-2) var(--ease),
              border-color var(--dur-2) var(--ease),
              background-color var(--dur-2) var(--ease);
 }
 .bar.is-scrolled{
-  box-shadow:var(--sh-3);
+  box-shadow:var(--sh-3), var(--glass-hi), var(--glass-edge);
   border-color:var(--line);
 }
 .bar-in{
@@ -55,38 +55,67 @@
   opacity:.45; color:var(--ink2);
 }
 
-/* 主题切换按钮（由 fx.js 注入） */
+/* 主题切换：滑动开关（由 fx.js 注入） */
 .theme-btn{
-  flex:none; width:36px; height:36px;
-  display:inline-flex; align-items:center; justify-content:center;
-  border:1px solid var(--line2); border-radius:var(--r-pill);
-  background:var(--glass-2); color:var(--ink2);
-  cursor:pointer; padding:0;
-  transition:background-color var(--dur-1) var(--ease),
-             color var(--dur-1) var(--ease),
-             border-color var(--dur-1) var(--ease),
-             transform var(--dur-1) var(--ease);
+  flex:none; width:54px; height:30px; padding:0;
+  border:none; background:transparent; cursor:pointer;
+  position:relative;
+  -webkit-tap-highlight-color:transparent;
 }
-.theme-btn:hover{background:var(--card); color:var(--ink); border-color:var(--line)}
-.theme-btn:active{transform:scale(.94)}
-.theme-btn svg{width:17px; height:17px; display:block}
+.theme-btn .tb-track{
+  position:relative; display:block; width:100%; height:100%;
+  border-radius:var(--r-pill);
+  background:var(--glass-2);
+  border:1px solid var(--line2);
+  box-shadow:inset 0 1px 2px rgba(22,30,42,.08);
+  transition:background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+}
+.theme-btn .tb-thumb{
+  position:absolute; top:3px; left:3px;
+  width:22px; height:22px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--card); color:var(--ink2);
+  box-shadow:0 1px 2px rgba(22,30,42,.18), 0 2px 6px -2px rgba(22,30,42,.22);
+  transition:transform var(--dur-3) var(--spring), color var(--dur-2) var(--ease);
+}
+[data-theme="dark"] .theme-btn .tb-thumb{transform:translateX(24px)}
+.theme-btn svg{width:12px; height:12px; display:block}
+.theme-btn:active .tb-thumb{filter:brightness(.96)}
 
-/* ---------- 章节切换芯片 ---------- */
-.chips{display:flex; gap:var(--s1); flex-wrap:wrap}
+/* ---------- 章节切换：液态分段控件 ---------- */
+.chips{
+  display:flex; gap:2px; flex-wrap:nowrap;
+  padding:3px;
+  background:var(--glass-2);
+  border:1px solid var(--line2);
+  border-radius:var(--r-pill);
+  box-shadow:inset 0 1px 2px rgba(22,30,42,.07);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
 .chips a{
-  min-width:30px; height:30px; padding:0 var(--s2);
+  flex:0 0 auto;
+  min-width:28px; height:26px; padding:0 var(--s2);
   display:inline-flex; align-items:center; justify-content:center;
   font-size:var(--fs-xs); font-weight:500; color:var(--ink3);
-  border:1px solid transparent; border-radius:var(--r-sm);
+  border:1px solid transparent; border-radius:var(--r-pill);
   background:transparent; text-decoration:none;
   transition:color var(--dur-1) var(--ease),
-             background-color var(--dur-1) var(--ease),
-             border-color var(--dur-1) var(--ease);
+             background-color var(--dur-2) var(--spring-soft),
+             box-shadow var(--dur-2) var(--ease);
 }
-.chips a:hover{color:var(--ink); background:var(--glass-2); text-decoration:none}
+.chips a:hover{color:var(--ink); text-decoration:none}
 .chips a.on{
-  background:var(--blue); border-color:var(--blue); color:#fff; font-weight:600;
-  box-shadow:var(--sh-1);
+  background:var(--card);
+  border-color:transparent;
+  color:var(--ac,var(--blue));
+  font-weight:700;
+  box-shadow:0 1px 2px rgba(22,30,42,.14), 0 3px 8px -3px rgba(22,30,42,.20);
+}
+[data-theme="dark"] .chips a.on{
+  background:rgba(255,255,255,.14);
+  box-shadow:0 1px 2px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.08);
 }
 
 /* ---------- 版心 ---------- */

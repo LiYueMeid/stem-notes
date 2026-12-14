@@ -36,6 +36,17 @@
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in  { from { opacity: 0; transform: translateY(6px); } }
 
+/* ---- 2b. 主题切换：从开关位置圆形揭示 ---- */
+:root.vt-theme::view-transition-old(root) { animation: none; }
+:root.vt-theme::view-transition-new(root) {
+  animation: vt-reveal .5s var(--ease-out) both;
+  mix-blend-mode: normal;
+}
+@keyframes vt-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to   { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
 /* ---- 3. 触控反馈 ---- */
 a, button, summary, .chips a, .card {
   -webkit-tap-highlight-color: transparent;

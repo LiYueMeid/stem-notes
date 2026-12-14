@@ -18,7 +18,9 @@
     var btn = doc.querySelector('.theme-btn');
     if (!btn) return;
     var dark = currentTheme() === 'dark';
-    btn.innerHTML = dark ? SUN : MOON;
+    var thumb = btn.querySelector('.tb-thumb');
+    if (thumb) thumb.innerHTML = dark ? SUN : MOON;
+    btn.setAttribute('aria-checked', dark ? 'true' : 'false');
     btn.setAttribute('aria-label', dark ? '切换到浅色' : '切换到深色');
     btn.setAttribute('title', dark ? '切换到浅色' : '切换到深色');
   }
@@ -32,16 +34,41 @@
     syncIcon();
   }
 
+  function toggleTheme(e) {
+    var t = currentTheme() === 'dark' ? 'light' : 'dark';
+    var x = (e && e.clientX != null) ? e.clientX : window.innerWidth - 60;
+    var y = (e && e.clientY != null) ? e.clientY : 40;
+    var rm = false;
+    try {
+      rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (err) {}
+    var vt = doc.startViewTransition;
+    if (vt && !rm) {
+      root.style.setProperty('--vt-x', x + 'px');
+      root.style.setProperty('--vt-y', y + 'px');
+      root.classList.add('vt-theme');
+      var tr = vt.call(doc, function () { setTheme(t, true); });
+      if (tr && tr.finished && tr.finished.then) {
+        tr.finished.then(function () { root.classList.remove('vt-theme'); })
+                   .catch(function () { root.classList.remove('vt-theme'); });
+      } else {
+        root.classList.remove('vt-theme');
+      }
+    } else {
+      setTheme(t, true);
+    }
+  }
+
   (function mountThemeBtn() {
     var barIn = doc.querySelector('.bar-in');
     if (!barIn || doc.querySelector('.theme-btn')) { syncIcon(); return; }
     var btn = doc.createElement('button');
     btn.className = 'theme-btn';
     btn.type = 'button';
+    btn.setAttribute('role', 'switch');
+    btn.innerHTML = '<span class="tb-track"><span class="tb-thumb"></span></span>';
     barIn.appendChild(btn);
-    btn.addEventListener('click', function () {
-      setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
-    });
+    btn.addEventListener('click', toggleTheme);
     syncIcon();
   })();
 

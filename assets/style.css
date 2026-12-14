@@ -5,6 +5,7 @@
    ============================================================ */
 :root{
   color-scheme: light;
+  interpolate-size: allow-keywords;
 
   /* ---- 颜色：纸感中性 ---- */
   --ink:#1a1f28; --ink2:#46505e; --ink3:#7d8894;
@@ -17,6 +18,12 @@
   --glass-2:rgba(255,255,255,.55);
   --glass-line:rgba(255,255,255,.65);
   --glass-blur:blur(24px) saturate(180%);
+  /* 液态玻璃的厚度：顶边镜面高光、外缘亮边、底部落影 */
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.85);
+  --glass-edge:inset 0 0 0 1px rgba(255,255,255,.28);
+  --glass-drop:inset 0 -1px 0 rgba(255,255,255,.20);
+  --glass-shadow:0 2px 4px rgba(22,30,42,.05), 0 14px 32px -16px rgba(22,30,42,.30);
+  --glass-sheen:linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 55%);
 
   /* ---- 背景光斑 ---- */
   --glow-1:rgba(186,150,88,.34);
@@ -70,6 +77,8 @@
   /* ---- 动效 ---- */
   --ease:cubic-bezier(.22,.61,.36,1);
   --ease-out:cubic-bezier(.16,1,.3,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --spring-soft:cubic-bezier(.22,1.18,.36,1);
   --dur-1:140ms; --dur-2:220ms; --dur-3:360ms; --dur-4:520ms;
 
   /* ---- 版心 ---- */
@@ -91,6 +100,11 @@
   --glass:rgba(28,32,38,.72);
   --glass-2:rgba(28,32,38,.55);
   --glass-line:rgba(255,255,255,.10);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.12);
+  --glass-edge:inset 0 0 0 1px rgba(255,255,255,.08);
+  --glass-drop:inset 0 -1px 0 rgba(0,0,0,.35);
+  --glass-shadow:0 2px 4px rgba(0,0,0,.34), 0 14px 32px -16px rgba(0,0,0,.62);
+  --glass-sheen:linear-gradient(180deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,0) 55%);
 
   --glow-1:rgba(126,104,196,.20);
   --glow-2:rgba(58,132,172,.16);
@@ -164,13 +178,13 @@ a:hover{text-decoration:underline}
   -webkit-backdrop-filter:var(--glass-blur);
   backdrop-filter:var(--glass-blur);
   border:1px solid var(--glass-line);
-  box-shadow:var(--sh-2);
+  box-shadow:var(--glass-shadow), var(--glass-hi), var(--glass-edge);
   transition:box-shadow var(--dur-2) var(--ease),
              border-color var(--dur-2) var(--ease),
              background-color var(--dur-2) var(--ease);
 }
 .bar.is-scrolled{
-  box-shadow:var(--sh-3);
+  box-shadow:var(--sh-3), var(--glass-hi), var(--glass-edge);
   border-color:var(--line);
 }
 .bar-in{
@@ -206,38 +220,67 @@ a:hover{text-decoration:underline}
   opacity:.45; color:var(--ink2);
 }
 
-/* 主题切换按钮（由 fx.js 注入） */
+/* 主题切换：滑动开关（由 fx.js 注入） */
 .theme-btn{
-  flex:none; width:36px; height:36px;
-  display:inline-flex; align-items:center; justify-content:center;
-  border:1px solid var(--line2); border-radius:var(--r-pill);
-  background:var(--glass-2); color:var(--ink2);
-  cursor:pointer; padding:0;
-  transition:background-color var(--dur-1) var(--ease),
-             color var(--dur-1) var(--ease),
-             border-color var(--dur-1) var(--ease),
-             transform var(--dur-1) var(--ease);
+  flex:none; width:54px; height:30px; padding:0;
+  border:none; background:transparent; cursor:pointer;
+  position:relative;
+  -webkit-tap-highlight-color:transparent;
 }
-.theme-btn:hover{background:var(--card); color:var(--ink); border-color:var(--line)}
-.theme-btn:active{transform:scale(.94)}
-.theme-btn svg{width:17px; height:17px; display:block}
+.theme-btn .tb-track{
+  position:relative; display:block; width:100%; height:100%;
+  border-radius:var(--r-pill);
+  background:var(--glass-2);
+  border:1px solid var(--line2);
+  box-shadow:inset 0 1px 2px rgba(22,30,42,.08);
+  transition:background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+}
+.theme-btn .tb-thumb{
+  position:absolute; top:3px; left:3px;
+  width:22px; height:22px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--card); color:var(--ink2);
+  box-shadow:0 1px 2px rgba(22,30,42,.18), 0 2px 6px -2px rgba(22,30,42,.22);
+  transition:transform var(--dur-3) var(--spring), color var(--dur-2) var(--ease);
+}
+[data-theme="dark"] .theme-btn .tb-thumb{transform:translateX(24px)}
+.theme-btn svg{width:12px; height:12px; display:block}
+.theme-btn:active .tb-thumb{filter:brightness(.96)}
 
-/* ---------- 章节切换芯片 ---------- */
-.chips{display:flex; gap:var(--s1); flex-wrap:wrap}
+/* ---------- 章节切换：液态分段控件 ---------- */
+.chips{
+  display:flex; gap:2px; flex-wrap:nowrap;
+  padding:3px;
+  background:var(--glass-2);
+  border:1px solid var(--line2);
+  border-radius:var(--r-pill);
+  box-shadow:inset 0 1px 2px rgba(22,30,42,.07);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
 .chips a{
-  min-width:30px; height:30px; padding:0 var(--s2);
+  flex:0 0 auto;
+  min-width:28px; height:26px; padding:0 var(--s2);
   display:inline-flex; align-items:center; justify-content:center;
   font-size:var(--fs-xs); font-weight:500; color:var(--ink3);
-  border:1px solid transparent; border-radius:var(--r-sm);
+  border:1px solid transparent; border-radius:var(--r-pill);
   background:transparent; text-decoration:none;
   transition:color var(--dur-1) var(--ease),
-             background-color var(--dur-1) var(--ease),
-             border-color var(--dur-1) var(--ease);
+             background-color var(--dur-2) var(--spring-soft),
+             box-shadow var(--dur-2) var(--ease);
 }
-.chips a:hover{color:var(--ink); background:var(--glass-2); text-decoration:none}
+.chips a:hover{color:var(--ink); text-decoration:none}
 .chips a.on{
-  background:var(--blue); border-color:var(--blue); color:#fff; font-weight:600;
-  box-shadow:var(--sh-1);
+  background:var(--card);
+  border-color:transparent;
+  color:var(--ac,var(--blue));
+  font-weight:700;
+  box-shadow:0 1px 2px rgba(22,30,42,.14), 0 3px 8px -3px rgba(22,30,42,.20);
+}
+[data-theme="dark"] .chips a.on{
+  background:rgba(255,255,255,.14);
+  box-shadow:0 1px 2px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.08);
 }
 
 /* ---------- 版心 ---------- */
@@ -515,12 +558,23 @@ p.note.m::before{
   backdrop-filter:var(--glass-blur);
   border:1px solid var(--glass-line);
   border-radius:var(--r-lg);
-  box-shadow:var(--sh-1), var(--card-inset);
+  box-shadow:var(--glass-shadow), var(--glass-hi), var(--glass-edge);
   margin:var(--s4) 0 var(--s5); padding:0 var(--s5);
   transition:box-shadow var(--dur-2) var(--ease),
              border-color var(--dur-2) var(--ease);
 }
-.qbox:hover{box-shadow:var(--sh-2); border-color:var(--line)}
+.qbox:hover{box-shadow:var(--sh-2), var(--glass-hi), var(--glass-edge); border-color:var(--line)}
+
+/* 折叠面板的展开/收起：Chrome 131+ / Safari 18+ 支持 ::details-content 高度过渡；
+   不支持的浏览器直接瞬开，不影响使用。 */
+.qbox::details-content,
+.deriv::details-content{
+  block-size:0; overflow:hidden;
+  transition:block-size var(--dur-3) var(--spring-soft),
+             content-visibility var(--dur-3) allow-discrete;
+}
+.qbox[open]::details-content,
+.deriv[open]::details-content{block-size:auto}
 .qbox summary{
   cursor:pointer; padding:var(--s4) 0; font-size:14px; color:var(--blue);
   font-weight:600; letter-spacing:.02em; list-style:none;
@@ -532,7 +586,7 @@ p.note.m::before{
   content:""; flex:none; width:6px; height:6px;
   border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor;
   transform:rotate(-45deg) translateY(-1px);
-  transition:transform var(--dur-2) var(--ease);
+  transition:transform var(--dur-2) var(--spring);
 }
 .qbox[open] summary::before{transform:rotate(45deg) translateX(-1px)}
 .qbox[open] summary{border-bottom:1px solid var(--line2); margin-bottom:var(--s2)}
@@ -553,7 +607,7 @@ p.note.m::before{
   content:""; flex:none; width:5px; height:5px;
   border-right:1.4px solid currentColor; border-bottom:1.4px solid currentColor;
   transform:rotate(-45deg);
-  transition:transform var(--dur-2) var(--ease);
+  transition:transform var(--dur-2) var(--spring);
 }
 .deriv[open] summary::before{transform:rotate(45deg)}
 .deriv summary:hover{color:var(--red)}
@@ -669,7 +723,7 @@ p.note.m::before{
   position:relative; overflow:hidden;
   text-decoration:none; color:var(--ink);
   transition:border-color var(--dur-2) var(--ease),
-             transform var(--dur-2) var(--ease),
+             transform var(--dur-2) var(--spring-soft),
              box-shadow var(--dur-2) var(--ease);
 }
 /* 学科色：顶部一条渐隐色带，点亮左上角 */
@@ -746,7 +800,7 @@ body.subj-cn{--ac:var(--c-cn);    --ac-soft:var(--c-cn-soft)}
 body.subj-en{--ac:var(--c-en);    --ac-soft:var(--c-en-soft)}
 body.subj-bio{--ac:var(--c-bio);  --ac-soft:var(--c-bio-soft)}
 
-body[class*="subj-"] .chips a.on{background:var(--ac); border-color:var(--ac)}
+body[class*="subj-"] .chips a.on{background:var(--card); border-color:transparent; color:var(--ac)}
 body[class*="subj-"] h3.sec::before{background:var(--ac)}
 body[class*="subj-"] .item>.name .lbl{color:var(--ac); border-color:var(--ac-soft)}
 body[class*="subj-"] .item:hover{border-color:var(--ac-soft)}
@@ -900,8 +954,10 @@ body[class*="subj-"] .secnav a:hover{color:var(--ac); border-color:var(--ac-soft
   .chips{order:9; flex-basis:100%; flex-wrap:nowrap; overflow-x:auto; padding-bottom:1px; min-width:0}
   .chips::-webkit-scrollbar{display:none}
   .chips a{flex:0 0 auto; min-width:26px; height:26px; font-size:12px}
-  .theme-btn{width:32px; height:32px}
-  .theme-btn svg{width:15px; height:15px}
+  .theme-btn{width:48px; height:28px}
+  .theme-btn .tb-thumb{width:20px; height:20px}
+  [data-theme="dark"] .theme-btn .tb-thumb{transform:translateX(20px)}
+  .theme-btn svg{width:11px; height:11px}
 
   .wrap{padding:0 14px 80px}
   .page-head{padding:var(--s6) 0 var(--s5)}
@@ -996,6 +1052,17 @@ body[class*="subj-"] .secnav a:hover{color:var(--ac); border-color:var(--ac-soft
 }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in  { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---- 2b. 主题切换：从开关位置圆形揭示 ---- */
+:root.vt-theme::view-transition-old(root) { animation: none; }
+:root.vt-theme::view-transition-new(root) {
+  animation: vt-reveal .5s var(--ease-out) both;
+  mix-blend-mode: normal;
+}
+@keyframes vt-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to   { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
 
 /* ---- 3. 触控反馈 ---- */
 a, button, summary, .chips a, .card {

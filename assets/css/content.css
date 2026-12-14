@@ -204,12 +204,23 @@ p.note.m::before{
   backdrop-filter:var(--glass-blur);
   border:1px solid var(--glass-line);
   border-radius:var(--r-lg);
-  box-shadow:var(--sh-1), var(--card-inset);
+  box-shadow:var(--glass-shadow), var(--glass-hi), var(--glass-edge);
   margin:var(--s4) 0 var(--s5); padding:0 var(--s5);
   transition:box-shadow var(--dur-2) var(--ease),
              border-color var(--dur-2) var(--ease);
 }
-.qbox:hover{box-shadow:var(--sh-2); border-color:var(--line)}
+.qbox:hover{box-shadow:var(--sh-2), var(--glass-hi), var(--glass-edge); border-color:var(--line)}
+
+/* 折叠面板的展开/收起：Chrome 131+ / Safari 18+ 支持 ::details-content 高度过渡；
+   不支持的浏览器直接瞬开，不影响使用。 */
+.qbox::details-content,
+.deriv::details-content{
+  block-size:0; overflow:hidden;
+  transition:block-size var(--dur-3) var(--spring-soft),
+             content-visibility var(--dur-3) allow-discrete;
+}
+.qbox[open]::details-content,
+.deriv[open]::details-content{block-size:auto}
 .qbox summary{
   cursor:pointer; padding:var(--s4) 0; font-size:14px; color:var(--blue);
   font-weight:600; letter-spacing:.02em; list-style:none;
@@ -221,7 +232,7 @@ p.note.m::before{
   content:""; flex:none; width:6px; height:6px;
   border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor;
   transform:rotate(-45deg) translateY(-1px);
-  transition:transform var(--dur-2) var(--ease);
+  transition:transform var(--dur-2) var(--spring);
 }
 .qbox[open] summary::before{transform:rotate(45deg) translateX(-1px)}
 .qbox[open] summary{border-bottom:1px solid var(--line2); margin-bottom:var(--s2)}
@@ -242,7 +253,7 @@ p.note.m::before{
   content:""; flex:none; width:5px; height:5px;
   border-right:1.4px solid currentColor; border-bottom:1.4px solid currentColor;
   transform:rotate(-45deg);
-  transition:transform var(--dur-2) var(--ease);
+  transition:transform var(--dur-2) var(--spring);
 }
 .deriv[open] summary::before{transform:rotate(45deg)}
 .deriv summary:hover{color:var(--red)}
@@ -358,7 +369,7 @@ p.note.m::before{
   position:relative; overflow:hidden;
   text-decoration:none; color:var(--ink);
   transition:border-color var(--dur-2) var(--ease),
-             transform var(--dur-2) var(--ease),
+             transform var(--dur-2) var(--spring-soft),
              box-shadow var(--dur-2) var(--ease);
 }
 /* 学科色：顶部一条渐隐色带，点亮左上角 */
@@ -435,7 +446,7 @@ body.subj-cn{--ac:var(--c-cn);    --ac-soft:var(--c-cn-soft)}
 body.subj-en{--ac:var(--c-en);    --ac-soft:var(--c-en-soft)}
 body.subj-bio{--ac:var(--c-bio);  --ac-soft:var(--c-bio-soft)}
 
-body[class*="subj-"] .chips a.on{background:var(--ac); border-color:var(--ac)}
+body[class*="subj-"] .chips a.on{background:var(--card); border-color:transparent; color:var(--ac)}
 body[class*="subj-"] h3.sec::before{background:var(--ac)}
 body[class*="subj-"] .item>.name .lbl{color:var(--ac); border-color:var(--ac-soft)}
 body[class*="subj-"] .item:hover{border-color:var(--ac-soft)}
