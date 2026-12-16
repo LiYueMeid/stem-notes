@@ -46,6 +46,7 @@
 
 @media (min-width:1180px){
   body.has-rail .wrap{max-width:min(940px, calc(100vw - 280px)); margin-left:max(16px, calc((100vw - 260px - 940px) / 2)); margin-right:auto}
+  body.has-rail .qa-btn{bottom:18px !important}
   .notation-rail{
     position:fixed; right:14px; top:86px; width:228px; bottom:64px; z-index:70;
     border-radius:14px; display:flex; flex-direction:column;
