@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.3 诱导公式 · 四 三角函数与解三角形 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">四 三角函数与解三角形</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" class="on" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">四</span>三角函数与解三角形</h1>
+  <nav class="secnav"><a href="ch04-s1.html">4.1 弧度制与扇形</a><a href="ch04-s2.html">4.2 定义、符号与同角关系</a><a href="ch04-s3.html" class="on" aria-current="page">4.3 诱导公式</a><a href="ch04-s4.html">4.4 和差倍半与辅助角</a><a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a><a href="ch04-s6.html">4.6 解三角形</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">4.3 诱导公式</h3>
+      <p class="note">求 <x-m>\sin150^\circ</x-m> 不必再造一张更大的表。单位圆上 30 度与 150 度的点关于 <x-m>y</x-m> 轴对称，纵坐标相同，所以 <x-m>\sin150^\circ=\sin30^\circ=\frac12</x-m>。关于 <x-m>x</x-m> 轴、原点、直线 <x-m>y=x</x-m> 的对称，再加上转整圈的重复，能把任意角化到锐角，这些关系合称诱导公式。</p>
+
+      <div class="item">
+        <div class="name">单位圆上的对称<span class="lbl">推导</span></div>
+        <p class="note">设角 <x-m>\alpha</x-m> 的终边与单位圆交于 <x-m>P(x,y)</x-m>，其中 <x-m>x=\cos\alpha</x-m>、<x-m>y=\sin\alpha</x-m>。把 <x-m>P</x-m> 关于坐标轴和原点作对称，就得到另外几个角的终边与单位圆的交点，函数值由新点的坐标读出。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th>角</th><th>与 <x-m>P(x,y)</x-m> 的对称关系</th><th>交点坐标</th><th>正弦</th><th>余弦</th><th>正切</th></tr>
+          <tr><td><x-m>-\alpha</x-m></td><td>关于 <x-m>x</x-m> 轴对称</td><td><x-m>(x,-y)</x-m></td><td><x-m>-\sin\alpha</x-m></td><td><x-m>\cos\alpha</x-m></td><td><x-m>-\tan\alpha</x-m></td></tr>
+          <tr><td><x-m>\pi-\alpha</x-m></td><td>关于 <x-m>y</x-m> 轴对称</td><td><x-m>(-x,y)</x-m></td><td><x-m>\sin\alpha</x-m></td><td><x-m>-\cos\alpha</x-m></td><td><x-m>-\tan\alpha</x-m></td></tr>
+          <tr><td><x-m>\pi+\alpha</x-m></td><td>关于原点对称</td><td><x-m>(-x,-y)</x-m></td><td><x-m>-\sin\alpha</x-m></td><td><x-m>-\cos\alpha</x-m></td><td><x-m>\tan\alpha</x-m></td></tr>
+          <tr><td><x-m>2k\pi+\alpha</x-m></td><td>绕原点转整圈回到同一点</td><td><x-m>(x,y)</x-m></td><td><x-m>\sin\alpha</x-m></td><td><x-m>\cos\alpha</x-m></td><td><x-m>\tan\alpha</x-m></td></tr>
+          <tr><td><x-m>\frac{\pi}{2}-\alpha</x-m></td><td>关于直线 <x-m>y=x</x-m> 对称</td><td><x-m>(y,x)</x-m></td><td><x-m>\cos\alpha</x-m></td><td><x-m>\sin\alpha</x-m></td><td>—</td></tr>
+          <tr><td><x-m>\frac{\pi}{2}+\alpha</x-m></td><td>绕原点逆时针转 90 度</td><td><x-m>(-y,x)</x-m></td><td><x-m>\cos\alpha</x-m></td><td><x-m>-\sin\alpha</x-m></td><td>—</td></tr>
+        </table></div>
+        <p class="note">表格后两行的交点坐标可以这样看：<x-m>\frac{\pi}{2}-\alpha</x-m> 的终边与 <x-m>\alpha</x-m> 的终边关于直线 <x-m>y=x</x-m> 对称，点的横纵坐标交换，所以 <x-m>\sin\left(\frac{\pi}{2}-\alpha\right)=\cos\alpha</x-m>、<x-m>\cos\left(\frac{\pi}{2}-\alpha\right)=\sin\alpha</x-m>。把 <x-m>\alpha</x-m> 换成 <x-m>-\alpha</x-m> 或直接看 <x-m>\frac{\pi}{2}+\alpha</x-m> 的点，得到 <x-m>\sin\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha</x-m>、<x-m>\cos\left(\frac{\pi}{2}+\alpha\right)=-\sin\alpha</x-m>。表格里最后一列写“—”，是因为这两个角的终边可能落在 <x-m>y</x-m> 轴上，正切未必存在，且化为余切不在本章要求内。</p>
+        <div class="fml"><x-m>\sin(-\alpha)=-\sin\alpha,\quad \cos(-\alpha)=\cos\alpha,\quad \tan(-\alpha)=-\tan\alpha</x-m></div>
+        <div class="fml"><x-m>\sin(\pi+\alpha)=-\sin\alpha,\quad \cos(\pi+\alpha)=-\cos\alpha,\quad \tan(\pi+\alpha)=\tan\alpha</x-m></div>
+        <p class="note">这些恒等式说明 <x-m>\sin</x-m>、<x-m>\tan</x-m> 是奇函数，<x-m>\cos</x-m> 是偶函数；前一类关于原点或 <x-m>x</x-m> 轴的对称与函数的奇偶性是同一件事，见 <a href="ch02-s3.html">2.3 奇偶性与对称性</a>。由 <x-m>\pi+\alpha</x-m> 那一行，交点的横纵坐标同时变号，比值 <x-m>\frac{y}{x}</x-m> 不变，所以 <x-m>\tan</x-m> 以 <x-m>\pi</x-m> 为周期；正弦、余弦则以 <x-m>2\pi</x-m> 为周期。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">奇变偶不变，符号看象限<span class="lbl">方法</span></div>
+        <p class="note">表中出现的角可以统一写成 <x-m>\frac{k\pi}{2}\pm\alpha</x-m> 的形式，<x-m>k</x-m> 是整数。<x-m>k</x-m> 为偶数时，<x-m>\frac{k\pi}{2}</x-m> 是 <x-m>\pi</x-m> 的整数倍，终边转半圈的整数倍，点的坐标只差符号，正弦还是正弦、余弦还是余弦；<x-m>k</x-m> 为奇数时，<x-m>\frac{k\pi}{2}</x-m> 是 <x-m>\frac{\pi}{2}</x-m> 的奇数倍，终边多转四分之一圈，横纵坐标互换，正弦要变成余弦、余弦要变成正弦。前半句“奇变偶不变”说的就是这回事。</p>
+        <p class="note">函数名定下来后，符号由原角所在象限里原函数的正负决定。判断时把 <x-m>\alpha</x-m> 暂时当作锐角，只为看清 <x-m>\frac{k\pi}{2}\pm\alpha</x-m> 落在第几象限；这并不要求题目里的 <x-m>\alpha</x-m> 真的是锐角。比如 <x-m>\sin\left(\frac{3\pi}{2}-\alpha\right)</x-m>：<x-m>k=3</x-m> 是奇数，正弦要变成余弦；把 <x-m>\alpha</x-m> 当锐角，<x-m>\frac{3\pi}{2}-\alpha</x-m> 在第三象限，原函数正弦为负，所以 <x-m>\sin\left(\frac{3\pi}{2}-\alpha\right)=-\cos\alpha</x-m>。</p>
+        <p class="note">奇数倍的情形逐个列出：<x-m>\sin\left(\frac{3\pi}{2}-\alpha\right)=-\cos\alpha</x-m>，<x-m>\sin\left(\frac{3\pi}{2}+\alpha\right)=-\cos\alpha</x-m>，<x-m>\cos\left(\frac{3\pi}{2}-\alpha\right)=-\sin\alpha</x-m>，<x-m>\cos\left(\frac{3\pi}{2}+\alpha\right)=\sin\alpha</x-m>。它们的符号也可以直接从点的坐标得到：<x-m>\frac{3\pi}{2}-\alpha</x-m> 对应的点是 <x-m>(-\sin\alpha,-\cos\alpha)</x-m>，纵坐标就是 <x-m>-\cos\alpha</x-m>。记不住口诀时，画个单位圆把点标出来，比背十六个公式可靠。</p>
+        <p class="note">使用口诀要注意正切的定义域。正切只在 <x-m>x\ne0</x-m> 时有定义，形如 <x-m>\tan\left(\frac{\pi}{2}\pm\alpha\right)</x-m> 的式子不能照搬“奇变”写成某个余弦的比值；本章只对 <x-m>\pi\pm\alpha</x-m>、<x-m>-\alpha</x-m>、<x-m>2k\pi+\alpha</x-m> 这几类使用正切的诱导关系。</p>
+        <div class="eg"><span class="q">化简 <x-m>\cos(2\pi-\alpha)+\sin(\pi+\alpha)</x-m>。<x-m>2\pi-\alpha</x-m> 与 <x-m>-\alpha</x-m> 终边相同，余弦是偶函数，<x-m>\cos(2\pi-\alpha)=\cos\alpha</x-m>；<x-m>\sin(\pi+\alpha)=-\sin\alpha</x-m>。原式等于 <x-m>\cos\alpha-\sin\alpha</x-m>。不能把两项里的负号提到整式外面。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">给值求值：凑角<span class="lbl">应用</span></div>
+        <p class="note">题目常给出某个复合角的正弦或余弦，要求另一个复合角的函数值。关键是把已知角与待求角的和或差算出来，看它是不是 <x-m>\frac{\pi}{2}</x-m> 的整数倍；若是，就用诱导公式把两者联系起来。若两者是普通的和差关系，则要等下一节的和差公式展开。</p>
+        <p class="note">例如已知 <x-m>\sin\left(\frac{\pi}{6}+\alpha\right)=\frac13</x-m>，求 <x-m>\cos\left(\frac{\pi}{3}-\alpha\right)</x-m>。把两个角相加：<x-m>\left(\frac{\pi}{6}+\alpha\right)+\left(\frac{\pi}{3}-\alpha\right)=\frac{\pi}{2}</x-m>，两角互余，所以 <x-m>\cos\left(\frac{\pi}{3}-\alpha\right)=\sin\left(\frac{\pi}{6}+\alpha\right)=\frac13</x-m>。这里 <x-m>\alpha</x-m> 取什么值、在哪个象限都不影响，因为等式对一切角成立。</p>
+        <p class="note">再看一个：已知 <x-m>\cos\left(\frac{\pi}{4}-\alpha\right)=\frac35</x-m>，求 <x-m>\sin\left(\frac{\pi}{4}+\alpha\right)</x-m>。<x-m>\left(\frac{\pi}{4}-\alpha\right)+\left(\frac{\pi}{4}+\alpha\right)=\frac{\pi}{2}</x-m>，所以待求的正弦等于已知的余弦，答案为 <x-m>\frac35</x-m>。反过来，如果两个角的和不是常数（例如 <x-m>\frac{\pi}{6}+\alpha</x-m> 与 <x-m>\frac{\pi}{3}+\alpha</x-m> 的和是 <x-m>\frac{\pi}{2}+2\alpha</x-m>），就不能只凭诱导公式确定，需要题目再给象限或别的值。</p>
+        <p class="note">这类题的做法可以概括为“把角看整体，凑出互余或互补”。它依赖的互余关系本质上就是上一节的对称，见 <a href="ch04-s2.html">4.2</a>；若遇到已知两角和与差的情形，则在 <a href="ch04-s4.html">4.4</a> 的和差公式中处理。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>化简 <x-m>\sin\left(\frac{\pi}{2}+\alpha\right)\cos\left(\frac{\pi}{2}-\alpha\right)</x-m>。</div><div class="qt-a">
+          <p class="st">两个角都是 <x-m>\frac{\pi}{2}</x-m> 与 <x-m>\alpha</x-m> 的组合，先用诱导公式各自化成 <x-m>\alpha</x-m> 的函数，再合并。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\sin\left(\frac{\pi}{2}+\alpha\right)=\cos\alpha</x-m></div>
+            <div class="ar"><i></i><span>用诱导公式</span><span class="why">k 为奇数，正弦变余弦；该角在第二象限，原函数为正</span></div>
+            <div class="cl"><x-m>\cos\left(\frac{\pi}{2}-\alpha\right)=\sin\alpha</x-m></div>
+            <div class="ar"><i></i><span>再用诱导公式</span><span class="why">k 为奇数，余弦变正弦；该角在第一象限，原函数为正</span></div>
+            <div class="cl"><x-m>\cos\alpha\sin\alpha</x-m></div>
+            <div class="ar"><i></i><span>合并</span><span class="why">把两个因式相乘</span></div>
+          </div>
+          <p class="st ans">原式等于 <x-m>\sin\alpha\cos\alpha</x-m>，学了 <a href="ch04-s4.html">4.4</a> 的二倍角公式后也可写成 <x-m>\frac12\sin2\alpha</x-m>。</p>
+          <p class="st">回看：“符号看象限”里的符号是给原函数的，不是给变形后的函数；这里的第二象限角 <x-m>\frac{\pi}{2}+\alpha</x-m> 对 <x-m>\sin</x-m> 为正，所以结果没有负号。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>化简 <x-m>\cos(\pi-\alpha)\tan\alpha</x-m>。</div><div class="qt-a">
+          <p class="st">式子里有正切，先要把正切改成正弦除以余弦，才能与余弦约分。题目本身要求 <x-m>\cos\alpha\ne0</x-m>。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\cos(\pi-\alpha)=-\cos\alpha</x-m></div>
+            <div class="ar"><i></i><span>用诱导公式</span><span class="why">该角在第二象限，余弦为负，函数名不变</span></div>
+            <div class="cl"><x-m>=-\cos\alpha\cdot\frac{\sin\alpha}{\cos\alpha}</x-m></div>
+            <div class="ar"><i></i><span>化正切</span><span class="why">正切等于正弦除以余弦</span></div>
+            <div class="cl"><x-m>=-\sin\alpha</x-m></div>
+            <div class="ar"><i></i><span>约分</span><span class="why">分母不为零，可以约去</span></div>
+          </div>
+          <p class="st ans">原式等于 <x-m>-\sin\alpha</x-m>（<x-m>\cos\alpha\ne0</x-m>）。</p>
+          <p class="st">回看：若 <x-m>\cos\alpha=0</x-m>，原式中的正切无意义，不能写出答案；化简结果必须带上定义域条件。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>化简 <x-m>\sin(\pi+\alpha)\cos(-\alpha)</x-m>。</div><div class="qt-a">
+          <p class="st">两个因式分别用关于原点对称和关于 <x-m>x</x-m> 轴对称的诱导公式，余弦的偶函数性质直接给出 <x-m>\cos(-\alpha)=\cos\alpha</x-m>。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\sin(\pi+\alpha)=-\sin\alpha</x-m></div>
+            <div class="ar"><i></i><span>用诱导公式</span><span class="why">该角在第三象限，正弦为负</span></div>
+            <div class="cl"><x-m>\cos(-\alpha)=\cos\alpha</x-m></div>
+            <div class="ar"><i></i><span>用偶函数性质</span><span class="why">余弦关于 y 轴对称</span></div>
+            <div class="cl"><x-m>=-\sin\alpha\cos\alpha</x-m></div>
+            <div class="ar"><i></i><span>合并</span><span class="why">两个因式相乘</span></div>
+          </div>
+          <p class="st ans">原式等于 <x-m>-\sin\alpha\cos\alpha</x-m>，也可写成 <x-m>-\frac12\sin2\alpha</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\sin\left(\frac{\pi}{6}+\alpha\right)=\frac13</x-m>，求 <x-m>\cos\left(\frac{\pi}{3}-\alpha\right)</x-m>。</div><div class="qt-a">
+          <p class="st">已知角与待求角都含有 <x-m>\alpha</x-m>，把它们相加看能否消去 <x-m>\alpha</x-m>。结果是 <x-m>\frac{\pi}{2}</x-m>，两角互余。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\left(\frac{\pi}{6}+\alpha\right)+\left(\frac{\pi}{3}-\alpha\right)=\frac{\pi}{2}</x-m></div>
+            <div class="ar"><i></i><span>看两角之和</span><span class="why">相加后角消去，两角互余</span></div>
+            <div class="cl"><x-m>\cos\left(\frac{\pi}{3}-\alpha\right)=\sin\left(\frac{\pi}{6}+\alpha\right)</x-m></div>
+            <div class="ar"><i></i><span>用互余关系</span><span class="why">两角互余时，一个角的余弦等于另一个角的正弦</span></div>
+            <div class="cl"><x-m>=\frac13</x-m></div>
+            <div class="ar"><i></i><span>代入已知值</span><span class="why">已知正弦值为 1/3</span></div>
+          </div>
+          <p class="st ans"><x-m>\cos\left(\frac{\pi}{3}-\alpha\right)=\frac13</x-m>。</p>
+          <p class="st">回看：不必知道 <x-m>\alpha</x-m> 的具体值，只要两个角的和是 <x-m>\frac{\pi}{2}</x-m>，诱导公式就替我们完成了转换。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch04-s2.html">← 4.2 定义、符号与同角关系</a>
+<a href="ch04.html">本章目录</a>
+<a href="ch04-s4.html">4.4 和差倍半与辅助角 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

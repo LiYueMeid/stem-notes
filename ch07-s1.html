@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.1 等差数列 · 七 数列 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">七 数列</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" class="on" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">七</span>数列</h1>
+  <nav class="secnav"><a href="ch07-s1.html" class="on" aria-current="page">7.1 等差数列</a><a href="ch07-s2.html">7.2 等比数列</a><a href="ch07-s3.html">7.3 S_n 与 a_n 的关系</a><a href="ch07-s4.html">7.4 由递推式求通项</a><a href="ch07-s5.html">7.5 数列求和</a><a href="ch07-s6.html">7.6 数学归纳法与放缩</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s1">7.1 等差数列</h3>
+      <p class="note">观察一列数：3，5，7，9，11……每一项都比前一项多 2；再如 10，7，4，1，−2……每一项都比前一项少 3。相邻两项的差保持不变，这样的数列叫等差数列，这个固定的差叫公差，记作 <x-m>d</x-m>。公差可以为正、为负，也可以为 0；当 <x-m>d=0</x-m> 时，每一项都相同，是常数列。</p>
+
+      <div class="item">
+        <div class="name">定义与通项公式<span class="lbl">核心</span></div>
+        <p class="note">设首项为 <x-m>a_1</x-m>，公差为 <x-m>d</x-m>。从首项出发，每往后走一项就加一个 <x-m>d</x-m>：第二项 <x-m>a_2=a_1+d</x-m>，第三项 <x-m>a_3=a_2+d=a_1+2d</x-m>，第四项 <x-m>a_4=a_1+3d</x-m>。由此可以归纳出第 <x-m>n</x-m> 项：</p>
+        <div class="fml"><x-m>a_{n+1}-a_n=d\ (\text{常数}),\qquad a_n=a_1+(n-1)d</x-m></div>
+        <p class="note d">为什么通项公式里是 <x-m>n-1</x-m> 而不是 <x-m>n</x-m>：从第 1 项到第 <x-m>n</x-m> 项，一共跨了 <x-m>n-1</x-m> 步，每一步加一个 <x-m>d</x-m>。例如 <x-m>a_5</x-m> 是在 <x-m>a_1</x-m> 的基础上加了 4 个 <x-m>d</x-m>。</p>
+        <p class="note">公式还有另一种写法：<x-m>a_n=a_m+(n-m)d</x-m>（第 <x-m>n</x-m> 项比第 <x-m>m</x-m> 项多走 <x-m>n-m</x-m> 步）。由此得 <x-m>d=\frac{a_n-a_m}{n-m}</x-m>（<x-m>n\ne m</x-m>）。在不知道首项时，用任意两项求公差更方便。</p>
+        <p class="note">把 <x-m>a_n=a_1+(n-1)d</x-m> 整理成 <x-m>a_n=dn+(a_1-d)</x-m>，可见 <x-m>a_n</x-m> 是关于 <x-m>n</x-m> 的一次函数（当 <x-m>d\ne0</x-m> 时），一次项系数就是公差。反过来，如果一个数列的通项能写成 <x-m>a_n=kn+b</x-m>（<x-m>k,b</x-m> 为常数），它就是等差数列，公差为 <x-m>k</x-m>。这条判断在选择题里很快。</p>
+        <p class="note">等差数列与一次函数的关系可以和 <a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a>对照：数列是定义在正整数上的函数，它的图象是一串孤立的点，落在直线 <x-m>y=dx+(a_1-d)</x-m> 上。</p>
+        <div class="eg"><span class="q">例：等差数列中 <x-m>a_3=5</x-m>，<x-m>a_7=13</x-m>。由 <x-m>d=\frac{a_7-a_3}{7-3}=\frac{13-5}{4}=2</x-m>，再由 <x-m>a_3=a_1+2d</x-m> 得 <x-m>a_1=5-4=1</x-m>。于是通项 <x-m>a_n=1+2(n-1)=2n-1</x-m>。检验：<x-m>a_3=5,a_7=13</x-m>，符合。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">前 n 项和公式<span class="lbl">求和</span></div>
+        <p class="note">要求 <x-m>S_n=a_1+a_2+\cdots+a_n</x-m>。把 <x-m>a_2=a_1+d</x-m>、<x-m>a_3=a_1+2d</x-m> 一路代进去直接相加也可以，但有一个更漂亮的办法：把整个和倒过来写一遍，上下相加。</p>
+        <div class="fml"><x-m>S_n=\frac{n(a_1+a_n)}{2}=na_1+\frac{n(n-1)}{2}d</x-m></div>
+        <p class="note d">推导（倒序相加）：正着写 <x-m>S_n=a_1+a_2+\cdots+a_n</x-m>，再倒着写 <x-m>S_n=a_n+a_{n-1}+\cdots+a_1</x-m>，两式相加。对应位置的第一对是 <x-m>a_1+a_n</x-m>，第二对是 <x-m>a_2+a_{n-1}</x-m>，等等。由于 <x-m>a_k+a_{n+1-k}=a_1+(k-1)d+a_1+(n-k)d=2a_1+(n-1)d=a_1+a_n</x-m>，每一对都等于 <x-m>a_1+a_n</x-m>，共 <x-m>n</x-m> 对，所以 <x-m>2S_n=n(a_1+a_n)</x-m>，即 <x-m>S_n=\frac{n(a_1+a_n)}{2}</x-m>。再把 <x-m>a_n=a_1+(n-1)d</x-m> 代入，得第二个公式 <x-m>S_n=na_1+\frac{n(n-1)}{2}d</x-m>。</p>
+        <p class="note">从第二个公式看，<x-m>S_n=\frac d2 n^2+(a_1-\frac d2)n</x-m>，当 <x-m>d\ne0</x-m> 时 <x-m>S_n</x-m> 是关于 <x-m>n</x-m> 的二次函数，常数项为 0。反过来，若一个数列的前 <x-m>n</x-m> 项和能写成 <x-m>S_n=An^2+Bn</x-m>（没有常数项），那它就是一个等差数列，且由 <x-m>S_1=A+B</x-m> 得 <x-m>a_1=A+B</x-m>，由二次项系数得 <x-m>d=2A</x-m>。这一点在“由 <x-m>S_n</x-m> 判断数列类型”时常用，下一节 7.3 会讲。</p>
+        <div class="eg"><span class="q">例：等差数列 <x-m>a_1=1,d=2</x-m>，求 <x-m>S_{10}</x-m>。用第二个公式：<x-m>S_{10}=10\times1+\frac{10\times9}{2}\times2=10+90=100</x-m>。若已知的是首项与末项，如 <x-m>a_1+a_9=10</x-m> 求 <x-m>S_9</x-m>，则 <x-m>S_9=\frac{9(a_1+a_9)}{2}=\frac{9\times10}{2}=45</x-m>，不必再求公差。</span></div>
+        <p class="note">求和公式的两个形式各有用处：已知首项、末项或“首末两项之和”时用第一个；已知首项和公差时用第二个。它们之间只差一个通项代换，选择形式的原则是少算一步。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">等差中项与常用性质<span class="lbl">性质</span></div>
+        <p class="note">如果 <x-m>a,b,c</x-m> 三个数成等差数列，那么 <x-m>b-a=c-b</x-m>，所以 <x-m>2b=a+c</x-m>，<x-m>b=\frac{a+c}{2}</x-m>。中间的 <x-m>b</x-m> 叫 <x-m>a</x-m> 与 <x-m>c</x-m> 的等差中项，它是唯一的：两个数的算术平均。</p>
+        <div class="fml"><x-m>2a_{n+1}=a_n+a_{n+2};\qquad m+n=p+q\ \Rightarrow\ a_m+a_n=a_p+a_q</x-m></div>
+        <p class="note d">下标和性质为什么成立：<x-m>a_m+a_n=[a_1+(m-1)d]+[a_1+(n-1)d]=2a_1+(m+n-2)d</x-m>，只依赖于下标之和 <x-m>m+n</x-m>，所以只要两个下标之和相等，对应的两项之和就相等。例如 <x-m>a_1+a_9=a_4+a_6=a_5+a_5=2a_5</x-m>，<x-m>S_9=\frac{9(a_1+a_9)}{2}=9a_5</x-m>。</p>
+        <p class="note">片段和性质：从等差数列中每隔 <x-m>k</x-m> 项取一段的和，<x-m>S_k</x-m>、<x-m>S_{2k}-S_k</x-m>、<x-m>S_{3k}-S_{2k}</x-m>、……仍然构成等差数列，公差为 <x-m>k^2d</x-m>。推导只需把每段的和写出来：<x-m>S_{2k}-S_k=(a_{k+1}+\cdots+a_{2k})</x-m>，它与 <x-m>S_k</x-m> 的差是 <x-m>k\cdot kd=k^2d</x-m>（每一项往后移了 <x-m>k</x-m> 位，每项增加 <x-m>kd</x-m>，<x-m>k</x-m> 项共增加 <x-m>k^2d</x-m>）。</p>
+        <p class="note">最值：当 <x-m>a_1\gt0,d\lt0</x-m> 时，数列先正后负（或最后一项为 0），<x-m>S_n</x-m> 先增后减，最大值出现在“最后一个非负项”对应的 <x-m>n</x-m> 处；当 <x-m>a_1\lt0,d\gt0</x-m> 时，<x-m>S_n</x-m> 有最小值，出现在最后一个非正项处。判断方法是解 <x-m>a_n\ge0</x-m>（或 <x-m>a_n\le0</x-m>）找变号的位置。</p>
+        <div class="eg"><span class="q">例：<x-m>a_1=20,d=-3</x-m>，求 <x-m>S_n</x-m> 最大时的 <x-m>n</x-m>。通项 <x-m>a_n=20-3(n-1)=23-3n</x-m>。令 <x-m>a_n\ge0</x-m> 得 <x-m>n\le\frac{23}{3}=7.66\cdots</x-m>，所以前 7 项为正，第 8 项 <x-m>a_8=-1</x-m> 为负。加到第 7 项时和最大，<x-m>S_7=\frac{7(a_1+a_7)}2=\frac{7(20+2)}2=77</x-m>。第 8 项为负，加进去反而变小，<x-m>S_8=76</x-m>。</span></div>
+        <p class="note">这些性质的推导只用通项公式，不需要额外记忆；做题时先判断“是否等差数列”，再决定用哪一条。数列与不等式最值相关的内容可以在 <a href="ch01-s5.html">1.5 基本不等式</a>中找到另一类处理方法。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>等差数列中 <x-m>a_3=5</x-m>，<x-m>a_7=13</x-m>，求 <x-m>a_1</x-m>、<x-m>d</x-m> 与 <x-m>S_{10}</x-m>。</div><div class="qt-a">
+          <p class="st">已知两项，先用两项差求公差，再回求首项，最后求和。</p>
+          <div class="calc">
+            <div class="cl"><x-m>d=\frac{a_7-a_3}{7-3}=\frac{13-5}{4}=2</x-m></div>
+            <div class="ar"><i></i><span>通项差</span><span class="why">下标差 4，对应 4 个公差</span></div>
+            <div class="cl"><x-m>a_1=a_3-2d=5-4=1</x-m></div>
+            <div class="ar"><i></i><span>由 a_3 = a_1 + 2d 倒推</span></div>
+            <div class="cl"><x-m>S_{10}=10\times1+\frac{10\times9}{2}\times2=100</x-m></div>
+            <div class="ar"><i></i><span>求和公式</span><span class="why">已知 a_1 和 d，用第二形式</span></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若数列的前 <x-m>n</x-m> 项和 <x-m>S_n=n^2</x-m>，求 <x-m>a_n</x-m>。</div><div class="qt-a">
+          <p class="st">先猜：<x-m>S_n=n^2</x-m> 没有一次项，可能是首项为 1、公差为 2 的等差数列。用 <x-m>S_n</x-m> 与 <x-m>S_{n-1}</x-m> 作差验证。</p>
+          <div class="calc">
+            <div class="cl"><x-m>n\ge2:\ a_n=S_n-S_{n-1}=n^2-(n-1)^2=2n-1</x-m></div>
+            <div class="ar"><i></i><span>作差</span><span class="why"><x-m>n\ge2</x-m> 时，前 <x-m>n</x-m> 项和比前 <x-m>n-1</x-m> 项和多出来的就是第 <x-m>n</x-m> 项</span></div>
+            <div class="cl"><x-m>a_1=S_1=1</x-m></div>
+            <div class="ar"><i></i><span>验首项</span><span class="why">作差公式不含 n = 1 的情形，必须单独算</span></div>
+            <div class="cl"><x-m>2\times1-1=1=a_1</x-m></div>
+            <div class="ar"><i></i><span>合并</span><span class="why">n = 1 也满足 2n−1，所以不必分段</span></div>
+            <div class="cl"><x-m>a_n=2n-1</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>等差数列中 <x-m>a_1=20</x-m>，<x-m>d=-3</x-m>，求 <x-m>S_n</x-m> 取最大值时的 <x-m>n</x-m>。</div><div class="qt-a">
+          <p class="st">求和什么时候停止增长，取决于下一项是否还为正。</p>
+          <div class="calc">
+            <div class="cl"><x-m>a_n=20+(n-1)(-3)=23-3n</x-m></div>
+            <div class="ar"><i></i><span>找最后一个正项</span><span class="why">令 <x-m>a_n\ge0</x-m>，得 <x-m>n\le\frac{23}{3}</x-m></span></div>
+            <div class="cl"><x-m>a_7=2\gt0,\quad a_8=-1\lt0</x-m></div>
+            <div class="ar"><i></i><span>判断</span><span class="why">前 7 项都为正，加到第 8 项反而减小</span></div>
+            <div class="cl"><x-m>n=7,\quad S_7=\frac{7(20+2)}{2}=77</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>等差数列中 <x-m>a_1+a_9=10</x-m>，求 <x-m>S_9</x-m>。</div><div class="qt-a">
+          <p class="st">已知首末两项之和，直接用 <x-m>S_n=\frac{n(a_1+a_n)}{2}</x-m>。</p>
+          <p class="st"><x-m>S_9=\frac{9(a_1+a_9)}{2}=\frac{9\times10}{2}=45</x-m>。</p>
+          <p class="st">也可以先由下标和性质得 <x-m>a_5=\frac{a_1+a_9}{2}=5</x-m>，再用 <x-m>S_9=9a_5=45</x-m>，结果相同。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch06.html">← 六 复数</a>
+<a href="ch07.html">本章目录</a>
+<a href="ch07-s2.html">7.2 等比数列 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

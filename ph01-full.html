@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>运动的描述与牛顿定律（整章） · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 运动的描述与牛顿定律</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html" class="on">P1</a><a href="ph02.html">P2</a><a href="ph03.html">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">一</span>运动的描述与牛顿定律</h1>
+  <nav class="secnav"><a href="#s1">匀变速直线运动</a><a href="#s2">牛顿三定律</a></nav>
+</div>
+<p class="full-hint">当前是整章连续阅读版，适合通读或打印。想按小节分开看：<a href="ph01.html">回到本章导览</a>。</p>
+<section class="ch">
+<p class="lead">这一章是力学的地基。三个运动学公式只在匀变速时成立，用之前先确认加速度恒定；牛顿第二定律是把“受力”与“加速度”连起来的那根线，绝大多数力学题都从受力分析开始。</p>
+<p class="note flow">运动学三公式解决直线运动，牛顿三定律解决“为什么这样动”。</p>
+  <h3 class="sec" id="s1">1.1 匀变速直线运动</h3>
+<figure class="fig"><svg class="figsvg vt" data-name="vt" data-geo="40,26,396,270,0,6.4,-0.6,5.2" data-w="460" data-h="330" data-anim="vt" viewBox="0 0 460 330" width="460" height="330" role="img" aria-label="速度-时间图像"><rect x="0" y="0" width="460" height="330" fill="#ffffff"/><g class="fg"><line x1="101.9" y1="296" x2="101.9" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="163.8" y1="296" x2="163.8" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="225.6" y1="296" x2="225.6" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="287.5" y1="296" x2="287.5" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="349.4" y1="296" x2="349.4" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="411.2" y1="296" x2="411.2" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="40" y1="221.5" x2="436" y2="221.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="40" y1="175" x2="436" y2="175" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="40" y1="128.4" x2="436" y2="128.4" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="40" y1="81.9" x2="436" y2="81.9" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="40" y1="35.3" x2="436" y2="35.3" stroke="#dfe6ef" stroke-width="1"/>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="40" y1="268.1" x2="436" y2="268.1"/><path class="hd" d="M436,268.1 L428,264.5 L428,271.7 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="40" y1="296" x2="40" y2="26"/><path class="hd" d="M40,26 L36.4,34 L43.6,34 Z" fill="#33465c" stroke="none"/></g>
+<line x1="101.9" y1="272.7" x2="101.9" y2="263.4" stroke="#33465c" stroke-width="1"/>
+<text x="101.9" y="282.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="163.8" y1="272.7" x2="163.8" y2="263.4" stroke="#33465c" stroke-width="1"/>
+<text x="163.8" y="282.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="225.6" y1="272.7" x2="225.6" y2="263.4" stroke="#33465c" stroke-width="1"/>
+<text x="225.6" y="282.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">3</text>
+<line x1="287.5" y1="272.7" x2="287.5" y2="263.4" stroke="#33465c" stroke-width="1"/>
+<text x="287.5" y="282.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">4</text>
+<line x1="349.4" y1="272.7" x2="349.4" y2="263.4" stroke="#33465c" stroke-width="1"/>
+<text x="349.4" y="282.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">5</text>
+<line x1="411.2" y1="272.7" x2="411.2" y2="263.4" stroke="#33465c" stroke-width="1"/>
+<text x="411.2" y="282.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">6</text>
+<line x1="33.8" y1="221.5" x2="46.2" y2="221.5" stroke="#33465c" stroke-width="1"/>
+<text x="31" y="221.5" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">1</text>
+<line x1="33.8" y1="175" x2="46.2" y2="175" stroke="#33465c" stroke-width="1"/>
+<text x="31" y="175" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">2</text>
+<line x1="33.8" y1="128.4" x2="46.2" y2="128.4" stroke="#33465c" stroke-width="1"/>
+<text x="31" y="128.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">3</text>
+<line x1="33.8" y1="81.9" x2="46.2" y2="81.9" stroke="#33465c" stroke-width="1"/>
+<text x="31" y="81.9" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">4</text>
+<line x1="33.8" y1="35.3" x2="46.2" y2="35.3" stroke="#33465c" stroke-width="1"/>
+<text x="31" y="35.3" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">5</text>
+<text x="31" y="281.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="456" y="281.1" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="52" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<path d="M40,268.1 L40,230.8 L139,230.8 L139,268.1 Z" fill="#eef3fa" stroke="#c9d2de" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" class="dv" id="vt-area"/>
+<path d="M40,249.4 L225.6,53.9" fill="none" stroke="#1f4e8c" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<path d="M40,175 L411.2,175" fill="none" stroke="#1d7a56" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<path d="M188.5,53.9 L411.2,240.1" fill="none" stroke="#b83a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<text x="231.8" y="48.3" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#1f4e8c" text-anchor="start" dominant-baseline="central">匀加速</text>
+<text x="324.6" y="167.5" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#1d7a56" text-anchor="start" dominant-baseline="central">匀速</text>
+<text x="343.2" y="208.5" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#b83a2e" text-anchor="start" dominant-baseline="central">匀减速</text>
+<text x="225.6" y="226.2" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">面积 = 位移</text>
+<line x1="139" y1="277.4" x2="139" y2="26" stroke="#8a97a8" stroke-width="1" stroke-dasharray="3 4" class="dv" id="vt-t"/>
+<circle cx="139" cy="145.2" r="3.4" fill="#ffffff" stroke="#1f4e8c" stroke-width="1.6" class="dv" id="vt-dot"/>
+<text x="40" y="300" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#8a97a8" text-anchor="start" dominant-baseline="central">斜率 = 加速度；图线下的面积 = 这段时间的位移</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>匀加速</span><span class="lgi"><i class="lgm seg" style="background:#1d7a56"></i>匀速</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>匀减速</span><span class="lgi"><i class="lgm seg" style="background:#c9d2de"></i>面积 = 位移</span></div><figcaption>图 1.1　v-t 图像：斜率是加速度，图线与 t 轴围成的面积是位移</figcaption></figure>
+  <div class="item">
+    <div class="name">三个基本公式<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>v=v_0+at\qquad x=v_0t+\frac12at^2\qquad v^2-v_0^2=2ax</x-m></div>
+    <p class="note d">三个式子共用同一个前提：加速度恒定。</p>
+    <p class="note">第三个式子不含时间 t，凡是题目不给时间也不问时间，优先用它。三个式子中任意知道三个量，就能求出另外两个。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">三个公式不是三条独立结论：第一条是定义直接变形，第二条是 v-t 图下的面积，第三条由前两条消去时间得到。</p><div class="calc"><div class="cl">起点：加速度的定义 <x-m>a=\frac{\Delta v}{\Delta t}</x-m></div><div class="ar"><i></i><span>直接变形</span><span class="why">把 Δv 写成 v−v₀、Δt 写成 t，移项即得第一条</span></div><div class="cl"><x-m>v=v_0+at</x-m></div><div class="ar"><i></i><span>看图象面积</span><span class="why">v-t 图是一条斜线，下方梯形面积就是位移</span></div><div class="cl"><x-m>x=\frac{v_0+v}{2}t</x-m></div><div class="ar"><i></i><span>代入第一条</span><span class="why">把 v = v₀+at 代进去，整理成含 t² 的形式</span></div><div class="cl"><x-m>x=v_0t+\frac12at^2</x-m></div><div class="ar"><i></i><span>消去时间</span><span class="why">从第一条解出 t = (v−v₀)/a，代入第二条</span></div><div class="cl"><x-m>x=\frac{v^2-v_0^2}{2a}</x-m></div><div class="ar"><i></i><span>变形</span><span class="why">两边乘 2a</span></div><div class="cl"><x-m>v^2-v_0^2=2ax</x-m></div></div><p class="note">这也解释了为什么第三条不含 t：它是把时间消掉后的结果。凡是“不涉及时间”的题，用它能一步到位，避免先解出 t 再代回。</p></details>
+  </div>
+  <div class="item">
+    <div class="name">平均速度与中间速度<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>\bar v=\frac{x}{t}=\frac{v_0+v}{2}\qquad v_{\frac t2}=\bar v\qquad v_{\frac x2}=\sqrt{\frac{v_0^2+v^2}{2}}</x-m></div>
+    <p class="note d">平均速度与中间时刻速度相等，但中间位置速度更大。</p>
+    <p class="note">匀变速时平均速度等于中间时刻的速度，这是选择题的常见入口。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">两个“中间”容易混：中间时刻的速度与平均速度相同，中间位置的速度比它大。差别来自一个是按时间平分、一个是按位移平分。</p><div class="calc"><div class="cl">目标：比较 <x-m>v_{t/2}</x-m> 与 <x-m>v_{x/2}</x-m></div><div class="ar"><i></i><span>算平均速度</span><span class="why">由位移公式与梯形面积，平均速度等于 (v₀+v)/2</span></div><div class="cl"><x-m>\bar v=\frac{v_0+v}{2}</x-m></div><div class="ar"><i></i><span>算中间时刻</span><span class="why">t/2 时刻的速度由第一条公式直接得</span></div><div class="cl"><x-m>v_{t/2}=v_0+a\cdot\frac t2=\frac{2v_0+at}{2}=\frac{v_0+v}{2}</x-m></div><div class="ar"><i></i><span>两者相同</span><span class="why">所以匀变速时平均速度等于中间时刻速度，这是结论而非巧合</span></div><div class="cl"><x-m>v_{t/2}=\bar v</x-m></div><div class="ar"><i></i><span>算中间位置</span><span class="why">用不含时间的公式，位移取一半时的速度</span></div><div class="cl"><x-m>v_{x/2}=\sqrt{\frac{v_0^2+v^2}{2}}</x-m></div><div class="ar"><i></i><span>比较两者</span><span class="why">这是两个数的平方平均与算术平均，平方平均不小于算术平均</span></div><div class="cl"><x-m>v_{x/2}\ge v_{t/2}</x-m>，取等只在匀速或静止时</div></div><p class="note">为什么中间位置更快：前半段速度小、走得慢，所以“走到一半位置”用的时间超过总时间的一半，此时已经加速到比 t/2 时刻更高的速度。</p></details>
+  </div>
+  <div class="item">
+    <div class="name">自由落体与竖直上抛<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>h=\frac12gt^2,\quad v=gt\qquad h_{\max}=\frac{v_0^2}{2g}</x-m></div>
+    <p class="note d">把 a 换成 g，符号按取向上为正还是向下为正规整。</p>
+    <p class="note">竖直上抛到最高点再落回，整个过程可以统一用 a=−g 处理，不必分段。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>汽车以 20 m/s 匀减速刹车，加速度大小 5 m/s²，求 6 s 内的位移。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 20 m/s，a = 5 m/s²，求 6 s 内位移</div><div class="ar"><i></i><span>先判停车</span><span class="why">刹车题第一步必须确认车会不会提前停下</span></div><div class="cl">0 = 20 − 5t ⇒ t = 4 s</div><div class="ar"><i></i><span>比时间</span><span class="why">6 s 已超过 4 s，说明车在第 5 秒前就停了</span></div><div class="cl">后 2 s 车是静止的，位移只算前 4 s</div><div class="ar"><i></i><span>用平均速度</span><span class="why">匀减速到零，平均速度等于 v₀/2</span></div><div class="cl">x = (20/2) × 4 = 40 m</div><div class="ar"><i></i><span>验算</span><span class="why">直接代 t = 6 会得 30 m，比 40 m 还小，不合物理</span></div><div class="cl">位移 40 m</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若刹车加速度变为 2 m/s²，求 6 s 内的位移。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 20 m/s，a = 2 m/s²，6 s 内位移</div><div class="ar"><i></i><span>先判停车</span><span class="why">换加速度后停车时间也变了，必须重算</span></div><div class="cl">t = 20/2 = 10 s > 6 s</div><div class="ar"><i></i><span>判断</span><span class="why">10 s 超过 6 s，6 s 内车一直在动</span></div><div class="cl">可按公式直接算</div><div class="ar"><i></i><span>代入位移公式</span><span class="why">已知时间、初速、加速度</span></div><div class="cl">x = 20×6 − ½×2×36 = 120 − 36 = 84 m</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体从静止开始匀加速，第 3 s 内位移为 5 m，求加速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：第 3 s 内位移 5 m，初速为零</div><div class="ar"><i></i><span>拆成差</span><span class="why">“第 k 秒内”等于前 k 秒减前 k−1 秒</span></div><div class="cl">x₃ = ½a·9 − ½a·4 = (5/2)a</div><div class="ar"><i></i><span>代方程</span><span class="why">这一个式子里只剩 a</span></div><div class="cl">(5/2)a = 5 ⇒ a = 2 m/s²</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>汽车以 10 m/s 行驶，刹车后加速度大小 2 m/s²，求最后 1 s 的位移。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 10 m/s，a = 2 m/s²，求最后 1 s 位移</div><div class="ar"><i></i><span>逆向思考</span><span class="why">匀减速到零的逆过程是初速为零的匀加速，末段最好算</span></div><div class="cl">最后 1 s 的位移 = 从静止加速 1 s 的位移</div><div class="ar"><i></i><span>代入</span><span class="why">初速为零，位移只与 a 和时间有关</span></div><div class="cl">x = ½×2×1² = 1 m</div></div></div></div>
+  </details>
+  <h3 class="sec" id="s2">1.2 牛顿三定律</h3>
+  <div class="item">
+    <div class="name">牛顿第二定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>F_{\text{合}}=ma</x-m></div>
+    <p class="note d">合外力与加速度同向，且成正比。</p>
+    <p class="note">列式前必须先做受力分析，且所有力都要在同一个方向上投影；加速度方向就是合力方向。</p>
+  </div>
+  <div class="item">
+    <div class="name">第三定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>F_{AB}=-F_{BA}</x-m></div>
+    <p class="note d">作用力与反作用力等大反向，但作用在不同物体上。</p>
+    <p class="note">这一对力不能互相抵消，因为它们不在同一个物体上；能抵消的只有同一物体受到的平衡力。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 2 kg 的物体在水平面上受 10 N 水平拉力，摩擦力 4 N，求加速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：m = 2 kg，拉力 10 N，摩擦力 4 N</div><div class="ar"><i></i><span>竖直方向</span><span class="why">重力与支持力等大反向，合力为零，不影响水平运动</span></div><div class="cl">竖直方向平衡</div><div class="ar"><i></i><span>水平求合力</span><span class="why">拉力与摩擦力反向，相减</span></div><div class="cl">F合 = 10 − 4 = 6 N</div><div class="ar"><i></i><span>用牛顿第二定律</span><span class="why">合力方向就是加速度方向，同向为正</span></div><div class="cl">a = 6/2 = 3 m/s²</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质量 2 kg 的物体放在水平面上，受 10 N 拉力，拉力与水平方向成 37° 斜向上，摩擦因数 0.2，求加速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：拉力 10 N 与水平成 37°，μ = 0.2</div><div class="ar"><i></i><span>分解拉力</span><span class="why">斜向拉力要拆成水平和竖直两个分量</span></div><div class="cl">水平 8 N，竖直 6 N</div><div class="ar"><i></i><span>求支持力</span><span class="why">竖直方向仍有平衡：N + 6 = mg，所以 N 比 mg 小</span></div><div class="cl">N = 20 − 6 = 14 N</div><div class="ar"><i></i><span>求摩擦力</span><span class="why">滑动摩擦力 = μN，N 变了摩擦力也变</span></div><div class="cl">f = 0.2 × 14 = 2.8 N</div><div class="ar"><i></i><span>求加速度</span><span class="why">水平合力除以质量</span></div><div class="cl">a = (8 − 2.8)/2 = 2.6 m/s²</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电梯以 2 m/s² 向上加速，质量 50 kg 的人对地板的压力是多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：人 50 kg，电梯向上加速 2 m/s²</div><div class="ar"><i></i><span>定正方向</span><span class="why">取向上为正，加速度为正</span></div><div class="cl">向上为正</div><div class="ar"><i></i><span>列方程</span><span class="why">人受支持力 N 与重力 mg，合力向上</span></div><div class="cl">N − mg = ma</div><div class="ar"><i></i><span>求解</span><span class="why">N = m(g + a)，比重力大</span></div><div class="cl">N = 500 + 100 = 600 N，超重</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电梯以 2 m/s² 向下加速，人对地板的压力是多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：人 50 kg，电梯向下加速 2 m/s²</div><div class="ar"><i></i><span>定正方向</span><span class="why">改取向下为正，加速度为正、重力为正</span></div><div class="cl">向下为正</div><div class="ar"><i></i><span>列方程</span><span class="why">重力减支持力等于合外力</span></div><div class="cl">mg − N = ma</div><div class="ar"><i></i><span>求解</span><span class="why">N = m(g − a)，比重力小</span></div><div class="cl">N = 500 − 100 = 400 N，失重</div></div></div></div>
+  </details>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>三个运动学公式怎么选</td><td>题目不给时间也不问时间</td><td>用 <x-m>v^2-v_0^2=2ax</x-m>，避开 <x-m>t</x-m></td><td>刹车距离、位移速度关系都用它</td></tr>
+<tr><td>追及与相遇</td><td>两物体同向或相向，速度何时相等</td><td>速度相等时距离取极值，临界在这里</td><td>后车追前车，先算共速时刻再比较位移</td></tr>
+<tr><td>超重与失重</td><td>看加速度方向，不看速度方向</td><td>向上加速或向下减速是超重，反之失重</td><td>电梯上升减速时读数小于重力</td></tr>
+<tr><td>连接体</td><td>几个物体加速度相同</td><td>先整体求 <x-m>a</x-m>，再隔离求内力</td><td><x-m>m_1,m_2</x-m> 用绳连，<x-m>T=\frac{m_2}{m_1+m_2}F</x-m></td></tr>
+<tr><td>摩擦力的方向</td><td>相对运动或相对运动趋势的方向</td><td>与相对运动方向相反，不是与运动方向相反</td><td>传送带上物块比带快，摩擦向后</td></tr>
+<tr><td>v-t 图像</td><td>给图求位移或加速度</td><td>斜率是加速度，面积是位移</td><td>—</td></tr>
+<tr><td>斜面临界</td><td>恰好不滑</td><td><x-m>\tan\theta=\mu</x-m> 时临界</td><td>—</td></tr>
+<tr><td>多过程</td><td>先加速后匀速</td><td>分段列式，衔接处速度相同</td><td>—</td></tr>
+<tr><td>整体与隔离</td><td>加速度是否相同</td><td>相同用整体，不同必须隔离</td><td>—</td></tr>
+</table></section>
+<section class="ch opslist">
+<h2 style="font-size:22px">应用题与操作题</h2>
+<p class="note">应用题是把公式放回真实场景，操作题是实验与流程题。两类都不考技巧，考的是条件是否看全、步骤是否漏项。</p>
+<div class="item hitem">
+<div class="name">安全车距怎么算<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>汽车以 <x-m>20\,\mathrm{m/s}</x-m> 行驶，司机反应时间 <x-m>0.5\,\mathrm{s}</x-m>，刹车加速度 <x-m>8\,\mathrm{m/s^2}</x-m>。求从发现情况到停下的总距离。</p>
+<div class="qt-a">
+<p class="st">反应时间内车还在匀速走：<x-m>s_1=20\times0.5=10\,\mathrm{m}</x-m>。</p>
+<p class="st">刹车距离由 <x-m>v^2=2as</x-m> 得 <x-m>s_2=\frac{20^2}{2\times8}=25\,\mathrm{m}</x-m>。</p>
+<p class="st">总距离 <x-m>35\,\mathrm{m}</x-m>，所以安全车距至少留 40 m。</p>
+<p class="st ans"><x-m>35\,\mathrm{m}</x-m>。反应距离与车速成正比，刹车距离与车速平方成正比——雨天限速就是这个道理。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">电梯里的体重计<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>质量 <x-m>60\,\mathrm{kg}</x-m> 的人站在电梯里的体重计上，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求电梯以 <x-m>2\,\mathrm{m/s^2}</x-m> 向上加速、匀速、向上减速三种情况下体重计的读数。</p>
+<div class="qt-a">
+<p class="st">读数等于支持力 <x-m>N</x-m>，由牛顿第二定律 <x-m>N-mg=ma</x-m>（向上为正）。</p>
+<p class="st">向上加速 <x-m>a=2</x-m>：<x-m>N=600+120=720\,\mathrm{N}</x-m>，超重。</p>
+<p class="st">匀速 <x-m>a=0</x-m>：<x-m>N=600\,\mathrm{N}</x-m>，等于重力。</p>
+<p class="st">向上减速 <x-m>a=-2</x-m>：<x-m>N=600-120=480\,\mathrm{N}</x-m>，失重。</p>
+<p class="st ans">720 N、600 N、480 N。判断超重失重只看加速度方向，与速度方向无关。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">用打点计时器测加速度<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>用打点计时器研究匀变速直线运动，纸带上的点距依次为 <x-m>s_1,s_2,\dots</x-m>，相邻计数点间隔 <x-m>T=0.1\,\mathrm{s}</x-m>。写出测加速度的步骤与算法。</p>
+<div class="qt-a">
+<p class="st">器材与固定：把打点计时器固定在长木板一端，纸带穿过限位孔，先接通电源再释放小车。</p>
+<p class="st">取点：舍去开头密集的点，从某点开始每 5 个间隔取一个计数点，则 <x-m>T=0.1\,\mathrm{s}</x-m>。</p>
+<p class="st">测量：用刻度尺量各段位移 <x-m>s_1,\dots,s_6</x-m>，注意读数估读到毫米下一位。</p>
+<p class="st">算加速度：用逐差法 <x-m>a=\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}</x-m>，比只用两段误差小。</p>
+<p class="st ans">先通电后放车、舍密集点、逐差法求 <x-m>a</x-m>。电源频率 50 Hz 时刻点间隔为 0.02 s。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">平衡摩擦力这一步<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>在“探究加速度与力、质量的关系”实验中，为什么要把长木板一端垫高？怎样判断已经平衡好？</p>
+<div class="qt-a">
+<p class="st">目的：让重力的下滑分量抵消小车所受的摩擦，使绳的拉力近似等于小车所受合外力。</p>
+<p class="st">做法：不挂砝码盘，把长木板不带滑轮的一端垫高，轻推小车。</p>
+<p class="st">判断：纸带上打出的点间距均匀（小车做匀速运动），说明摩擦已被平衡。</p>
+<p class="st">注意：平衡后不能再改变小车质量对应的垫高角度，且 <x-m>m_{\text{砝码}}\ll M_{\text{小车}}</x-m> 时绳张力才近似等于砝码重力。</p>
+<p class="st ans">垫高到轻推小车能匀速。这一步没做好，图线不过原点。</p>
+</div></div>
+</section>
+<section class="ch hard" id="hard">
+<h2 style="font-size:24px">进阶与压轴</h2>
+<p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
+<h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
+<div class="item hitem"><div class="name">自由落体与最后 1 秒<span class="lbl">进阶</span></div><p class="qt-q"><span class="tag">题</span>物体从 <x-m>45\,\mathrm{m}</x-m> 高处自由下落，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求落地时间与最后 1 秒内下落的距离。</p><div class="qt-a"><p class="st">由 <x-m>h=\frac12gt^2</x-m> 得 <x-m>t=\sqrt{\frac{2h}{g}}=\sqrt{\frac{90}{10}}=3\,\mathrm{s}</x-m>。</p><p class="st">前 2 秒下落 <x-m>\frac12\times10\times4=20\,\mathrm{m}</x-m>。</p><p class="st">最后 1 秒（第 3 秒）下落 <x-m>45-20=25\,\mathrm{m}</x-m>。</p><p class="st ans"><x-m>3\,\mathrm{s}</x-m>，最后 1 秒下落 <x-m>25\,\mathrm{m}</x-m>。“最后 1 秒”要用总位移减去前面位移，不能直接套 <x-m>\frac12gt^2</x-m>。</p></div></div>
+<div class="item hitem"><div class="name">用相邻位移差求加速度<span class="lbl">进阶</span></div><p class="qt-q"><span class="tag">题</span>物体做匀加速直线运动，第 1 秒内位移 2 m，第 3 秒内位移 6 m。求加速度与初速度。</p><div class="qt-a"><p class="st">设初速度 <x-m>v_0</x-m>、加速度 <x-m>a</x-m>，第 1 秒位移 <x-m>v_0+\frac a2=2</x-m>。</p><p class="st">第 3 秒位移等于前 3 秒减前 2 秒：<x-m>v_0+2.5a=6</x-m>。</p><p class="st">两式相减：<x-m>2a=4</x-m>，<x-m>a=2\,\mathrm{m/s^2}</x-m>。</p><p class="st">代回得 <x-m>v_0=1\,\mathrm{m/s}</x-m>。</p><p class="st ans"><x-m>a=2\,\mathrm{m/s^2}</x-m>，<x-m>v_0=1\,\mathrm{m/s}</x-m>。相邻相等时间内的位移差为 <x-m>aT^2</x-m>，这题差 4，所以 <x-m>a=2</x-m>。</p></div></div>
+<h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
+<div class="item hitem"><div class="name">斜面上拉物的临界力<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>质量 <x-m>2\,\mathrm{kg}</x-m> 的物块放在倾角 <x-m>30^\circ</x-m> 的斜面上，动摩擦因数 <x-m>\mu=\frac{\sqrt3}{5}</x-m>，<x-m>g=10\,\mathrm{m/s^2}</x-m>。用沿斜面向上的力 <x-m>F</x-m> 拉物块，求刚能拉动时的最小力。</p><div class="qt-a"><p class="st">沿斜面方向，重力有向下的分量：<x-m>mg\sin30^\circ=2\times10\times\frac12=10\,\mathrm{N}</x-m>。</p><p class="st">垂直斜面方向：<x-m>N=mg\cos30^\circ=2\times10\times\frac{\sqrt3}{2}=10\sqrt3\,\mathrm{N}</x-m>。</p><p class="st">最大静摩擦近似取 <x-m>f=\mu N=\frac{\sqrt3}{5}\times10\sqrt3=6\,\mathrm{N}</x-m>。</p><p class="st">刚要向上滑动时，拉力恰好抵消重力分量与最大静摩擦：<x-m>F_{\min}=10-6=4\,\mathrm{N}</x-m>。</p><p class="st ans"><x-m>4\,\mathrm{N}</x-m>。注意摩擦力的方向与相对运动趋势相反，这里是沿斜面向下。</p></div></div>
+<div class="item hitem"><div class="name">连接体的加速度与绳张力<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>光滑水平面上，<x-m>m_1=3\,\mathrm{kg}</x-m> 与 <x-m>m_2=2\,\mathrm{kg}</x-m> 用轻绳连接，水平恒力 <x-m>F=10\,\mathrm{N}</x-m> 作用在 <x-m>m_1</x-m> 上。求整体加速度与绳中张力。</p><div class="qt-a"><p class="st">先整体：绳是内力，对整体用牛顿第二定律，<x-m>a=\frac{F}{m_1+m_2}=\frac{10}{5}=2\,\mathrm{m/s^2}</x-m>。</p><p class="st">再隔离 <x-m>m_2</x-m>：它只受绳的拉力（水平面光滑），所以 <x-m>T=m_2a=2\times2=4\,\mathrm{N}</x-m>。</p><p class="st">验算 <x-m>m_1</x-m>：<x-m>F-T=10-4=6\,\mathrm{N}</x-m>，<x-m>m_1a=3\times2=6\,\mathrm{N}</x-m>，对得上。</p><p class="st ans"><x-m>a=2\,\mathrm{m/s^2}</x-m>，<x-m>T=4\,\mathrm{N}</x-m>。连接体一律先整体求加速度，再隔离求内力。</p></div></div>
+<h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
+<div class="item hitem"><div class="name">传送带上的物块<span class="lbl">竞赛</span></div><p class="qt-q"><span class="tag">题</span>水平传送带以 <x-m>2\,\mathrm{m/s}</x-m> 向右匀速运动，物块以 <x-m>4\,\mathrm{m/s}</x-m> 从左侧滑上传送带，动摩擦因数 <x-m>0.2</x-m>，传送带长 <x-m>3\,\mathrm{m}</x-m>。</p><svg class="figsvg" data-name="belt" data-geo="36,26,402,130,0,9.2,0,3.6" data-w="460" data-h="180" viewBox="0 0 460 180" width="460" height="180" role="img" aria-label="传送带上的物块"><rect x="0" y="0" width="460" height="180" fill="#ffffff"/><g class="fg"><line x1="53.5" y1="119.9" x2="420.5" y2="119.9" stroke="#33465c" stroke-width="2.20"/>
+<line x1="62.2" y1="119.9" x2="55.2" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="84.1" y1="119.9" x2="77.1" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="105.9" y1="119.9" x2="98.9" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="127.8" y1="119.9" x2="120.8" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="149.6" y1="119.9" x2="142.6" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="171.5" y1="119.9" x2="164.5" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="193.3" y1="119.9" x2="186.3" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="215.2" y1="119.9" x2="208.2" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="237" y1="119.9" x2="230" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="258.8" y1="119.9" x2="251.9" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="280.7" y1="119.9" x2="273.7" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="302.5" y1="119.9" x2="295.6" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="324.4" y1="119.9" x2="317.4" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="346.2" y1="119.9" x2="339.2" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="368.1" y1="119.9" x2="361.1" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="389.9" y1="119.9" x2="382.9" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<line x1="411.8" y1="119.9" x2="404.8" y2="130" stroke="#c9d2de" stroke-width="1"/>
+<path d="M75.3,119.9 L110.3,119.9 L110.3,83.8 L75.3,83.8 Z" fill="#e7eef8" stroke="#22303f" stroke-width="1.50" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<g class="arw" stroke="#b83a2e" stroke-width="2" stroke-linecap="round"><line x1="121.2" y1="100" x2="169.3" y2="100"/><path class="hd" d="M169.3,100 L161.3,96.4 L161.3,103.6 Z" fill="#b83a2e" stroke="none"/></g>
+<text x="145.2" y="93.9" font-family="'Times New Roman',Times,serif" font-size="11" fill="#b83a2e" text-anchor="middle" dominant-baseline="central">4 m/s</text>
+<g class="arw" stroke="#1d7a56" stroke-width="2" stroke-linecap="round"><line x1="219.5" y1="136.1" x2="267.6" y2="136.1"/><path class="hd" d="M267.6,136.1 L259.6,132.5 L259.6,139.7 Z" fill="#1d7a56" stroke="none"/></g>
+<text x="243.6" y="143.7" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#1d7a56" text-anchor="middle" dominant-baseline="central">带 2 m/s</text>
+<line x1="75.3" y1="67.5" x2="403" y2="67.5" stroke="#8a97a8" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="237" y="61.4" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">带长 3 m</text>
+<g class="arw" stroke="#8a97a8" stroke-width="1.40" stroke-linecap="round"><line x1="403" y1="67.5" x2="403" y2="114.5"/><path class="hd" d="M403,114.5 L406.6,106.5 L399.4,106.5 Z" fill="#8a97a8" stroke="none"/></g>
+<g class="arw" stroke="#8a97a8" stroke-width="1.40" stroke-linecap="round"><line x1="403" y1="114.5" x2="403" y2="67.5"/><path class="hd" d="M403,67.5 L399.4,75.5 L406.6,75.5 Z" fill="#8a97a8" stroke="none"/></g></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#33465c"></i>传送带</span><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>物块</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>物块初速 4 m/s</span><span class="lgi"><i class="lgm seg" style="background:#1d7a56"></i>带速 2 m/s</span><span class="lgi"><i class="lgm dash" style="border-top-color:#8a97a8"></i>带长 3 m</span></div><p class="qt-q">求物块离开传送带时的速度。</p><div class="qt-a"><p class="st">物块速度大于传送带，相对皮带向右滑，摩擦力向左。</p><p class="st">加速度大小 <x-m>a=\mu g=2\,\mathrm{m/s^2}</x-m>，做匀减速。</p><p class="st">减速到 <x-m>2\,\mathrm{m/s}</x-m> 所需位移：<x-m>s=\frac{4^2-2^2}{2\times2}=3\,\mathrm{m}</x-m>。</p><p class="st">恰好等于带长，说明在右端时速度刚好降到 <x-m>2\,\mathrm{m/s}</x-m>。</p><p class="st ans"><x-m>2\,\mathrm{m/s}</x-m>。若带更长，物块会与带同速后不再受摩擦。</p></div></div>
+</section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
+<nav class="pager">
+  
+  <a href="physics.html">物理目录</a>
+  <a href="ph02.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main></div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body></html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.1 定义域与值域 · 二 函数 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">二 函数</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" class="on" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">二</span>函数</h1>
+  <nav class="secnav"><a href="ch02-s1.html" class="on" aria-current="page">2.1 定义域与值域</a><a href="ch02-s2.html">2.2 单调性</a><a href="ch02-s3.html">2.3 奇偶性与对称性</a><a href="ch02-s4.html">2.4 指数与对数运算</a><a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a><a href="ch02-s6.html">2.6 函数图象变换</a><a href="ch02-s7.html">2.7 零点与函数模型</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s1">2.1 定义域与值域</h3>
+      <p class="note">一个正方形的边长如果是 <x-m>x</x-m> 厘米，面积就是 <x-m>x^2</x-m> 平方厘米。边长取 2 时面积是 4，取 3 时面积是 9，每一个允许的边长都有唯一一个面积与之对应。把边长记作 <x-m>x</x-m>、面积记作 <x-m>y</x-m>，这条对应关系写成 <x-m>y=x^2</x-m>。实际图形里边长要大于 0，所以 <x-m>x</x-m> 只能取正数；如果只讨论面积公式本身，<x-m>x</x-m> 也可以取任意实数。允许 <x-m>x</x-m> 取哪些值、由此得到哪些 <x-m>y</x-m>，正是本节要讲清楚的“定义域”和“值域”。</p>
+
+      <div class="item">
+        <div class="name">函数、定义域与值域<span class="lbl">概念</span></div>
+        <p class="note">设 <x-m>D</x-m> 是一个非空实数集。如果按照某种对应规则，对 <x-m>D</x-m> 中的每一个 <x-m>x</x-m>，都有唯一确定的实数 <x-m>y</x-m> 与之对应，就称 <x-m>y</x-m> 是 <x-m>x</x-m> 的函数，记作 <x-m>y=f(x)</x-m>，其中 <x-m>x\in D</x-m>。记号 <x-m>f(x)</x-m> 读作“f 在 x 处的值”，<x-m>f</x-m> 是这条对应规则的名字，<x-m>f(x)</x-m> 是一个整体，并不表示 <x-m>f</x-m> 乘 <x-m>x</x-m>。集合 <x-m>D</x-m> 叫函数的定义域，也就是自变量允许取的全体；函数值的全体 <x-m>\{f(x)\mid x\in D\}</x-m> 叫值域。定义域和值域都是数集，它们的区间写法回顾见 <a href="ch01-s1.html">1.1 集合</a>。</p>
+        <p class="note">“唯一确定”是定义里最要紧的几个字。若规定 <x-m>y^2=x</x-m> 且 <x-m>x\ge0</x-m>，取 <x-m>x=4</x-m> 时 <x-m>y</x-m> 可以是 2 也可以是 <x-m>-2</x-m>，同一个 <x-m>x</x-m> 对应了两个 <x-m>y</x-m>，所以 <x-m>y</x-m> 不是 <x-m>x</x-m> 的函数。反过来，不同的 <x-m>x</x-m> 对应同一个 <x-m>y</x-m> 是允许的：在 <x-m>f(x)=x^2-2x+3</x-m> 里，<x-m>f(-1)=6</x-m>，<x-m>f(3)=6</x-m>，两个不同的自变量得到相同的函数值，这不影响它是函数。</p>
+        <p class="note">函数值的记号就是代入。仍取 <x-m>f(x)=x^2-2x+3</x-m>，则 <x-m>f(0)=3</x-m>，<x-m>f(2)=3</x-m>；把 <x-m>x</x-m> 换成字母 <x-m>a</x-m>，得到 <x-m>f(a)=a^2-2a+3</x-m>；把 <x-m>x</x-m> 换成 <x-m>a+1</x-m>，整个 <x-m>x</x-m> 都要换掉，<x-m>f(a+1)=(a+1)^2-2(a+1)+3=a^2+2</x-m>。后面遇到 <x-m>f(2x-1)</x-m> 这类式子，做法完全相同：把括号里的整体代进原来的 <x-m>x</x-m>。</p>
+        <p class="note">如果 <x-m>y=f(x)</x-m> 的定义域是 <x-m>D</x-m>，值域就是所有 <x-m>f(x)</x-m>（<x-m>x</x-m> 取遍 <x-m>D</x-m>）组成的集合。以 <x-m>f(x)=x^2-2x+3</x-m>、<x-m>D=\mathbb R</x-m> 为例，配方得 <x-m>f(x)=(x-1)^2+2\ge2</x-m>，等号在 <x-m>x=1</x-m> 时成立，所以值域是 <x-m>[2,+\infty)</x-m>。同一个解析式若只允许 <x-m>x\in[-1,2]</x-m>，值域就变成 <x-m>[2,6]</x-m>：最小值仍是顶点处的 2，最大值在离对称轴 <x-m>x=1</x-m> 更远的端点 <x-m>x=-1</x-m> 处取到，为 6。定义域一变，值域往往跟着变。</p>
+        <p class="note">两个函数相同，要求定义域相同，并且定义域中每个 <x-m>x</x-m> 处的函数值都相同。于是 <x-m>f(x)=x</x-m> 与 <x-m>g(x)=\frac{x^2}{x}</x-m> 不是同一个函数：后者要求 <x-m>x\ne0</x-m>，定义域不同。判断两个函数是否相同，先看定义域，再看对应关系。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">定义域：每一处限制都要满足<span class="lbl">方法</span></div>
+        <p class="note">求定义域就是找出让解析式有意义的所有 <x-m>x</x-m>。看一个同时含分式和根式的例子：<x-m>f(x)=\frac1{x-1}+\sqrt{2-x}</x-m>。分式的分母不能为 0，所以 <x-m>x-1\ne0</x-m>，即 <x-m>x\ne1</x-m>；偶次根号下的式子必须非负，所以 <x-m>2-x\ge0</x-m>，即 <x-m>x\le2</x-m>。两个条件要同时成立，取交集得 <x-m>x\le2</x-m> 且 <x-m>x\ne1</x-m>，定义域是 <x-m>(-\infty,1)\cup(1,2]</x-m>。这里用到的移项、不等号方向不变等规则，见 <a href="ch01-s3.html">1.3 不等式的性质</a>。</p>
+        <table class="tbl">
+          <tr><th style="width:30%">结构</th><th>限制条件</th><th>例子</th></tr>
+          <tr><td>分式 <x-m>\frac{g(x)}{h(x)}</x-m></td><td>分母 <x-m>h(x)\ne0</x-m></td><td><x-m>\frac1{x-1}</x-m> 要求 <x-m>x\ne1</x-m></td></tr>
+          <tr><td>偶次根式 <x-m>\sqrt{g(x)}</x-m></td><td>被开方式 <x-m>g(x)\ge0</x-m></td><td><x-m>\sqrt{2-x}</x-m> 要求 <x-m>x\le2</x-m></td></tr>
+          <tr><td>对数 <x-m>\log_a g(x)</x-m></td><td>真数 <x-m>g(x)\gt0</x-m>，底数 <x-m>a\gt0</x-m> 且 <x-m>a\ne1</x-m></td><td><x-m>\lg(x+1)</x-m> 要求 <x-m>x\gt-1</x-m></td></tr>
+          <tr><td>零次幂 <x-m>g(x)^0</x-m></td><td>底数 <x-m>g(x)\ne0</x-m></td><td><x-m>(x-2)^0</x-m> 要求 <x-m>x\ne2</x-m></td></tr>
+        </table>
+        <p class="note">对数的定义和底数 <x-m>a</x-m> 的限制在 <a href="ch02-s4.html">2.4</a> 会从头讲；这里先知道“对数的真数必须大于 0”就能列定义域。将来在 <a href="ch04-s2.html">4.2 定义、符号与同角关系</a> 学正切函数时，它的定义域限制也是同一类问题。</p>
+        <p class="note">多个限制同时出现时取交集，不是只写其中一个。例如 <x-m>f(x)=\sqrt{x-1}+\sqrt{1-x}</x-m> 要求 <x-m>x\ge1</x-m> 和 <x-m>x\le1</x-m> 同时成立，只能 <x-m>x=1</x-m>，定义域是 <x-m>\{1\}</x-m>，不能因为两个根式看起来“都有定义”就写成全体实数。</p>
+        <p class="note">定义域要按原式判断，不能先约分再看。函数 <x-m>f(x)=\frac{x^2}{x}</x-m> 化简后等于 <x-m>x</x-m>，但原式在 <x-m>x=0</x-m> 处分母为 0，所以定义域是 <x-m>\{x\mid x\ne0\}</x-m>，图象是直线 <x-m>y=x</x-m> 去掉原点。先约分会把限制丢掉。</p>
+        <p class="note">抽象函数的定义域只看“括号里的整体”。已知 <x-m>f(x)</x-m> 的定义域是 <x-m>(-1,2]</x-m>，意思是只要括号里是一个数 <x-m>u</x-m>，就必须满足 <x-m>-1\lt u\le2</x-m>。所以 <x-m>f(2x-1)</x-m> 要有意义，需要 <x-m>-1\lt 2x-1\le2</x-m>，各部分加 1 得 <x-m>0\lt2x\le3</x-m>，再除以 2 得 <x-m>0\lt x\le\frac32</x-m>，它的定义域是 <x-m>(0,\frac32]</x-m>。再如 <x-m>f(x)</x-m> 的定义域是 <x-m>[0,2]</x-m>，则 <x-m>f(x^2)</x-m> 要求 <x-m>0\le x^2\le2</x-m>，解得 <x-m>-\sqrt2\le x\le\sqrt2</x-m>；不能直接把 <x-m>x^2</x-m> 换成 <x-m>x</x-m> 的范围了事。</p>
+        <p class="note">含参数的定义域问题会反过来问：已知 <x-m>f(x)=\sqrt{mx^2+mx+1}</x-m> 的定义域是 <x-m>\mathbb R</x-m>，求 <x-m>m</x-m>。定义域为 <x-m>\mathbb R</x-m> 等价于 <x-m>mx^2+mx+1\ge0</x-m> 对一切实数 <x-m>x</x-m> 成立。二次项系数含参数，先看它是否为 0，再决定用不用判别式，具体过程见本节末尾的变式；一般的一元二次不等式解法见 <a href="ch01-s4.html">1.4 一元二次不等式</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">值域的求法<span class="lbl">方法</span></div>
+        <p class="note">求值域就是求函数值的全体，常用的手段是把函数改写成容易看出取值范围的样子。最直接的是配方。对 <x-m>f(x)=x^2-2x+3</x-m>（<x-m>x\in[-1,2]</x-m>），配方得 <x-m>f(x)=(x-1)^2+2</x-m>；平方项最小为 0，在 <x-m>x=1</x-m> 处取到，所以最小值是 2，最大值要在区间端点处比较：<x-m>f(-1)=6</x-m>，<x-m>f(2)=3</x-m>，最大值是 6。值域为 <x-m>[2,6]</x-m>。配方后还要检查顶点是否落在给定区间内，否则最小值可能不在顶点取到。</p>
+        <p class="note">含根号的式子可以换元，把根号整体设成字母。求 <x-m>y=x+\sqrt{1-x}</x-m> 的值域，令 <x-m>t=\sqrt{1-x}</x-m>，根号表示算术平方根，所以 <x-m>t\ge0</x-m>，并且 <x-m>x=1-t^2</x-m>。代入得 <x-m>y=1-t^2+t=-(t-\frac12)^2+\frac54</x-m>。这是关于 <x-m>t</x-m> 的二次式，开口向下，顶点在 <x-m>t=\frac12</x-m>，满足 <x-m>t\ge0</x-m>，最大值是 <x-m>\frac54</x-m>。当 <x-m>t</x-m> 越来越大时 <x-m>y</x-m> 可以任意小，所以值域是 <x-m>(-\infty,\frac54]</x-m>。换元时一定要把新字母的范围写出来，否则容易把不属于原函数的范围也算进去。</p>
+        <p class="note">分子分母都是 <x-m>x</x-m> 的一次式时，可以分离常数。求 <x-m>y=\frac{2x+1}{x-1}</x-m> 的值域，把分子写成 <x-m>2(x-1)+3</x-m>，于是 <x-m>y=2+\frac3{x-1}</x-m>。分式 <x-m>\frac3{x-1}</x-m> 不可能等于 0，所以 <x-m>y\ne2</x-m>；反过来，任意 <x-m>y\ne2</x-m> 都能由 <x-m>x=1+\frac3{y-2}</x-m> 得到，且这个 <x-m>x</x-m> 不等于 1，确实在原定义域内。因此值域是 <x-m>\{y\mid y\ne2\}</x-m>，直线 <x-m>y=2</x-m> 是图象的渐近线。</p>
+        <p class="note">根号之外的有理分式可以用判别式。求 <x-m>y=\frac{x}{x^2+1}</x-m> 的值域，把式子看成关于 <x-m>x</x-m> 的方程：<x-m>yx^2-x+y=0</x-m>。若 <x-m>y=0</x-m>，方程变成 <x-m>-x=0</x-m>，有解 <x-m>x=0</x-m>，所以 0 在值域里。若 <x-m>y\ne0</x-m>，它是二次方程，要有实数解必须 <x-m>\Delta=(-1)^2-4y^2\ge0</x-m>，即 <x-m>-\frac12\le y\le\frac12</x-m> 且 <x-m>y\ne0</x-m>。合并 <x-m>y=0</x-m> 的情形，值域为 <x-m>[-\frac12,\frac12]</x-m>。端点确实能取到：<x-m>y=\frac12</x-m> 时方程 <x-m>\frac12x^2-x+\frac12=0</x-m> 的根是 <x-m>x=1</x-m>，<x-m>y=-\frac12</x-m> 时根是 <x-m>x=-1</x-m>。用判别式时，先单独处理二次项系数为 0 的情形，这一步不能漏。</p>
+        <p class="note">也可以用单调性和基本不等式。对 <x-m>x\gt0</x-m>，<x-m>y=x+\frac4x\ge2\sqrt{x\cdot\frac4x}=4</x-m>，等号在 <x-m>x=\frac4x</x-m> 即 <x-m>x=2</x-m> 时成立，所以值域为 <x-m>[4,+\infty)</x-m>。基本不等式的条件和证明见 <a href="ch01-s5.html">1.5 基本不等式</a>。如果只取区间 <x-m>x\in[1,4]</x-m>，顶点 <x-m>x=2</x-m> 在区间内，最小值仍是 4，最大值要在两个端点比较：<x-m>f(1)=5</x-m>，<x-m>f(4)=5</x-m>，值域为 <x-m>[4,5]</x-m>。</p>
+        <p class="note">值域有时只是一个开区间，这时函数没有最大值或最小值。例如 <x-m>y=\frac1x</x-m> 在 <x-m>(0,1)</x-m> 上，<x-m>x</x-m> 越接近 0，<x-m>y</x-m> 越大且可以超过任何给定的正数，但取不到正无穷；<x-m>x</x-m> 越接近 1，<x-m>y</x-m> 越接近 1 但取不到 1。值域是 <x-m>(1,+\infty)</x-m>，没有最小值，也没有最大值。说“最小值是 1”是错的，因为 1 根本不在值域里。更系统的求最值方法，包括用导数处理一般函数，见 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">分段函数<span class="lbl">形式</span></div>
+        <p class="note">有些对应规则在不同范围用不同式子。例如绝对值函数就是分段写的：<x-m>|x|=\begin{cases}x\ge0\text{ 时取 }x\\x\lt0\text{ 时取 }-x\end{cases}</x-m>。它仍然是一个函数：定义域是 <x-m>\mathbb R</x-m>，每个 <x-m>x</x-m> 只按自己的范围选一段计算；值域是 <x-m>[0,+\infty)</x-m>。绝对值的距离含义见 <a href="ch01-s6.html">1.6 绝对值不等式</a>。</p>
+        <p class="note">再如 <x-m>f(x)=\begin{cases}x+1\ (x\lt0)\\x^2\ (x\ge0)\end{cases}</x-m>。定义域是两段定义域的并集 <x-m>(-\infty,0)\cup[0,+\infty)=\mathbb R</x-m>。求 <x-m>f(-2)</x-m> 时 <x-m>-2\lt0</x-m>，用第一段得 <x-m>f(-2)=-1</x-m>；求 <x-m>f(0)</x-m> 时 <x-m>0\ge0</x-m>，用第二段得 <x-m>f(0)=0</x-m>，第一段虽然也能算出一个数，但条件不满足，不能用。分段点归哪一段，由不等号决定。</p>
+        <p class="note">分段函数的值域是各段值域的并集。上面这个函数：当 <x-m>x\lt0</x-m> 时 <x-m>x+1\lt1</x-m>，这一段的值域是 <x-m>(-\infty,1)</x-m>；当 <x-m>x\ge0</x-m> 时 <x-m>x^2\ge0</x-m>，这一段的值域是 <x-m>[0,+\infty)</x-m>。并起来是 <x-m>\mathbb R</x-m>。求分段函数值域时要分别求每一段，再取并集；求定义域时取各段条件在数轴上的并集。解分段函数的问题，先看清题目问的是哪一段，再看分段点附近。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求 <x-m>f(x)=\sqrt{2-x}+\lg(x+1)</x-m> 的定义域。</div><div class="qt-a">
+          <p class="st">根号和对数各自有限制，两个条件要同时成立。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\sqrt{2-x}</x-m></div>
+            <div class="ar"><i></i><span>偶次根式</span><span class="why">被开方式不小于 0</span></div>
+            <div class="cl"><x-m>2-x\ge0\iff x\le2</x-m></div>
+            <div class="cl"><x-m>\lg(x+1)</x-m></div>
+            <div class="ar"><i></i><span>对数</span><span class="why">真数必须大于 0，lg 表示以 10 为底的对数</span></div>
+            <div class="cl"><x-m>x+1\gt0\iff x\gt-1</x-m></div>
+            <div class="ar"><i></i><span>取交集</span><span class="why">两条都满足才行</span></div>
+            <div class="cl"><x-m>-1\lt x\le2</x-m></div>
+          </div>
+          <p class="st ans">定义域为 <x-m>(-1,2]</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>f(x)</x-m> 的定义域为 <x-m>(-1,2]</x-m>，求 <x-m>f(2x-1)</x-m> 的定义域。</div><div class="qt-a">
+          <p class="st">括号里的整体要落在 <x-m>f</x-m> 的定义域内。</p>
+          <div class="calc">
+            <div class="cl"><x-m>-1\lt2x-1\le2</x-m></div>
+            <div class="ar"><i></i><span>各部分加 1</span><span class="why">不等号方向不变</span></div>
+            <div class="cl"><x-m>0\lt2x\le3</x-m></div>
+            <div class="ar"><i></i><span>除以 2</span><span class="why">2 是正数，方向不变</span></div>
+            <div class="cl"><x-m>0\lt x\le\frac32</x-m></div>
+          </div>
+          <p class="st ans">定义域为 <x-m>(0,\frac32]</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>y=\frac{x^2+1}{x^2+2}</x-m> 的值域。</div><div class="qt-a">
+          <p class="st">分子凑出分母，把式子写成一个常数减一个分式。</p>
+          <div class="calc">
+            <div class="cl"><x-m>y=\frac{x^2+1}{x^2+2}</x-m></div>
+            <div class="ar"><i></i><span>恒等变形</span><span class="why">分子 <x-m>(x^2+2)-1</x-m></span></div>
+            <div class="cl"><x-m>y=1-\frac1{x^2+2}</x-m></div>
+            <div class="ar"><i></i><span>看分母范围</span><span class="why"><x-m>x^2\ge0</x-m>，所以 <x-m>x^2+2\ge2</x-m></span></div>
+            <div class="cl"><x-m>0\lt\frac1{x^2+2}\le\frac12</x-m></div>
+            <div class="ar"><i></i><span>取相反数再加 1</span><span class="why">先有 <x-m>-\frac12\le-\frac1{x^2+2}\lt0</x-m></span></div>
+            <div class="cl"><x-m>\frac12\le y\lt1</x-m></div>
+          </div>
+          <p class="st">当 <x-m>x=0</x-m> 时 <x-m>y=\frac12</x-m>，取到左端点；右端点 1 取不到，因为 <x-m>\frac1{x^2+2}\gt0</x-m>。</p>
+          <p class="st ans">值域为 <x-m>[\frac12,1)</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>f(x)=\sqrt{mx^2+mx+1}</x-m> 的定义域为 <x-m>\mathbb R</x-m>，求 <x-m>m</x-m> 的范围。</div><div class="qt-a">
+          <p class="st">定义域为 <x-m>\mathbb R</x-m> 等价于 <x-m>mx^2+mx+1\ge0</x-m> 对一切实数 <x-m>x</x-m> 成立。二次项系数是 <x-m>m</x-m>，先讨论它是不是 0。</p>
+          <p class="st">当 <x-m>m=0</x-m> 时，左边恒等于 1，<x-m>1\ge0</x-m> 成立，符合要求。</p>
+          <p class="st">当 <x-m>m\gt0</x-m> 时，抛物线开口向上，要一直不低于 0，只需判别式 <x-m>\Delta=m^2-4m\le0</x-m>（<x-m>\Delta</x-m> 读作德尔塔），解得 <x-m>0\le m\le4</x-m>；结合 <x-m>m\gt0</x-m> 得 <x-m>0\lt m\le4</x-m>。注意 <x-m>m=4</x-m> 时式子为 <x-m>4x^2+4x+1=(2x+1)^2</x-m>，最小值正好为 0，也恒非负，所以不能把 4 漏掉。</p>
+          <p class="st">当 <x-m>m\lt0</x-m> 时，抛物线开口向下，当 <x-m>x</x-m> 的绝对值足够大时式子会变成负数，不可能对一切实数成立。</p>
+          <p class="st ans">综合得 <x-m>0\le m\le4</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>f(x)=\begin{cases}x+1\ (x\lt0)\\x^2\ (x\ge0)\end{cases}</x-m> 的值域。</div><div class="qt-a">
+          <p class="st">分段函数一段一段看，最后取并集。</p>
+          <p class="st">当 <x-m>x\lt0</x-m> 时，<x-m>x+1\lt1</x-m>，而且 <x-m>x</x-m> 可以取任意负实数，所以这一段的值域是 <x-m>(-\infty,1)</x-m>。</p>
+          <p class="st">当 <x-m>x\ge0</x-m> 时，<x-m>x^2\ge0</x-m>，且平方可以取到任何非负实数，所以这一段的值域是 <x-m>[0,+\infty)</x-m>。</p>
+          <p class="st">两段的并集是 <x-m>(-\infty,1)\cup[0,+\infty)=\mathbb R</x-m>。</p>
+          <p class="st ans">值域为 <x-m>\mathbb R</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch01.html">← 一 集合、逻辑与不等式</a>
+<a href="ch02.html">本章目录</a>
+<a href="ch02-s2.html">2.2 单调性 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.2 三角函数与解三角形 · 十二 二级结论与易错速查 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">十二 二级结论与易错速查</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" class="on" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">十二</span>二级结论与易错速查</h1>
+  <nav class="secnav"><a href="ch12-s1.html">12.1 函数与导数</a><a href="ch12-s2.html" class="on" aria-current="page">12.2 三角函数与解三角形</a><a href="ch12-s3.html">12.3 解析几何</a><a href="ch12-s4.html">12.4 立体几何</a><a href="ch12-s5.html">12.5 高频易错清单</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">12.2 三角函数与解三角形</h3>
+      <p class="note">三角函数这一章的结论多，但真正容易混的是“角在三角形内时”的特殊性和“辅助角”公式中的范围。下面把高频结论与常见错误集中整理，每条都回到前面的定义和推导。</p>
+
+      <div class="item">
+        <div class="name">三角形中的边角关系<span class="lbl">结论</span></div>
+        <p class="note">设 <x-m>\triangle ABC</x-m> 的三内角为 A、B、C，对边分别为 a、b、c，外接圆半径为 R。由正弦定理 <x-m>\frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}=2R</x-m>，所以边与对角的正弦成正比；再由“大边对大角、大角对大边”，在三角形中有</p>
+        <div class="fml"><x-m>A\gt B\iff a\gt b\iff \sin A\gt \sin B</x-m></div>
+        <p class="note">这个等价关系只在三角形内部成立。离开三角形，<x-m>\sin A\gt\sin B</x-m> 不一定推出 A&gt;B，例如 <x-m>A=150^\circ,B=30^\circ</x-m> 时 sinA=sinB，但 A&gt;B；同一三角形内由于 <x-m>A+B\lt\pi</x-m>，可以避免这种互补角的情况。</p>
+        <p class="note">内角和关系：<x-m>A+B+C=\pi</x-m>，所以 <x-m>\sin(A+B)=\sin C</x-m>，<x-m>\cos(A+B)=-\cos C</x-m>，<x-m>\tan(A+B)=-\tan C</x-m>（正切存在时）。这些常用在化简或判断角的关系。余弦定理 <x-m>c^2=a^2+b^2-2ab\cos C</x-m> 把边角互化；射影定理 <x-m>a=b\cos C+c\cos B</x-m> 也可以由余弦定理相加减得到。</p>
+        <div class="eg"><span class="q">例：在 <x-m>\triangle ABC</x-m> 中，若 <x-m>\sin A=\sin B</x-m>，则 A、B 相等或互补 <x-m>A+B=\pi</x-m>。但在三角形中 <x-m>A+B=\pi</x-m> 会导致 <x-m>C=0</x-m>，不可能，所以只能 <x-m>A=B</x-m>，即 <x-m>a=b</x-m>，三角形为等腰三角形。</span></div>
+        <p class="note">正弦定理、余弦定理的推导见 <a href="ch04-s6.html">4.6 解三角形</a>；内角和与诱导公式见 <a href="ch04-s3.html">4.3 诱导公式</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">辅助角与最值<span class="lbl">公式</span></div>
+        <p class="note">形如 <x-m>a\sin x+b\cos x</x-m> 的式子可以合并成一个正弦函数。把 <x-m>(\sin x,\cos x)</x-m> 看成单位圆上的点，设 <x-m>\sqrt{a^2+b^2}=r</x-m>，取角 φ 使得 <x-m>\cos\varphi=\frac a r</x-m>、<x-m>\sin\varphi=\frac b r</x-m>，则</p>
+        <div class="fml"><x-m>a\sin x+b\cos x=\sqrt{a^2+b^2}\sin(x+\varphi),\qquad (a,b)\ne(0,0),\ \tan\varphi=\frac ba</x-m></div>
+        <p class="note d">展开右边：<x-m>r(\sin x\cos\varphi+\cos x\sin\varphi)=r\sin x\cdot\frac ar+r\cos x\cdot\frac br=a\sin x+b\cos x</x-m>，用的就是两角和的正弦公式（<a href="ch04-s4.html">4.4 和差倍半与辅助角</a>）。其中 φ 的象限由 <x-m>(a,b)</x-m> 的符号决定，不能只看 <x-m>\tan\varphi=\frac ba</x-m> 就是对的；如果 a 为负，φ 可能在第二或第三象限，需要按点 (a,b) 的位置确定。当 a=0 时，<x-m>\tan\varphi</x-m> 不存在，但此时直接是 <x-m>b\cos x</x-m>，不必套公式。</p>
+        <p class="note">用辅助角求最值时，一定要注意 x 的取值范围：<x-m>\sin(x+\varphi)</x-m> 的最大值 1、最小值 −1 只在 <x-m>x+\varphi</x-m> 能取到 <x-m>\frac\pi2+2k\pi</x-m> 或 <x-m>-\frac\pi2+2k\pi</x-m> 时成立。若题目限定 x 在某个区间内，要把 <x-m>x+\varphi</x-m> 的范围求出再判断。</p>
+        <p class="note">三角形面积与最值：面积公式 <x-m>S=\frac12ab\sin C</x-m>，周长、面积的最值常用余弦定理把边的关系化为一个变量，再用基本不等式或辅助角/导数求最值。例如已知 <x-m>a+b</x-m> 或 <x-m>C</x-m> 求 <x-m>a+b</x-m> 的范围，常结合余弦定理 <x-m>c^2=a^2+b^2-2ab\cos C</x-m> 与 <x-m>a^2+b^2\ge2ab</x-m>，注意取等条件能否满足。</p>
+        <div class="eg"><span class="q">例：求 <x-m>f(x)=\sin x+\sqrt3\cos x</x-m> 的最大值。<x-m>a=1,b=\sqrt3</x-m>，<x-m>r=\sqrt{1+3}=2</x-m>，f(x)=<x-m>2\sin\left(x+\frac\pi3\right)</x-m>，最大值 2，在 <x-m>x+\frac\pi3=\frac\pi2+2k\pi</x-m> 即 <x-m>x=\frac\pi6+2k\pi</x-m> 时取到。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">解三角形的多解与角的范围<span class="lbl">易错</span></div>
+        <p class="note">已知两边和其中一边的对角（如已知 a、b、A），解三角形时可能出现零个、一个或两个解。判断的依据是：边 a 对应的高 <x-m>h=b\sin A</x-m>。当 A 为锐角时：若 <x-m>a\lt b\sin A</x-m>，无解；若 <x-m>a=b\sin A</x-m>，一个解（直角三角形）；若 <x-m>b\sin A\lt a\lt b</x-m>，两个解；若 <x-m>a\ge b</x-m>，一个解。当 A 为直角或钝角时：若 <x-m>a\gt b</x-m>，一个解；若 <x-m>a\le b</x-m>，无解。</p>
+        <p class="note">这是因为由正弦定理 <x-m>\sin B=\frac{b\sin A}{a}</x-m>，给定 sinB 的值，B 在 <x-m>(0,\pi)</x-m> 内可能有一个解或两个互补角；利用内角和 <x-m>A+B\lt\pi</x-m> 以及 a 与 b 的大小关系（大边对大角）才能确定哪个角可取。</p>
+        <p class="note">角的范围容易错的地方：三角形内角都在 <x-m>(0,\pi)</x-m>，正弦为正，余弦可正可负；由 sin 值求角时不要漏掉钝角可能，由 cos 值求角时在 <x-m>(0,\pi)</x-m> 内只有一个解。诱导公式、正弦型函数的周期、平移中 <x-m>\varphi</x-m> 的符号、五点法作图等，详见 <a href="ch04-s3.html">4.3 诱导公式</a>、<a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a>。</p>
+        <div class="eg"><span class="q">例：已知 <x-m>a=\sqrt2,b=2,A=30^\circ</x-m>，判断三角形解的个数。<x-m>b\sin A=2\times\frac12=1</x-m>，而 <x-m>1\lt\sqrt2\lt2</x-m>，即 <x-m>b\sin A\lt a\lt b</x-m>，A 为锐角，所以有两个解。</span></div>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>在 <x-m>\triangle ABC</x-m> 中，“A&gt;B”是“sinA&gt;sinB”的什么条件？</div><div class="qt-a">
+          <p class="st">由正弦定理 <x-m>a=2R\sin A,b=2R\sin B</x-m>，所以 sinA&gt;sinB 等价于 a&gt;b。</p>
+          <p class="st">三角形中大边对大角、大角对大边，a&gt;b 等价于 A&gt;B。因此 A&gt;B 是 sinA&gt;sinB 的充要条件。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在 <x-m>\triangle ABC</x-m> 中，若 sinA=sinB，能推出什么？</div><div class="qt-a">
+          <p class="st">由正弦定理 a=b，等边对等角得 A=B，三角形为等腰三角形。</p>
+          <p class="st">注意：一般 sinA=sinB 可以得 A=B 或 A+B=π，但在三角形中 A+B=π 会使 C=0，不可能，所以只有 A=B。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在三角形中化简 sin(A+B)。</div><div class="qt-a">
+          <p class="st">三角形内角和 <x-m>A+B+C=\pi</x-m>，所以 <x-m>A+B=\pi-C</x-m>。</p>
+          <p class="st">由诱导公式 <x-m>\sin(A+B)=\sin(\pi-C)=\sin C</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求函数 <x-m>f(x)=\sin x+\sqrt3\cos x</x-m> 的最大值。</div><div class="qt-a">
+          <p class="st">用辅助角公式：<x-m>\sin x+\sqrt3\cos x=2\sin\left(x+\frac\pi3\right)</x-m>。</p>
+          <p class="st">正弦的最大值为 1，所以 f 的最大值为 2，在 <x-m>x+\frac\pi3=\frac\pi2+2k\pi</x-m> 即 <x-m>x=\frac\pi6+2k\pi</x-m> 时取到。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch12-s1.html">← 12.1 函数与导数</a>
+<a href="ch12.html">本章目录</a>
+<a href="ch12-s3.html">12.3 解析几何 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

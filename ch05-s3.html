@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3 数量积 · 五 平面向量 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">五 平面向量</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" class="on" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">五</span>平面向量</h1>
+  <nav class="secnav"><a href="ch05-s1.html">5.1 基本概念</a><a href="ch05-s2.html">5.2 线性运算</a><a href="ch05-s3.html" class="on" aria-current="page">5.3 数量积</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">5.3 数量积</h3>
+      <p class="note">用一根绳子斜向上拉一个箱子沿水平地面移动。拉力 <x-m>\vec F</x-m> 与位移 <x-m>\vec s</x-m> 的夹角为 <x-m>\theta</x-m>，沿位移方向的拉力分量是 <x-m>|\vec F|\cos\theta</x-m>，所以功 <x-m>W=|\vec F||\vec s|\cos\theta</x-m>。若拉力与位移垂直，<x-m>\cos\theta=0</x-m>，不做功；若夹角是钝角，<x-m>\cos\theta\lt0</x-m>，做负功，例如摩擦力。把 <x-m>|\vec a||\vec b|\cos\theta</x-m> 这个数单独拿出来研究，就得到向量的数量积。它把两个向量的模与夹角合成一个实数，后面的垂直判定、长度计算、夹角公式都从它出发。</p>
+
+      <div class="item">
+        <div class="name">数量积的定义与几何意义<span class="lbl">核心</span></div>
+        <p class="note">先明确两个向量的夹角。两个非零向量 <x-m>\vec a</x-m>、<x-m>\vec b</x-m>，把它们的起点移到同一点 O，作 <x-m>\vec{OA}=\vec a</x-m>、<x-m>\vec{OB}=\vec b</x-m>，把 <x-m>\angle AOB</x-m> 记为 <x-m>\theta</x-m>（读作西塔），规定 <x-m>0\le\theta\le\pi</x-m>。当 <x-m>\theta=0</x-m> 时两向量同向，当 <x-m>\theta=\pi</x-m> 时反向，当 <x-m>\theta=\frac\pi2</x-m> 时垂直。夹角不因平移而改变，所以可以在任何方便的位置量角。</p>
+        <div class="fml"><x-m>\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta</x-m></div>
+        <p class="note"><x-m>\vec a\cdot\vec b</x-m> 读作“向量 a 与向量 b 的数量积”，也读作“a 点乘 b”，结果是一个实数，可以正、可以零、可以负，不是向量。规定零向量与任何向量的数量积为 0；当 <x-m>\vec a</x-m> 或 <x-m>\vec b</x-m> 为零向量时，夹角没有确定意义，数量积按 0 计算。</p>
+        <p class="note">几何意义来自投影。把 <x-m>\vec a</x-m>、<x-m>\vec b</x-m> 的起点放在 O，从 <x-m>\vec a</x-m> 的终点向 <x-m>\vec b</x-m> 所在的直线作垂线，垂足记作 H。线段 OH 的长度是 <x-m>|\vec a||\cos\theta|</x-m>；把 <x-m>\theta</x-m> 为钝角时 <x-m>\cos\theta\lt0</x-m> 的符号一并保留，数 <x-m>|\vec a|\cos\theta</x-m> 叫 <x-m>\vec a</x-m> 在 <x-m>\vec b</x-m> 方向上的投影，它可以是负数。于是</p>
+        <div class="fml"><x-m>\vec a\cdot\vec b=|\vec b|\times(\vec a\ \text{在}\ \vec b\ \text{上的投影})=|\vec a|\times(\vec b\ \text{在}\ \vec a\ \text{上的投影})</x-m></div>
+        <p class="note">投影为正说明两向量夹角为锐角，投影为零说明夹角为直角，投影为负说明夹角为钝角。投影是一个带符号的数，不是向量；若要把投影画成向量，它在 <x-m>\vec b</x-m> 方向上的部分是 <x-m>\frac{\vec a\cdot\vec b}{|\vec b|^2}\vec b</x-m>，推导见下一张卡片的投影公式。做功的公式里，功是拉力大小乘位移在拉力方向上的投影，与这里的几何意义是同一件事。</p>
+        <div class="eg"><span class="q">例：<x-m>|\vec a|=2</x-m>，<x-m>|\vec b|=3</x-m>。若夹角为 <x-m>60^\circ</x-m>，则 <x-m>\vec a\cdot\vec b=2\times3\times\cos60^\circ=2\times3\times\frac12=3</x-m>；若夹角为 <x-m>120^\circ</x-m>，则 <x-m>\vec a\cdot\vec b=2\times3\times\cos120^\circ=2\times3\times\left(-\frac12\right)=-3</x-m>。<x-m>\vec a</x-m> 在 <x-m>\vec b</x-m> 上的投影在第一种情形是 <x-m>2\cos60^\circ=1</x-m>，在第二种情形是 <x-m>2\cos120^\circ=-1</x-m>。</span></div>
+        <p class="note">由 <x-m>|\cos\theta|\le1</x-m> 得 <x-m>|\vec a\cdot\vec b|\le|\vec a||\vec b|</x-m>，等号当且仅当两向量平行（同向或反向，或有一个为零）。这正是二维形式的柯西不等式，完整的代数形式与证明见 <a href="ch01-s7.html">1.7 拓展：柯西不等式</a>。数量积中余弦的来源是三角函数的定义，见 <a href="ch04-s2.html">4.2 定义、符号与同角关系</a>；物理中的功与投影，见 <a href="ph03-s1.html">物理 3.1 功与功率</a>。</p>
+        <p class="note">还要留意 <x-m>\vec a\cdot\vec b=0</x-m> 与垂直的关系。两个非零向量数量积为零时，<x-m>\cos\theta=0</x-m>，夹角为 <x-m>90^\circ</x-m>，两者垂直；反过来也成立。若其中有一个是零向量，数量积也是 0，但零向量的方向不确定，夹角与垂直都不谈，所以题目出现“垂直”时，先确认两向量是否非零，含参数时要把零向量单独检查。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">坐标公式、夹角与投影<span class="lbl">公式</span></div>
+        <p class="note">两个向量有坐标时，数量积能不能不算夹角就直接算出来？取 <x-m>\vec a=(1,2)</x-m>、<x-m>\vec b=(2,-1)</x-m>，先猜一猜：如果按“对应坐标相乘再相加”算，<x-m>1\times2+2\times(-1)=0</x-m>，说明这两个向量垂直。这个猜测对任意的 <x-m>\vec a=(x_1,y_1)</x-m>、<x-m>\vec b=(x_2,y_2)</x-m> 都正确，推导如下。</p>
+        <p class="note d">把两个向量的起点平移到同一点 O，记它们的夹角为 <x-m>\theta</x-m>，那么三角形的第三边是 <x-m>\vec a-\vec b</x-m>。由余弦定理（三角形一边的平方等于另外两边的平方和，减去这两边的长与夹角余弦的乘积的 2 倍，见 <a href="ch04-s6.html">4.6 解三角形</a>），<x-m>|\vec a-\vec b|^2=|\vec a|^2+|\vec b|^2-2|\vec a||\vec b|\cos\theta</x-m>；而按数量积的定义 <x-m>|\vec a||\vec b|\cos\theta=\vec a\cdot\vec b</x-m>，所以 <x-m>|\vec a-\vec b|^2=|\vec a|^2+|\vec b|^2-2\vec a\cdot\vec b</x-m>。另一方面，在坐标中 <x-m>\vec a-\vec b=(x_1-x_2,y_1-y_2)</x-m>，由 5.2 的模公式 <x-m>|\vec a-\vec b|^2=(x_1-x_2)^2+(y_1-y_2)^2=x_1^2+y_1^2+x_2^2+y_2^2-2(x_1x_2+y_1y_2)</x-m>。同时 <x-m>|\vec a|^2=x_1^2+y_1^2</x-m>、<x-m>|\vec b|^2=x_2^2+y_2^2</x-m>。把两种写法对照，消去相同项，得到 <x-m>\vec a\cdot\vec b=x_1x_2+y_1y_2</x-m>。两个向量中有一个为零时，两边都为 0，公式同样成立。</p>
+        <div class="fml"><x-m>\vec a\cdot\vec b=x_1x_2+y_1y_2</x-m></div>
+        <div class="fml"><x-m>\vec a,\vec b\ne\vec 0:\quad \cos\theta=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}=\frac{x_1x_2+y_1y_2}{\sqrt{x_1^2+y_1^2}\sqrt{x_2^2+y_2^2}}</x-m></div>
+        <div class="fml"><x-m>\vec a\perp\vec b\iff x_1x_2+y_1y_2=0\quad(\vec a,\vec b\ne\vec 0),\qquad \vec a\ \text{在}\ \vec b\ \text{上的投影}=\frac{\vec a\cdot\vec b}{|\vec b|}=\frac{x_1x_2+y_1y_2}{\sqrt{x_2^2+y_2^2}}</x-m></div>
+        <p class="note d">夹角公式由定义式两边除以 <x-m>|\vec a||\vec b|</x-m> 得到，要求两个向量都非零，否则分母为零。投影公式由 <x-m>\vec a\cdot\vec b=|\vec b|\times(\vec a\ \text{在}\ \vec b\ \text{上的投影})</x-m> 两边除以 <x-m>|\vec b|</x-m> 得到，要求 <x-m>\vec b\ne\vec 0</x-m>；分子可正可负，所以投影保留符号。垂直判定是 <x-m>\vec a\cdot\vec b=0</x-m> 的坐标写法。</p>
+        <table class="tbl">
+          <tr><th style="width:22%">位置关系</th><th style="width:40%">坐标条件</th><th>记忆方式</th></tr>
+          <tr><td>平行</td><td><x-m>x_1y_2-x_2y_1=0</x-m></td><td>交叉相乘再相减</td></tr>
+          <tr><td>垂直</td><td><x-m>x_1x_2+y_1y_2=0</x-m></td><td>对应相乘再相加</td></tr>
+        </table>
+        <p class="note">两条判据的形式完全不同，平行看“交叉”，垂直看“对应”。平行条件来自 5.2 的共线定理，垂直条件来自数量积为零；不要把它们记混。把坐标条件代进题目时，含参数的方程通常是一次的，解出后可以回代验算。</p>
+        <div class="eg"><span class="q">例：<x-m>\vec a=(1,2)</x-m>，<x-m>\vec b=(2,-1)</x-m>，则 <x-m>\vec a\cdot\vec b=1\times2+2\times(-1)=0</x-m>。两向量非零且数量积为零，所以 <x-m>\vec a\perp\vec b</x-m>，夹角为 <x-m>90^\circ</x-m>。再取 <x-m>\vec c=(3,-1)</x-m>，<x-m>\vec a\cdot\vec c=3-2=1</x-m>，<x-m>|\vec a|=\sqrt5</x-m>，<x-m>|\vec c|=\sqrt{10}</x-m>，<x-m>\cos\theta=\frac{1}{\sqrt{50}}=\frac{\sqrt2}{10}</x-m>，数量积为正，夹角为锐角；<x-m>\vec a</x-m> 在 <x-m>\vec c</x-m> 上的投影是 <x-m>\frac{1}{\sqrt{10}}=\frac{\sqrt{10}}{10}</x-m>。</span></div>
+        <p class="note">余弦定理是坐标公式的几何来源，见 <a href="ch04-s6.html">4.6</a>；解析几何中求两直线夹角、判断垂直，用的就是这里的方向向量数量积，见 <a href="ch09-s1.html">9.1 直线</a>；空间向量的数量积同样按对应坐标相乘再相加，并且多一个 z 分量，见 <a href="ch08-s3.html">8.3</a>；复平面中的点乘关系可回到 <a href="ch06-s2.html">6.2 几何意义</a>对照。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">数量积的运算律<span class="lbl">运算</span></div>
+        <p class="note">数量积和实数乘法有几条相同的规律，也有几条不能照搬。交换律、对加法的分配律、数乘的结合方式都成立；结合律对连续的数量积不成立，消去律也不成立。先把成立的写出来。</p>
+        <div class="fml"><x-m>\vec a\cdot\vec b=\vec b\cdot\vec a,\qquad (\lambda\vec a)\cdot\vec b=\lambda(\vec a\cdot\vec b)=\vec a\cdot(\lambda\vec b)</x-m></div>
+        <div class="fml"><x-m>(\vec a+\vec b)\cdot\vec c=\vec a\cdot\vec c+\vec b\cdot\vec c,\qquad \vec a\cdot\vec a=|\vec a|^2</x-m></div>
+        <p class="note d">用坐标验证分配律：设 <x-m>\vec a=(x_1,y_1)</x-m>、<x-m>\vec b=(x_2,y_2)</x-m>、<x-m>\vec c=(x_3,y_3)</x-m>，则 <x-m>\vec a+\vec b=(x_1+x_2,y_1+y_2)</x-m>，<x-m>(\vec a+\vec b)\cdot\vec c=(x_1+x_2)x_3+(y_1+y_2)y_3</x-m>，展开成 <x-m>(x_1x_3+y_1y_3)+(x_2x_3+y_2y_3)</x-m>，正是 <x-m>\vec a\cdot\vec c+\vec b\cdot\vec c</x-m>。交换律由 <x-m>x_1x_2+y_1y_2=x_2x_1+y_2y_1</x-m> 直接看出；<x-m>\vec a\cdot\vec a=x_1^2+y_1^2=|\vec a|^2</x-m>。几何上，分配律对应“投影可以逐段相加”：沿 <x-m>\vec c</x-m> 方向量 <x-m>\vec a</x-m> 与 <x-m>\vec b</x-m> 的投影，和向量 <x-m>\vec a+\vec b</x-m> 的投影等于两个投影带符号相加的结果。<x-m>\lambda</x-m> 乘进去时，长度按 <x-m>|\lambda|</x-m> 缩放并可能反向，所以数量积也乘 <x-m>\lambda</x-m>。</p>
+        <p class="note">不成立的地方要特别当心。第一，数量积不满足结合律：<x-m>(\vec a\cdot\vec b)\vec c</x-m> 是“数 <x-m>\vec a\cdot\vec b</x-m> 乘向量 <x-m>\vec c</x-m>”，方向沿 <x-m>\vec c</x-m>；<x-m>(\vec b\cdot\vec c)\vec a</x-m> 方向沿 <x-m>\vec a</x-m>，两者一般不同。取 <x-m>\vec a=(1,0)</x-m>、<x-m>\vec b=(1,0)</x-m>、<x-m>\vec c=(0,1)</x-m>，则 <x-m>\vec a\cdot\vec b=1</x-m>，<x-m>(\vec a\cdot\vec b)\vec c=(0,1)</x-m>；而 <x-m>\vec b\cdot\vec c=0</x-m>，<x-m>(\vec b\cdot\vec c)\vec a=(0,0)</x-m>。第二，数量积不能消去：<x-m>\vec a\cdot\vec b=\vec a\cdot\vec c</x-m> 且 <x-m>\vec a\ne\vec 0</x-m> 时，不能推出 <x-m>\vec b=\vec c</x-m>，因为移项得 <x-m>\vec a\cdot(\vec b-\vec c)=0</x-m>，只说明 <x-m>\vec a</x-m> 与 <x-m>\vec b-\vec c</x-m> 垂直。取 <x-m>\vec a=(1,0)</x-m>、<x-m>\vec b=(1,0)</x-m>、<x-m>\vec c=(1,1)</x-m>，两者数量积都等于 1，但 <x-m>\vec b\ne\vec c</x-m>。第三，<x-m>\vec a\cdot\vec b=0</x-m> 不能推出其中必有一个是零向量，两个非零向量垂直时数量积也为零。</p>
+        <p class="note">这些运算律使我们能把含有数量积的式子像多项式一样展开、提取公因数，但不能把“点乘”随意换位置或消去。把 <x-m>\vec a\cdot\vec b\ne0</x-m> 时的等式变形与 <a href="ch01-s7.html">1.7</a> 的柯西不等式配合，还能得到很多长度与角度的估计；空间向量的数量积满足同样的运算律，见 <a href="ch08-s3.html">8.3</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">模的平方与最值<span class="lbl">方法</span></div>
+        <p class="note">已知 <x-m>|\vec a|=1</x-m>、<x-m>|\vec b|=2</x-m>、<x-m>\vec a\cdot\vec b=1</x-m>，求 <x-m>|\vec a+\vec b|</x-m>。直接对长度开方不方便，先把模平方：<x-m>|\vec a+\vec b|^2=(\vec a+\vec b)\cdot(\vec a+\vec b)=|\vec a|^2+2\vec a\cdot\vec b+|\vec b|^2</x-m>。按分配律展开，交叉项 <x-m>\vec a\cdot\vec b</x-m> 与 <x-m>\vec b\cdot\vec a</x-m> 相等，合并成 2 倍。代入得 <x-m>1+2+4=7</x-m>，因为模是非负数，<x-m>|\vec a+\vec b|=\sqrt7</x-m>。同样 <x-m>|\vec a-\vec b|^2=|\vec a|^2-2\vec a\cdot\vec b+|\vec b|^2=1-2+4=3</x-m>，<x-m>|\vec a-\vec b|=\sqrt3</x-m>。</p>
+        <div class="fml"><x-m>|\vec a\pm\vec b|^2=|\vec a|^2\pm2\vec a\cdot\vec b+|\vec b|^2,\qquad |\vec a+\vec b|^2+|\vec a-\vec b|^2=2(|\vec a|^2+|\vec b|^2)</x-m></div>
+        <p class="note">第二式把两式相加，交叉项抵消，几何上就是“平行四边形两条对角线的平方和等于四条边的平方和”。求模的问题先平方，是因为平方后只剩数量积与模的平方，已知条件可以直接代入；开方时注意模取非负值。反过来，已知 <x-m>|\vec a+\vec b|</x-m> 与 <x-m>|\vec a-\vec b|</x-m>，两式相减就能求出 <x-m>\vec a\cdot\vec b</x-m>，下一张卡片会把它写成极化恒等式。</p>
+        <p class="note">若向量中含参数，平方后是参数的二次函数。设 <x-m>\vec b\ne\vec 0</x-m>，则</p>
+        <div class="fml"><x-m>|\vec a+\lambda\vec b|^2=|\vec b|^2\left(\lambda+\frac{\vec a\cdot\vec b}{|\vec b|^2}\right)^2+|\vec a|^2-\frac{(\vec a\cdot\vec b)^2}{|\vec b|^2}</x-m></div>
+        <p class="note">配方后看出，当 <x-m>\lambda=-\frac{\vec a\cdot\vec b}{|\vec b|^2}</x-m> 时 <x-m>|\vec a+\lambda\vec b|^2</x-m> 最小，最小值是 <x-m>|\vec a|^2-\frac{(\vec a\cdot\vec b)^2}{|\vec b|^2}</x-m>，由柯西不等式知它非负。若 <x-m>\vec b=\vec 0</x-m>，则 <x-m>|\vec a+\lambda\vec b|=|\vec a|</x-m> 与 <x-m>\lambda</x-m> 无关，配方时不能除以 <x-m>|\vec b|^2</x-m>。二次函数配方与最值的完整方法见 <a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a>；余弦定理给模的平方提供另一种算法，见 <a href="ch04-s6.html">4.6</a>；动点到圆上点距离的最值见 <a href="ch09-s2.html">9.2 圆</a>。</p>
+        <div class="eg"><span class="q">例：<x-m>|\vec a|=1</x-m>、<x-m>|\vec b|=2</x-m>、<x-m>\vec a\cdot\vec b=1</x-m>，则 <x-m>|\vec a+\lambda\vec b|^2=4\lambda^2+2\lambda+1=4\left(\lambda+\frac14\right)^2+\frac34</x-m>，最小值为 <x-m>\frac34</x-m>，在 <x-m>\lambda=-\frac14</x-m> 时取到，最小长度是 <x-m>\frac{\sqrt3}{2}</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">极化恒等式<span class="lbl">拓展</span></div>
+        <p class="note">已知 <x-m>|\vec a+\vec b|=\sqrt7</x-m>、<x-m>|\vec a-\vec b|=\sqrt3</x-m>，求 <x-m>\vec a\cdot\vec b</x-m>。把两条模的平方相减：<x-m>|\vec a+\vec b|^2-|\vec a-\vec b|^2=4\vec a\cdot\vec b</x-m>，所以 <x-m>\vec a\cdot\vec b=\frac14(7-3)=1</x-m>。这条把数量积用两条“和、差”向量的模表示的式子叫极化恒等式。</p>
+        <div class="fml"><x-m>\vec a\cdot\vec b=\frac14\left(|\vec a+\vec b|^2-|\vec a-\vec b|^2\right)</x-m></div>
+        <p class="note d">推导只用展开：<x-m>|\vec a+\vec b|^2=|\vec a|^2+2\vec a\cdot\vec b+|\vec b|^2</x-m>，<x-m>|\vec a-\vec b|^2=|\vec a|^2-2\vec a\cdot\vec b+|\vec b|^2</x-m>，两式相减，<x-m>|\vec a|^2</x-m> 与 <x-m>|\vec b|^2</x-m> 抵消，剩下 <x-m>4\vec a\cdot\vec b</x-m>。这个推导对任意向量都成立，不要求它们共线。</p>
+        <p class="note">几何版本把它放进三角形。在 <x-m>\triangle ABC</x-m> 中，M 是 BC 的中点，令 <x-m>\vec{AM}=\vec u</x-m>、<x-m>\vec{MB}=\vec v</x-m>，则 <x-m>\vec{MC}=-\vec v</x-m>，<x-m>\vec{AB}=\vec u+\vec v</x-m>，<x-m>\vec{AC}=\vec u-\vec v</x-m>。所以</p>
+        <div class="fml"><x-m>\vec{AB}\cdot\vec{AC}=(\vec u+\vec v)\cdot(\vec u-\vec v)=|\vec u|^2-|\vec v|^2=|\vec{AM}|^2-\frac14|\vec{BC}|^2</x-m></div>
+        <p class="note">这里 <x-m>|\vec v|=|\vec{MB}|=\frac12|\vec{BC}|</x-m>。式子说明：两向量起点相同、终点连线为 BC 时，数量积只由 A 到中点 M 的距离与半底长的平方决定。BC 固定、A 在一条定直线或定圆上移动时，求 <x-m>\vec{AB}\cdot\vec{AC}</x-m> 的范围就转成求 <x-m>|\vec{AM}|^2</x-m> 的范围，不必再设坐标硬算。</p>
+        <div class="eg"><span class="q">例：圆 <x-m>O</x-m> 的半径为 2，BC 是直径，A 在圆上，求 <x-m>\vec{AB}\cdot\vec{AC}</x-m>。此时 M 是 BC 的中点，也就是圆心 O，<x-m>|\vec{AM}|=2</x-m>，<x-m>|\vec{BC}|=4</x-m>，所以 <x-m>\vec{AB}\cdot\vec{AC}=2^2-\frac14\times4^2=4-4=0</x-m>，正好说明直径所对的圆周角是直角。若 A 在圆内且 <x-m>|\vec{AO}|=1</x-m>，则数量积为 <x-m>1^2-4=-3</x-m>，点 A 越靠近圆心，数量积越负。</span></div>
+        <p class="note">极化恒等式与圆的关系在 <a href="ch09-s2.html">9.2 圆</a> 中会反复出现；若把 M 换成 BC 上任意一点，公式不再成立，所以用之前要确认是中点。柯西不等式给出的界见 <a href="ch01-s7.html">1.7</a>，它保证这里的数量积不会超过模的乘积。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">三角形四心的向量表示<span class="lbl">拓展</span></div>
+        <p class="note">三角形的三条中线交于重心，三条高交于垂心，三边垂直平分线交于外心，三条内角平分线交于内心。这四个点各自有一个向量条件；其中重心和外心的条件在解题中最常用，垂心与内心的条件作为拓展了解。</p>
+        <p class="note">重心 G 的条件是 <x-m>\vec{GA}+\vec{GB}+\vec{GC}=\vec 0</x-m>，等价于对任意一点 P 有 <x-m>\vec{PG}=\frac13(\vec{PA}+\vec{PB}+\vec{PC})</x-m>，也就是说重心的位置是三个顶点位置的平均。验证：设 D 为 BC 中点，中线 AD 上 AG:GD=2:1（中线的这个比例是平面几何的基本结论）。由中点公式 <x-m>\vec{PD}=\frac12(\vec{PB}+\vec{PC})</x-m>，又 <x-m>\vec{PG}=\vec{PA}+\frac23\vec{AD}=\vec{PA}+\frac23(\vec{PD}-\vec{PA})=\frac13\vec{PA}+\frac23\vec{PD}=\frac13(\vec{PA}+\vec{PB}+\vec{PC})</x-m>。把 P 换成 G，整理得 <x-m>\vec{GA}+\vec{GB}+\vec{GC}=\vec 0</x-m>。</p>
+        <p class="note">外心 O 是三边垂直平分线的交点，到三个顶点距离相等：<x-m>|\vec{OA}|=|\vec{OB}|=|\vec{OC}|</x-m>，这个距离就是外接圆半径（外接圆是经过三角形三个顶点的圆）。外接圆与弦、圆周角的关系见 <a href="ch09-s2.html">9.2 圆</a>。垂心 H 的条件是 <x-m>\vec{HA}\cdot\vec{HB}=\vec{HB}\cdot\vec{HC}=\vec{HC}\cdot\vec{HA}</x-m>。理由是 H 为垂心时 AH 垂直 BC，于是 <x-m>\vec{HA}\cdot\vec{BC}=0</x-m>，即 <x-m>\vec{HA}\cdot(\vec{HC}-\vec{HB})=0</x-m>，得 <x-m>\vec{HA}\cdot\vec{HC}=\vec{HA}\cdot\vec{HB}</x-m>；另外两条高同理。</p>
+        <p class="note">内心 I 是三个内角的平分线的交点，到三边距离相等，是内切圆的圆心。设 <x-m>a,b,c</x-m> 分别是 <x-m>\angle A,\angle B,\angle C</x-m> 对边的长度（这里的 <x-m>a,b,c</x-m> 是边长，不是向量），则 <x-m>a\vec{IA}+b\vec{IB}+c\vec{IC}=\vec 0</x-m>。这个式子表示 I 是按对边长度加权的平均，三个权重之比等于三边之比；与重心三个权重都是 1 相对照，可以看出两者的区别。边长与角度的计算见 <a href="ch04-s6.html">4.6 解三角形</a>。</p>
+        <div class="eg"><span class="q">例：三角形 <x-m>ABC</x-m> 的顶点为 <x-m>A(0,0)</x-m>、<x-m>B(4,0)</x-m>、<x-m>C(1,3)</x-m>，重心 <x-m>G</x-m> 的坐标是 <x-m>\left(\frac{0+4+1}{3},\frac{0+0+3}{3}\right)=\left(\frac53,1\right)</x-m>。若它是直角三角形，直角顶点就是垂心，斜边的中点就是外心；这类特殊位置可以在检验答案时用来快速判断。重心、垂心、外心、内心的关系还常在解三角形的题目中出现，见 <a href="ch04-s6.html">4.6</a>。</span></div>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 6 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>在三角形 <x-m>ABC</x-m> 中，<x-m>AB=3</x-m>，<x-m>AC=2</x-m>，<x-m>\angle BAC=60^\circ</x-m>。求 <x-m>\vec{AB}\cdot\vec{AC}</x-m>、<x-m>|\vec{BC}|</x-m>，以及 <x-m>\vec{AB}</x-m> 在 <x-m>\vec{AC}</x-m> 上的投影。</div><div class="qt-a">
+          <p class="st">三个量都指向同一个起点 A 的两个向量，先把 <x-m>\vec{AB}</x-m> 与 <x-m>\vec{AC}</x-m> 的数量积求出来。</p>
+          <p class="st">由定义 <x-m>\vec{AB}\cdot\vec{AC}=|\vec{AB}||\vec{AC}|\cos\angle BAC=3\times2\times\cos60^\circ=3\times2\times\frac12=3</x-m>。</p>
+          <p class="st">求第三边用减法平方：<x-m>\vec{BC}=\vec{AC}-\vec{AB}</x-m>，所以 <x-m>|\vec{BC}|^2=|\vec{AC}|^2+|\vec{AB}|^2-2\vec{AB}\cdot\vec{AC}=4+9-6=7</x-m>，<x-m>|\vec{BC}|=\sqrt7</x-m>。</p>
+          <p class="st"><x-m>\vec{AB}</x-m> 在 <x-m>\vec{AC}</x-m> 上的投影等于 <x-m>\frac{\vec{AB}\cdot\vec{AC}}{|\vec{AC}|}=\frac32</x-m>。投影为正，说明 <x-m>\vec{AB}</x-m> 与 <x-m>\vec{AC}</x-m> 的夹角为锐角，与 <x-m>\angle BAC=60^\circ</x-m> 一致。</p>
+          <p class="st ans">回看：数量积用定义，第三边用“差向量的模平方”，投影用数量积除以被投影向量的模，三件事各用了一个公式。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\vec a=(1,2)</x-m>，<x-m>\vec b=(3,-1)</x-m>，求 <x-m>\vec a\cdot\vec b</x-m>、<x-m>|\vec a|</x-m>、<x-m>|\vec b|</x-m>、两向量夹角的余弦值，以及 <x-m>\vec a</x-m> 在 <x-m>\vec b</x-m> 上的投影。</div><div class="qt-a">
+          <p class="st"><x-m>\vec a\cdot\vec b=1\times3+2\times(-1)=3-2=1</x-m>，为正数，夹角是锐角。</p>
+          <p class="st"><x-m>|\vec a|=\sqrt{1^2+2^2}=\sqrt5</x-m>，<x-m>|\vec b|=\sqrt{3^2+(-1)^2}=\sqrt{10}</x-m>。</p>
+          <p class="st"><x-m>\cos\theta=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}=\frac{1}{\sqrt5\times\sqrt{10}}=\frac{1}{\sqrt{50}}=\frac{\sqrt2}{10}</x-m>。</p>
+          <p class="st">投影为 <x-m>\frac{\vec a\cdot\vec b}{|\vec b|}=\frac{1}{\sqrt{10}}=\frac{\sqrt{10}}{10}</x-m>。注意投影可以是负数，这里的正号来自数量积为正。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>|\vec a|=1</x-m>，<x-m>|\vec b|=2</x-m>，<x-m>\vec a\cdot\vec b=1</x-m>。求 <x-m>|\vec a+\vec b|</x-m>，并求 <x-m>|\vec a+\lambda\vec b|</x-m>（<x-m>\lambda\in\mathbb R</x-m>）的最小值。</div><div class="qt-a">
+          <p class="st">先平方再开方：<x-m>|\vec a+\vec b|^2=|\vec a|^2+2\vec a\cdot\vec b+|\vec b|^2=1+2+4=7</x-m>，所以 <x-m>|\vec a+\vec b|=\sqrt7</x-m>。</p>
+          <p class="st">带参数时把模平方看成 <x-m>\lambda</x-m> 的二次函数：<x-m>|\vec a+\lambda\vec b|^2=|\vec b|^2\lambda^2+2(\vec a\cdot\vec b)\lambda+|\vec a|^2=4\lambda^2+2\lambda+1</x-m>。</p>
+          <p class="st">配方：<x-m>4\lambda^2+2\lambda+1=4\left(\lambda+\frac14\right)^2+\frac34</x-m>。当 <x-m>\lambda=-\frac14</x-m> 时平方和取最小值 <x-m>\frac34</x-m>，因为模非负，<x-m>|\vec a+\lambda\vec b|</x-m> 的最小值是 <x-m>\frac{\sqrt3}{2}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\vec a=(1,2)</x-m>，<x-m>\vec b=(3,-1)</x-m>，若 <x-m>(\vec a+\lambda\vec b)\perp\vec a</x-m>，求实数 <x-m>\lambda</x-m>。</div><div class="qt-a">
+          <p class="st">垂直改写成数量积为 0：<x-m>(\vec a+\lambda\vec b)\cdot\vec a=0</x-m>。</p>
+          <p class="st">按分配律展开：<x-m>\vec a\cdot\vec a+\lambda\vec b\cdot\vec a=0</x-m>，即 <x-m>|\vec a|^2+\lambda(\vec a\cdot\vec b)=0</x-m>。</p>
+          <p class="st">前面已算得 <x-m>|\vec a|^2=5</x-m>，<x-m>\vec a\cdot\vec b=1</x-m>，代入得 <x-m>5+\lambda=0</x-m>，所以 <x-m>\lambda=-5</x-m>。</p>
+          <p class="st">回代：<x-m>\vec a-5\vec b=(1,2)-(15,-5)=(-14,7)</x-m>，与 <x-m>\vec a=(1,2)</x-m> 的数量积为 <x-m>-14+14=0</x-m>，确实垂直。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>|\vec a|=1</x-m>，<x-m>|\vec b|=2</x-m>，<x-m>\vec a\cdot\vec b=1</x-m>。当 <x-m>\vec a</x-m> 与 <x-m>\vec a+\lambda\vec b</x-m> 的夹角为锐角时，求实数 <x-m>\lambda</x-m> 的取值范围。</div><div class="qt-a">
+          <p class="st">夹角为锐角的必要条件是两向量非零且数量积大于 0：<x-m>\vec a\cdot(\vec a+\lambda\vec b)=|\vec a|^2+\lambda(\vec a\cdot\vec b)=1+\lambda\gt0</x-m>，得 <x-m>\lambda\gt-1</x-m>。</p>
+          <p class="st">还要排除夹角为 0 的情形。两向量同向时数量积也大于 0，但不是锐角。<x-m>\vec a+\lambda\vec b</x-m> 与 <x-m>\vec a</x-m> 同向（或重合）要求 <x-m>\vec b</x-m> 与 <x-m>\vec a</x-m> 共线，除非 <x-m>\lambda=0</x-m>；直接看 <x-m>\lambda=0</x-m> 时 <x-m>\vec a+\lambda\vec b=\vec a</x-m>，夹角为 0，须剔除。</p>
+          <p class="st">另外，<x-m>\vec a</x-m> 与 <x-m>\vec b</x-m> 不共线（若共线，由 <x-m>|\vec a|=1</x-m>、<x-m>|\vec b|=2</x-m> 得数量积为 <x-m>\pm2</x-m>，与题设 1 矛盾），所以 <x-m>\vec a+\lambda\vec b</x-m> 不会成为零向量。</p>
+          <p class="st ans">因此 <x-m>\lambda\gt-1</x-m> 且 <x-m>\lambda\ne0</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>圆 <x-m>O</x-m> 的半径为 2，BC 是直径，A 在圆上，求 <x-m>\vec{AB}\cdot\vec{AC}</x-m>。若 A 在圆内且 <x-m>|\vec{AO}|=1</x-m>，结果又是多少？</div><div class="qt-a">
+          <p class="st">BC 是直径，中点 M 就是圆心 O，<x-m>|\vec{BC}|=4</x-m>。用极化恒等式的几何版本，M 为 BC 中点时 <x-m>\vec{AB}\cdot\vec{AC}=|\vec{AM}|^2-\frac14|\vec{BC}|^2</x-m>。</p>
+          <p class="st">A 在圆上时 <x-m>|\vec{AM}|=|\vec{AO}|=2</x-m>，所以数量积 <x-m>=2^2-\frac14\times4^2=4-4=0</x-m>。</p>
+          <p class="st">A 在圆内且 <x-m>|\vec{AO}|=1</x-m> 时，数量积 <x-m>=1^2-4=-3</x-m>。这说明点 A 从圆上移到圆内后，<x-m>\vec{AB}\cdot\vec{AC}</x-m> 由零变为负，夹角由直角变为钝角。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch05-s2.html">← 5.2 线性运算</a>
+<a href="ch05.html">本章目录</a>
+<a href="ch06.html">六 复数 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

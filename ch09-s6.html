@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.6 直线与圆锥曲线 · 九 解析几何 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">九 解析几何</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" class="on" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">九</span>解析几何</h1>
+  <nav class="secnav"><a href="ch09-s1.html">9.1 直线</a><a href="ch09-s2.html">9.2 圆</a><a href="ch09-s3.html">9.3 椭圆</a><a href="ch09-s4.html">9.4 双曲线</a><a href="ch09-s5.html">9.5 抛物线</a><a href="ch09-s6.html" class="on" aria-current="page">9.6 直线与圆锥曲线</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s6">9.6 直线与圆锥曲线</h3>
+      <p class="note">前面分别研究了直线、圆、椭圆、双曲线、抛物线，最后要把它们放在一起：当一条直线与一个圆锥曲线相交时，交点个数、弦长、中点、以及含参数时参数的范围如何求。最通用的办法是联立方程，消去一个未知数得到一元二次方程，再用判别式和韦达定理；不一定非要解出交点坐标。这一节把步骤、公式和常见题型整理清楚。</p>
+
+      <div class="item">
+        <div class="name">联立方程与韦达定理<span class="lbl">通法</span></div>
+        <p class="note">设直线与椭圆（或双曲线、抛物线）相交，一般的处理步骤是五步：设直线方程；把直线方程代入曲线方程，消去 y 或 x，得到关于一个未知数的一元二次方程；令判别式大于 0（保证有两个不同交点）；用韦达定理写出两根之和、两根之积；把题目要求的量（弦长、中点、斜率、面积、定值等）用两根之和与积表示。</p>
+        <p class="note">设直线方程时要注意斜率是否存在。如果直线斜率可能不存在，通常把直线设为 <x-m>x=my+n</x-m>（这叫斜率的倒式，<x-m>m</x-m> 是斜率的倒数，竖直直线对应 <x-m>m=0</x-m>），可以统一包括竖直直线；或者先讨论斜率不存在的情形再设 <x-m>y=kx+m</x-m>。含参时要写清参数范围。</p>
+        <div class="fml"><x-m>\text{联立}\begin{cases}y=kx+m\\ \text{曲线方程}\end{cases}\Rightarrow Ax^2+Bx+C=0,\quad \Delta=B^2-4AC\gt0</x-m></div>
+        <div class="fml"><x-m>x_1+x_2=-\frac BA,\qquad x_1x_2=\frac CA</x-m></div>
+        <p class="note d">以直线 <x-m>y=x+m</x-m> 与椭圆 <x-m>\frac{x^2}4+y^2=1</x-m> 为例：代入 <x-m>\frac{x^2}4+(x+m)^2=1</x-m>，乘 4 整理得 <x-m>5x^2+8mx+4m^2-4=0</x-m>。要有两个不同交点，判别式 <x-m>\Delta=(8m)^2-20(4m^2-4)=-16m^2+80\gt0</x-m>，所以 <x-m>|m|\lt\sqrt5</x-m>。若求弦长，用 <x-m>x_1+x_2=-\frac{8m}5</x-m>，<x-m>x_1x_2=\frac{4m^2-4}5</x-m>，再代入弦长公式，不必解出根。</p>
+        <p class="note">注意 <x-m>\Delta\gt0</x-m> 只是“有两个不同交点”的条件；若题目说“直线与曲线只有一个公共点”，可能有两种情况：二次方程有两个相等实根（相切）或二次项系数为 0 退化为一次方程（与渐近线平行、或抛物线对称轴平行），要把退化情形单独讨论，否则会漏。</p>
+        <div class="eg"><span class="q">例：直线 <x-m>y=x+m</x-m> 与椭圆 <x-m>\frac{x^2}4+y^2=1</x-m> 相交于 A、B 两点，求 m 的取值范围。联立得 <x-m>5x^2+8mx+4m^2-4=0</x-m>，<x-m>\Delta=80-16m^2\gt0</x-m>，解得 <x-m>m^2\lt5</x-m>，即 <x-m>-\sqrt5\lt m\lt\sqrt5</x-m>。</span></div>
+        <p class="note">这种“设而不求”的做法在解析几何综合题里是核心：交点坐标不具体求出来，只用两根之和与积表达目标量。下一张卡片把常用的表达工具列出来。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">弦长、中点弦与点差法<span class="lbl">公式</span></div>
+        <p class="note">直线与圆锥曲线交于 <x-m>A(x_1,y_1),B(x_2,y_2)</x-m>，直线斜率为 k，则弦长</p>
+        <div class="fml"><x-m>|AB|=\sqrt{1+k^2}\,|x_1-x_2|=\sqrt{1+k^2}\sqrt{(x_1+x_2)^2-4x_1x_2}</x-m></div>
+        <p class="note d">公式的由来：两点距离 <x-m>|AB|=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}</x-m>，而 <x-m>y_1-y_2=k(x_1-x_2)</x-m>，所以 <x-m>|AB|=\sqrt{(x_1-x_2)^2+k^2(x_1-x_2)^2}=|x_1-x_2|\sqrt{1+k^2}</x-m>。用两根之和与积可算 <x-m>(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2</x-m>，不必求出两个根。若直线用 <x-m>x=my+n</x-m> 表示，则对应公式为 <x-m>|AB|=\sqrt{1+m^2}|y_1-y_2|</x-m>。直线与圆相交时也可以用前面的几何法 <x-m>|AB|=2\sqrt{r^2-d^2}</x-m>，与这个公式等价。</p>
+        <p class="note">中点弦问题：已知弦 AB 的中点为 <x-m>M(x_0,y_0)</x-m>，求弦所在直线方程。把 A、B 的坐标代入曲线方程，两式相减并利用中点坐标，可以求出弦的斜率，这种方法叫点差法。以椭圆 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m> 为例：</p>
+        <p class="note d">点差法推导：设 <x-m>A(x_1,y_1),B(x_2,y_2)</x-m> 在椭圆上，则 <x-m>\frac{x_1^2}{a^2}+\frac{y_1^2}{b^2}=1</x-m>，<x-m>\frac{x_2^2}{a^2}+\frac{y_2^2}{b^2}=1</x-m>。两式相减并因式分解：<x-m>\frac{(x_1-x_2)(x_1+x_2)}{a^2}+\frac{(y_1-y_2)(y_1+y_2)}{b^2}=0</x-m>。设弦斜率 <x-m>k=\frac{y_1-y_2}{x_1-x_2}</x-m>，中点 <x-m>x_1+x_2=2x_0</x-m>，<x-m>y_1+y_2=2y_0</x-m>，代入得 <x-m>\frac{2x_0}{a^2}+\frac{2y_0}{b^2}k=0</x-m>，所以 <x-m>k=-\frac{b^2x_0}{a^2y_0}</x-m>（<x-m>y_0\ne0</x-m>）。弦方程用点斜式写出：<x-m>y-y_0=-\frac{b^2x_0}{a^2y_0}(x-x_0)</x-m>。</p>
+        <p class="note">点差法得到的只是“若弦存在，中点满足的必要条件”，用之前要检查该直线与曲线确实有两个交点（判别式大于 0），且中点 M 必须在曲线内部（对椭圆）等；否则可能求出一条与曲线无交点的“假弦”。若中点横坐标或纵坐标为 0，公式分母为零，要单独处理。</p>
+        <div class="eg"><span class="q">例：椭圆 <x-m>\frac{x^2}{16}+\frac{y^2}4=1</x-m> 中，弦 AB 的中点为 <x-m>M(2,1)</x-m>，求 AB 所在直线方程。这里 <x-m>a^2=16,b^2=4,x_0=2,y_0=1</x-m>。斜率 <x-m>k=-\frac{4\cdot2}{16\cdot1}=-\frac12</x-m>，直线 <x-m>y-1=-\frac12(x-2)</x-m>，即 <x-m>x+2y-4=0</x-m>。检验：与椭圆联立后交点 (4,0) 和 (0,2)，中点为 (2,1)，确实存在。</span></div>
+        <p class="note">弦长公式与点差法都来自“联立 + 韦达/两根关系”，不需要另外背；它们与 <a href="ch09-s1.html">9.1 直线</a>中的距离公式、<a href="ch01-s4.html">1.4 一元二次不等式</a>中的韦达定理相连。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">定点、定值与参数范围<span class="lbl">综合</span></div>
+        <p class="note">解析几何综合题常见的最后一问是“证明某式为定值”“证明直线过定点”或“求参数的取值范围”。思路仍然是先设元、联立、用韦达定理表示目标量，再看化简后的结构。这里把几类策略说明白。</p>
+        <p class="note">参数范围：除了联立后的 <x-m>\Delta\gt0</x-m>，还要把所有几何限制翻译成不等式：点在曲线上、点在圆内/外（距离与半径比较）、线段长度范围、斜率存在或不为 0、参数自身定义域等。求范围时先列全条件，再求交集，最后验证端点能否取到。直线设成 <x-m>y=kx+m</x-m> 时把“斜率不存在”的情形单独检查；设成 <x-m>x=my+n</x-m> 时“水平直线斜率 0”对应 <x-m>m\to\infty</x-m>，也要单独检查。</p>
+        <p class="note">定值：把目标式用 <x-m>x_1+x_2</x-m>、<x-m>x_1x_2</x-m>（或 <x-m>y_1+y_2</x-m>、<x-m>y_1y_2</x-m>）表示，代入韦达结果后看是否变量消去。例如抛物线 <x-m>y^2=4x</x-m> 中焦点弦有 <x-m>x_1x_2=1</x-m>，于是 <x-m>\frac1{|AF|}+\frac1{|BF|}=1</x-m> 为定值：<x-m>|AF|=x_1+1,|BF|=x_2+1</x-m>，<x-m>\frac1{x_1+1}+\frac1{x_2+1}=\frac{x_1+x_2+2}{x_1x_2+x_1+x_2+1}=\frac{x_1+x_2+2}{1+x_1+x_2+1}=1</x-m>。若弦垂直于 x 轴，<x-m>x_1=x_2=1</x-m>，直接验证距离都是 2，倒数和仍为 1。</p>
+        <p class="note">定点：含有参数的直线系，例如 <x-m>y=k(x-x_0)+y_0</x-m>，无论 k 取何值都过定点 <x-m>(x_0,y_0)</x-m>；一般做法是把直线方程整理成关于参数 k 的恒等式，令含 k 的项与不含 k 的项分别为 0，解出定点坐标。若参数由曲线上的点生成，可能需要先用韦达定理把斜率关系化简，再找与参数无关的点。</p>
+        <p class="note">“设而不求”的要点是：不要试图把交点坐标硬解出来，而是用两根之和、积和题目条件建立关系，最后通常会出现对称式，化简更方便。运算量大的题先画草图判断位置关系，再决定设 <x-m>y=kx+m</x-m> 还是 <x-m>x=my+n</x-m>，能减少讨论次数。</p>
+        <div class="eg"><span class="q">例：过抛物线 <x-m>y^2=4x</x-m> 的焦点 F(1,0) 作直线交抛物线于 A、B 两点，证明 <x-m>\frac1{|AF|}+\frac1{|BF|}</x-m> 为定值。设直线 <x-m>y=k(x-1)</x-m>（先设斜率存在），代入 <x-m>y^2=4x</x-m> 得 <x-m>k^2x^2-(2k^2+4)x+k^2=0</x-m>，由韦达定理 <x-m>x_1x_2=1</x-m>。又 <x-m>|AF|=x_1+1</x-m>，<x-m>|BF|=x_2+1</x-m>，于是 <x-m>\frac1{x_1+1}+\frac1{x_2+1}=\frac{x_1+x_2+2}{x_1x_2+x_1+x_2+1}=1</x-m>。当直线垂直于 x 轴时，A(1,2),B(1,-2)，<x-m>|AF|=|BF|=2</x-m>，倒数和也为 1。所以定值为 1。</span></div>
+        <p class="note">联立、韦达与曲线定义结合出定点定值，是圆锥曲线综合题的主线；圆的弦、切线与距离公式在 <a href="ch09-s2.html">9.2 圆</a>中已经练过，这里只是把圆换成椭圆、双曲线、抛物线。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>直线 <x-m>y=x+m</x-m> 与椭圆 <x-m>\frac{x^2}4+y^2=1</x-m> 相交于 A、B 两点，求 m 的取值范围。</div><div class="qt-a">
+          <p class="st">联立直线与椭圆，得到关于 x 的二次方程，用判别式。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\frac{x^2}4+(x+m)^2=1</x-m></div>
+            <div class="ar"><i></i><span>代入消元</span><span class="why">把 y=x+m 代入椭圆方程</span></div>
+            <div class="cl"><x-m>5x^2+8mx+4m^2-4=0</x-m></div>
+            <div class="ar"><i></i><span>整理</span><span class="why">两边乘 4 再合并同类项</span></div>
+            <div class="cl"><x-m>\Delta=64m^2-20(4m^2-4)=80-16m^2\gt0</x-m></div>
+            <div class="ar"><i></i><span>有两个不同交点</span></div>
+            <div class="cl"><x-m>|m|\lt\sqrt5</x-m></div>
+          </div>
+          <p class="st ans">m 的范围是 <x-m>(-\sqrt5,\sqrt5)</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在上一题中取 <x-m>m=1</x-m>，求弦长 <x-m>|AB|</x-m>。</div><div class="qt-a">
+          <p class="st">直线 <x-m>y=x+1</x-m>，椭圆 <x-m>\frac{x^2}4+y^2=1</x-m>。代入得 <x-m>5x^2+8x=0</x-m>，两根 <x-m>x_1+x_2=-\frac85</x-m>，<x-m>x_1x_2=0</x-m>。</p>
+          <p class="st">弦长公式：<x-m>|AB|=\sqrt{1+k^2}\sqrt{(x_1+x_2)^2-4x_1x_2}=\sqrt2\cdot\frac85=\frac{8\sqrt2}5</x-m>。</p>
+          <p class="st">也可直接解出两交点：x=0 得 (0,1)，x=−8/5 得 (−8/5,−3/5)，距离 <x-m>\sqrt{(8/5)^2+(8/5)^2}=8\sqrt2/5</x-m>，一致。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>椭圆 <x-m>\frac{x^2}{16}+\frac{y^2}4=1</x-m> 中，弦 AB 的中点为 <x-m>M(2,1)</x-m>，求直线 AB 的方程。</div><div class="qt-a">
+          <p class="st">用点差法。设 A、B 坐标，代入椭圆并相减，得中点与斜率关系 <x-m>k=-\frac{b^2x_0}{a^2y_0}</x-m>。</p>
+          <p class="st">这里 <x-m>a^2=16,b^2=4,x_0=2,y_0=1</x-m>，所以 <x-m>k=-\frac{4\cdot2}{16\cdot1}=-\frac12</x-m>。</p>
+          <p class="st">直线方程 <x-m>y-1=-\frac12(x-2)</x-m>，即 <x-m>x+2y-4=0</x-m>。检验该直线与椭圆交于 (4,0) 和 (0,2)，中点 (2,1)，确实存在。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>过抛物线 <x-m>y^2=4x</x-m> 的焦点 F 作弦 AB，证明 <x-m>\frac1{|AF|}+\frac1{|BF|}</x-m> 为定值，并求这个定值。</div><div class="qt-a">
+          <p class="st">先设斜率存在，直线 <x-m>y=k(x-1)</x-m> 与 <x-m>y^2=4x</x-m> 联立，得 <x-m>k^2x^2-(2k^2+4)x+k^2=0</x-m>。</p>
+          <p class="st">由韦达定理 <x-m>x_1x_2=1</x-m>。焦点半径 <x-m>|AF|=x_1+1</x-m>，<x-m>|BF|=x_2+1</x-m>，所以</p>
+          <p class="st"><x-m>\frac1{|AF|}+\frac1{|BF|}=\frac{x_1+x_2+2}{x_1x_2+x_1+x_2+1}=\frac{x_1+x_2+2}{1+x_1+x_2+1}=1</x-m>。</p>
+          <p class="st">若直线垂直于 x 轴，<x-m>A(1,2),B(1,-2)</x-m>，两距离都是 2，倒数和也是 1。所以定值为 1。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch09-s5.html">← 9.5 抛物线</a>
+<a href="ch09.html">本章目录</a>
+<a href="ch10.html">十 计数原理与二项式定理 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

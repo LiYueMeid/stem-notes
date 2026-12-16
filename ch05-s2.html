@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.2 线性运算 · 五 平面向量 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">五 平面向量</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" class="on" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">五</span>平面向量</h1>
+  <nav class="secnav"><a href="ch05-s1.html">5.1 基本概念</a><a href="ch05-s2.html" class="on" aria-current="page">5.2 线性运算</a><a href="ch05-s3.html">5.3 数量积</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">5.2 线性运算</h3>
+      <p class="note">一艘小船在河面上航行。河水以 3 米每秒向东流，船相对河水以 4 米每秒向北行驶。船相对岸的速度沿东北方向，大小是 5 米每秒，因为 <x-m>\sqrt{3^2+4^2}=5</x-m>；它不是 <x-m>3+4=7</x-m>，也不是 <x-m>4-3=1</x-m>。把向东的速度画成箭头，再从它的末端接上向北的速度，从起点到最终末端的箭头正好表示合速度。这种首尾相接的合成，就是向量的加法。把一个向量沿原方向拉长、缩短或掉头，则是数乘。加减与数乘都不涉及角度，合称线性运算。</p>
+
+      <div class="item">
+        <div class="name">加法与减法<span class="lbl">运算</span></div>
+        <p class="note">求两个向量 <x-m>\vec a</x-m> 与 <x-m>\vec b</x-m> 的和：把 <x-m>\vec b</x-m> 自由平移，使它的起点与 <x-m>\vec a</x-m> 的终点重合，再从 <x-m>\vec a</x-m> 的起点画到 <x-m>\vec b</x-m> 的终点，这个向量叫和向量，记作 <x-m>\vec a+\vec b</x-m>。写成有向线段就是 <x-m>\vec{AB}+\vec{BC}=\vec{AC}</x-m>：从 A 走到 B，再走到 C，总位移是 A 到 C。总位移与中间怎么走无关，所以一段路径可以拆成首尾相接的几段再相加。</p>
+        <p class="note">若两个向量从同一点 O 出发，<x-m>\vec{OA}=\vec a</x-m>，<x-m>\vec{OB}=\vec b</x-m>，以 OA、OB 为邻边补成平行四边形 OACB，那么对角线 <x-m>\vec{OC}</x-m> 就是 <x-m>\vec a+\vec b</x-m>。平行四边形的对边平行且相等，<x-m>\vec{AC}=\vec{OB}=\vec b</x-m>，按三角形法则也有 <x-m>\vec{OC}=\vec{OA}+\vec{AC}=\vec a+\vec b</x-m>。这条路径同时说明加法满足交换律：<x-m>\vec a+\vec b</x-m> 与 <x-m>\vec b+\vec a</x-m> 是同一个平行四边形的同一条对角线。</p>
+        <div class="fml"><x-m>\vec a+\vec b=\vec b+\vec a,\qquad (\vec a+\vec b)+\vec c=\vec a+(\vec b+\vec c),\qquad \vec a+\vec 0=\vec a</x-m></div>
+        <p class="note">结合律的含义是：三个向量首尾相接，先加前两个还是先加后两个，起点和终点不变，结果相同。加法与数乘的这些基本规律在后面化简向量式时可以直接使用。</p>
+        <p class="note">减法定义为 <x-m>\vec a-\vec b=\vec a+(-\vec b)</x-m>，也就是加上 <x-m>\vec b</x-m> 的相反向量。实际作图时，把两向量起点放在同一点 O：<x-m>\vec{OA}=\vec a</x-m>，<x-m>\vec{OB}=\vec b</x-m>，则从 B 指向 A 的向量 <x-m>\vec{BA}=\vec a-\vec b</x-m>。于是 <x-m>\vec{AB}-\vec{AC}=\vec{CB}</x-m>，减去 <x-m>\vec{AC}</x-m> 得到从 C 指向 B 的向量。用式子核对：<x-m>\vec{AB}-\vec{AC}=\vec{AB}+\vec{CA}=\vec{CB}</x-m>，这里用了 <x-m>\vec{CA}=-\vec{AC}</x-m> 与加法交换律、三角形法则。</p>
+        <p class="note">下面这幅图把两个向量放在同一个起点，补成平行四边形：绿色的对角线是 <x-m>\vec a+\vec b</x-m>，两个红色箭头是把 <x-m>\vec a</x-m>、<x-m>\vec b</x-m> 平移到首尾相接的位置；两条对角线分别对应和与差。</p>
+        <figure class="fig cm">
+          <svg class="figsvg vector" data-name="vector" data-geo="36,26,362,280,-1.2,4,-0.8,3.6" data-w="420" data-h="330" data-anim="vector" viewBox="0 0 420 330" width="420" height="330" role="img" aria-label="向量加减"><rect x="0" y="0" width="420" height="330" fill="#ffffff"/><g class="fg"><line x1="49.9" y1="306" x2="49.9" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="189.2" y1="306" x2="189.2" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="258.8" y1="306" x2="258.8" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="328.4" y1="306" x2="328.4" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="398" y1="306" x2="398" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="191.5" x2="398" y2="191.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="127.8" x2="398" y2="127.8" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="64.2" x2="398" y2="64.2" stroke="#dfe6ef" stroke-width="1"/>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="36" y1="255.1" x2="398" y2="255.1"/><path class="hd" d="M398,255.1 L390,251.5 L390,258.7 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="119.5" y1="306" x2="119.5" y2="26"/><path class="hd" d="M119.5,26 L115.9,34 L123.1,34 Z" fill="#33465c" stroke="none"/></g>
+<line x1="49.9" y1="261.5" x2="49.9" y2="248.7" stroke="#33465c" stroke-width="1"/>
+<text x="49.9" y="269.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">-1</text>
+<line x1="189.2" y1="261.5" x2="189.2" y2="248.7" stroke="#33465c" stroke-width="1"/>
+<text x="189.2" y="269.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="258.8" y1="261.5" x2="258.8" y2="248.7" stroke="#33465c" stroke-width="1"/>
+<text x="258.8" y="269.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="328.4" y1="261.5" x2="328.4" y2="248.7" stroke="#33465c" stroke-width="1"/>
+<text x="328.4" y="269.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">3</text>
+<line x1="398" y1="261.5" x2="398" y2="248.7" stroke="#33465c" stroke-width="1"/>
+<text x="398" y="269.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">4</text>
+<line x1="112.6" y1="191.5" x2="126.5" y2="191.5" stroke="#33465c" stroke-width="1"/>
+<text x="110.5" y="191.5" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">1</text>
+<line x1="112.6" y1="127.8" x2="126.5" y2="127.8" stroke="#33465c" stroke-width="1"/>
+<text x="110.5" y="127.8" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">2</text>
+<line x1="112.6" y1="64.2" x2="126.5" y2="64.2" stroke="#33465c" stroke-width="1"/>
+<text x="110.5" y="64.2" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">3</text>
+<text x="110.5" y="268.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="416" y="268.1" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="131.5" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<g class="arw" stroke="#1f4e8c" stroke-width="2" stroke-linecap="round"><line x1="119.5" y1="255.1" x2="286.6" y2="204.2"/><path class="hd" d="M286.6,204.2 L277.9,203.1 L280,210 Z" fill="#1f4e8c" stroke="none"/></g>
+<text x="192.6" y="237.3" font-family="'Times New Roman',Times,serif" font-size="13" fill="#1f4e8c" text-anchor="start" dominant-baseline="central" font-style="italic" font-weight="700">a</text>
+<text x="107.5" y="269.1" font-family="'Times New Roman',Times,serif" font-size="10" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<g id="vc-e1" class="arw" stroke="#b83a2e" stroke-width="1.40" stroke-linecap="round"><line x1="286.6" y1="204.2" x2="356.2" y2="64.2"/><path class="hd" d="M356.2,64.2 L349.4,69.7 L355.9,72.9 Z" fill="#b83a2e" stroke="none"/></g>
+<g id="vc-e2" class="arw" stroke="#1f4e8c" stroke-width="1.40" stroke-linecap="round"><line x1="189.2" y1="115.1" x2="356.2" y2="64.2"/><path class="hd" d="M356.2,64.2 L347.5,63.1 L349.6,70 Z" fill="#1f4e8c" stroke="none"/></g>
+<g id="vc-s" class="arw" stroke="#1d7a56" stroke-width="2" stroke-linecap="round"><line x1="119.5" y1="255.1" x2="356.2" y2="64.2"/><path class="hd" d="M356.2,64.2 L347.7,66.4 L352.3,72 Z" fill="#1d7a56" stroke="none"/></g>
+<g id="vc-b" class="arw" stroke="#b83a2e" stroke-width="2" stroke-linecap="round"><line x1="119.5" y1="255.1" x2="189.2" y2="115.1"/><path class="hd" d="M189.2,115.1 L182.4,120.7 L188.8,123.9 Z" fill="#b83a2e" stroke="none"/></g>
+<text x="148.8" y="172.4" font-family="'Times New Roman',Times,serif" font-size="13" fill="#b83a2e" text-anchor="end" dominant-baseline="central" font-style="italic" font-weight="700" id="vc-lab-b">b</text>
+<text x="286.6" y="134.2" font-family="'Times New Roman',Times,serif" font-size="12" fill="#1d7a56" text-anchor="middle" dominant-baseline="central" font-style="italic" font-weight="700" id="vc-lab-s">a + b</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>向量 a</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>向量 b</span><span class="lgi"><i class="lgm seg" style="background:#1d7a56"></i>和向量 a + b</span><span class="lgi"><i class="lgm arrow" style="--c:#b83a2e"></i>平行四边形的边</span></div>
+          <figcaption>图 13　<x-m>\vec a+\vec b</x-m> 与 <x-m>\vec a-\vec b</x-m> 是同一平行四边形的两条对角线</figcaption>
+        </figure>
+        <p class="note">长度方面，从三角形两边之和大于第三边（共线时取等）得到 <x-m>\left|\,|\vec a|-|\vec b|\,\right|\le|\vec a+\vec b|\le|\vec a|+|\vec b|</x-m>。两向量同向时右边取等，反向时左边取等，有一个为零时两边都取等；一般情形两边都不取等。特别地，<x-m>|\vec a+\vec b|</x-m> 不能直接写成 <x-m>|\vec a|+|\vec b|</x-m>，后者只在同向或有一个为零时成立。</p>
+        <div class="eg"><span class="q">例：矩形 <x-m>ABCD</x-m> 中，<x-m>\vec{AB}=\vec a</x-m>，<x-m>\vec{AD}=\vec b</x-m>。由三角形法则 <x-m>\vec{AC}=\vec{AB}+\vec{BC}=\vec a+\vec b</x-m>；由减法 <x-m>\vec{DB}=\vec{AB}-\vec{AD}=\vec a-\vec b</x-m>。两条对角线分别表示两邻边的和与差。若 <x-m>AB=4</x-m>，<x-m>AD=3</x-m>，且 <x-m>AB\perp AD</x-m>，则两条对角线长度都为 5：因为 <x-m>\vec a\cdot\vec b=0</x-m>，<x-m>|\vec a\pm\vec b|^2=4^2+3^2=25</x-m>。数量积的运算在 5.3 会正式建立。</span></div>
+        <p class="note">位移、速度、力的合成就是向量的加法，见 <a href="ph01-s1.html">物理 1.1</a>；电场强度的叠加也按平行四边形法则进行，见 <a href="ph04-s1.html">物理 4.1</a>。空间中的向量同样按这两个法则相加，见 <a href="ch08-s3.html">8.3 空间向量法</a>；解析几何里两点的位移写成向量差，见 <a href="ch09-s1.html">9.1 直线</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">数乘向量<span class="lbl">运算</span></div>
+        <p class="note">把一辆车的速度向量沿原方向从 40 千米每小时增加到 80 千米每小时，长度变成 2 倍，方向不变；掉头以后速度大小不变、方向相反，相当于长度变成原来的 1 倍并反向。把这两种操作合在一起：实数 <x-m>\lambda</x-m> 与向量 <x-m>\vec a</x-m> 的乘积 <x-m>\lambda\vec a</x-m> 规定为这样的向量，它的模是 <x-m>|\lambda||\vec a|</x-m>；当 <x-m>\lambda\gt0</x-m> 时方向与 <x-m>\vec a</x-m> 相同，当 <x-m>\lambda\lt0</x-m> 时方向与 <x-m>\vec a</x-m> 相反，当 <x-m>\lambda=0</x-m> 或 <x-m>\vec a=\vec 0</x-m> 时结果是零向量。</p>
+        <p class="note">这里 <x-m>\lambda</x-m> 只改变向量的长度和方向（同向或反向），不改变所在的直线方向。若取 <x-m>\lambda=-1</x-m>，得到相反向量 <x-m>-\vec a</x-m>；取 <x-m>\lambda=\frac12</x-m>，得到长度一半、同向的向量。数乘与实数乘法满足下面几条规律，括号里的运算顺序可以自由调整。</p>
+        <div class="fml"><x-m>(\lambda+\mu)\vec a=\lambda\vec a+\mu\vec a,\qquad \lambda(\mu\vec a)=(\lambda\mu)\vec a,\qquad \lambda(\vec a+\vec b)=\lambda\vec a+\lambda\vec b</x-m></div>
+        <p class="note">第三条的几何理由是把三角形 OAB 以 O 为中心放大或缩小 <x-m>\lambda</x-m> 倍：边 <x-m>\vec a</x-m>、<x-m>\vec b</x-m> 分别变成 <x-m>\lambda\vec a</x-m>、<x-m>\lambda\vec b</x-m>，第三边 <x-m>\vec a+\vec b</x-m> 变成 <x-m>\lambda(\vec a+\vec b)</x-m>，同时它又等于 <x-m>\lambda\vec a+\lambda\vec b</x-m>。<x-m>\lambda\lt0</x-m> 时图形被旋转 <x-m>180^\circ</x-m> 再缩放，对应边仍然成比例。分别对横、纵坐标乘同一个数，也会得到同样的规律，见本节的坐标运算。</p>
+        <p class="note">线段的中点与分点都可以用数乘写出来。若 M 是 AB 的中点，则 <x-m>\vec{AM}=\frac12\vec{AB}</x-m>，向量 <x-m>\vec{AB}</x-m> 与 <x-m>\vec{AM}</x-m> 方向相同，长度是一半；若 P 满足 <x-m>\vec{AP}=\frac23\vec{AB}</x-m>，P 在线段 AB 上且离 B 更近。直线的方向向量乘以正数后方向不变，因此在 <a href="ch09-s1.html">9.1 直线</a>里可以用同一个方向向量表示同一条直线；空间向量的坐标表示也建立在数乘与加法之上，见 <a href="ch08-s3.html">8.3</a>。</p>
+        <div class="eg"><span class="q">例：<x-m>\vec{AB}=\vec a</x-m>，M 是 AB 的中点，则 <x-m>\vec{AM}=\frac12\vec a</x-m>，<x-m>\vec{MB}=\frac12\vec a</x-m>，<x-m>\vec{BA}=-\vec a</x-m>；若 N 在 B 一侧的延长线上且 <x-m>BN=2AB</x-m>，则 <x-m>\vec{AN}=\vec{AB}+\vec{BN}=\vec a+2\vec a=3\vec a</x-m>。每一步都只用了数乘的定义与加法。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">共线定理<span class="lbl">定理</span></div>
+        <p class="note">两个向量平行时，它们的长度之比和方向关系可以用一个实数表示。这件事写成定理，条件是第二个向量不为零。</p>
+        <div class="fml"><x-m>\vec b\ne\vec 0:\qquad \vec a\parallel\vec b\iff \exists\,\lambda\in\mathbb R,\ \vec a=\lambda\vec b</x-m></div>
+        <p class="note">读法是：当 <x-m>\vec b</x-m> 不是零向量时，<x-m>\vec a</x-m> 与 <x-m>\vec b</x-m> 平行，当且仅当存在实数 <x-m>\lambda</x-m> 使 <x-m>\vec a=\lambda\vec b</x-m>，而且这样的 <x-m>\lambda</x-m> 只有一个。</p>
+        <p class="note d">先证“若 <x-m>\vec a=\lambda\vec b</x-m>，则平行”。<x-m>\lambda=0</x-m> 时 <x-m>\vec a=\vec 0</x-m>，零向量与任意向量平行；<x-m>\lambda\gt0</x-m> 时 <x-m>\vec a</x-m> 与 <x-m>\vec b</x-m> 同向，<x-m>\lambda\lt0</x-m> 时反向，两种情形都满足平行的定义。再证“若 <x-m>\vec a\parallel\vec b</x-m>，则能写成倍数”。若 <x-m>\vec a=\vec 0</x-m>，取 <x-m>\lambda=0</x-m> 即可。若 <x-m>\vec a\ne\vec 0</x-m>，两向量方向相同或相反：同向时取 <x-m>\lambda=\frac{|\vec a|}{|\vec b|}</x-m>，反向时取 <x-m>\lambda=-\frac{|\vec a|}{|\vec b|}</x-m>。这样得到的 <x-m>\lambda\vec b</x-m> 与 <x-m>\vec a</x-m> 方向相同，模为 <x-m>|\lambda||\vec b|=|\vec a|</x-m>，长度和方向都一致，所以 <x-m>\vec a=\lambda\vec b</x-m>。最后证唯一：若 <x-m>\vec a=\lambda\vec b</x-m> 且 <x-m>\vec a=\mu\vec b</x-m>，相减得 <x-m>(\lambda-\mu)\vec b=\vec 0</x-m>；两边取模，<x-m>|\lambda-\mu||\vec b|=0</x-m>，而 <x-m>|\vec b|\gt0</x-m>，所以 <x-m>\lambda=\mu</x-m>。</p>
+        <p class="note">条件 <x-m>\vec b\ne\vec 0</x-m> 不能丢。若 <x-m>\vec b=\vec 0</x-m> 而 <x-m>\vec a\ne\vec 0</x-m>，虽然 <x-m>\vec a\parallel\vec 0</x-m> 按约定成立，但任何实数乘零向量都得零向量，找不到 <x-m>\lambda</x-m> 使 <x-m>\vec a=\lambda\vec 0</x-m>；若 <x-m>\vec a=\vec b=\vec 0</x-m>，每个 <x-m>\lambda</x-m> 都成立，唯一性也没有了。因此用这个定理设 <x-m>\vec a=\lambda\vec b</x-m> 之前，先确认作为参照的 <x-m>\vec b</x-m> 不是零向量。</p>
+        <p class="note">定理还给出点在直线上的位置。设 A、B 不同，P 在直线 AB 上，写成 <x-m>\vec{AP}=\lambda\vec{AB}</x-m>。把 A 的位置记作 0、B 的位置记作 1，P 的位置就是 <x-m>\lambda</x-m>：<x-m>\lambda=0</x-m> 时 P 与 A 重合；<x-m>0\lt\lambda\lt1</x-m> 时 P 在线段 AB 内部；<x-m>\lambda=1</x-m> 时 P 与 B 重合；<x-m>\lambda\gt1</x-m> 时 P 在 B 一侧的延长线上；<x-m>\lambda\lt0</x-m> 时 P 在 A 一侧的延长线上。</p>
+        <div class="eg"><span class="q">例：已知 <x-m>\vec e_1,\vec e_2</x-m> 不共线，<x-m>\vec a=\vec e_1+2\vec e_2</x-m>，<x-m>\vec b=3\vec e_1+6\vec e_2</x-m>，判断 <x-m>\vec a</x-m> 与 <x-m>\vec b</x-m> 是否平行。把 <x-m>\vec b</x-m> 提出公因数 3：<x-m>\vec b=3(\vec e_1+2\vec e_2)=3\vec a</x-m>，所以 <x-m>\vec b=3\vec a</x-m>，两向量平行；这里 <x-m>\vec a\ne\vec 0</x-m>，因为 <x-m>\vec e_1+\ 2\vec e_2</x-m> 若为零就会得到 <x-m>\vec e_1</x-m> 与 <x-m>\vec e_2</x-m> 共线，与已知矛盾。</span></div>
+        <p class="note">判断共线定理的条件是否满足，要和向量的定义对照，这正是 <a href="ch01-s2.html">1.2</a> 中“先看前提再看结论”的做法。三角形中的点是否共线、直线参数方程里的倍数，都以这条定理为依据，见 <a href="ch09-s1.html">9.1 直线</a>；空间中两向量共线的判定同样是这条定理，见 <a href="ch08-s3.html">8.3</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">平面向量基本定理<span class="lbl">定理</span></div>
+        <p class="note">在纸上用两条不平行的方向作网格：一条向东，一条向北，任何一个箭头都可以写成“向东走多少”加上“向北走多少”。如果把两条方向改成斜的，只要不平行，同样可以分解，只是两个分量的大小会变。这句话的一般形式就是平面向量基本定理。</p>
+        <div class="fml"><x-m>\vec e_1,\vec e_2\ \text{不共线}:\quad \forall\,\vec a,\ \exists!\,x,y\in\mathbb R,\ \vec a=x\vec e_1+y\vec e_2</x-m></div>
+        <p class="note">其中 <x-m>\exists!</x-m> 表示存在且唯一。不共线的两个向量 <x-m>\vec e_1,\vec e_2</x-m> 称为平面内所有向量的一个基底，系数 <x-m>x,y</x-m> 称为 <x-m>\vec a</x-m> 在这组基下的坐标。基底不唯一，任何两个不共线的向量都可以作基底；换一组基底，同一个向量的两个系数一般会变。</p>
+        <p class="note d">存在性：把 <x-m>\vec a</x-m> 平移到起点 O，终点记作 P。过 P 作 <x-m>\vec e_2</x-m> 的平行线，与 <x-m>\vec e_1</x-m> 所在直线交于 Q；再过 P 作 <x-m>\vec e_1</x-m> 的平行线，与 <x-m>\vec e_2</x-m> 所在直线交于 R。四边形 OQPR 的两组对边分别平行，是平行四边形（特殊情形下 P 落在其中一条直线上，相应的一个系数为 0，仍然成立），由平行四边形法则 <x-m>\vec{OP}=\vec{OQ}+\vec{OR}</x-m>。<x-m>\vec{OQ}</x-m> 与 <x-m>\vec e_1</x-m> 共线，写成 <x-m>x\vec e_1</x-m>；<x-m>\vec{OR}</x-m> 与 <x-m>\vec e_2</x-m> 共线，写成 <x-m>y\vec e_2</x-m>，于是 <x-m>\vec a=x\vec e_1+y\vec e_2</x-m>。</p>
+        <p class="note d">唯一性：若还有 <x-m>\vec a=x'\vec e_1+y'\vec e_2</x-m>，两式相减得 <x-m>(x-x')\vec e_1+(y-y')\vec e_2=\vec 0</x-m>。如果 <x-m>x-x'\ne0</x-m>，移项再除以 <x-m>x-x'</x-m> 得 <x-m>\vec e_1=-\frac{y-y'}{x-x'}\vec e_2</x-m>，<x-m>\vec e_1</x-m> 与 <x-m>\vec e_2</x-m> 共线，与基底不共线矛盾，所以 <x-m>x=x'</x-m>。同理由 <x-m>\vec e_1\ne\vec 0</x-m> 得 <x-m>y=y'</x-m>。系数唯一，才能像比较数一样比较系数，后面“设 <x-m>\vec a=\lambda\vec b</x-m> 后比较两边系数”的步骤就靠这一条。</p>
+        <div class="eg"><span class="q">例：三角形 <x-m>ABC</x-m> 中，D 是 BC 的中点。取 <x-m>\vec{AB}</x-m>、<x-m>\vec{AC}</x-m> 为基底：<x-m>\vec{BC}=\vec{AC}-\vec{AB}</x-m>，<x-m>\vec{BD}=\frac12\vec{BC}=\frac12(\vec{AC}-\vec{AB})</x-m>，所以 <x-m>\vec{AD}=\vec{AB}+\vec{BD}=\vec{AB}+\frac12(\vec{AC}-\vec{AB})=\frac12\vec{AB}+\frac12\vec{AC}</x-m>。这就是中线向量公式：中线向量是两边向量之和的一半。</span></div>
+        <p class="note">空间向量基本定理把“两个不共线”换成“三个不共面”，见 <a href="ch08-s3.html">8.3 空间向量法</a>；解析几何中选定坐标轴就是选一组特殊的基底，见 <a href="ch09-s1.html">9.1 直线</a>；系数唯一性保证“比较系数”合法，这一点在 <a href="ch01-s2.html">1.2</a> 的等价条件里也能找到对应。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">坐标表示与坐标运算<span class="lbl">公式</span></div>
+        <p class="note">在平面上取互相垂直的两条数轴，交点叫原点 O，向右为 x 轴正方向，向上为 y 轴正方向。把沿 x 轴、y 轴正方向的单位向量分别记作 <x-m>\vec i=(1,0)</x-m>、<x-m>\vec j=(0,1)</x-m>。从 O 出发向东走 3 个单位，再向北走 4 个单位到达 P，则 <x-m>\vec{OP}=3\vec i+4\vec j</x-m>，把这个向量的坐标记作 <x-m>(3,4)</x-m>。用勾股定理，<x-m>|\vec{OP}|=\sqrt{3^2+4^2}=5</x-m>。两个坐标分别记录沿 x、y 方向的位移，合起来就确定了长度与方向。</p>
+        <p class="note">一般地，在平面直角坐标系中，若 <x-m>\vec a=x\vec i+y\vec j</x-m>，就说 <x-m>\vec a=(x,y)</x-m>。因为 <x-m>\vec i,\vec j</x-m> 不共线，由平面向量基本定理，每个向量对应唯一的一对坐标；反过来每对实数也确定唯一向量。点的坐标与向量的坐标含义不同：点 P 的坐标 <x-m>(x,y)</x-m> 表示从原点 O 指向 P 的向量 <x-m>\vec{OP}=(x,y)</x-m>，它依赖原点的位置；向量 <x-m>\vec a</x-m> 的坐标与起点画在哪里无关，自由平移后坐标不变。</p>
+        <div class="fml"><x-m>\vec a=(x_1,y_1),\ \vec b=(x_2,y_2):\quad \vec a+\vec b=(x_1+x_2,\,y_1+y_2),\quad \vec a-\vec b=(x_1-x_2,\,y_1-y_2)</x-m></div>
+        <div class="fml"><x-m>\lambda\vec a=(\lambda x_1,\ \lambda y_1),\qquad |\vec a|=\sqrt{x_1^2+y_1^2},\qquad \vec{AB}=(x_B-x_A,\ y_B-y_A)</x-m></div>
+        <p class="note d">坐标公式的来源：把 <x-m>\vec a=x_1\vec i+y_1\vec j</x-m> 与 <x-m>\vec b=x_2\vec i+y_2\vec j</x-m> 代入，利用加法交换律、结合律与数乘对加法的分配律，<x-m>\vec a+\vec b=(x_1+x_2)\vec i+(y_1+y_2)\vec j</x-m>，这与“把两个向量的 <x-m>x</x-m> 分量、<x-m>y</x-m> 分量分别相加”一致。减法和数乘同理。模的公式来自勾股定理：把 <x-m>\vec a</x-m> 平移到以 O 为起点，终点是 <x-m>(x_1,y_1)</x-m>，横向、纵向直角边的长度分别是 <x-m>|x_1|</x-m> 与 <x-m>|y_1|</x-m>。两点的向量差由 <x-m>\vec{AB}=\vec{OB}-\vec{OA}</x-m> 得到，这一点与 5.2 开头“从 A 到 B 的位移”一致。</p>
+        <p class="note">平行条件可以直接写成坐标。设 <x-m>\vec a=(x_1,y_1)</x-m>，<x-m>\vec b=(x_2,y_2)</x-m>，则 <x-m>\vec a\parallel\vec b\iff x_1y_2-x_2y_1=0</x-m>。当 <x-m>\vec b\ne\vec 0</x-m> 时，由共线定理 <x-m>\vec a=\lambda\vec b</x-m>，即 <x-m>x_1=\lambda x_2</x-m>、<x-m>y_1=\lambda y_2</x-m>，消去 <x-m>\lambda</x-m> 得 <x-m>x_1y_2=x_2y_1</x-m>；反过来若 <x-m>x_1y_2=x_2y_1</x-m>：<x-m>x_2\ne0</x-m> 时取 <x-m>\lambda=\frac{x_1}{x_2}</x-m>，由等式得 <x-m>y_1=\lambda y_2</x-m>，所以 <x-m>\vec a=\lambda\vec b</x-m>；<x-m>x_2=0</x-m> 时必有 <x-m>y_2\ne0</x-m>，等式给出 <x-m>x_1=0</x-m>，取 <x-m>\lambda=\frac{y_1}{y_2}</x-m> 同样成立。<x-m>\vec b=\vec 0</x-m> 时左右两边都为 0，也符合零向量与任意向量平行的约定。</p>
+        <div class="warn"><b>注意：</b>判断平行时不要随手写比例式 <x-m>\frac{x_1}{x_2}=\frac{y_1}{y_2}</x-m>。分母 <x-m>x_2</x-m> 或 <x-m>y_2</x-m> 可能为 0，例如竖直向量 <x-m>(0,2)</x-m> 与 <x-m>(0,3)</x-m> 平行，比例式却不合法。写成 <x-m>x_1y_2-x_2y_1=0</x-m>，对含零坐标和零向量的情形都成立。</div>
+        <div class="eg"><span class="q">例：已知 <x-m>A(1,2)</x-m>，<x-m>B(4,6)</x-m>，则 <x-m>\vec{AB}=(4-1,6-2)=(3,4)</x-m>，<x-m>|\vec{AB}|=\sqrt{3^2+4^2}=5</x-m>，与 <x-m>\vec{AB}</x-m> 同向的单位向量是 <x-m>\left(\frac35,\frac45\right)</x-m>。若 <x-m>\vec a=(2,3)</x-m>，<x-m>\vec b=(m,6)</x-m> 且 <x-m>\vec a\parallel\vec b</x-m>，则由 <x-m>2\times6-3m=0</x-m> 得 <x-m>m=4</x-m>；用比例式 <x-m>\frac{2}{m}=\frac{3}{6}</x-m> 也能算，但要额外说明 <x-m>m\ne0</x-m>，交叉相乘省去这一说明。</span></div>
+        <p class="note">解析几何中的两点间距离、直线的方向向量与斜率都由这些坐标公式得到，见 <a href="ch09-s1.html">9.1 直线</a>；复平面上的点与向量也用它表示，见 <a href="ch06-s2.html">6.2 几何意义</a>；空间直角坐标系中的向量运算规则与平面完全平行，见 <a href="ch08-s3.html">8.3</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">三点共线与系数和<span class="lbl">定理</span></div>
+        <p class="note">在平面内取一点 O，再取两个不同的点 A、B，并且取 O 不在直线 AB 上（这样 <x-m>\vec{OA}</x-m> 与 <x-m>\vec{OB}</x-m> 不共线，表示唯一）。若点 P 的位置向量能写成 <x-m>\vec{OP}=x\vec{OA}+y\vec{OB}</x-m>，那么 P、A、B 三点共线当且仅当系数和 <x-m>x+y=1</x-m>。这条结论把“共线”这个几何条件变成了一个简单的等式。</p>
+        <p class="note d">先证 <x-m>x+y=1</x-m> 推出共线：<x-m>\vec{OP}=x\vec{OA}+(1-x)\vec{OB}=\vec{OB}+x(\vec{OA}-\vec{OB})=\vec{OB}+x\vec{BA}</x-m>，所以 <x-m>\vec{BP}=\vec{OP}-\vec{OB}=x\vec{BA}</x-m>，<x-m>\vec{BP}</x-m> 与 <x-m>\vec{BA}</x-m> 共线，P 在直线 AB 上。再证共线推出系数和为 1：若 P 在直线 AB 上，设 <x-m>\vec{BP}=t\vec{BA}</x-m>，则 <x-m>\vec{OP}=\vec{OB}+t(\vec{OA}-\vec{OB})=t\vec{OA}+(1-t)\vec{OB}</x-m>，两个系数之和为 <x-m>t+(1-t)=1</x-m>。若 O 不在直线 AB 上，<x-m>\vec{OA},\vec{OB}</x-m> 不共线，系数 <x-m>x,y</x-m> 是唯一的；若 O 恰好取在直线 AB 上，<x-m>\vec{OA}</x-m> 与 <x-m>\vec{OB}</x-m> 共线，表示不唯一，这时只能保证“存在一组系数和为 1 的表示”，不能对任意一组系数都断言和为 1；解题时把 O 选在直线 AB 外最省事。</p>
+        <p class="note">把 1 换成一般的数 <x-m>k</x-m>，几何意义变成一条平行于 AB 的直线。设 <x-m>x+y=k</x-m> 且 <x-m>k\ne0</x-m>，令 <x-m>\vec{OQ}=\frac{x}{k}\vec{OA}+\frac{y}{k}\vec{OB}</x-m>，两个系数之和为 1，所以 Q 在直线 AB 上；同时 <x-m>\vec{OP}=x\vec{OA}+y\vec{OB}=k\vec{OQ}</x-m>，P 在直线 OQ 上：<x-m>k\gt0</x-m> 时与 Q 在 O 的同侧，<x-m>k\lt0</x-m> 时在异侧，且 <x-m>|\vec{OP}|=|k||\vec{OQ}|</x-m>。因此 P 的轨迹是与 AB 平行的一条直线，它到 O 的距离是直线 AB 到 O 距离的 <x-m>|k|</x-m> 倍，<x-m>k\gt0</x-m> 时与 AB 在 O 的同侧，<x-m>k\lt0</x-m> 时在异侧。当 <x-m>k=0</x-m> 时，<x-m>\vec{OP}=x(\vec{OA}-\vec{OB})=x\vec{BA}</x-m>，轨迹是过 O 且平行于 AB 的直线。求 <x-m>x+y</x-m> 的最值，就可以看动点落在哪一条与 AB 平行的直线上。</p>
+        <div class="eg"><span class="q">例：取 <x-m>O(0,0)</x-m>，<x-m>A(1,0)</x-m>，<x-m>B(0,1)</x-m>，则 <x-m>\vec{OP}=x(1,0)+y(0,1)=(x,y)</x-m>。条件 <x-m>x+y=1</x-m> 就是直线 <x-m>x+y=1</x-m>，它正好经过 A、B；<x-m>x+y=2</x-m> 是与之平行的直线 <x-m>x+y=2</x-m>，在 O 的另一侧方向更远处。</span></div>
+        <p class="note">这条定理是共线定理的直接推论，判断条件是否等价时回到 <a href="ch01-s2.html">1.2</a> 的充要条件；在解析几何中，平行直线系与直线方程的系数关系也是同一件事，见 <a href="ch09-s1.html">9.1 直线</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">用基底表示一个向量<span class="lbl">方法</span></div>
+        <p class="note">遇到“用 <x-m>\vec e_1</x-m>、<x-m>\vec e_2</x-m> 表示某向量”的题，先选基底。常用的选法是取同一个顶点出发的两条边，或者题目指定的两个不共线向量。然后把要表示的向量写成从起点到终点的路径和，途中遇到不知道的线段，就用平行四边形对边相等、中点把线段分成两半、分点比例等条件换成已知向量。最后整理成 <x-m>x\vec e_1+y\vec e_2</x-m> 的形式，系数就是唯一的坐标。</p>
+        <div class="eg"><span class="q">例：平行四边形 <x-m>ABCD</x-m> 中，E 为 BC 的中点，F 为 CD 的中点，用 <x-m>\vec{AB}=\vec a</x-m>、<x-m>\vec{AD}=\vec b</x-m> 表示 <x-m>\vec{AE}</x-m>、<x-m>\vec{AF}</x-m>、<x-m>\vec{EF}</x-m>。<br>由三角形法则 <x-m>\vec{AE}=\vec{AB}+\vec{BE}</x-m>，E 是中点所以 <x-m>\vec{BE}=\frac12\vec{BC}=\frac12\vec{AD}=\frac12\vec b</x-m>，得 <x-m>\vec{AE}=\vec a+\frac12\vec b</x-m>。同理 <x-m>\vec{AF}=\vec{AD}+\vec{DF}</x-m>，而 <x-m>\vec{DF}=\frac12\vec{DC}=\frac12\vec{AB}=\frac12\vec a</x-m>，得 <x-m>\vec{AF}=\frac12\vec a+\vec b</x-m>。最后 <x-m>\vec{EF}=\vec{AF}-\vec{AE}=\left(\frac12\vec a+\vec b\right)-\left(\vec a+\frac12\vec b\right)=-\frac12\vec a+\frac12\vec b=\frac12(\vec b-\vec a)</x-m>。</span></div>
+        <p class="note">每一步都要检查方向：<x-m>\vec{DC}</x-m> 与 <x-m>\vec{AB}</x-m> 同向，所以 <x-m>\vec{DF}</x-m> 是 <x-m>\frac12\vec{AB}</x-m> 而不是 <x-m>-\frac12\vec{AB}</x-m>；<x-m>\vec{EF}=\vec{AF}-\vec{AE}</x-m> 用“终点减起点”的减法。整理完可以看系数是否合理，中点、分点带来的分数要与图形位置相符。若同一道题算出了两组不同的系数，由平面向量基本定理，其中必有一处方向或路径写错，回到图上重走一遍即可。</p>
+        <p class="note">这类“选基底、拆路径、换已知”的方法在空间向量中用来证明线面平行、求法向量，见 <a href="ch08-s3.html">8.3</a>；在解析几何中用于把几何条件写成向量坐标，再联立方程，见 <a href="ch09-s6.html">9.6 直线与圆锥曲线</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 6 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>在三角形 <x-m>ABC</x-m> 中，D 为 BC 的中点，E 在 AD 上且 <x-m>AE:ED=2:1</x-m>。用 <x-m>\vec{AB}</x-m>、<x-m>\vec{AC}</x-m> 表示 <x-m>\vec{AE}</x-m> 和 <x-m>\vec{BE}</x-m>。</div><div class="qt-a">
+          <p class="st">题目要表示的两个向量都以 A 或 B 为起点，先把中线向量 AD 用两边表示出来。</p>
+          <p class="st">D 是 BC 中点，所以 <x-m>\vec{BD}=\frac12\vec{BC}=\frac12(\vec{AC}-\vec{AB})</x-m>。由三角形法则 <x-m>\vec{AD}=\vec{AB}+\vec{BD}=\vec{AB}+\frac12(\vec{AC}-\vec{AB})=\frac12\vec{AB}+\frac12\vec{AC}</x-m>。</p>
+          <p class="st">E 在 AD 上且 <x-m>AE:ED=2:1</x-m>，总份数是 3，所以 <x-m>\vec{AE}=\frac23\vec{AD}=\frac13\vec{AB}+\frac13\vec{AC}</x-m>。</p>
+          <p class="st">再求 <x-m>\vec{BE}</x-m>：<x-m>\vec{BE}=\vec{AE}-\vec{AB}=\left(\frac13\vec{AB}+\frac13\vec{AC}\right)-\vec{AB}=-\frac23\vec{AB}+\frac13\vec{AC}</x-m>。</p>
+          <p class="st ans">易错点是比例：<x-m>AE:ED=2:1</x-m> 中 AE 占 AD 的 <x-m>\frac23</x-m>，不是 <x-m>\frac13</x-m>；<x-m>\vec{BE}</x-m> 用终点 E 的位置向量减起点 B 的位置向量，或者用 <x-m>\vec{BA}+\vec{AE}</x-m>，结果都相同。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在平行四边形 <x-m>ABCD</x-m> 中，对角线 AC 与 BD 交于 O，用 <x-m>\vec{AB}</x-m>、<x-m>\vec{AD}</x-m> 表示 <x-m>\vec{AO}</x-m>。</div><div class="qt-a">
+          <p class="st">平行四边形的对角线互相平分，所以 O 是 AC 的中点，<x-m>\vec{AO}=\frac12\vec{AC}</x-m>。</p>
+          <p class="st">由三角形法则 <x-m>\vec{AC}=\vec{AB}+\vec{BC}=\vec{AB}+\vec{AD}</x-m>，因此 <x-m>\vec{AO}=\frac12(\vec{AB}+\vec{AD})=\frac12\vec{AB}+\frac12\vec{AD}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在平行四边形 <x-m>ABCD</x-m> 中，点 P 满足 <x-m>\vec{AP}=\frac13\vec{AB}+\frac13\vec{AD}</x-m>。判断 P 是否在对角线 AC 上，并求 <x-m>AP:PC</x-m>。</div><div class="qt-a">
+          <p class="st">两个系数相同，先提出 <x-m>\frac13</x-m>：<x-m>\vec{AP}=\frac13(\vec{AB}+\vec{AD})=\frac13\vec{AC}</x-m>。</p>
+          <p class="st">所以 <x-m>\vec{AP}</x-m> 与 <x-m>\vec{AC}</x-m> 方向相同，P 在线段 AC 上（A 为起点、C 为终点的射线上），且 <x-m>AP=\frac13AC</x-m>。</p>
+          <p class="st">于是 <x-m>PC=AC-AP=\frac23AC</x-m>，<x-m>AP:PC=1:2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\vec a</x-m>、<x-m>\vec b</x-m> 不共线，若 <x-m>\vec a+\lambda\vec b</x-m> 与 <x-m>2\vec a-\vec b</x-m> 共线，求实数 <x-m>\lambda</x-m>。</div><div class="qt-a">
+          <p class="st">两个向量共线，且 <x-m>2\vec a-\vec b\ne\vec 0</x-m>（若为零，<x-m>\vec b=2\vec a</x-m>，与 <x-m>\vec a,\vec b</x-m> 不共线矛盾），所以存在实数 <x-m>k</x-m> 使</p>
+          <p class="st"><x-m>\vec a+\lambda\vec b=k(2\vec a-\vec b)=2k\vec a-k\vec b</x-m>。</p>
+          <p class="st"><x-m>\vec a,\vec b</x-m> 不共线，由平面向量基本定理可以比较系数：<x-m>1=2k</x-m>，<x-m>\lambda=-k</x-m>。解得 <x-m>k=\frac12</x-m>，<x-m>\lambda=-\frac12</x-m>。</p>
+          <p class="st">代回检查：<x-m>\vec a-\frac12\vec b=\frac12(2\vec a-\vec b)</x-m>，确实共线。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>A(1,2)</x-m>、<x-m>B(3,4)</x-m>、<x-m>C(5,m)</x-m> 三点共线，求 <x-m>m</x-m>。</div><div class="qt-a">
+          <p class="st">三点共线用同一个起点 A 写向量：<x-m>\vec{AB}=(3-1,4-2)=(2,2)</x-m>，<x-m>\vec{AC}=(5-1,m-2)=(4,m-2)</x-m>。</p>
+          <p class="st"><x-m>\vec{AB}\parallel\vec{AC}</x-m>，由坐标平行条件 <x-m>x_1y_2-x_2y_1=0</x-m>：<x-m>2(m-2)-2\times4=0</x-m>，即 <x-m>2m-4-8=0</x-m>，<x-m>m=6</x-m>。</p>
+          <p class="st">代回 <x-m>\vec{AC}=(4,4)=2\vec{AB}</x-m>，三点确实共线。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在三角形 <x-m>ABC</x-m> 中，点 P 在边 BC 上，且 <x-m>BP:PC=2:1</x-m>，用 <x-m>\vec{AB}</x-m>、<x-m>\vec{AC}</x-m> 表示 <x-m>\vec{AP}</x-m>，并验证两个系数之和为 1。</div><div class="qt-a">
+          <p class="st">因为 P 在 BC 上且 <x-m>BP:PC=2:1</x-m>，所以 <x-m>\vec{BP}=\frac23\vec{BC}=\frac23(\vec{AC}-\vec{AB})</x-m>。</p>
+          <p class="st">由三角形法则 <x-m>\vec{AP}=\vec{AB}+\vec{BP}=\vec{AB}+\frac23(\vec{AC}-\vec{AB})=\frac13\vec{AB}+\frac23\vec{AC}</x-m>。</p>
+          <p class="st">两个系数之和为 <x-m>\frac13+\frac23=1</x-m>，与“P 在直线 BC 上”这一条件相符；这里的表示以 A 为公共起点，B、C 为参照点。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch05-s1.html">← 5.1 基本概念</a>
+<a href="ch05.html">本章目录</a>
+<a href="ch05-s3.html">5.3 数量积 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

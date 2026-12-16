@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.1 基本概念 · 五 平面向量 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">五 平面向量</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" class="on" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">五</span>平面向量</h1>
+  <nav class="secnav"><a href="ch05-s1.html" class="on" aria-current="page">5.1 基本概念</a><a href="ch05-s2.html">5.2 线性运算</a><a href="ch05-s3.html">5.3 数量积</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s1">5.1 基本概念</h3>
+      <p class="note">从 A 地到 B 地，距离是 30 千米。只说这一句话，并不知道该往哪里走：正东、正北，或者先绕到别处，路程都可以是 30 千米。若只关心“从 A 到了 B”这件事，起点和终点已经确定了方向，剩下的只有一个长度。速度、力也类似：说“用 5 牛的力”，若不说明朝哪边推，就不知道物体会往哪里动。这种既要说明大小、又要说明方向的量，称为向量。长度、面积、质量这类只有大小的量，称为数量或标量。</p>
+
+      <div class="item">
+        <div class="name">向量与有向线段<span class="lbl">概念</span></div>
+        <p class="note">画一条线段 AB，在 B 端画上箭头，表示从 A 到 B 的一段有方向的位移。记号 <x-m>\vec{AB}</x-m> 读作“向量 AB”，A 叫起点，B 叫终点。从 A 到 B 的向量与从 B 到 A 的向量长度相同、方向相反，分别记作 <x-m>\vec{AB}</x-m> 和 <x-m>\vec{BA}</x-m>。向量的大小叫模，记作 <x-m>|\vec{AB}|</x-m>，读作“向量 AB 的模”，它就是线段 AB 的长度。向量也可以用小写字母表示，如 <x-m>\vec a</x-m>，手写时在字母上方画箭头。</p>
+        <p class="note">有向线段有固定的起点与终点，画在纸上位置就定了；向量只记大小和方向，不记起点在哪。同一个向量可以画在很多地方，只要长度相等、方向相同，这些有向线段表示的就是同一个向量。把向量从一处移到另一处、长度和方向都不改变，这种操作叫向量的自由平移。后面讲相等、加法与共线时，都默认可以自由平移。</p>
+        <p class="note">物理中的位移、速度、加速度、力都是向量，路径长度、速率、功是数量。位移只看起点和终点，与走哪条路无关；从 A 到 B 与从 B 到 A 的位移等长反向。速度的合成与力的合成按向量的加法进行，见 <a href="ph01-s1.html">物理 1.1 匀变速直线运动</a>与 <a href="ph03-s1.html">物理 3.1 功与功率</a>。解析几何里，直线的方向也用向量描述，见 <a href="ch09-s1.html">9.1 直线</a>。</p>
+        <div class="eg"><span class="q">例：矩形 <x-m>ABCD</x-m> 中，<x-m>AB=4</x-m>，<x-m>AD=3</x-m>，则 <x-m>|\vec{AB}|=4</x-m>，<x-m>|\vec{AD}|=3</x-m>，对角线 <x-m>|\vec{AC}|=\sqrt{4^2+3^2}=5</x-m>。向量 <x-m>\vec{AB}</x-m> 与 <x-m>\vec{CD}</x-m> 长度都是 4，但 <x-m>\vec{AB}</x-m> 向右、<x-m>\vec{CD}</x-m> 向左，是两个不同的向量。</span></div>
+        <p class="note">这里求对角线长度用的是勾股定理；到了 5.2 建立坐标以后，同一件事会变成 <x-m>|\vec a|=\sqrt{x^2+y^2}</x-m>。坐标只是把向量的长度和方向换一种写法，向量的含义没有改变。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">相等向量与自由平移<span class="lbl">概念</span></div>
+        <p class="note">两辆相同的车都以 40 千米每小时向东行驶，一辆在路口东边，一辆在路口西边。两车的速度大小相同、方向相同，描述的是同一个速度；把表示这两个速度的箭头平移，使起点重合，箭头完全重合。长度相等且方向相同的向量叫相等向量，记作 <x-m>\vec a=\vec b</x-m>。只规定大小相等不够，方向也要相同；只规定方向相同也不够。</p>
+        <p class="note">在平行四边形 <x-m>ABCD</x-m> 中，按 <x-m>A</x-m>、<x-m>B</x-m>、<x-m>C</x-m>、<x-m>D</x-m> 的顺序绕顶点，<x-m>AB</x-m> 与 <x-m>DC</x-m> 是两条对边，长度相等、方向相同，所以 <x-m>\vec{AB}=\vec{DC}</x-m>；同理 <x-m>\vec{AD}=\vec{BC}</x-m>。注意这里写的是 <x-m>\vec{DC}</x-m> 而不是 <x-m>\vec{CD}</x-m>：<x-m>\vec{CD}</x-m> 从 C 指向 D，方向与 <x-m>\vec{AB}</x-m> 相反。把 <x-m>\vec{AB}</x-m> 沿 <x-m>\vec{AD}</x-m> 平移，起点 A 落到 D，终点 B 落到 C，恰好得到 <x-m>\vec{DC}</x-m>，这就是自由平移在图形里的样子。</p>
+        <p class="note">相等关系只与大小、方向有关，起点写在哪都一样。写 <x-m>\vec{AB}=\vec{CD}</x-m> 时也不要求 <x-m>A</x-m>、<x-m>B</x-m>、<x-m>C</x-m>、<x-m>D</x-m> 四点本身有什么关系，它只说明这两条有向线段平移后可以重合。空间中的向量同样允许平移，见 <a href="ch08-s3.html">8.3 空间向量法</a>；判断两个量何时可以互相替换，依据的是充要条件（两个方向都能互相推出），见 <a href="ch01-s2.html">1.2</a>。</p>
+        <div class="eg"><span class="q">例：等边三角形 <x-m>ABC</x-m> 中，三条边长度相等。但 <x-m>\vec{AB}</x-m>、<x-m>\vec{BC}</x-m>、<x-m>\vec{CA}</x-m> 的方向彼此成 <x-m>120^\circ</x-m>，所以它们互不相等；<x-m>\vec{AB}</x-m> 与 <x-m>\vec{AC}</x-m> 长度相等，方向不同（一个从 A 指向 B，一个从 A 指向 C），也不相等。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">零向量、单位向量与相反向量<span class="lbl">概念</span></div>
+        <p class="note">一个物体没有移动，起点和终点重合，位移的长度是 0。长度为 0 的向量叫零向量，记作 <x-m>\vec 0</x-m>，它没有确定的方向，题目里约定零向量与任意向量平行。注意数字 0 与零向量 <x-m>\vec 0</x-m> 的区别：0 是数，<x-m>\vec 0</x-m> 是向量；<x-m>|\vec 0|=0</x-m>，而 <x-m>|\vec a|=0</x-m> 只能发生在 <x-m>\vec a=\vec 0</x-m>。</p>
+        <p class="note">长度为 1 的向量叫单位向量。单位向量只规定长度，不规定方向，所以同一个方向有一个单位向量，反方向还有一个单位向量。对一个非零向量 <x-m>\vec a</x-m>，把它除以自己的模，得到与 <x-m>\vec a</x-m> 同向的单位向量 <x-m>\frac{\vec a}{|\vec a|}</x-m>；新向量的模是 <x-m>\frac{|\vec a|}{|\vec a|}=1</x-m>，方向不变。零向量不能这样除，除以 0 没有意义，所以写 <x-m>\frac{\vec a}{|\vec a|}</x-m> 之前要确认 <x-m>\vec a\ne\vec 0</x-m>。解析几何里求直线的单位方向向量（方向向量是与直线平行的非零向量）、判断方向，都会用到这一步，见 <a href="ch09-s1.html">9.1 直线</a>。</p>
+        <p class="note">长度相等、方向相反的两个向量互为相反向量，<x-m>\vec a</x-m> 的相反向量记作 <x-m>-\vec a</x-m>。显然 <x-m>\vec{AB}=-\vec{BA}</x-m>，因为 <x-m>\vec{BA}</x-m> 从 B 指向 A，正好把 <x-m>\vec{AB}</x-m> 反向。在坐标平面里以原点为起点画 <x-m>\vec a</x-m> 与 <x-m>-\vec a</x-m>，两个箭头关于原点对称。复平面中，复数对应的点与向量也有同样的对照，见 <a href="ch06-s2.html">6.2 几何意义</a>。</p>
+        <div class="eg"><span class="q">例：在 5.2 的坐标表示下取 <x-m>\vec a=(3,4)</x-m>，则 <x-m>|\vec a|=5</x-m>，与 <x-m>\vec a</x-m> 同向的单位向量是 <x-m>\frac15(3,4)=\left(\frac35,\frac45\right)</x-m>，反方向的是 <x-m>\left(-\frac35,-\frac45\right)</x-m>；相反向量是 <x-m>(-3,-4)</x-m>。验证同向单位向量的模：<x-m>\sqrt{\left(\frac35\right)^2+\left(\frac45\right)^2}=1</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">平行（共线）向量<span class="lbl">概念</span></div>
+        <p class="note">一条铁路上有两段笔直的铁轨，方向都是东西向；一段位移向东，另一段位移向西。两个向量方向相同或相反，称它们平行，记作 <x-m>\vec a\parallel\vec b</x-m>。因为向量可以自由平移，只要把两个向量移到同一条直线上，箭头落在同一直线上，就是平行；因此平行向量也叫共线向量，两个名称说的是同一件事，并不要求原来画的两条线段就在同一条直线上。</p>
+        <p class="note">方向相同或相反的说法只针对非零向量；零向量没有确定方向，需要单独约定：零向量与任意向量平行，<x-m>\vec 0\parallel\vec a</x-m> 对任何 <x-m>\vec a</x-m> 都成立。这个约定的后果是后面的共线定理必须写条件 <x-m>\vec b\ne\vec 0</x-m>，否则找不到唯一的倍数，详见 5.2。反过来，若两个非零向量平行，它们的方向只有相同、相反两种可能，这一点在判断命题真假时常用到。</p>
+        <p class="note">要区分“向量平行”与“两条线段平行”。向量平行允许方向相反，也允许两个向量在同一直线上；几何里两条直线平行通常指不相交（或重合时另行讨论）。解析几何判断两条直线平行时，看的是它们的方向向量是否共线，见 <a href="ch09-s1.html">9.1 直线</a>；逻辑上“方向相同或相反”与“方向向量成比例”之间的互相推出，见 <a href="ch01-s2.html">1.2</a> 对充要条件的讨论。</p>
+        <div class="eg"><span class="q">例：判断命题“若 <x-m>\vec a\parallel\vec b</x-m> 且 <x-m>\vec b\parallel\vec c</x-m>，则 <x-m>\vec a\parallel\vec c</x-m>”。取 <x-m>\vec b=\vec 0</x-m>，<x-m>\vec a</x-m> 向东、<x-m>\vec c</x-m> 向北，则两个前提都成立（零向量与任意向量平行），但 <x-m>\vec a</x-m> 与 <x-m>\vec c</x-m> 不平行，所以命题为假。平行的传递性在 <x-m>\vec b\ne\vec 0</x-m> 时才可靠。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">用反例守住概念<span class="lbl">辨析</span></div>
+        <p class="note">几个命题看起来都对，逐个检查才发现条件不够。“若 <x-m>|\vec a|=|\vec b|</x-m>，则 <x-m>\vec a=\vec b</x-m> 或 <x-m>\vec a=-\vec b</x-m>”只在两向量共线时成立；取 <x-m>\vec a</x-m> 向东、<x-m>\vec b</x-m> 向北且长度都为 1，既不相等也不相反。“单位向量都相等”只对长度做了要求，方向可以任意不同，只有题目另外说明同向时才相等。“若 <x-m>|\vec a|=0</x-m>，则 <x-m>\vec a</x-m> 与任意向量平行”成立，因为零向量与任意向量平行；“若 <x-m>\vec a\parallel\vec b</x-m>，则存在实数 <x-m>\lambda</x-m> 使 <x-m>\vec a=\lambda\vec b</x-m>”在 <x-m>\vec b=\vec 0</x-m>、<x-m>\vec a\ne\vec 0</x-m> 时不成立。</p>
+        <p class="note">这些反例的共同点，是只检查了长度或只检查了某一个方向，忽略了向量还有方向这一要素；或者忘记零向量方向任意、不能作除数。否定一个对所有情形都成立的命题，只需要一个反例，这与 <a href="ch01-s2.html">1.2</a> 中“举反例说明推出关系不成立”是同一套方法。</p>
+        <div class="eg"><span class="q">例：命题“若 <x-m>\vec a\parallel\vec b</x-m>，则 <x-m>\vec a=\vec b</x-m> 或 <x-m>\vec a=-\vec b</x-m>”错在哪里？即使两个向量平行，长度也未必相等；取 <x-m>\vec a</x-m> 向东、长度为 1，<x-m>\vec b</x-m> 向东、长度为 2，则 <x-m>\vec a\parallel\vec b</x-m> 成立，但 <x-m>\vec a\ne\vec b</x-m>、<x-m>\vec a\ne-\vec b</x-m>。</span></div>
+        <p class="note">概念清楚之后，向量之间的共线关系用倍数表示会更方便，这是 5.2 共线定理的内容；空间中的共线、共面判定也沿用这里的定义，见 <a href="ch08-s3.html">8.3</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 6 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>在平行四边形 <x-m>ABCD</x-m> 中，写出与 <x-m>\vec{AB}</x-m> 相等的向量、与 <x-m>\vec{AB}</x-m> 相反的向量，并说明 <x-m>\vec{AB}</x-m> 与 <x-m>\vec{CD}</x-m> 是否共线。</div><div class="qt-a">
+          <p class="st">平行四边形按 <x-m>A\to B\to C\to D</x-m> 的顺序排列，对边 <x-m>AB</x-m> 与 <x-m>DC</x-m> 平行且等长，从 <x-m>A</x-m> 到 <x-m>B</x-m> 与从 <x-m>D</x-m> 到 <x-m>C</x-m> 方向相同，所以 <x-m>\vec{AB}=\vec{DC}</x-m>。</p>
+          <p class="st">与 <x-m>\vec{AB}</x-m> 相反的向量要把方向掉头、长度不变，图中的 <x-m>\vec{BA}</x-m> 和 <x-m>\vec{CD}</x-m> 都满足。<x-m>\vec{CD}</x-m> 与 <x-m>\vec{DC}</x-m> 方向相反，因此 <x-m>\vec{CD}=-\vec{AB}</x-m>；<x-m>\vec{BA}=-\vec{AB}</x-m>。</p>
+          <p class="st">共线向量允许方向相同或相反。把 <x-m>\vec{CD}</x-m> 平移到 <x-m>\vec{AB}</x-m> 所在的直线上，两者落在同一直线上，所以 <x-m>\vec{AB}\parallel\vec{CD}</x-m>，它们是共线向量。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断下列命题的真假，并说明理由：（1）若 <x-m>|\vec a|=|\vec b|</x-m>，则 <x-m>\vec a=\vec b</x-m> 或 <x-m>\vec a=-\vec b</x-m>；（2）若 <x-m>\vec a\parallel\vec b</x-m> 且 <x-m>\vec b\parallel\vec c</x-m>，则 <x-m>\vec a\parallel\vec c</x-m>；（3）单位向量都相等；（4）零向量与任意向量平行。</div><div class="qt-a">
+          <p class="st">（1）假。长度相等但方向可以成任意夹角，例如夹角为 <x-m>60^\circ</x-m> 的两个单位向量，既不相等也不相反。</p>
+          <p class="st">（2）假。反例是 <x-m>\vec b=\vec 0</x-m>，<x-m>\vec a</x-m> 与 <x-m>\vec c</x-m> 方向不同；零向量与任意向量平行，所以两个前提成立而结论不成立。</p>
+          <p class="st">（3）假。单位向量只要求模为 1，方向可以不同，例如 <x-m>(1,0)</x-m> 与 <x-m>(0,1)</x-m> 都是单位向量但不相等。</p>
+          <p class="st">（4）真。这是对零向量平行关系的约定。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在正六边形 <x-m>ABCDEF</x-m> 中，写出与 <x-m>\vec{AB}</x-m> 相等的向量，再写出两个与 <x-m>\vec{AB}</x-m> 平行的向量。</div><div class="qt-a">
+          <p class="st">正六边形的对边 <x-m>ED</x-m> 与 <x-m>AB</x-m> 平行、等长，从 <x-m>E</x-m> 到 <x-m>D</x-m> 与从 <x-m>A</x-m> 到 <x-m>B</x-m> 方向相同，所以 <x-m>\vec{AB}=\vec{ED}</x-m>。</p>
+          <p class="st">与 <x-m>\vec{AB}</x-m> 方向相反的有 <x-m>\vec{BA}</x-m>、<x-m>\vec{DE}</x-m>；它们都与 <x-m>\vec{AB}</x-m> 平行。若只数边上的向量，与 <x-m>\vec{AB}</x-m> 平行的共有 <x-m>\vec{AB}</x-m>、<x-m>\vec{BA}</x-m>、<x-m>\vec{ED}</x-m>、<x-m>\vec{DE}</x-m> 四个。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\vec a</x-m> 是单位向量，<x-m>\vec b</x-m> 是非零向量，<x-m>|\vec b|=3</x-m>，且 <x-m>\vec a\parallel\vec b</x-m>，用 <x-m>\vec a</x-m> 表示 <x-m>\vec b</x-m>。</div><div class="qt-a">
+          <p class="st">两向量平行，非零向量的方向只有相同、相反两种。若 <x-m>\vec b</x-m> 与 <x-m>\vec a</x-m> 同向，长度是 <x-m>\vec a</x-m> 的 3 倍，得 <x-m>\vec b=3\vec a</x-m>；若反向，得 <x-m>\vec b=-3\vec a</x-m>。</p>
+          <p class="st">所以 <x-m>\vec b=\pm3\vec a</x-m>，两个答案都要写，不能只取同向的一个。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>A</x-m>、<x-m>B</x-m>、<x-m>C</x-m>、<x-m>D</x-m> 是平面内四点，且 <x-m>\vec{AB}=\vec{DC}</x-m>，判断四边形 <x-m>ABCD</x-m> 的形状。</div><div class="qt-a">
+          <p class="st"><x-m>\vec{AB}=\vec{DC}</x-m> 说明 <x-m>AB</x-m> 与 <x-m>DC</x-m> 长度相等、方向相同，也就是四边形 <x-m>ABCD</x-m> 的一组对边 <x-m>AB</x-m> 与 <x-m>DC</x-m> 平行且相等。</p>
+          <p class="st">一组对边平行且相等的四边形是平行四边形，所以 <x-m>ABCD</x-m> 是平行四边形（题目默认四点不共线且向量不为零，排除点重合等特殊情形）。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若把上题的条件改成 <x-m>\vec{AB}=\vec{CD}</x-m>，还能说四边形 <x-m>ABCD</x-m> 是平行四边形吗？</div><div class="qt-a">
+          <p class="st">不能。<x-m>\vec{AB}=\vec{CD}</x-m> 表示 <x-m>AB</x-m> 与 <x-m>CD</x-m> 同向等长，而四边形 <x-m>ABCD</x-m> 中 <x-m>AB</x-m> 与 <x-m>CD</x-m> 是两条对边，绕四边形时二者方向应当相反；条件给成同向，顶点顺序就错开了。</p>
+          <p class="st">反例：取 <x-m>A(0,0)</x-m>、<x-m>B(1,0)</x-m>、<x-m>C(0,1)</x-m>、<x-m>D(1,1)</x-m>，则 <x-m>\vec{AB}=(1,0)</x-m>，<x-m>\vec{CD}=(1,0)</x-m>，满足条件；但按 <x-m>A\to B\to C\to D</x-m> 连成的四边形不是平行四边形。</p>
+          <p class="st">此时正确的结论是四边形 <x-m>ABDC</x-m> 为平行四边形：<x-m>A(0,0)\to B(1,0)\to D(1,1)\to C(0,1)</x-m> 是一个正方形。写向量条件时，起点和终点的顺序要跟顶点的顺序对应。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch04.html">← 四 三角函数与解三角形</a>
+<a href="ch05.html">本章目录</a>
+<a href="ch05-s2.html">5.2 线性运算 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

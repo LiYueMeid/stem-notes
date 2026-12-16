@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.3 万有引力与天体 · 曲线运动与万有引力 · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 曲线运动与万有引力</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html" class="on">P2</a><a href="ph03.html">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">二</span>曲线运动与万有引力</h1>
+  <nav class="secnav"><a href="ph02-s1.html">平抛运动</a><a href="ph02-s2.html">圆周运动</a><a href="ph02-s3.html" class="on" aria-current="page">万有引力与天体</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">2.3 万有引力与天体</h3>
+  <div class="item">
+    <div class="name">万有引力<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>F=G\frac{m_1m_2}{r^2}</x-m></div>
+    <p class="note d">两质点间的引力，方向沿连线。</p>
+    <p class="note">r 是球心距，不是表面距离；在地表附近 <x-m>mg=G\frac{Mm}{R^2}</x-m>。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">“黄金代换”这个外号不神秘：它就是“地表物体受到的重力等于万有引力”这一句近似，把 GM 换成 gR²。</p><div class="calc"><div class="cl">起点：物体在地表附近 <x-m>mg=G\frac{Mm}{R^2}</x-m></div><div class="ar"><i></i><span>约掉质量</span><span class="why">两边的 m 是同一个物体，可以消去，说明 g 与物体质量无关</span></div><div class="cl"><x-m>g=\frac{GM}{R^2}</x-m></div><div class="ar"><i></i><span>反解</span><span class="why">把 GM 单独表示出来，这是解题时常用的替换</span></div><div class="cl"><x-m>GM=gR^2</x-m></div><div class="ar"><i></i><span>看用途</span><span class="why">题目只给 g 和 R 而不给 M 时，用它替换掉 GM</span></div><div class="cl">黄金代换</div><div class="ar"><i></i><span>明确适用条件</span><span class="why">必须是在星球表面或附近，且忽略自转；离表面很远时 g 不再是地表值</span></div><div class="cl">只在地表附近成立</div><div class="ar"><i></i><span>说明 r 的含义</span><span class="why">公式里的 r 是球心距，地表时等于星球半径 R</span></div><div class="cl">r = R + 高度</div></div><p class="note">为什么可以忽略自转：地球自转需要的向心力比重力小两个数量级，所以“重力≈万有引力”是个很好的近似。但正因如此，赤道与两极的 g 略有差别，赤道稍小——这一点在精密问题里不能忽略。</p></details>
+  </div>
+  <div class="item">
+    <div class="name">卫星运动<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>G\frac{Mm}{r^2}=m\frac{v^2}{r}=m\frac{4\pi^2}{T^2}r</x-m></div>
+    <p class="note d">万有引力提供向心力，是“一个方程解决所有卫星”的关键。</p>
+    <p class="note">由此得 <x-m>v=\sqrt{\frac{GM}{r}}</x-m>，<x-m>T=2\pi\sqrt{\frac{r^3}{GM}}</x-m>。半径越大，速度越小，周期越大。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>地球半径 6400 km，表面重力加速度 10 m/s²，求地球质量（G=6.67×10⁻¹¹）。</div><div class="qt-a"><div class="calc"><div class="cl">解：R = 6.4×10⁶ m，g = 10 m/s²，求 M</div><div class="ar"><i></i><span>用黄金代换</span><span class="why">地表物体重力近似等于万有引力，这条式子把 M 与 g 连起来</span></div><div class="cl">mg = GMm/R²</div><div class="ar"><i></i><span>解出 M</span><span class="why">m 约掉，M = gR²/G</span></div><div class="cl">M = 10 × (6.4×10⁶)² / 6.67×10⁻¹¹</div><div class="ar"><i></i><span>估数量级</span><span class="why">先算 (6.4)² ≈ 41，再配 10 的幂次</span></div><div class="cl">M ≈ 6.1×10²⁴ kg</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>某卫星轨道半径为地球半径的 2 倍，求其线速度与第一宇宙速度之比。</div><div class="qt-a"><div class="calc"><div class="cl">解：轨道半径 r = 2R，求 v 与 v₁ 之比</div><div class="ar"><i></i><span>写速度公式</span><span class="why">万有引力提供向心力，解出 v ∝ 1/√r</span></div><div class="cl">v = √(GM/r)</div><div class="ar"><i></i><span>对比近地卫星</span><span class="why">第一宇宙速度对应 r = R</span></div><div class="cl">v/v₁ = √(R/2R)</div><div class="ar"><i></i><span>化简</span><span class="why">根号下是 1/2</span></div><div class="cl">= √2/2</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>求近地卫星的周期（R=6400 km，g=10）。</div><div class="qt-a"><div class="calc"><div class="cl">解：近地卫星，r ≈ R = 6.4×10⁶ m</div><div class="ar"><i></i><span>列向心力方程</span><span class="why">近地时万有引力近似等于 mg，直接用 g 比用 GM 方便</span></div><div class="cl">mg = m(4π²/T²)R</div><div class="ar"><i></i><span>解出 T</span><span class="why">m 约掉，T = 2π√(R/g)</span></div><div class="cl">T = 2π√(6.4×10⁶/10) ≈ 2π×800 s</div><div class="ar"><i></i><span>换算单位</span><span class="why">秒除以 60 换成分钟</span></div><div class="cl">≈ 84 min</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>同质量的两颗卫星，轨道半径之比 1:4，求周期之比。</div><div class="qt-a"><div class="calc"><div class="cl">解：轨道半径比 1:4，求周期比</div><div class="ar"><i></i><span>用开普勒第三定律</span><span class="why">T² ∝ r³，所以 T ∝ r^(3/2)</span></div><div class="cl">T ∝ r^(3/2)</div><div class="ar"><i></i><span>代入比值</span><span class="why">半径 4 倍，周期是 4^(3/2) = 8 倍</span></div><div class="cl">T₁:T₂ = 1:8</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ph02-s2.html">← 2.2 圆周运动</a>
+<a href="ph02.html">本章目录</a>
+<a href="ph02.html">回本章目录</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

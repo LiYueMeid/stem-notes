@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.1 基本事实与线面位置关系 · 八 立体几何 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">八 立体几何</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" class="on" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">八</span>立体几何</h1>
+  <nav class="secnav"><a href="ch08-s1.html" class="on" aria-current="page">8.1 基本事实与线面位置关系</a><a href="ch08-s2.html">8.2 平行与垂直的判定</a><a href="ch08-s3.html">8.3 空间向量法</a><a href="ch08-s4.html">8.4 表面积与体积</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s1">8.1 基本事实与线面位置关系</h3>
+      <p class="note">在平面上，两条直线只有相交和平行两种关系；到了空间里，情况多了一种：两条直线可能既不相交也不平行，例如房间里的一面墙上的一条横线和与它异面的天花板上的一条线。要准确描述空间里的位置关系，需要先约定几个关于平面的基本事实。数学中的“平面”是没有厚度的、向四周无限延展的，画在纸上时通常画成一个平行四边形，这只是示意图。</p>
+
+      <div class="item">
+        <div class="name">平面与四条基本事实<span class="lbl">公理</span></div>
+        <p class="note">想象一张桌面的四个角，或者用三个不共线的点能否确定一个平面。下面四条事实是空间几何的起点，不需要证明，但每一条都对应一种确定位置或作辅助线的方法。</p>
+        <table class="tbl">
+          <tr><th style="width:18%">基本事实</th><th>内容</th><th>作用</th></tr>
+          <tr><td>事实 1</td><td>过不在一条直线上的三点，有且只有一个平面</td><td>确定一个平面的依据（“三点定面”）</td></tr>
+          <tr><td>事实 2</td><td>如果一条直线上的两点在一个平面内，那么这条直线上所有点都在这个平面内</td><td>判断一条直线是否在某个平面内</td></tr>
+          <tr><td>事实 3</td><td>如果两个不重合的平面有一个公共点，那么它们有且只有一条过该点的公共直线</td><td>两个平面相交时找交线</td></tr>
+          <tr><td>事实 4</td><td>平行于同一条直线的两条直线平行</td><td>证明两条直线平行的传递工具</td></tr>
+        </table>
+        <p class="note d">由事实 1 能推出三个常用推论：一条直线和这条直线外一点确定一个平面；两条相交直线确定一个平面；两条平行直线确定一个平面。每个推论的道理相同：在给定的条件下总能找到三个不共线的点，再用“三点定面”。</p>
+        <p class="note">用事实 2 时要注意反过来不成立：直线在平面内不能说“只有两点在面内”；反过来，如果一条直线上只有一点在平面内，不能说明整条线在面内。用事实 3 时，两个平面如果平行就没有公共点，更谈不上交线；只要有一个公共点，它们必交于一条过该点的直线。</p>
+        <div class="eg"><span class="q">例：判断“三点确定一个平面”这句话对不对。缺少“不在一条直线上”这个条件时不对：如果三点共线，过这条直线的平面有无数个，不能确定唯一平面。</span></div>
+        <p class="note">平面基本事实与 <a href="ch09-s1.html">9.1 直线</a>中“两点确定一条直线”对比：平面比直线多需要“不共线的三点”来确定。空间中的位置关系马上在下一张卡片展开。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">空间中点、线、面的位置关系<span class="lbl">分类</span></div>
+        <p class="note">点与直线、点与平面的关系只有“在”与“不在”两种。直线与直线、直线与平面、平面与平面的关系按公共点的个数分类。</p>
+        <table class="tbl">
+          <tr><th style="width:22%">关系</th><th>情形</th><th>公共点个数</th></tr>
+          <tr><td>两直线</td><td>相交 / 平行 / 异面</td><td>1 个 / 0 个 / 0 个</td></tr>
+          <tr><td>直线与平面</td><td>在平面内 / 相交 / 平行</td><td>无数个 / 1 个 / 0 个</td></tr>
+          <tr><td>两平面</td><td>平行 / 相交</td><td>0 个公共点 / 一条公共直线</td></tr>
+        </table>
+        <p class="note">两条直线“相交”和“平行”都在同一个平面内，合称共面直线。不同在任何一个平面内的两条直线叫异面直线，例如正方体中 <x-m>AB</x-m> 与 <x-m>CC_1</x-m>：AB 在底面内，CC<sub>1</sub> 与底面相交于 C 且不经过 AB，二者既不相交也不平行。判断异面直线可用反证法：假设它们共面，推出矛盾。</p>
+        <p class="note">空间中两条直线平行，也可以用“平行于同一条直线的两条直线平行”传递。这条性质在平面内也成立，到了空间仍然成立，是后面把异面直线平移到一个点相交的依据。</p>
+        <div class="eg"><span class="q">例：在正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中判断各组直线的位置关系：<br><x-m>AB</x-m> 与 <x-m>A_1B_1</x-m> 分别在底面与顶面，对应边平行，所以 <x-m>AB\parallel A_1B_1</x-m>；<br><x-m>AB</x-m> 与 <x-m>CC_1</x-m> 不平行（若平行，则 <x-m>CC_1</x-m> 应平行于底面，但它与底面相交），也不相交，所以异面；<br><x-m>A_1B</x-m> 与 <x-m>D_1C</x-m>：四边形 <x-m>A_1D_1CB</x-m> 的两组对边 <x-m>A_1D_1</x-m> 与 <x-m>BC</x-m> 平行且相等，它是平行四边形，所以 <x-m>A_1B\parallel D_1C</x-m>。</span></div>
+        <p class="note">要判断一条直线与一个平面的关系，可以看它是否在平面内、是否与平面相交于一点、是否与平面没有公共点。如果已知线面平行，则这条线与平面内任何直线要么平行、要么异面；如果已知线面垂直，则它垂直于平面内每一条直线，见 <a href="ch08-s2.html">8.2</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">异面直线所成的角<span class="lbl">角</span></div>
+        <p class="note">异面直线不平行，不能直接谈夹角。处理方法是找一条与其中一条平行、又与另一条相交的直线，把它平移到同一点，转化为相交直线所成的角。具体做法：在空间中任取一点 <x-m>O</x-m>，过 <x-m>O</x-m> 分别作两条异面直线的平行线，这两条相交直线所成的锐角或直角就定义为异面直线所成的角。</p>
+        <div class="fml"><x-m>0^\circ\lt\theta\le90^\circ;\qquad \text{若两异面直线方向向量为}\ \vec a,\vec b,\ \text{则}\ \cos\theta=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}</x-m></div>
+        <p class="note">平移时常用的平行线来自正方体、长方体、棱柱里的对边、面对角线或中点连线。比如在正方体中求 <x-m>AB</x-m> 与 <x-m>B_1C</x-m> 所成的角，因为 <x-m>AB\perp</x-m> 平面 <x-m>BCC_1B_1</x-m>，而 <x-m>B_1C</x-m> 在这个平面内，所以 <x-m>AB\perp B_1C</x-m>，所成角为 <x-m>90^\circ</x-m>。也可以平移 <x-m>AB</x-m> 到 <x-m>A_1B_1</x-m>，再看 <x-m>A_1B_1</x-m> 与 <x-m>B_1C</x-m>，它们分别在两个互相垂直的方向上，同样得 <x-m>90^\circ</x-m>。</p>
+        <p class="note">求角时先确定角的范围是 <x-m>(0^\circ,90^\circ]</x-m>，所以如果算出的向量夹角余弦是负的，要取绝对值；如果 <x-m>0^\circ</x-m> 说明两直线平行，不是异面。用向量法计算的具体步骤见 <a href="ch08-s3.html">8.3</a>。</p>
+        <div class="eg"><span class="q">例：正方体中求异面直线 <x-m>A_1B</x-m> 与 <x-m>B_1C</x-m> 所成的角。平移 <x-m>A_1B</x-m> 到 <x-m>D_1C</x-m>，只需看 <x-m>D_1C</x-m> 与 <x-m>B_1C</x-m> 的夹角。三角形 <x-m>B_1CD_1</x-m> 中三条边都是正方体的面对角线，长度相等，是等边三角形，所以 <x-m>\angle B_1CD_1=60^\circ</x-m>。因此 <x-m>A_1B</x-m> 与 <x-m>B_1C</x-m> 所成角为 <x-m>60^\circ</x-m>。</span></div>
+        <p class="note">这个例子用到了等边三角形，也可以换用向量法计算，见 <a href="ch08-s3.html">8.3 空间向量法</a>。异面直线所成角与空间向量夹角的关系，在 <a href="ch05-s3.html">5.3 数量积</a>中有向量角的基础。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中，判断直线 <x-m>AB</x-m> 与 <x-m>CC_1</x-m> 的位置关系。</div><div class="qt-a">
+          <p class="st">判断两条直线的关系，依次看是否相交、是否平行，都不是就是异面。</p>
+          <p class="st">AB 在底面 <x-m>ABCD</x-m> 内，<x-m>CC_1</x-m> 与底面相交于点 <x-m>C</x-m>，但点 C 不在直线 AB 上，所以两直线不相交。</p>
+          <p class="st">若 <x-m>AB\parallel CC_1</x-m>，则 <x-m>CC_1</x-m> 也平行于底面内的一条直线，从而 <x-m>CC_1</x-m> 与底面没有公共点，这与 <x-m>CC_1</x-m> 经过点 C（在底面内）矛盾。所以它们不平行。</p>
+          <p class="st ans">两直线异面。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 <x-m>AB</x-m> 与 <x-m>A_1B_1</x-m> 的位置关系。</div><div class="qt-a">
+          <p class="st">上底面与下底面是平行的正方形，对应边平行且相等，所以 <x-m>AB\parallel A_1B_1</x-m>。它们共面于侧面 <x-m>ABB_1A_1</x-m>，关系是平行。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 <x-m>A_1B</x-m> 与 <x-m>D_1C</x-m> 的位置关系。</div><div class="qt-a">
+          <p class="st">在正方体中，<x-m>A_1D_1</x-m> 与 <x-m>BC</x-m> 平行且相等，所以四边形 <x-m>A_1D_1CB</x-m> 是平行四边形。</p>
+          <p class="st">平行四边形的一组对边 <x-m>A_1B</x-m> 与 <x-m>D_1C</x-m> 平行，所以两直线平行，且都在平面 <x-m>A_1BCD_1</x-m> 内。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求异面直线 <x-m>AB</x-m> 与 <x-m>B_1C</x-m> 所成的角。</div><div class="qt-a">
+          <p class="st">在正方体中，棱 <x-m>AB</x-m> 垂直于侧面 <x-m>BCC_1B_1</x-m>（因为 AB 垂直于 BC 和 BB₁），而 <x-m>B_1C\subset</x-m> 平面 <x-m>BCC_1B_1</x-m>，所以 <x-m>AB\perp B_1C</x-m>。</p>
+          <p class="st">因此异面直线 AB 与 B₁C 所成的角为 <x-m>90^\circ</x-m>。注意这里不能用“B₁C 与 B₁C₁ 成 45°”来判断，因为 B₁C₁ 与 AB 不平行。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch07.html">← 七 数列</a>
+<a href="ch08.html">本章目录</a>
+<a href="ch08-s2.html">8.2 平行与垂直的判定 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

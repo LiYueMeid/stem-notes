@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.2 排列与组合 · 十 计数原理与二项式定理 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">十 计数原理与二项式定理</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" class="on" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">十</span>计数原理与二项式定理</h1>
+  <nav class="secnav"><a href="ch10-s1.html">10.1 两个基本原理</a><a href="ch10-s2.html" class="on" aria-current="page">10.2 排列与组合</a><a href="ch10-s3.html">10.3 二项式定理</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">10.2 排列与组合</h3>
+      <p class="note">从 5 名同学中选 3 名排成一排，和从 5 名同学中选 3 名作为一组参加某项活动，有什么不同？前者要考虑顺序：谁是第一、第二、第三；后者只看选了哪 3 个人，不考虑顺序。前者叫排列，后者叫组合。把“是否讲顺序”分清，是这一节的核心。</p>
+
+      <div class="item">
+        <div class="name">排列与排列数<span class="lbl">定义</span></div>
+        <p class="note">从 n 个不同的元素中取出 m（<x-m>m\le n</x-m>）个元素，按照一定的顺序排成一列，叫从 n 个不同元素中取出 m 个元素的一个排列；所有不同排列的个数叫排列数，记作 <x-m>A_n^m</x-m>，读作“A n 取 m”。</p>
+        <div class="fml"><x-m>A_n^m=n(n-1)(n-2)\cdots(n-m+1)=\frac{n!}{(n-m)!}\qquad(n\ge m\ge1)</x-m></div>
+        <p class="note d">推导：按位置依次选。第一个位置有 n 种选法；第二个位置不能选已经用过的，有 <x-m>n-1</x-m> 种；第三个位置有 <x-m>n-2</x-m> 种；……；第 m 个位置有 <x-m>n-m+1</x-m> 种。每一步都必须完成才能排成 m 个位置，用分步乘法原理，全部相乘得第一个等式。又 <x-m>n!=n(n-1)\cdots(n-m+1)\cdot(n-m)!</x-m>，两边除以 <x-m>(n-m)!</x-m> 得第二个等式（要求 <x-m>(n-m)!</x-m> 有意义，规定 <x-m>0!=1</x-m>）。</p>
+        <p class="note">特例：从 n 个元素中取 n 个的排列数 <x-m>A_n^n=n!</x-m>，叫全排列；<x-m>1!=1</x-m>，<x-m>0!=1</x-m> 是人为规定的，这样公式 <x-m>A_n^m=\frac{n!}{(n-m)!}</x-m> 在 <x-m>m=n</x-m> 时也成立。</p>
+        <div class="eg"><span class="q">例：从 5 名同学中选 3 名排成一排，第一个位置有 5 种、第二个 4 种、第三个 3 种，共 <x-m>A_5^3=5\times4\times3=60</x-m> 种。<br>若选 3 名分别担任语文、数学、英语课代表，也是 60 种，因为职位不同相当于顺序不同。</span></div>
+        <p class="note">排列数是“有序选取”，与后面直线上点的排列、比赛中名次等“顺序有意义”的问题对应；只问“选哪些人”“组成一个集合”不计顺序的，用下一张卡片的组合数。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">组合与组合数<span class="lbl">定义</span></div>
+        <p class="note">从 n 个不同元素中取出 m（<x-m>m\le n</x-m>）个元素合成一组，不考虑这 m 个元素之间的顺序，叫一个组合；不同组合的个数叫组合数，记作 <x-m>C_n^m</x-m>，读作“C n 取 m”或“从 n 个中选 m 个”。</p>
+        <div class="fml"><x-m>C_n^m=\frac{A_n^m}{A_m^m}=\frac{n!}{m!(n-m)!}\qquad(0\le m\le n)</x-m></div>
+        <p class="note d">推导：从 n 个元素中选 m 个排成一列有 <x-m>A_n^m</x-m> 种排法。每一种“组合”里的 m 个元素，内部还可以有 <x-m>A_m^m=m!</x-m> 种不同的排列。所以 <x-m>A_n^m=C_n^m\cdot m!</x-m>，两边除以 m! 得公式。约定 <x-m>C_n^0=C_n^n=1</x-m>：从 n 个里一个都不选或全选，都只有一种选法。这个公式也可写成 <x-m>C_n^m=\frac{n(n-1)\cdots(n-m+1)}{m(m-1)\cdots1}</x-m>，计算时上下都是 m 个数相乘，往往更好算。</p>
+        <p class="note">组合数有对称性 <x-m>C_n^m=C_n^{n-m}</x-m>：从 n 个里选出 m 个，等价于确定“剩下不选的 n−m 个”；两边的公式直接验证也对。<x-m>C_n^0=C_n^n=1</x-m>，<x-m>C_n^1=n</x-m>。</p>
+        <div class="eg"><span class="q">例：从 5 名同学中选 3 名参加座谈会（不分顺序），是组合问题：<x-m>C_5^3=\frac{5\times4\times3}{3\times2\times1}=10</x-m> 种。<br>若题目是“选 3 名分别担任三个不同职务”，则是排列：<x-m>A_5^3=60</x-m> 种。同一批人，排不排列差 3! 倍。</span></div>
+        <p class="note">组合数公式与二项式系数是同一个数，下一节展开 <x-m>(a+b)^n</x-m> 时会看到 <x-m>\binom nk=C_n^k</x-m>；排列组合也是概率中古典概型计数的工具，见 <a href="ch11-s1.html">11.1 基本概率公式</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">常见计数策略<span class="lbl">方法</span></div>
+        <p class="note">有了排列数和组合数公式，具体题目还需要选择“先固定哪个元素/位置”“是否允许相邻”“是否要分类”等策略。常见有五种。</p>
+        <p class="note"><b>特殊元素或特殊位置优先。</b>如果题目对某个元素或位置有特别要求（如甲不能站中间、首位不能为 0），先安排它，再用排列组合数安排剩下的，可以避免分类过多。</p>
+        <p class="note"><b>捆绑法（相邻问题）。</b>要求几个元素必须相邻时，把它们看成一个整体，与其余元素一起排列，再考虑整体内部这几个元素的排列。例如 5 人排队，甲乙必须相邻：把甲乙捆成一个整体，共 4 个单位排列有 <x-m>A_4^4=4!</x-m> 种，内部甲乙有 <x-m>2!=2</x-m> 种，共 <x-m>4!\times2!=48</x-m> 种。</p>
+        <p class="note"><b>插空法（不相邻问题）。</b>要求几个元素不能相邻时，先排好其他元素，再把不能相邻的元素插到它们之间的空隙中。例如 3 个男生和 2 个女生排队，女生不相邻：先排 3 个男生有 <x-m>3!=6</x-m> 种，3 个男生形成 4 个空位（包括两端），选 2 个给女生并排列有 <x-m>A_4^2=12</x-m> 种，共 <x-m>6\times12=72</x-m> 种。</p>
+        <p class="note"><b>间接法（正难则反）。</b>直接计算情况多时，可以先算全部，再减去不合要求的情况。例如从 5 男 3 女中选 3 人，至少 1 名女生：全部选法 <x-m>C_8^3=56</x-m>，全为男生的选法 <x-m>C_5^3=10</x-m>，所以至少 1 名女生有 <x-m>56-10=46</x-m> 种。</p>
+        <p class="note"><b>分组与分配。</b>把元素分成若干组，若各组人数相同（平均分组），组与组之间交换不产生新的分组，要除以组数的阶乘；若还要把不同的组分配给不同的对象，再乘上分配的方式数。例如 6 人平均分成 3 组，每组 2 人：先分步选人有 <x-m>C_6^2C_4^2C_2^2</x-m> 种，但三组交换顺序被重复计算了 <x-m>3!</x-m> 次，所以分组数为 <x-m>\frac{C_6^2C_4^2C_2^2}{3!}=15</x-m> 种。若再把这三组分别派到三个不同的岗位，每组可任选一个岗位，有 <x-m>15\times3!=90</x-m> 种。</p>
+        <div class="eg"><span class="q">例：从 4 名男生、3 名女生中选 3 人参加比赛，要求至少有 1 名女生。用间接法：全部 <x-m>C_7^3=35</x-m>，全为男生 <x-m>C_4^3=4</x-m>，故有 <x-m>35-4=31</x-m> 种。</span></div>
+        <p class="note">排列组合题的关键是先定性（有序/无序），再定策略（分类/分步、特殊优先、捆绑/插空、间接）。检查结果时可以换一种方法或从另一个角度验证，避免重复计数。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>从 5 名同学中选 3 名排成一排，有多少种不同的排法？</div><div class="qt-a">
+          <p class="st">位置有顺序，是排列问题。</p>
+          <div class="calc">
+            <div class="cl"><x-m>A_5^3=5\times4\times3</x-m></div>
+            <div class="ar"><i></i><span>依次选三个位置</span><span class="why">第一位 5 种，第二位 4 种，第三位 3 种</span></div>
+            <div class="cl"><x-m>=60</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>从 5 名同学中选 3 名参加座谈会（不区分顺序），有多少种选法？</div><div class="qt-a">
+          <p class="st">不区分顺序，是组合问题：<x-m>C_5^3=\frac{5\times4\times3}{3\times2\times1}=10</x-m> 种。</p>
+          <p class="st">也可以由排列数除以内部顺序：<x-m>A_5^3/A_3^3=60/6=10</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>从 5 名男生和 3 名女生中选 3 人，要求至少有 1 名女生，有多少种选法？</div><div class="qt-a">
+          <p class="st">用间接法：总数减去全是男生的选法。</p>
+          <p class="st"><x-m>C_8^3-C_5^3=56-10=46</x-m> 种。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>5 个人排成一排，甲、乙两人必须相邻，有多少种排法？</div><div class="qt-a">
+          <p class="st">把甲乙捆成一个整体，与其余 3 人共 4 个对象排列，<x-m>4!=24</x-m> 种；甲乙内部有 <x-m>2!=2</x-m> 种顺序。</p>
+          <p class="st">共 <x-m>24\times2=48</x-m> 种。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch10-s1.html">← 10.1 两个基本原理</a>
+<a href="ch10.html">本章目录</a>
+<a href="ch10-s3.html">10.3 二项式定理 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

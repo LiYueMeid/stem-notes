@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
-<body class="subj-phy">
+<body class="subj-phy has-rail">
 <header class="bar"><div class="bar-in">
   <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
   <span class="crumb">物理 · 电场与电路</span>
@@ -17,91 +17,15 @@
 <div class="wrap"><main>
 <div class="page-head">
   <h1><span class="n">四</span>电场与电路</h1>
-  <nav class="secnav"><a href="#s1">库仑定律与电场强度</a><a href="#s2">电势与电势能</a><a href="#s3">直流电路</a><a href="#s4">带电粒子在电场中的运动</a></nav>
+  <nav class="secnav"><a href="ph04-s1.html">库仑定律与电场强度</a><a href="ph04-s2.html">电势与电势能</a><a href="ph04-s3.html">直流电路</a><a href="ph04-s4.html">带电粒子在电场中的运动</a></nav>
 </div>
 <section class="ch">
 <p class="lead">电场部分抓住两条线：一条是力（库仑定律、电场强度），一条是能（电势、电势能）。电路部分只有三个工具：欧姆定律、串并联规律、闭合电路欧姆定律。</p>
 <p class="note flow">场描述“力的分布”，电势描述“能量的分布”。</p>
-  <h3 class="sec" id="s1">4.1 库仑定律与电场强度</h3>
-  <div class="item">
-    <div class="name">库仑定律<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>F=k\frac{q_1q_2}{r^2}</x-m></div>
-    <p class="note d">真空中两点电荷间的静电力。</p>
-    <p class="note">k=9×10⁹；同种电荷相斥，异种相吸；r 是两点电荷间距离。</p>
-  </div>
-  <div class="item">
-    <div class="name">电场强度<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>E=\frac{F}{q}\qquad E=k\frac{Q}{r^2}</x-m></div>
-    <p class="note d">描述电场力的性质，与试探电荷无关。</p>
-    <p class="note">第二个式子是点电荷场强，第一个是定义式；E 是矢量，方向为正电荷受力方向。</p>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>两点电荷各带 2×10⁻⁶ C，相距 0.3 m，求相互作用力。</div><div class="qt-a"><div class="calc"><div class="cl">解：q₁ = q₂ = 2×10⁻⁶ C，r = 0.3 m</div><div class="ar"><i></i><span>用库仑定律</span><span class="why">F = kq₁q₂/r²，r 是两点电荷的距离</span></div><div class="cl">F = 9×10⁹ × 4×10⁻¹² / 0.09</div><div class="ar"><i></i><span>算数值</span><span class="why">分子 3.6×10⁻²，除以 9×10⁻²</span></div><div class="cl">F = 0.4 N</div><div class="ar"><i></i><span>判方向</span><span class="why">两电荷同号，互相排斥，方向沿连线向外</span></div><div class="cl">斥力，0.4 N</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该点电荷在 0.3 m 处产生的场强。</div><div class="qt-a"><div class="calc"><div class="cl">解：Q = 2×10⁻⁶ C，r = 0.3 m，求 E</div><div class="ar"><i></i><span>用点电荷场强</span><span class="why">E = kQ/r²，与试探电荷无关</span></div><div class="cl">E = 9×10⁹ × 2×10⁻⁶ / 0.09</div><div class="ar"><i></i><span>算数值</span><span class="why">分子 1.8×10⁴，除以 9×10⁻²</span></div><div class="cl">E = 2×10⁵ N/C</div><div class="ar"><i></i><span>说方向</span><span class="why">场强方向是正电荷受力方向，正电荷的场强指向外</span></div><div class="cl">方向沿连线向外</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>距离变为原来的 2 倍，场强变为原来的多少倍？</div><div class="qt-a"><div class="calc"><div class="cl">解：距离加倍，求场强的变化</div><div class="ar"><i></i><span>看依赖关系</span><span class="why">E ∝ 1/r²，与距离的平方成反比</span></div><div class="cl">E ∝ 1/r²</div><div class="ar"><i></i><span>代入比值</span><span class="why">距离 2 倍，平方后是 4 倍</span></div><div class="cl">变为原来的 1/4</div><div class="ar"><i></i><span>与库仑力对比</span><span class="why">库仑力也是 1/r²，两者同步变化</span></div><div class="cl">力与场强同倍数变化</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>场强 2×10⁵ N/C 的匀强电场中放入 1×10⁻⁶ C 的点电荷，求电场力。</div><div class="qt-a"><div class="calc"><div class="cl">解：E = 2×10⁵ N/C，q = 1×10⁻⁶ C</div><div class="ar"><i></i><span>用定义式</span><span class="why">F = qE，这是场强的定义反用</span></div><div class="cl">F = 10⁻⁶ × 2×10⁵</div><div class="ar"><i></i><span>算数值</span><span class="why">指数相加</span></div><div class="cl">F = 0.2 N</div></div></div></div>
-  </details>
-  <h3 class="sec" id="s2">4.2 电势与电势能</h3>
-  <div class="item">
-    <div class="name">电势差与功<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>U_{AB}=\frac{W_{AB}}{q}\qquad W=qU</x-m></div>
-    <p class="note d">电场力做功与路径无关，只看初末位置。</p>
-    <p class="note">电势差是标量，但有正负；电场力做正功，电势能减少。</p>
-  </div>
-  <div class="item">
-    <div class="name">匀强电场<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>U=Ed\qquad E_{p}=q\varphi</x-m></div>
-    <p class="note d">场强在数值上等于沿电场方向单位距离的电势差。</p>
-    <p class="note">第二个式子说明电势能与电势同号关系，正电荷在高电势处电势能大。</p>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>平行板间场强 100 V/m，板间距 0.1 m，求两板间电势差。</div><div class="qt-a"><div class="calc"><div class="cl">解：E = 100 V/m，d = 0.1 m</div><div class="ar"><i></i><span>用匀强电场关系</span><span class="why">U = Ed，场强等于沿场方向单位距离的电势差</span></div><div class="cl">U = 100 × 0.1</div><div class="ar"><i></i><span>结果</span><span class="why">单位伏特</span></div><div class="cl">U = 10 V</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电子在两板间从负极板到正极板，电场力做功多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：电子从负极板到正极板，U = 10 V</div><div class="ar"><i></i><span>看电荷正负</span><span class="why">电子带负电，q = −1.6×10⁻¹⁹ C</span></div><div class="cl">q = −1.6×10⁻¹⁹ C</div><div class="ar"><i></i><span>用功的公式</span><span class="why">W = qU，符号由 q 与 U 共同决定</span></div><div class="cl">W = −1.6×10⁻¹⁸ J</div><div class="ar"><i></i><span>解读负号</span><span class="why">电子逆着电场方向移动，电场力做负功，电势能增加</span></div><div class="cl">电势能增加 1.6×10⁻¹⁸ J</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电子经 100 V 加速后速度多大？</div><div class="qt-a"><div class="calc"><div class="cl">解：电子经 U = 100 V 加速，求 v</div><div class="ar"><i></i><span>用动能定理</span><span class="why">电场力做的功全部变成动能</span></div><div class="cl">qU = ½mv²</div><div class="ar"><i></i><span>解出 v</span><span class="why">v = √(2qU/m)</span></div><div class="cl">v = √(2×1.6×10⁻¹⁹×100 / 9.1×10⁻³¹)</div><div class="ar"><i></i><span>估数量级</span><span class="why">根号内约 3.5×10¹³，开方约 5.9×10⁶</span></div><div class="cl">v ≈ 5.9×10⁶ m/s</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>正电荷从高电势移到低电势，电势能如何变化？</div><div class="qt-a"><div class="calc"><div class="cl">解：正电荷由高电势移向低电势</div><div class="ar"><i></i><span>看受力方向</span><span class="why">正电荷受电场力沿场方向，即从高电势指向低电势</span></div><div class="cl">电场力方向与移动方向相同</div><div class="ar"><i></i><span>判做功</span><span class="why">同向则电场力做正功</span></div><div class="cl">W > 0</div><div class="ar"><i></i><span>连到电势能</span><span class="why">电场力做正功，电势能减少；也可由 Ep = qφ 直接判断</span></div><div class="cl">电势能减少</div></div></div></div>
-  </details>
-  <h3 class="sec" id="s3">4.3 直流电路</h3>
-  <div class="item">
-    <div class="name">欧姆定律<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>I=\frac{U}{R}\qquad \varepsilon=U+Ir</x-m></div>
-    <p class="note d">部分电路与闭合电路两个层次。</p>
-    <p class="note">闭合电路欧姆定律说明：电源电动势等于外电压与内电压之和。</p>
-  </div>
-  <div class="item">
-    <div class="name">串并联<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>R_{\text{串}}=R_1+R_2\qquad \frac{1}{R_{\text{并}}}=\frac1{R_1}+\frac1{R_2}</x-m></div>
-    <p class="note d">串联分压、并联分流，是电路题的基本功。</p>
-    <p class="note">两个电阻并联时 <x-m>R=\frac{R_1R_2}{R_1+R_2}</x-m>，比任一个都小。</p>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>电阻 10 Ω，两端电压 20 V，求电流。</div><div class="qt-a"><div class="calc"><div class="cl">解：R = 10 Ω，U = 20 V</div><div class="ar"><i></i><span>用部分电路欧姆定律</span><span class="why">这一段只有纯电阻时 I = U/R</span></div><div class="cl">I = 20/10</div><div class="ar"><i></i><span>结果</span><span class="why">单位安培</span></div><div class="cl">I = 2 A</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>两个 10 Ω 电阻并联，接在 20 V 电源上，求总电流。</div><div class="qt-a"><div class="calc"><div class="cl">解：两个 10 Ω 并联，电压 20 V</div><div class="ar"><i></i><span>先求并联电阻</span><span class="why">并联总电阻比任一个都小</span></div><div class="cl">R = (10×10)/20 = 5 Ω</div><div class="ar"><i></i><span>再求总电流</span><span class="why">用总电压除以总电阻</span></div><div class="cl">I = 20/5 = 4 A</div><div class="ar"><i></i><span>核对</span><span class="why">也可算各支路 2 A 再相加，结果一致</span></div><div class="cl">总电流 4 A</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电源电动势 12 V，内阻 1 Ω，外电阻 5 Ω，求电流与路端电压。</div><div class="qt-a"><div class="calc"><div class="cl">解：ε = 12 V，r = 1 Ω，R = 5 Ω</div><div class="ar"><i></i><span>用闭合电路欧姆定律</span><span class="why">分母是总电阻 R + r，内阻不能漏</span></div><div class="cl">I = 12/(5+1) = 2 A</div><div class="ar"><i></i><span>求路端电压</span><span class="why">U = IR，外电路上的电压</span></div><div class="cl">U = 2 × 5 = 10 V</div><div class="ar"><i></i><span>换一种算法验算</span><span class="why">U = ε − Ir，减掉内电压</span></div><div class="cl">U = 12 − 2 = 10 V，一致</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电源电动势 12 V，内阻 1 Ω，外电阻由 5 Ω 增大到 11 Ω，路端电压如何变化？</div><div class="qt-a"><div class="calc"><div class="cl">解：外电阻从 5 Ω 增到 11 Ω，判断路端电压</div><div class="ar"><i></i><span>看电流</span><span class="why">总电阻变大，电流变小</span></div><div class="cl">I 减小</div><div class="ar"><i></i><span>看内电压</span><span class="why">内电压是 Ir，I 小了它也小</span></div><div class="cl">Ir 减小</div><div class="ar"><i></i><span>得结论</span><span class="why">U = ε − Ir，ε 不变、Ir 减小，U 必然增大</span></div><div class="cl">路端电压增大</div><div class="ar"><i></i><span>极限检验</span><span class="why">外电阻趋于无穷即断路，路端电压趋于电动势</span></div><div class="cl">极限时 U = ε</div></div></div></div>
-  </details>
-  <h3 class="sec" id="s4">4.4 带电粒子在电场中的运动</h3>
-  <div class="item">
-    <div class="name">加速<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>qU=\frac12mv^2</x-m></div>
-    <p class="note d">电场力做功，动能增加。</p>
-    <p class="note">初速为零时，加速后的速度只与加速电压有关，与场强分布无关。</p>
-  </div>
-  <div class="item">
-    <div class="name">偏转<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>a=\frac{qE}{m}\qquad y=\frac{qUL^2}{2mdv_0^2}</x-m></div>
-    <p class="note d">垂直进入匀强电场，做类平抛运动。</p>
-    <p class="note">水平方向匀速，竖直方向匀加速，与平抛完全同构。</p>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>电子经 U=100 V 加速，求末动能（用 eV 表示）。</div><div class="qt-a"><div class="calc"><div class="cl">解：电子经 U = 100 V 加速</div><div class="ar"><i></i><span>用加速公式</span><span class="why">电场力做功全部转化为动能</span></div><div class="cl">W = qU</div><div class="ar"><i></i><span>换算单位</span><span class="why">1 eV 就是一个电子过 1 V 获得的能量，所以 100 V 直接对应 100 eV</span></div><div class="cl">Ek = 100 eV</div><div class="ar"><i></i><span>换成焦耳</span><span class="why">乘以 1.6×10⁻¹⁹</span></div><div class="cl">Ek = 1.6×10⁻¹⁷ J</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电子以 10⁷ m/s 垂直进入场强 10³ V/m 的匀强电场，求加速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：E = 10³ V/m，电子</div><div class="ar"><i></i><span>求电场力</span><span class="why">F = qE</span></div><div class="cl">F = 1.6×10⁻¹⁶ N</div><div class="ar"><i></i><span>用牛顿第二定律</span><span class="why">a = F/m，电子质量很小所以加速度极大</span></div><div class="cl">a = 1.76×10¹⁴ m/s²</div><div class="ar"><i></i><span>估数量级</span><span class="why">10¹⁴ 量级符合电子在场中的典型加速度</span></div><div class="cl">a ≈ 1.8×10¹⁴ m/s²</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电子以 10⁷ m/s 垂直进入场强 10³ V/m 的匀强电场，沿初速度方向前进 0.1 m，求偏移量。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 10⁷ m/s，L = 0.1 m，求偏移</div><div class="ar"><i></i><span>拆方向</span><span class="why">类平抛：水平匀速、竖直匀加速，两方向独立</span></div><div class="cl">水平：t = L/v₀ = 10⁻⁸ s</div><div class="ar"><i></i><span>求竖直位移</span><span class="why">竖直初速为零，y = ½at²</span></div><div class="cl">y = ½ × 1.76×10¹⁴ × 10⁻¹⁶</div><div class="ar"><i></i><span>算数值</span><span class="why">指数相乘后得 10⁻² 量级</span></div><div class="cl">y ≈ 8.8×10⁻³ m</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>加速电压加倍，末速度变为原来的多少倍？</div><div class="qt-a"><div class="calc"><div class="cl">解：加速电压加倍，求速度的变化</div><div class="ar"><i></i><span>写速度公式</span><span class="why">由 qU = ½mv² 解出 v</span></div><div class="cl">v = √(2qU/m)</div><div class="ar"><i></i><span>看依赖</span><span class="why">v 与 U 的平方根成正比，不是正比</span></div><div class="cl">v ∝ √U</div><div class="ar"><i></i><span>代入倍数</span><span class="why">电压 2 倍，速度是 √2 倍</span></div><div class="cl">v 变为 √2 倍</div></div></div></div>
-  </details>
+  
+<div class="sec-overview"><div class="sec-overview-head"><h3>本章小节</h3><a class="sec-full-link" href="ph04-full.html">整章连续阅读 / 打印 →</a></div><div class="sec-cards"><a class="sec-card" href="ph04-s1.html"><span class="sec-card-no">4.1</span><h4>库仑定律与电场强度</h4><p>真空中两点电荷间的静电力。</p><div class="sec-card-meta">2 个条目 · 4 道题</div></a><a class="sec-card" href="ph04-s2.html"><span class="sec-card-no">4.2</span><h4>电势与电势能</h4><p>电场力做功与路径无关，只看初末位置。</p><div class="sec-card-meta">2 个条目 · 4 道题</div></a><a class="sec-card" href="ph04-s3.html"><span class="sec-card-no">4.3</span><h4>直流电路</h4><p>部分电路与闭合电路两个层次。</p><div class="sec-card-meta">2 个条目 · 4 道题</div></a><a class="sec-card" href="ph04-s4.html"><span class="sec-card-no">4.4</span><h4>带电粒子在电场中的运动</h4><p>电场力做功，动能增加。</p><div class="sec-card-meta">2 个条目 · 4 道题</div></a></div></div>
+</section>
+
 <section class="ch caselist">
 <h2 style="font-size:22px">常见情形速查</h2>
 <p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
@@ -235,10 +159,12 @@
   
 </nav>
 <p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
-</main></div>
+</main>
+</div>
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/math.js"></script>
 <script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
 <script src="assets/nav.js"></script>
@@ -246,4 +172,5 @@
 <script src="assets/fx.js"></script>
 <script src="assets/guide.js"></script>
 <script src="assets/assoc.js"></script>
-</body></html>
+</body>
+</html>

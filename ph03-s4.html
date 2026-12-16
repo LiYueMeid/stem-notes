@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.4 动量与碰撞 · 功、能与动量 · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 功、能与动量</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html" class="on">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">三</span>功、能与动量</h1>
+  <nav class="secnav"><a href="ph03-s1.html">功与功率</a><a href="ph03-s2.html">动能定理</a><a href="ph03-s3.html">机械能守恒</a><a href="ph03-s4.html" class="on" aria-current="page">动量与碰撞</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s4">3.4 动量与碰撞</h3>
+  <div class="item">
+    <div class="name">动量与冲量<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>p=mv\qquad I=Ft=\Delta p</x-m></div>
+    <p class="note d">动量是矢量，方向与速度相同。</p>
+    <p class="note">求动量变化时必须规定正方向，否则正负号会出错。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">动量定理是牛顿第二定律的另一种写法，只是把“力”换成了“力乘时间”，把“加速度”换成了“速度变化”。</p><div class="calc"><div class="cl">起点：<x-m>F=ma</x-m>，<x-m>a=\frac{v-v_0}{t}</x-m></div><div class="ar"><i></i><span>代入</span><span class="why">把加速度用速度变化与时间表示</span></div><div class="cl"><x-m>F=m\frac{v-v_0}{t}</x-m></div><div class="ar"><i></i><span>两边乘 t</span><span class="why">把时间从分母挪到力上，左边就成了冲量</span></div><div class="cl"><x-m>Ft=mv-mv_0</x-m></div><div class="ar"><i></i><span>认出来</span><span class="why">左边是冲量，右边是动量的变化量</span></div><div class="cl"><x-m>I=\Delta p</x-m></div><div class="ar"><i></i><span>说明用处</span><span class="why">碰撞时间极短时，力很大但难测，用冲量只需知道动量变化</span></div><div class="cl">撞击类问题首选</div><div class="ar"><i></i><span>为什么是矢量式</span><span class="why">p 与 v 同向，所以先规定正方向，符号才对得上</span></div><div class="cl">必须先定正方向</div></div><p class="note">这就是为什么求动量变化必须先规定正方向：动量和冲量都是矢量，方向反了整道题就废了。撞击、缓冲（安全气囊、跳高垫）都用这条：延长作用时间 t，在 Δp 不变的前提下减小 F。</p></details>
+  </div>
+  <div class="item">
+    <div class="name">动量守恒<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>m_1v_1+m_2v_2=m_1v_1'+m_2v_2'</x-m></div>
+    <p class="note d">系统不受外力或合外力为零时，总动量保持不变。</p>
+    <p class="note">碰撞、爆炸、反冲都适用；完全非弹性碰撞时两物体碰后共速。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 1 kg 的球以 4 m/s 与静止的 1 kg 球发生弹性正碰，求碰后两球速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：等质量弹性正碰，v₁ = 4 m/s，v₂ = 0</div><div class="ar"><i></i><span>判类型</span><span class="why">弹性碰撞动量守恒且动能守恒，两个方程都要用</span></div><div class="cl">动量守恒 + 动能守恒</div><div class="ar"><i></i><span>用结论</span><span class="why">等质量弹性碰撞的结论是交换速度，可直接用</span></div><div class="cl">v₁′ = 0，v₂′ = 4 m/s</div><div class="ar"><i></i><span>公式验证</span><span class="why">v₁′ = (m₁−m₂)/(m₁+m₂)·v₁，分子为零</span></div><div class="cl">结果一致</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若两球发生完全非弹性碰撞，求碰后共同速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：完全非弹性碰撞，碰后共速</div><div class="ar"><i></i><span>只用动量守恒</span><span class="why">完全非弹性碰撞动能不守恒，只能用动量</span></div><div class="cl">1 × 4 = (1 + 1)v′</div><div class="ar"><i></i><span>解出</span><span class="why">总质量加倍，速度减半</span></div><div class="cl">v′ = 2 m/s</div><div class="ar"><i></i><span>验算动能</span><span class="why">初动能 8 J，末动能 4 J，损失一半，符合完全非弹性碰撞</span></div><div class="cl">共同速度 2 m/s</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质量 2 kg 的球以 3 m/s 撞静止的 1 kg 球后共速，求共同速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：m₁ = 2 kg，v₁ = 3 m/s，m₂ = 1 kg</div><div class="ar"><i></i><span>用动量守恒</span><span class="why">碰后共速，这是完全非弹性碰撞</span></div><div class="cl">2 × 3 = (2 + 1)v′</div><div class="ar"><i></i><span>解出</span><span class="why">6 除以 3</span></div><div class="cl">v′ = 2 m/s</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>小球以 5 m/s 垂直撞墙后以 4 m/s 反弹，质量 0.2 kg，求动量变化。</div><div class="qt-a"><div class="calc"><div class="cl">解：m = 0.2 kg，撞前 5 m/s，反弹 4 m/s</div><div class="ar"><i></i><span>规定正方向</span><span class="why">动量是矢量，不规定方向正负号必错</span></div><div class="cl">取反弹方向为正</div><div class="ar"><i></i><span>写初末动量</span><span class="why">撞前速度方向与正方向相反，取负号</span></div><div class="cl">p₁ = −1.0，p₂ = 0.8</div><div class="ar"><i></i><span>求变化量</span><span class="why">末减初，负号被减成加号</span></div><div class="cl">Δp = 0.8 + 1 = 1.8 kg·m/s</div><div class="ar"><i></i><span>说方向</span><span class="why">变化量为正，方向与反弹方向相同</span></div><div class="cl">方向沿反弹方向</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ph03-s3.html">← 3.3 机械能守恒</a>
+<a href="ph03.html">本章目录</a>
+<a href="ph04.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

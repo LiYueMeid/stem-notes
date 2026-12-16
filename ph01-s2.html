@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.2 牛顿三定律 · 运动的描述与牛顿定律 · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 运动的描述与牛顿定律</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html" class="on">P1</a><a href="ph02.html">P2</a><a href="ph03.html">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">一</span>运动的描述与牛顿定律</h1>
+  <nav class="secnav"><a href="ph01-s1.html">匀变速直线运动</a><a href="ph01-s2.html" class="on" aria-current="page">牛顿三定律</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">1.2 牛顿三定律</h3>
+  <div class="item">
+    <div class="name">牛顿第二定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>F_{\text{合}}=ma</x-m></div>
+    <p class="note d">合外力与加速度同向，且成正比。</p>
+    <p class="note">列式前必须先做受力分析，且所有力都要在同一个方向上投影；加速度方向就是合力方向。</p>
+  </div>
+  <div class="item">
+    <div class="name">第三定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>F_{AB}=-F_{BA}</x-m></div>
+    <p class="note d">作用力与反作用力等大反向，但作用在不同物体上。</p>
+    <p class="note">这一对力不能互相抵消，因为它们不在同一个物体上；能抵消的只有同一物体受到的平衡力。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 2 kg 的物体在水平面上受 10 N 水平拉力，摩擦力 4 N，求加速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：m = 2 kg，拉力 10 N，摩擦力 4 N</div><div class="ar"><i></i><span>竖直方向</span><span class="why">重力与支持力等大反向，合力为零，不影响水平运动</span></div><div class="cl">竖直方向平衡</div><div class="ar"><i></i><span>水平求合力</span><span class="why">拉力与摩擦力反向，相减</span></div><div class="cl">F合 = 10 − 4 = 6 N</div><div class="ar"><i></i><span>用牛顿第二定律</span><span class="why">合力方向就是加速度方向，同向为正</span></div><div class="cl">a = 6/2 = 3 m/s²</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质量 2 kg 的物体放在水平面上，受 10 N 拉力，拉力与水平方向成 37° 斜向上，摩擦因数 0.2，求加速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：拉力 10 N 与水平成 37°，μ = 0.2</div><div class="ar"><i></i><span>分解拉力</span><span class="why">斜向拉力要拆成水平和竖直两个分量</span></div><div class="cl">水平 8 N，竖直 6 N</div><div class="ar"><i></i><span>求支持力</span><span class="why">竖直方向仍有平衡：N + 6 = mg，所以 N 比 mg 小</span></div><div class="cl">N = 20 − 6 = 14 N</div><div class="ar"><i></i><span>求摩擦力</span><span class="why">滑动摩擦力 = μN，N 变了摩擦力也变</span></div><div class="cl">f = 0.2 × 14 = 2.8 N</div><div class="ar"><i></i><span>求加速度</span><span class="why">水平合力除以质量</span></div><div class="cl">a = (8 − 2.8)/2 = 2.6 m/s²</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电梯以 2 m/s² 向上加速，质量 50 kg 的人对地板的压力是多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：人 50 kg，电梯向上加速 2 m/s²</div><div class="ar"><i></i><span>定正方向</span><span class="why">取向上为正，加速度为正</span></div><div class="cl">向上为正</div><div class="ar"><i></i><span>列方程</span><span class="why">人受支持力 N 与重力 mg，合力向上</span></div><div class="cl">N − mg = ma</div><div class="ar"><i></i><span>求解</span><span class="why">N = m(g + a)，比重力大</span></div><div class="cl">N = 500 + 100 = 600 N，超重</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电梯以 2 m/s² 向下加速，人对地板的压力是多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：人 50 kg，电梯向下加速 2 m/s²</div><div class="ar"><i></i><span>定正方向</span><span class="why">改取向下为正，加速度为正、重力为正</span></div><div class="cl">向下为正</div><div class="ar"><i></i><span>列方程</span><span class="why">重力减支持力等于合外力</span></div><div class="cl">mg − N = ma</div><div class="ar"><i></i><span>求解</span><span class="why">N = m(g − a)，比重力小</span></div><div class="cl">N = 500 − 100 = 400 N，失重</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ph01-s1.html">← 1.1 匀变速直线运动</a>
+<a href="ph01.html">本章目录</a>
+<a href="ph02.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

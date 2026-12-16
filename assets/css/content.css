@@ -454,3 +454,29 @@ body[class*="subj-"] .page-head h1 .n{
   color:var(--ac); background:var(--ac-soft); border-color:var(--ac-soft);
 }
 body[class*="subj-"] .secnav a:hover{color:var(--ac); border-color:var(--ac-soft)}
+
+/* ---------- 章导览与分节页 ---------- */
+.secnav a.on{background:var(--card);border-color:var(--line);color:var(--ac,var(--blue));font-weight:600}
+.sec-overview{margin:36px 0 10px;padding-top:6px}
+.sec-overview-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.sec-overview-head h3{margin:0;font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.sec-full-link{margin-left:auto;font-size:13px;color:var(--ink3);white-space:nowrap;border-bottom:1px dashed var(--line);padding-bottom:2px}
+.sec-full-link:hover{color:var(--blue);text-decoration:none;border-color:var(--blue)}
+.sec-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.sec-card{display:flex;flex-direction:column;min-height:118px;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:15px 17px;color:var(--ink);text-decoration:none;box-shadow:var(--sh-1);transition:transform .16s var(--ease),box-shadow .16s var(--ease),border-color .16s var(--ease)}
+.sec-card:hover{text-decoration:none;color:var(--ink);border-color:var(--line);box-shadow:var(--sh-2);transform:translateY(-2px)}
+.sec-card-no{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.08em}
+.sec-card h4{margin:2px 0 5px;font-size:16.5px;line-height:1.45;font-weight:700;color:var(--ink)}
+.sec-card p{margin:0 0 10px;font-size:13px;line-height:1.7;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sec-card-meta{font-size:12px;color:var(--ink3);margin-top:auto;line-height:1.5}
+.full-hint{margin:16px 0 0;padding:9px 14px;border-radius:10px;background:var(--card-2);border:1px solid var(--line2);font-size:13px;line-height:1.7;color:var(--ink2)}
+.full-hint a{color:var(--blue)}
+.pager{flex-wrap:wrap;row-gap:10px}
+.pager a{max-width:100%}
+@media (max-width:640px){
+  .sec-cards{grid-template-columns:1fr}
+  .sec-card{min-height:0}
+  .sec-overview-head{gap:4px 10px}
+  .sec-full-link{margin-left:0}
+}
+@media print{ .sec-overview,.full-hint,.secnav{display:none !important} }

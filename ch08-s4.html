@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.4 表面积与体积 · 八 立体几何 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">八 立体几何</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" class="on" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">八</span>立体几何</h1>
+  <nav class="secnav"><a href="ch08-s1.html">8.1 基本事实与线面位置关系</a><a href="ch08-s2.html">8.2 平行与垂直的判定</a><a href="ch08-s3.html">8.3 空间向量法</a><a href="ch08-s4.html" class="on" aria-current="page">8.4 表面积与体积</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s4">8.4 表面积与体积</h3>
+      <p class="note">几何体的表面积是所有面的面积之和，体积是它占空间的大小。这两类计算在高考中常以选择、填空题出现，也可能在解答题中作为一小问。计算公式不需要死背，理解了“展开图”和“截面”就能推出来；这一节先整理柱、锥、台、球的表面积与体积，再讲两类常考的球：外接球和内切球，最后说明体积公式背后的祖暅原理。</p>
+
+      <div class="item">
+        <div class="name">空间几何体的结构与表面积<span class="lbl">公式</span></div>
+        <p class="note">常见的空间几何体分两类。多面体由平面多边形围成：上下底面平行且全等、侧棱互相平行的叫棱柱；一个底面是多边形、其余各面是有公共顶点的三角形的叫棱锥；用平行于底面的平面截棱锥，截面与底面之间的部分叫棱台。旋转体由平面图形绕轴旋转得到：矩形绕一边旋转成圆柱，直角三角形绕一条直角边旋转成圆锥，直角梯形绕直角腰旋转成圆台，半圆绕直径旋转成球。</p>
+        <table class="tbl">
+          <tr><th>几何体</th><th>侧面积</th><th>表面积</th><th>体积</th></tr>
+          <tr><td>圆柱（底面半径 r，母线 l，高 h，l=h）</td><td><x-m>2\pi rl</x-m></td><td><x-m>2\pi r(r+l)</x-m></td><td><x-m>\pi r^2h</x-m></td></tr>
+          <tr><td>圆锥（底面半径 r，母线 l，高 h，<x-m>l^2=r^2+h^2</x-m>）</td><td><x-m>\pi rl</x-m></td><td><x-m>\pi r(r+l)</x-m></td><td><x-m>\frac13\pi r^2h</x-m></td></tr>
+          <tr><td>圆台（上、下底半径 <x-m>r_1,r_2</x-m>，母线 l，高 h）</td><td><x-m>\pi(r_1+r_2)l</x-m></td><td><x-m>\pi(r_1^2+r_2^2)+\pi(r_1+r_2)l</x-m></td><td><x-m>\frac13\pi h(r_1^2+r_1r_2+r_2^2)</x-m></td></tr>
+          <tr><td>球（半径 R）</td><td>—</td><td><x-m>4\pi R^2</x-m></td><td><x-m>\frac43\pi R^3</x-m></td></tr>
+          <tr><td>柱体（底面积 S，高 h）</td><td colspan="2">侧面积按侧面形状求</td><td><x-m>Sh</x-m></td></tr>
+          <tr><td>锥体（底面积 S，高 h）</td><td colspan="2">侧面积按各侧面求和</td><td><x-m>\frac13Sh</x-m></td></tr>
+        </table>
+        <p class="note d">圆柱侧面积的推导：把圆柱侧面沿一条母线剪开摊平，得到一个矩形，它的宽是母线长 <x-m>l</x-m>，长是底面圆周长 <x-m>2\pi r</x-m>，所以侧面积 <x-m>2\pi rl</x-m>；加上上下两个底面 <x-m>2\pi r^2</x-m> 得表面积。圆锥侧面展开是扇形，扇形半径是母线 <x-m>l</x-m>，弧长是底面周长 <x-m>2\pi r</x-m>，扇形面积是 <x-m>\frac12\times\text{弧长}\times\text{半径}=\frac12\cdot2\pi r\cdot l=\pi rl</x-m>。圆台侧面展开是扇环，大、小弧长分别是 <x-m>2\pi r_2,2\pi r_1</x-m>，推出 <x-m>\pi(r_1+r_2)l</x-m>。</p>
+        <p class="note">球的表面积 <x-m>4\pi R^2</x-m> 与圆面积 <x-m>\pi R^2</x-m> 是 4 倍关系，可以用“球面分成许多小块，每小块近似平面”直观理解，严格推导在高中不作要求，但公式必须记准。组合体的表面积要注意重合面：拼接后重合的两个面不再算入表面积；挖去一块时，要看是否有新的内表面暴露出来。</p>
+        <div class="eg"><span class="q">例：一个圆锥的底面半径为 3，高为 4，求它的侧面积与表面积。母线 <x-m>l=\sqrt{3^2+4^2}=5</x-m>，侧面积 <x-m>\pi rl=15\pi</x-m>，底面积 <x-m>\pi r^2=9\pi</x-m>，表面积 <x-m>15\pi+9\pi=24\pi</x-m>。</span></div>
+        <p class="note">旋转体与空间几何体的直观认识可以借助平面图形与坐标系的类比，见 <a href="ch09-s2.html">9.2 圆</a>中圆的方程；展开图与平面几何中的扇形、矩形面积公式见 <a href="ch04-s1.html">4.1 弧度制与扇形</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">体积与等体积法<span class="lbl">方法</span></div>
+        <p class="note">柱体体积等于底面积乘高；锥体体积等于 <x-m>\frac13</x-m> 底面积乘高；台体可以看成大锥体减去小锥体，公式为 <x-m>V=\frac13h(S_1+S_2+\sqrt{S_1S_2})</x-m>（其中 <x-m>S_1,S_2</x-m> 为上、下底面积）。为什么锥体要乘 <x-m>\frac13</x-m>：三个等底等高的锥体可以拼成一个等底等高的柱体（这是小学、初中几何实验的结论，严格证明用祖暅原理或积分）。在高中做题时直接用公式即可。</p>
+        <div class="fml"><x-m>V_{\text{柱}}=Sh,\qquad V_{\text{锥}}=\frac13Sh,\qquad V_{\text{球}}=\frac43\pi R^3</x-m></div>
+        <p class="note">“高”是指对应底面上的高：锥体的高是从顶点向底面所在平面作垂线的垂线段长度，不要误用斜高或侧棱长；圆柱、圆锥中，圆柱的高是两底面间距离（直圆柱等于母线），圆锥的高 <x-m>h=\sqrt{l^2-r^2}</x-m>。</p>
+        <p class="note">等体积法是求点到平面的距离或求三棱锥高的常用技巧。同一个三棱锥可以选不同的面作底面：<x-m>V_{A-BCD}=V_{B-ACD}=V_{C-ABD}=V_{D-ABC}</x-m>。当面积和距离中有一个容易求时，选它作底；另一个通过等式 <x-m>\frac13S_1h_1=\frac13S_2h_2</x-m> 求出。尤其三棱锥的四个面都可以当底，常常能避开作高。</p>
+        <div class="eg"><span class="q">例：正方体棱长 2，求三棱锥 <x-m>A_1-ABD</x-m> 的体积。以底面 <x-m>ABD</x-m> 为底，它是直角三角形，面积 <x-m>\frac12\cdot2\cdot2=2</x-m>；高为 <x-m>AA_1=2</x-m>，所以 <x-m>V=\frac13\cdot2\cdot2=\frac43</x-m>。</span></div>
+        <p class="note">体积公式中的“高”与平面几何的高在概念上一致，只是空间里要过顶点向底面作垂线；点到平面的距离与高是同一个量，见 <a href="ch08-s3.html">8.3 空间向量法</a>的点面距公式。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">外接球与内切球<span class="lbl">模型</span></div>
+        <p class="note">外接球是经过几何体所有顶点的球：每个顶点到球心的距离都等于半径 R。内切球是与几何体每个面相切的球：球心到每个面的距离都等于半径 r。求球的半径关键是找球心，而几何不直观时可以用补形或公式。</p>
+        <p class="note">长方形/正方体的外接球最常用：长方体的体对角线就是外接球直径，因为体对角线中点到 8 个顶点距离相等，所以 <x-m>2R=\sqrt{a^2+b^2+c^2}</x-m>。正方体棱长 <x-m>a</x-m> 时 <x-m>R=\frac{\sqrt3}2a</x-m>，内切球半径 <x-m>r=\frac a2</x-m>。三条棱两两垂直的“墙角模型”可以补成长方体再套这个公式。</p>
+        <p class="note">直棱柱的外接球：球心在上下底面外心的连线中点上，设底面外接圆半径为 r，高为 h，则 <x-m>R^2=r^2+\left(\frac h2\right)^2</x-m>（因为球心到底面圆心距离为 <x-m>h/2</x-m>，底面顶点到圆心距离为 r，球心到底面顶点的距离为 R，用勾股定理）。正四面体棱长 <x-m>a</x-m> 时 <x-m>R=\frac{\sqrt6}4a</x-m>，内切球半径 <x-m>r=\frac{\sqrt6}{12}a</x-m>，可用补成正方体或等体积法推出。</p>
+        <p class="note">内切球半径的万能式（适用于多面体，尤其是每个面都相切的）：把内切球球心与各顶点连接，多面体被分成若干个锥体，每个锥体的高都是内切球半径 r，体积之和为 <x-m>V=\frac13 r\cdot S_{\text{表}}</x-m>，所以 <x-m>r=\frac{3V}{S_{\text{表}}}</x-m>。这里 <x-m>S_{\text{表}}</x-m> 是全面积。多面体有内切球时，球心到每个面的距离都等于 r，上述分割的锥体体积才能相加。</p>
+        <p class="note">球与平面相交的截面是圆：设球心到截面的距离为 d，截面圆半径为 r，球半径为 R，则 <x-m>R^2=r^2+d^2</x-m>。球的内接圆柱、圆锥等组合体问题，用这个关系列方程。</p>
+        <div class="eg"><span class="q">例：棱长分别为 1、2、3 的长方体，外接球半径 <x-m>R=\frac{\sqrt{1^2+2^2+3^2}}2=\frac{\sqrt{14}}2</x-m>，表面积 <x-m>S=4\pi R^2=4\pi\cdot\frac{14}4=14\pi</x-m>。<br>正方体棱长 2，外接球半径 <x-m>\sqrt3</x-m>，内切球半径 1，外接球与内切球的体积之比为 <x-m>(\sqrt3)^3:1^3=3\sqrt3:1</x-m>。</span></div>
+        <p class="note">球的表面积、体积公式以及内切球等体积法中的 <x-m>V=\frac13Sh</x-m> 就是上一张卡片锥体公式的应用；补形法用到长方体的空间结构，和 <a href="ch08-s3.html">8.3 空间向量法</a>建系时选择长方体原点思路相通。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">祖暅原理<span class="lbl">原理</span></div>
+        <p class="note">祖暅原理（也叫 Cavalieri 原理）说的是：夹在两个平行平面之间的两个几何体，被平行于这两个平面的任意一个平面所截，如果截得的两个截面面积总相等，那么这两个几何体的体积相等。用一句话概括：“幂势既同，则积不容异”——高度相同时，每一层的截面积都相同，体积就相等。</p>
+        <div class="fml"><x-m>\text{等高且对应截面面积相等}\ \Rightarrow\ \text{体积相等}</x-m></div>
+        <p class="note">这个原理可以把不熟悉的体积化成熟悉的体积。例如同底等高的两个柱体，任意高度处截面面积都等于底面积，所以体积相等，都是 Sh；同底等高的两个锥体，截面面积按高度比例平方缩放，同一高度处截面积相等，所以体积相等，为 <x-m>\frac13Sh</x-m>。球的体积 <x-m>\frac43\pi R^3</x-m> 也可以用祖暅原理推出：把半球与一个圆柱挖去一个圆锥后的剩余部分比较，同一高度处两者的截面面积相等，由此得到半球体积。</p>
+        <p class="note">使用祖暅原理要说明三个条件：两个几何体夹在同样的两个平行平面之间（等高）；被任意平行平面截得的截面面积相等；截面可以随高度变化但两者逐层对应相等。只凭“看起来差不多”或“底面相等”不够。</p>
+        <div class="eg"><span class="q">例：为什么斜棱柱与同底等高的直棱柱体积相等？用平行于底面的平面截它们，截面形状虽然一个是斜截、一个是正截，但面积都等于底面积 S（斜棱柱的侧面把它“推斜”了，截面积不变），任意高度截面积相等，由祖暅原理体积都是 Sh。</span></div>
+        <p class="note">祖暅原理是“用已知求未知”的典型例子，与通过已知面积求不规则图形面积的割补思想一致；在立体几何中它只作为了解性内容，计算题仍以直接套公式为主。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>棱长分别为 1、2、3 的长方体，求其外接球的表面积。</div><div class="qt-a">
+          <p class="st">长方体的外接球直径等于体对角线。</p>
+          <div class="calc">
+            <div class="cl"><x-m>(2R)^2=1^2+2^2+3^2=14</x-m></div>
+            <div class="ar"><i></i><span>体对角线</span><span class="why">三维勾股定理</span></div>
+            <div class="cl"><x-m>R=\frac{\sqrt{14}}2</x-m></div>
+            <div class="ar"><i></i><span>球表面积公式</span></div>
+            <div class="cl"><x-m>S=4\pi R^2=4\pi\cdot\frac{14}4=14\pi</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>圆锥的底面半径为 3，母线长为 5，求它的侧面积与体积。</div><div class="qt-a">
+          <p class="st">侧面积 <x-m>S_{\text{侧}}=\pi rl=15\pi</x-m>。</p>
+          <p class="st">高 <x-m>h=\sqrt{l^2-r^2}=\sqrt{25-9}=4</x-m>，体积 <x-m>V=\frac13\pi r^2h=\frac13\pi\cdot9\cdot4=12\pi</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>正方体棱长为 2，求它的外接球与内切球的体积之比。</div><div class="qt-a">
+          <p class="st">外接球半径 <x-m>R=\frac{\sqrt3}2a=\sqrt3</x-m>；内切球半径 <x-m>r=\frac a2=1</x-m>。</p>
+          <p class="st">体积比等于半径比的立方：<x-m>\frac{V_{\text{外}}}{V_{\text{内}}}=\left(\frac{R}{r}\right)^3=(\sqrt3)^3=3\sqrt3</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>棱长为 2 的正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中，求三棱锥 <x-m>A_1-ABD</x-m> 的体积，以及点 <x-m>A</x-m> 到平面 <x-m>A_1BD</x-m> 的距离。</div><div class="qt-a">
+          <p class="st">体积：以底面 <x-m>ABD</x-m> 为底，面积 <x-m>S_{\triangle ABD}=\frac12\cdot2\cdot2=2</x-m>，高 <x-m>AA_1=2</x-m>，所以 <x-m>V=\frac13\cdot2\cdot2=\frac43</x-m>。</p>
+          <p class="st">距离：等体积法或坐标法。平面 <x-m>A_1BD</x-m> 是边长为 <x-m>2\sqrt2</x-m> 的等边三角形，面积 <x-m>\frac{\sqrt3}4(2\sqrt2)^2=2\sqrt3</x-m>。设点 A 到该平面的距离为 d，由 <x-m>\frac13\cdot2\sqrt3\cdot d=\frac43</x-m> 得 <x-m>d=\frac{4}{2\sqrt3}=\frac{2\sqrt3}3</x-m>。这与 8.3 用向量法求出的结果一致。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch08-s3.html">← 8.3 空间向量法</a>
+<a href="ch08.html">本章目录</a>
+<a href="ch09.html">九 解析几何 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

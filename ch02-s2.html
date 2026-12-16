@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.2 单调性 · 二 函数 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">二 函数</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" class="on" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">二</span>函数</h1>
+  <nav class="secnav"><a href="ch02-s1.html">2.1 定义域与值域</a><a href="ch02-s2.html" class="on" aria-current="page">2.2 单调性</a><a href="ch02-s3.html">2.3 奇偶性与对称性</a><a href="ch02-s4.html">2.4 指数与对数运算</a><a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a><a href="ch02-s6.html">2.6 函数图象变换</a><a href="ch02-s7.html">2.7 零点与函数模型</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">2.2 单调性</h3>
+      <p class="note">看函数 <x-m>f(x)=x^2</x-m> 的取值：<x-m>x</x-m> 从 0 增加到 2，<x-m>f(x)</x-m> 从 0 增加到 4；<x-m>x</x-m> 从 <x-m>-2</x-m> 增加到 0，<x-m>f(x)</x-m> 反而从 4 减小到 0。同一条抛物线，在 <x-m>y</x-m> 轴右边上升，在左边下降，在整条实数轴上既有上升的部分又有下降的部分，就不能笼统地说它在 <x-m>\mathbb R</x-m> 上递增或递减。把“在哪个区间上递增、递减”说准确并给出证明方法，是后面比较大小、解不等式的基础。它在后面比较大小、解不等式、求最值时反复使用，导数是判断单调性的另一个工具，见 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>。</p>
+
+      <div class="item">
+        <div class="name">增函数与减函数<span class="lbl">定义</span></div>
+        <p class="note">设函数 <x-m>f</x-m> 的定义域为 <x-m>D</x-m>，区间 <x-m>I\subseteq D</x-m>。如果对 <x-m>I</x-m> 中任意两个数 <x-m>x_1,x_2</x-m>，当 <x-m>x_1\lt x_2</x-m> 时都有 <x-m>f(x_1)\lt f(x_2)</x-m>，就说 <x-m>f</x-m> 在区间 <x-m>I</x-m> 上是增函数；如果当 <x-m>x_1\lt x_2</x-m> 时都有 <x-m>f(x_1)\gt f(x_2)</x-m>，就说 <x-m>f</x-m> 在区间 <x-m>I</x-m> 上是减函数。这时也常说 <x-m>I</x-m> 是 <x-m>f</x-m> 的单调递增（或递减）区间。“任意”两个字是关键：要证明增，必须对区间里的每一对 <x-m>x_1\lt x_2</x-m> 都说明 <x-m>f(x_1)\lt f(x_2)</x-m>；要否定增，只要举出一对反例。量词的读法和否定见 <a href="ch01-s2.html">1.2 命题、量词与充要条件</a>。</p>
+        <div class="fml"><x-m>f\ \text{在}\ I\ \text{上递增}\iff \forall x_1,x_2\in I,\ x_1\lt x_2\Rightarrow f(x_1)\lt f(x_2)</x-m></div>
+        <div class="fml"><x-m>f\ \text{在}\ I\ \text{上递减}\iff \forall x_1,x_2\in I,\ x_1\lt x_2\Rightarrow f(x_1)\gt f(x_2)</x-m></div>
+        <p class="note">按定义检查几个熟悉的函数。<x-m>f(x)=x^2</x-m> 在 <x-m>[0,+\infty)</x-m> 上递增：任取 <x-m>0\le x_1\lt x_2</x-m>，<x-m>x_1+x_2\gt0</x-m>，平方差 <x-m>x_2^2-x_1^2=(x_2-x_1)(x_2+x_1)\gt0</x-m>，所以 <x-m>f(x_1)\lt f(x_2)</x-m>。在 <x-m>(-\infty,0]</x-m> 上递减：任取 <x-m>x_1\lt x_2\le0</x-m>，此时 <x-m>x_1+x_2\lt0</x-m>，而 <x-m>x_2-x_1\gt0</x-m>，所以 <x-m>x_2^2-x_1^2=(x_2-x_1)(x_2+x_1)\lt0</x-m>，即 <x-m>f(x_2)\lt f(x_1)</x-m>。在 <x-m>\mathbb R</x-m> 上它不单调：取 <x-m>x_1=-1</x-m>，<x-m>x_2=1</x-m>，有 <x-m>x_1\lt x_2</x-m> 但 <x-m>f(x_1)=f(x_2)</x-m>，不满足递增也不满足递减。</p>
+        <p class="note">单调性是相对于区间说的，不是相对于整个定义域。反比例函数 <x-m>f(x)=\frac1x</x-m> 在 <x-m>(-\infty,0)</x-m> 上递减，在 <x-m>(0,+\infty)</x-m> 上也递减，但不能说它在并集 <x-m>(-\infty,0)\cup(0,+\infty)</x-m> 上递减：取 <x-m>x_1=-1</x-m>、<x-m>x_2=1</x-m>，虽然 <x-m>x_1\lt x_2</x-m>，却得到 <x-m>f(x_1)=-1\lt1=f(x_2)</x-m>，与递减的要求相反。两个区间被 <x-m>x=0</x-m> 断开，跨越断点的比较不在定义里。以后写单调区间，不能把断开的两个递减区间用并集符号连起来。</p>
+        <p class="note">用定义证明单调性有一套固定做法：在区间内任取 <x-m>x_1\lt x_2</x-m>，作差 <x-m>f(x_1)-f(x_2)</x-m>，把它通分、因式分解或配方，判断差的正负，再由定义下结论。以 <x-m>f(x)=3x+1</x-m> 为例，<x-m>f(x_1)-f(x_2)=3x_1+1-(3x_2+1)=3(x_1-x_2)</x-m>，因为 <x-m>x_1\lt x_2</x-m>，所以 <x-m>x_1-x_2\lt0</x-m>，差小于 0，即 <x-m>f(x_1)\lt f(x_2)</x-m>，函数在 <x-m>\mathbb R</x-m> 上递增。证明里不需要算出具体的差是多少，只要知道符号。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">作差法：把差分解成能判断符号的因子<span class="lbl">推导</span></div>
+        <p class="note">判断 <x-m>f(x)=x+\frac4x</x-m> 在 <x-m>(0,2]</x-m> 上的单调性。这个函数不能直接说“x 增加、4/x 减小”，两部分方向相反，要看合起来谁占上风。设 <x-m>0\lt x_1\lt x_2\le2</x-m>，作差并通分：</p>
+        <div class="fml"><x-m>f(x_1)-f(x_2)=(x_1-x_2)+4\left(\frac1{x_1}-\frac1{x_2}\right)=(x_1-x_2)+4\cdot\frac{x_2-x_1}{x_1x_2}=(x_1-x_2)\left(1-\frac4{x_1x_2}\right)</x-m></div>
+        <p class="note">这里把 <x-m>x_2-x_1</x-m> 写成 <x-m>-(x_1-x_2)</x-m>，提取公因式，依据是实数的分配律。<x-m>x_1,x_2</x-m> 都是正数，所以 <x-m>x_1x_2\gt0</x-m>；又因为 <x-m>x_2\le2</x-m> 且 <x-m>x_1\lt x_2</x-m>，所以 <x-m>x_1x_2\lt4</x-m>，从而 <x-m>\frac4{x_1x_2}\gt1</x-m>，括号 <x-m>1-\frac4{x_1x_2}\lt0</x-m>。<x-m>x_1-x_2\lt0</x-m> 与括号都为负，乘积为正，所以 <x-m>f(x_1)\gt f(x_2)</x-m>，函数在 <x-m>(0,2]</x-m> 上递减。</p>
+        <p class="note">同一套推导也能看出它在 <x-m>[2,+\infty)</x-m> 上递增：当 <x-m>2\le x_1\lt x_2</x-m> 时 <x-m>x_1x_2\gt4</x-m>，括号为正，<x-m>x_1-x_2</x-m> 为负，差为负，所以 <x-m>f(x_1)\lt f(x_2)</x-m>。在 <x-m>x=2</x-m> 处两部分达到平衡，<x-m>f(2)=4</x-m>。</p>
+        <p class="note">作差后决定符号的通常是几个因子。通分后分子一般能分解成 <x-m>(x_1-x_2)</x-m> 乘另一个式子，这个因子的符号由 <x-m>x_1\lt x_2</x-m> 直接确定，剩下的部分再在给定区间上判断。若差是二次式，可以配方；若含根号，可以有理化。判断不出来时，说明还需要对参数或区间分类。这一串变形和第 1 章的因式分解、不等式性质同源，见 <a href="ch01-s3.html">1.3 不等式的性质</a>。</p>
+        <p class="note">这类形如 <x-m>x+\frac a x</x-m>（<x-m>a\gt0</x-m>）的函数，图象在第一象限像两个“勾”，在 <x-m>x=\sqrt a</x-m> 处达到最小值 <x-m>2\sqrt a</x-m>，在 <a href="ch02-s5.html">2.5</a> 会专门画出它的图象。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">复合函数与单调性的运算<span class="lbl">规则</span></div>
+        <p class="note">设 <x-m>y=f(u)</x-m>，<x-m>u=g(x)</x-m>，复合函数是 <x-m>y=f(g(x))</x-m>，它的定义域要求 <x-m>x</x-m> 在 <x-m>g</x-m> 的定义域里，同时 <x-m>g(x)</x-m> 还要在 <x-m>f</x-m> 的定义域里。若 <x-m>g</x-m> 在区间 <x-m>I</x-m> 上递增，且 <x-m>f</x-m> 在 <x-m>g</x-m> 的值域上递增，那么任取 <x-m>x_1\lt x_2</x-m>，由 <x-m>g</x-m> 递增得 <x-m>g(x_1)\lt g(x_2)</x-m>，再由 <x-m>f</x-m> 递增得 <x-m>f(g(x_1))\lt f(g(x_2))</x-m>，复合函数递增。外层、内层一增一减时，中间的不等号方向被翻一次，复合函数递减；两层都减时方向被翻两次，复合函数递增。这就是常说的“同增异减”，原因就在不等号方向的传递。</p>
+        <table class="tbl">
+          <tr><th>内层 <x-m>u=g(x)</x-m></th><th>外层 <x-m>y=f(u)</x-m></th><th>复合函数 <x-m>y=f(g(x))</x-m></th></tr>
+          <tr><td>递增</td><td>递增</td><td>递增</td></tr>
+          <tr><td>递增</td><td>递减</td><td>递减</td></tr>
+          <tr><td>递减</td><td>递增</td><td>递减</td></tr>
+          <tr><td>递减</td><td>递减</td><td>递增</td></tr>
+        </table>
+        <p class="note">用的时候先看定义域，再看内层在哪个区间上单调、外层在那个区间对应的 <x-m>u</x-m> 范围上是否单调。例如 <x-m>y=\sqrt{1-x}</x-m>，内层 <x-m>u=1-x</x-m> 是减函数，外层 <x-m>y=\sqrt u</x-m> 在 <x-m>u\ge0</x-m> 上递增，所以复合函数在 <x-m>x\le1</x-m> 上递减。再如 <x-m>y=\left(\frac12\right)^{x^2}</x-m>，外层指数函数底数 <x-m>\frac12</x-m> 小于 1，是减函数；内层 <x-m>x^2</x-m> 在 <x-m>[0,+\infty)</x-m> 上递增，所以复合函数在 <x-m>[0,+\infty)</x-m> 上递减，在 <x-m>(-\infty,0]</x-m> 上递增。遇到 <x-m>y=\log_2(x^2-2x)</x-m> 这类题，定义域 <x-m>x^2-2x\gt0</x-m> 要先解出来，再与单调区间取交集，完整的题在本章第 5 节的例题中。</p>
+        <p class="note">两个单调函数做加减乘除时也有规律，但条件比复合更苛刻。下表里的“增”“减”都指在公共定义域的同一个区间上。</p>
+        <table class="tbl">
+          <tr><th>组合</th><th>结论</th><th>条件或反例</th></tr>
+          <tr><td><x-m>f+g</x-m></td><td>增 + 增得增，减 + 减得减</td><td>定义域取交集</td></tr>
+          <tr><td><x-m>f-g</x-m></td><td>增函数减减函数得增函数，减函数减增函数得减函数</td><td>因为 <x-m>-g</x-m> 与 <x-m>g</x-m> 单调性相反</td></tr>
+          <tr><td><x-m>-f</x-m></td><td>与 <x-m>f</x-m> 单调性相反</td><td>整体取负，不等号方向翻转</td></tr>
+          <tr><td><x-m>fg</x-m></td><td>若 <x-m>f,g</x-m> 都增且都为正，积也增</td><td>没有“都为正”就不能用：<x-m>x</x-m> 与 <x-m>x</x-m> 都增，但 <x-m>x^2</x-m> 在 <x-m>\mathbb R</x-m> 上不单调</td></tr>
+          <tr><td><x-m>\frac1f</x-m></td><td>与 <x-m>f</x-m> 单调性相反</td><td>要求 <x-m>f</x-m> 在该区间恒不为 0 且不变号</td></tr>
+        </table>
+        <p class="note">最后一行需要解释：若 <x-m>f</x-m> 在区间上递增且恒正，任取 <x-m>x_1\lt x_2</x-m>，有 <x-m>0\lt f(x_1)\lt f(x_2)</x-m>，取倒数后 <x-m>\frac1{f(x_1)}\gt\frac1{f(x_2)}</x-m>，所以倒数递减；恒负时两个负数取倒数，不等号同样反向。如果 <x-m>f</x-m> 在区间上变号，倒数在零点附近无定义，不能整体谈单调性。</p>
+        <p class="note">这类判断在正弦型函数和导数讨论单调区间时都会反复使用，分别见 <a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a> 和 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">单调性的应用：比较大小、解不等式、求最值<span class="lbl">用途</span></div>
+        <p class="note">比较函数值大小是最直接的用途。已知 <x-m>f(x)=x+\frac4x</x-m> 在 <x-m>(0,2]</x-m> 上递减，<x-m>0.2\lt0.3\le2</x-m>，所以 <x-m>f(0.2)\gt f(0.3)</x-m>。关键是把两个自变量放进同一个单调区间，如果两点分别落在递减和递增两段上，就不能直接比较，要借助别的办法。</p>
+        <p class="note">解抽象不等式时，单调性可以“脱去”函数符号。若 <x-m>f</x-m> 在区间 <x-m>D</x-m> 上递增，且 <x-m>a,b\in D</x-m>，那么 <x-m>f(a)\lt f(b)\iff a\lt b</x-m>；若递减，则 <x-m>f(a)\lt f(b)\iff a\gt b</x-m>。两个方向都要检查：先保证 <x-m>a,b</x-m> 都在定义域内，再利用单调性把函数值的不等式化成自变量的不等式。例如 <x-m>f</x-m> 在 <x-m>[-1,2]</x-m> 上递增，要解 <x-m>f(2x-1)\lt f(x+2)</x-m>，先要求 <x-m>-1\le2x-1\le2</x-m> 且 <x-m>-1\le x+2\le2</x-m>，解出 <x-m>0\le x\le\frac32</x-m> 与 <x-m>-3\le x\le0</x-m>，交集只有 <x-m>x=0</x-m>；再验证 <x-m>2x-1\lt x+2</x-m> 在 <x-m>x=0</x-m> 时成立，所以解集是 <x-m>\{0\}</x-m>。只解 <x-m>2x-1\lt x+2</x-m> 会得到错误的大范围。</p>
+        <p class="note">求闭区间上的最值：如果函数在 <x-m>[a,b]</x-m> 上递增，最小值是 <x-m>f(a)</x-m>，最大值是 <x-m>f(b)</x-m>；递减时反过来。如果函数先减后增，最小值在转折点，最大值在两个端点中较大者。求 <x-m>f(x)=x+\frac4x</x-m> 在 <x-m>[1,4]</x-m> 上的最值：它在 <x-m>[1,2]</x-m> 上递减，在 <x-m>[2,4]</x-m> 上递增，所以最小值是 <x-m>f(2)=4</x-m>；最大值在端点比较，<x-m>f(1)=5</x-m>，<x-m>f(4)=5</x-m>，最大值是 5。端点恰好相等，两个地方都取到。</p>
+        <p class="note">分段函数或非单调函数的最值要在转折点处比较，更系统的求法见 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">含参数的单调性与分段函数<span class="lbl">综合</span></div>
+        <p class="note">已知 <x-m>g(x)=x^2-2ax</x-m> 在 <x-m>[1,2]</x-m> 上单调递增，求 <x-m>a</x-m>。配方得 <x-m>g(x)=(x-a)^2-a^2</x-m>，图象开口向上，对称轴是 <x-m>x=a</x-m>，递增区间是 <x-m>[a,+\infty)</x-m>，递减区间是 <x-m>(-\infty,a]</x-m>。要求整个 <x-m>[1,2]</x-m> 都落在递增区间里，即 <x-m>[1,2]\subseteq[a,+\infty)</x-m>，比较左端点得 <x-m>a\le1</x-m>。若 <x-m>1\lt a\lt2</x-m>，区间左边一段在对称轴左侧，函数先减后增，不是单调递增；若 <x-m>a\ge2</x-m>，整个区间都在对称轴左侧，函数递减，更不符合。所以 <x-m>a\le1</x-m>。含参数时先画出对称轴，再看给定区间在对称轴哪一侧。</p>
+        <p class="note">分段函数在 <x-m>\mathbb R</x-m> 上单调，需要两段方向一致，还要在分段点处衔接好。以 <x-m>f(x)=\begin{cases}x+1\ (x\lt0)\\x^2\ (x\ge0)\end{cases}</x-m> 为例，第一段在 <x-m>x\lt0</x-m> 上递增，第二段在 <x-m>x\ge0</x-m> 上递增，但整体并不递增：<x-m>f(-0.1)=0.9</x-m>，<x-m>f(0)=0</x-m>，自变量增大而函数值变小。原因是第一段当 <x-m>x</x-m> 从左边接近 0 时函数值接近 1，第二段在 <x-m>x=0</x-m> 处从 0 开始，中间断开了。要让整体递增，分段点左边的函数值不能超过右边起点的函数值。这里的条件写出来是“左段在 0 附近的值不超过 <x-m>f(0)</x-m>”，也就是 <x-m>1\le0</x-m>，不成立。把第一段改成 <x-m>x</x-m>，即 <x-m>f(x)=\begin{cases}x\ (x\lt0)\\x^2\ (x\ge0)\end{cases}</x-m>，在 <x-m>x\lt0</x-m> 时 <x-m>f(x)=x\lt0</x-m>，在 <x-m>x\ge0</x-m> 时 <x-m>f(x)=x^2\ge0</x-m>，左边函数值都小于右边函数值，整体递增。</p>
+        <p class="note">分段函数在接点处的比较与含参讨论是导数综合题的常见形式，见 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>判断 <x-m>f(x)=x+\frac4x</x-m> 在 <x-m>(0,2]</x-m> 上的单调性。</div><div class="qt-a">
+          <p class="st">两部分一个增一个减，用定义作差，看差的符号。</p>
+          <div class="calc">
+            <div class="cl">任取 <x-m>0\lt x_1\lt x_2\le2</x-m></div>
+            <div class="ar"><i></i><span>作差</span><span class="why">要判断 <x-m>f(x_1)-f(x_2)</x-m> 的正负</span></div>
+            <div class="cl"><x-m>f(x_1)-f(x_2)=x_1+\frac4{x_1}-x_2-\frac4{x_2}</x-m></div>
+            <div class="ar"><i></i><span>通分</span><span class="why">把含分母的部分合并</span></div>
+            <div class="cl"><x-m>=(x_1-x_2)+4\cdot\frac{x_2-x_1}{x_1x_2}=(x_1-x_2)\left(1-\frac4{x_1x_2}\right)</x-m></div>
+            <div class="ar"><i></i><span>判断符号</span><span class="why"><x-m>x_1x_2\lt4</x-m>，所以 <x-m>1-\frac4{x_1x_2}\lt0</x-m>；又 <x-m>x_1-x_2\lt0</x-m></span></div>
+            <div class="cl"><x-m>f(x_1)-f(x_2)\gt0</x-m></div>
+          </div>
+          <p class="st">两个负因子相乘为正，故 <x-m>f(x_1)\gt f(x_2)</x-m>。</p>
+          <p class="st ans">函数在 <x-m>(0,2]</x-m> 上单调递减。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>f(x)=x+\frac4x</x-m> 在 <x-m>[1,4]</x-m> 上的最大值与最小值。</div><div class="qt-a">
+          <p class="st">先由单调性分出两段，再比较转折点和端点。</p>
+          <p class="st">由上一题的推导，<x-m>f</x-m> 在 <x-m>(0,2]</x-m> 上递减，在 <x-m>[2,+\infty)</x-m> 上递增。区间 <x-m>[1,4]</x-m> 被 <x-m>x=2</x-m> 分成两段，最小值在 <x-m>x=2</x-m> 处：<x-m>f(2)=2+2=4</x-m>。也可以用基本不等式：<x-m>x+\frac4x\ge2\sqrt{x\cdot\frac4x}=4</x-m>，等号在 <x-m>x=2</x-m> 时成立。</p>
+          <p class="st">最大值只可能在区间端点处取到，比较 <x-m>f(1)=1+4=5</x-m> 与 <x-m>f(4)=4+1=5</x-m>，都是 5。</p>
+          <p class="st ans">最大值为 5，最小值为 4。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>g(x)=x^2-2ax</x-m> 在 <x-m>[1,2]</x-m> 上单调递增，求 <x-m>a</x-m> 的范围。</div><div class="qt-a">
+          <p class="st"><x-m>g(x)=(x-a)^2-a^2</x-m>，开口向上，对称轴 <x-m>x=a</x-m>，递增区间为 <x-m>[a,+\infty)</x-m>。</p>
+          <p class="st">要在整个 <x-m>[1,2]</x-m> 上递增，需要 <x-m>[1,2]\subseteq[a,+\infty)</x-m>，即 <x-m>a\le1</x-m>。</p>
+          <p class="st ans"><x-m>a\le1</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>比较 <x-m>f(0.3)</x-m> 与 <x-m>f(0.2)</x-m> 的大小，其中 <x-m>f(x)=x+\frac4x</x-m>。</div><div class="qt-a">
+          <p class="st">两点都在递减区间 <x-m>(0,2]</x-m> 内，且 <x-m>0\lt0.2\lt0.3\le2</x-m>。</p>
+          <p class="st">由单调递减，自变量大的函数值小，所以 <x-m>f(0.3)\lt f(0.2)</x-m>。</p>
+          <p class="st ans"><x-m>f(0.2)\gt f(0.3)</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>f(x)</x-m> 在 <x-m>[-1,2]</x-m> 上单调递增，解不等式 <x-m>f(2x-1)\lt f(x+2)</x-m>。</div><div class="qt-a">
+          <p class="st">要去掉函数符号，必须同时满足定义域和单调性两方面的条件。</p>
+          <p class="st">先要求两个括号里的式子都在 <x-m>[-1,2]</x-m> 内：<x-m>-1\le2x-1\le2</x-m> 解得 <x-m>0\le x\le\frac32</x-m>；<x-m>-1\le x+2\le2</x-m> 解得 <x-m>-3\le x\le0</x-m>。两者的交集是 <x-m>x=0</x-m>。</p>
+          <p class="st">当 <x-m>x=0</x-m> 时，<x-m>2x-1=-1\lt2=x+2</x-m>，由递增性 <x-m>f(-1)\lt f(2)</x-m>，不等式成立。</p>
+          <p class="st ans">解集为 <x-m>\{0\}</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch02-s1.html">← 2.1 定义域与值域</a>
+<a href="ch02.html">本章目录</a>
+<a href="ch02-s3.html">2.3 奇偶性与对称性 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

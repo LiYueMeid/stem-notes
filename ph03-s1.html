@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 功与功率 · 功、能与动量 · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 功、能与动量</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html" class="on">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">三</span>功、能与动量</h1>
+  <nav class="secnav"><a href="ph03-s1.html" class="on" aria-current="page">功与功率</a><a href="ph03-s2.html">动能定理</a><a href="ph03-s3.html">机械能守恒</a><a href="ph03-s4.html">动量与碰撞</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s1">3.1 功与功率</h3>
+  <div class="item">
+    <div class="name">功<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>W=Fx\cos\theta</x-m></div>
+    <p class="note d">力与位移在力方向上的投影之积。</p>
+    <p class="note">力的方向与位移垂直时不做功；摩擦力做负功，但摩擦生热不等于摩擦力做的功。</p>
+  </div>
+  <div class="item">
+    <div class="name">功率<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>P=\frac{W}{t}=Fv\cos\theta</x-m></div>
+    <p class="note d">平均功率与瞬时功率两个层次。</p>
+    <p class="note">瞬时功率用 P=Fv，车辆启动问题里 v 与 F 相互制约。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>水平拉力 10 N 与水平方向成 60°，拉着物体前进 5 m，求拉力做的功。</div><div class="qt-a"><div class="calc"><div class="cl">解：F = 10 N，θ = 60°，位移 5 m</div><div class="ar"><i></i><span>用功的公式</span><span class="why">功只看力在位移方向上的分量，所以要乘 cosθ</span></div><div class="cl">W = Fx·cosθ</div><div class="ar"><i></i><span>代入</span><span class="why">cos60° = 1/2</span></div><div class="cl">W = 10 × 5 × 1/2 = 25 J</div><div class="ar"><i></i><span>检查符号</span><span class="why">拉力与位移夹角为锐角，功为正</span></div><div class="cl">拉力的功 25 J</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若物体质量 2 kg，摩擦因数 0.1，求摩擦力做的功（g=10）。</div><div class="qt-a"><div class="calc"><div class="cl">解：m = 2 kg，μ = 0.1，斜向上拉</div><div class="ar"><i></i><span>先求支持力</span><span class="why">拉力有竖直分量，支持力不再是 mg；先分解再平衡</span></div><div class="cl">N = mg − F·sin60° ≈ 11.3 N</div><div class="ar"><i></i><span>求摩擦力</span><span class="why">f = μN，N 变了摩擦力也变</span></div><div class="cl">f ≈ 1.13 N</div><div class="ar"><i></i><span>算功</span><span class="why">摩擦力与位移反向，夹角 180°，功为负</span></div><div class="cl">W = −f·x ≈ −5.7 J</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体以 2 m/s 匀速上升，受拉力 20 N，求拉力的功率。</div><div class="qt-a"><div class="calc"><div class="cl">解：v = 2 m/s，F = 20 N，匀速上升</div><div class="ar"><i></i><span>用功率公式</span><span class="why">力与速度同向时 P = Fv</span></div><div class="cl">P = 20 × 2</div><div class="ar"><i></i><span>结果</span><span class="why">匀速说明合力为零，但拉力的功率仍按 F 单独算</span></div><div class="cl">P = 40 W</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>汽车以恒定功率 60 kW 行驶，速度 20 m/s，求牵引力。</div><div class="qt-a"><div class="calc"><div class="cl">解：P = 60 kW，v = 20 m/s，求 F</div><div class="ar"><i></i><span>用 P = Fv</span><span class="why">恒定功率下，力与速度成反比</span></div><div class="cl">F = P/v = 60000/20</div><div class="ar"><i></i><span>结果</span><span class="why">速度越大牵引力越小，这是额定功率下的基本关系</span></div><div class="cl">F = 3000 N</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ph02.html">← 上一章</a>
+<a href="ph03.html">本章目录</a>
+<a href="ph03-s2.html">3.2 动能定理 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

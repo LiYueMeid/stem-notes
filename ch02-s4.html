@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.4 指数与对数运算 · 二 函数 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">二 函数</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" class="on" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">二</span>函数</h1>
+  <nav class="secnav"><a href="ch02-s1.html">2.1 定义域与值域</a><a href="ch02-s2.html">2.2 单调性</a><a href="ch02-s3.html">2.3 奇偶性与对称性</a><a href="ch02-s4.html" class="on" aria-current="page">2.4 指数与对数运算</a><a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a><a href="ch02-s6.html">2.6 函数图象变换</a><a href="ch02-s7.html">2.7 零点与函数模型</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s4">2.4 指数与对数运算</h3>
+      <p class="note">一张纸对折 1 次是 2 层，对折 2 次是 4 层，对折 3 次是 8 层，对折 <x-m>n</x-m> 次是 <x-m>2^n</x-m> 层；对折 30 次的层数约为 <x-m>1.07\times10^9</x-m>，这是一个增长得很快的量。反过来问：<x-m>2</x-m> 的多少次方等于 10？这个指数不是整数，需要一个新的记号来表示，它就是对数。指数运算和对数运算是一对互逆运算，先把它们的定义和法则理顺，下一节再研究对应的函数图象。</p>
+
+      <div class="item">
+        <div class="name">整数指数幂及其运算法则<span class="lbl">运算</span></div>
+        <p class="note">正整数次幂的意义是连乘：<x-m>a^n=\underbrace{a\cdot a\cdots a}_{n\ \text{个}}</x-m>，其中 <x-m>a</x-m> 叫底数，<x-m>n</x-m> 叫指数。数一数乘了几个 <x-m>a</x-m>，立刻得到两条法则：<x-m>a^m\cdot a^n</x-m> 是 <x-m>m</x-m> 个 <x-m>a</x-m> 再乘 <x-m>n</x-m> 个 <x-m>a</x-m>，一共 <x-m>m+n</x-m> 个，所以 <x-m>a^m\cdot a^n=a^{m+n}</x-m>；<x-m>(a^m)^n</x-m> 是 <x-m>n</x-m> 层括号，每层 <x-m>m</x-m> 个 <x-m>a</x-m>，一共 <x-m>mn</x-m> 个，所以 <x-m>(a^m)^n=a^{mn}</x-m>。除法 <x-m>\frac{a^m}{a^n}</x-m> 在 <x-m>m\gt n</x-m> 时约掉 <x-m>n</x-m> 个 <x-m>a</x-m>，还剩 <x-m>m-n</x-m> 个；积的乘方 <x-m>(ab)^n</x-m> 是 <x-m>n</x-m> 个 <x-m>ab</x-m> 相乘，把 <x-m>a</x-m> 和 <x-m>b</x-m> 分别归拢，得到 <x-m>a^nb^n</x-m>。</p>
+        <div class="fml"><x-m>a^m\cdot a^n=a^{m+n},\qquad \frac{a^m}{a^n}=a^{m-n},\qquad (a^m)^n=a^{mn},\qquad (ab)^n=a^nb^n</x-m></div>
+        <div class="fml"><x-m>a^0=1\ (a\ne0),\qquad a^{-n}=\frac1{a^n}\ (a\ne0,\ n\in\mathbb N^*)</x-m></div>
+        <p class="note">零指数和负指数是为了让上面的法则在 <x-m>m\le n</x-m> 时仍然成立而补上的。若法则 <x-m>\frac{a^m}{a^n}=a^{m-n}</x-m> 对 <x-m>m=n</x-m> 也要成立，左边是 <x-m>\frac{a^n}{a^n}=1</x-m>，右边就只能是 <x-m>a^0</x-m>，所以必须定义 <x-m>a^0=1</x-m>（此时 <x-m>a\ne0</x-m>，否则分母为 0）。若取 <x-m>m=0</x-m>，法则给出 <x-m>a^0\cdot a^{-n}=a^{-n}</x-m> 与 <x-m>a^{-n}=\frac1{a^n}</x-m> 相符；更直接地，<x-m>a^n\cdot a^{-n}=a^0=1</x-m>，所以 <x-m>a^{-n}</x-m> 只能定义为 <x-m>\frac1{a^n}</x-m>。负整数指数把除法变成了乘法，例如 <x-m>2^{-3}=\frac18</x-m>。式子里的 <x-m>\mathbb N^*</x-m> 表示正整数集，见 <a href="ch01-s1.html">1.1 集合</a>。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">下面把四条法则的来历写成步骤，每一步只用到乘法的意义或分配律。</p>
+          <div class="calc">
+            <div class="cl">起点：<x-m>a^n</x-m> 表示 <x-m>n</x-m> 个 <x-m>a</x-m> 相乘（<x-m>n</x-m> 为正整数）</div>
+            <div class="ar"><i></i><span>数个数</span><span class="why">a^m 有 m 个 a，再乘 n 个 a，一共 m+n 个</span></div>
+            <div class="cl"><x-m>a^m\cdot a^n=a^{m+n}</x-m></div>
+            <div class="ar"><i></i><span>数除</span><span class="why">分子 m 个 a，分母 n 个 a，约掉 n 个后剩 <x-m>m-n</x-m> 个</span></div>
+            <div class="cl"><x-m>\frac{a^m}{a^n}=a^{m-n}</x-m></div>
+            <div class="ar"><i></i><span>数层数</span><span class="why">(a^m)^n 是 n 层，每层 m 个 a，共 mn 个</span></div>
+            <div class="cl"><x-m>(a^m)^n=a^{mn}</x-m></div>
+            <div class="ar"><i></i><span>用分配律</span><span class="why">n 个 ab 相乘，归拢后是 n 个 a 乘 n 个 b</span></div>
+            <div class="cl"><x-m>(ab)^n=a^nb^n</x-m></div>
+            <div class="ar"><i></i><span>零指数</span><span class="why">a^n/a^n=1，而按法则等于 a^0</span></div>
+            <div class="cl"><x-m>a^0=1\ (a\ne0)</x-m></div>
+            <div class="ar"><i></i><span>负指数</span><span class="why"><x-m>a^n\cdot a^{-n}=a^0=1</x-m>，所以 <x-m>a^{-n}=\frac1{a^n}</x-m></span></div>
+            <div class="cl"><x-m>a^{-n}=\frac1{a^n}</x-m></div>
+          </div>
+        </details>
+        <p class="note">用法则时注意底数与指数的位置。例如 <x-m>2^3\cdot 2^{-5}\div 2^{-1}=2^{3-5+1}=2^{-1}=\frac12</x-m>；<x-m>(2a^2)^3=2^3(a^2)^3=8a^6</x-m>。负号只在指数上时表示取倒数，例如 <x-m>2^{-2}=\frac14</x-m>，而 <x-m>-2^2=-4</x-m>，两者不同。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">根式与分数指数幂<span class="lbl">扩充</span></div>
+        <p class="note">若 <x-m>x^n=a</x-m>，就把 <x-m>x</x-m> 叫 <x-m>a</x-m> 的 <x-m>n</x-m> 次方根，记作 <x-m>\sqrt[n]{a}</x-m>（<x-m>n</x-m> 写在根号左上角，读作“a 的 n 次方根”）。当 <x-m>n</x-m> 是奇数时，任何实数都有唯一的 <x-m>n</x-m> 次方根，例如 <x-m>\sqrt[3]{-8}=-2</x-m>、<x-m>\sqrt[3]{8}=2</x-m>；当 <x-m>n</x-m> 是偶数时，负数没有实数次方根，非负数有两个互为相反数的偶次方根，其中正的叫算术根，符号 <x-m>\sqrt{a}</x-m> 总是表示那个非负的算术平方根。习惯上 <x-m>\sqrt[2]{a}</x-m> 写成 <x-m>\sqrt a</x-m>。</p>
+        <p class="note">平方根的一个重要恒等式是 <x-m>\sqrt{x^2}=|x|</x-m>，不是 <x-m>x</x-m>。取 <x-m>x=-3</x-m>，<x-m>\sqrt{(-3)^2}=\sqrt9=3=|−3|</x-m>；只有先知道 <x-m>x\ge0</x-m> 时才能写成 <x-m>x</x-m>。绝对值的含义见 <a href="ch01-s6.html">1.6 绝对值不等式</a>。同理，<x-m>\sqrt a\sqrt b=\sqrt{ab}</x-m> 在 <x-m>a,b\ge0</x-m> 时成立，若 <x-m>a,b</x-m> 都负，左边没有意义，右边却有意义，不能随意使用。</p>
+        <p class="note">为了让指数律对分数指数也成立，规定 <x-m>a^{\frac mn}=\sqrt[n]{a^m}</x-m>，其中 <x-m>a\gt0</x-m>，<x-m>m,n</x-m> 为正整数，<x-m>n\ge2</x-m>；负分数指数用 <x-m>a^{-\frac mn}=\frac1{a^{\frac mn}}</x-m>。这样规定的原因是：若记 <x-m>a^{\frac1n}</x-m> 为满足 <x-m>(a^{\frac1n})^n=a</x-m> 的正数，那么它正是 <x-m>a</x-m> 的算术 <x-m>n</x-m> 次方根；再要求 <x-m>(a^{\frac1n})^m=a^{\frac mn}</x-m>，就得到 <x-m>\sqrt[n]{a^m}</x-m>。限定 <x-m>a\gt0</x-m> 是为了让所有分母的根号都有意义，并让指数律在有理数范围内不打折扣；例如 <x-m>(-8)^{\frac13}</x-m> 在实数范围内可以约定为 −2，但 <x-m>(-8)^{\frac12}</x-m> 没有意义，若允许负数，同一个记号会因分母奇偶而时有时无，运算规则就要分很多情况。高中阶段统一在 <x-m>a\gt0</x-m> 下使用分数指数幂。</p>
+        <p class="note">算几个：<x-m>8^{\frac23}=(2^3)^{\frac23}=2^2=4</x-m>；<x-m>16^{-\frac34}=\frac1{16^{\frac34}}=\frac1{(2^4)^{\frac34}}=\frac1{2^3}=\frac18</x-m>；<x-m>\sqrt[3]{-8}\cdot\sqrt[4]{16}=-2\cdot2=-4</x-m>，后一个根式是偶次根式所以底数非负，前一个是奇次根式允许负数。化简 <x-m>\frac{a^{\frac12}\cdot a^{-\frac13}}{a^{\frac16}}</x-m>（<x-m>a\gt0</x-m>），把同一底数的指数相加减：<x-m>\frac12-\frac13-\frac16=0</x-m>，结果是 <x-m>a^0=1</x-m>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">对数的定义与记号<span class="lbl">概念</span></div>
+        <p class="note">求解 <x-m>2^x=8</x-m> 得 <x-m>x=3</x-m>；求解 <x-m>2^x=10</x-m> 时，2 的整数次幂都不等于 10，但可以证明有唯一的实数 <x-m>x</x-m> 满足它。把这个指数记作 <x-m>\log_2 10</x-m>，读作“以 2 为底 10 的对数”。一般地，若 <x-m>a^x=N</x-m>（<x-m>a\gt0</x-m>，<x-m>a\ne1</x-m>），就把指数 <x-m>x</x-m> 记作 <x-m>\log_a N</x-m>，即</p>
+        <div class="fml"><x-m>\log_a N=x\iff a^x=N\qquad(a\gt0,\ a\ne1,\ N\gt0)</x-m></div>
+        <p class="note">这里 <x-m>a</x-m> 仍叫底数，<x-m>N</x-m> 叫真数。对数只是“求指数”的另一种写法：<x-m>2^3=8</x-m> 与 <x-m>\log_2 8=3</x-m> 说的是同一件事；<x-m>2^{-3}=\frac18</x-m> 对应 <x-m>\log_2\frac18=-3</x-m>；<x-m>10^{-2}=0.01</x-m> 对应 <x-m>\lg0.01=-2</x-m>。底数必须大于 0 且不等于 1：底数为 1 时 <x-m>1^x</x-m> 永远等于 1，表示不了别的真数；底数为负时，许多实数指数没有定义。真数必须大于 0：因为 <x-m>a^x</x-m> 对任何实数 <x-m>x</x-m> 都是正数，不可能等于 0 或负数。这也是 2.1 节的定义域表里对数要求真数大于 0 的原因。</p>
+        <p class="note">两个特殊底数有专用记号：以 10 为底的对数记作 <x-m>\lg N</x-m>（常用对数），以无理数 <x-m>e\approx2.71828</x-m>（符号 <x-m>\approx</x-m> 读作约等于）为底的对数记作 <x-m>\ln N</x-m>（自然对数）。<x-m>e</x-m> 的来历在导数里会说明，见 <a href="ch03-s2.html">3.2 基本导数公式</a>；这里先把它当成一个大于 2 小于 3 的常数。由定义直接得到几条恒等式：<x-m>\log_a1=0</x-m>，因为 <x-m>a^0=1</x-m>；<x-m>\log_aa=1</x-m>，因为 <x-m>a^1=a</x-m>；<x-m>a^{\log_a N}=N</x-m>，因为把指数 <x-m>\log_a N</x-m> 代回 <x-m>a</x-m> 的幂正好得到真数 <x-m>N</x-m>；<x-m>\log_a a^x=x</x-m>，因为 <x-m>a^x</x-m> 的“指数”就是 <x-m>x</x-m>。这四条是“指对互化”的基本依据。</p>
+        <p class="note">注意记号的范围：<x-m>\log_a x^2</x-m> 表示先算 <x-m>x^2</x-m> 再取对数，<x-m>(\log_a x)^2</x-m> 表示先取对数再平方，两者不同；当 <x-m>x\lt0</x-m> 时前者仍有定义，后者没有定义。把对数的结果平方、或把对数的真数平方，不能混为一谈。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">对数的运算法则与换底公式<span class="lbl">运算</span></div>
+        <p class="note">对数把真数的乘法变成对数的加法，这一点可以从定义推出来：设 <x-m>\log_a M=p</x-m>、<x-m>\log_a N=q</x-m>，那么 <x-m>M=a^p</x-m>、<x-m>N=a^q</x-m>。真数相乘得 <x-m>MN=a^p\cdot a^q=a^{p+q}</x-m>，再由对数的定义，<x-m>\log_a(MN)=p+q=\log_a M+\log_a N</x-m>。同样的思路，真数相除对应指数相减，真数乘方对应指数乘 <x-m>n</x-m>。</p>
+        <div class="fml"><x-m>\log_a(MN)=\log_a M+\log_a N,\qquad \log_a\frac MN=\log_a M-\log_a N</x-m></div>
+        <div class="fml"><x-m>\log_a M^n=n\log_a M,\qquad \log_{a^n}M=\frac1n\log_a M\ (n\ne0)</x-m></div>
+        <div class="fml"><x-m>\log_a b=\frac{\log_c b}{\log_c a}\qquad(a,b,c\gt0,\ a\ne1,\ c\ne1)</x-m></div>
+        <p class="note">这些式子的共同前提是真数都大于 0、底数都满足大于 0 且不等于 1。特别要留意，真数的加法没有对应的公式：<x-m>\log_a(M+N)</x-m> 一般不等于 <x-m>\log_a M+\log_a N</x-m>。取 <x-m>a=2</x-m>、<x-m>M=N=1</x-m>，左边是 <x-m>\log_22=1</x-m>，右边是 <x-m>\log_21+\log_21=0</x-m>，不相等。把两条对数相加，合并的是真数的乘积，不是真数的和。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">把对数设成字母，问题就回到指数运算。下面是每一步的依据。</p>
+          <div class="calc">
+            <div class="cl">目标：<x-m>\log_a(MN)=\log_a M+\log_a N</x-m></div>
+            <div class="ar"><i></i><span>设字母</span><span class="why">记 p=log_a M，q=log_a N，由定义 M=a^p、N=a^q</span></div>
+            <div class="cl"><x-m>MN=a^p\cdot a^q=a^{p+q}</x-m></div>
+            <div class="ar"><i></i><span>用指数律</span><span class="why">同底数幂相乘，指数相加</span></div>
+            <div class="ar"><i></i><span>取回对数</span><span class="why">MN=a^{p+q} 等价于 log_a(MN)=p+q</span></div>
+            <div class="cl"><x-m>\log_a(MN)=p+q=\log_a M+\log_a N</x-m></div>
+            <div class="ar"><i></i><span>其余同理</span><span class="why">M/N=a^{p-q}，M^n=(a^p)^n=a^{np}</span></div>
+            <div class="cl"><x-m>\log_a\frac MN=\log_a M-\log_a N,\quad \log_a M^n=n\log_a M</x-m></div>
+            <div class="ar"><i></i><span>换底</span><span class="why">设 x=log_a b，则 a^x=b；两边取以 c 为底的对数</span></div>
+            <div class="cl"><x-m>x\log_c a=\log_c b</x-m></div>
+            <div class="ar"><i></i><span>解出 x</span><span class="why"><x-m>\log_c a\ne0</x-m>，因为 <x-m>a\ne1</x-m></span></div>
+            <div class="cl"><x-m>\log_a b=\frac{\log_c b}{\log_c a}</x-m></div>
+            <p class="note">对数的运算法则在比较大小、解指对方程以及 <a href="ch03-s5.html">3.5 导数不等式（放缩）</a> 中都要使用。</p>
+      </div>
+        </details>
+        <p class="note">换底公式把不同底的对数统一成同底，通常换成以 10 或 <x-m>e</x-m> 为底，便于用计算器或比较大小。由它立刻得到 <x-m>\log_a b\cdot\log_b a=\frac{\log_c b}{\log_c a}\cdot\frac{\log_c a}{\log_c b}=1</x-m>，也就是 <x-m>\log_a b=\frac1{\log_b a}</x-m>。例如 <x-m>\log_3 4=\frac{\log_2 4}{\log_2 3}=\frac2{\log_2 3}</x-m>，所以 <x-m>\log_2 3\cdot\log_3 4=\log_2 3\cdot\frac2{\log_2 3}=2</x-m>。再如 <x-m>\log_4 8=\frac{\log_2 8}{\log_2 4}=\frac32</x-m>，<x-m>\lg25+\lg4=\lg(25\times4)=\lg100=2</x-m>。</p>
+        <p class="note">解对数方程时，法则只能在定义域内使用。例如解 <x-m>\lg(x-1)+\lg(x+1)=1</x-m>，先要求 <x-m>x-1\gt0</x-m> 且 <x-m>x+1\gt0</x-m>，即 <x-m>x\gt1</x-m>。合并左边得 <x-m>\lg(x^2-1)=1</x-m>，所以 <x-m>x^2-1=10</x-m>，<x-m>x^2=11</x-m>，解得 <x-m>x=\sqrt{11}</x-m> 或 <x-m>x=-\sqrt{11}</x-m>；后者不满足 <x-m>x\gt1</x-m>，舍去。最后要回到原定义域检验，这一步不能省。解完再检查一遍原式，因为合并对数会扩大定义域。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">比较大小与指数、对数方程<span class="lbl">应用</span></div>
+        <p class="note">比较两个对数的大小，常用“找中间量”的办法。以 <x-m>\log_2 3</x-m> 与 <x-m>\log_3 5</x-m> 为例，直接换底得到 <x-m>\frac{\ln3}{\ln2}</x-m> 和 <x-m>\frac{\ln5}{\ln3}</x-m>，不好比。取中间量 <x-m>\frac32</x-m>：因为 <x-m>2^{\frac32}=\sqrt{2^3}=\sqrt8\lt\sqrt9=3</x-m>，而 <x-m>y=\log_2 x</x-m> 递增，所以 <x-m>\log_2 3\gt\log_2 2^{\frac32}=\frac32</x-m>。另一方面 <x-m>3^{\frac32}=\sqrt{3^3}=\sqrt{27}\gt\sqrt{25}=5</x-m>，而 <x-m>y=\log_3 x</x-m> 递增，所以 <x-m>\log_3 5\lt\log_3 3^{\frac32}=\frac32</x-m>。于是 <x-m>\log_2 3\gt\frac32\gt\log_3 5</x-m>。找中间量的原则是把两边分别放大或缩小到容易比较的同一个数，常用的是 0、1、<x-m>\frac12</x-m>、<x-m>\frac32</x-m> 等。</p>
+        <p class="note">解指数方程的关键是换元。方程 <x-m>2^{2x}-3\cdot2^x+2=0</x-m> 中出现了 <x-m>2^x</x-m> 和它的平方，令 <x-m>t=2^x</x-m>，由指数函数的性质 <x-m>t\gt0</x-m>，原方程化为 <x-m>t^2-3t+2=0</x-m>，因式分解得 <x-m>(t-1)(t-2)=0</x-m>，所以 <x-m>t=1</x-m> 或 <x-m>t=2</x-m>。回代：<x-m>2^x=1</x-m> 得 <x-m>x=0</x-m>；<x-m>2^x=2</x-m> 得 <x-m>x=1</x-m>。两个解都满足 <x-m>t\gt0</x-m>，原方程的解为 <x-m>x=0</x-m> 或 <x-m>x=1</x-m>。如果换元后解出负数或零，要立刻舍去，因为 <x-m>2^x</x-m> 不可能取这些值。</p>
+        <p class="note">一般的指数式与对数式互化：<x-m>a^x=b</x-m>（<x-m>a\gt0</x-m>，<x-m>a\ne1</x-m>，<x-m>b\gt0</x-m>）等价于 <x-m>x=\log_a b</x-m>；<x-m>\log_a x=b</x-m> 等价于 <x-m>x=a^b</x-m>。例如 <x-m>2^x=10</x-m> 的解是 <x-m>x=\log_2 10</x-m>，这没有把答案变简单，只是换成了能查表、能比较的形式。指数运算在等比数列里表现为通项 <x-m>a_n=a_1q^{n-1}</x-m>，见 <a href="ch07-s2.html">7.2 等比数列</a>；物理中匀变速位移是时间的二次函数，见 <a href="ph01-s1.html">1.1 匀变速直线运动</a>；化学中的反应速率描述浓度随时间的变化，见 <a href="ce03-s2.html">3.2 速率与化学平衡</a>。这些跨学科的模型会在 2.7 节汇总。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>计算 <x-m>\log_2 3\cdot\log_3 4</x-m>。</div><div class="qt-a">
+          <p class="st">两个对数的底不同，先把后一个换成以 2 为底，或者用换底公式统一。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\log_3 4</x-m></div>
+            <div class="ar"><i></i><span>换底</span><span class="why">换成以 2 为底，log_c b/log_c a</span></div>
+            <div class="cl"><x-m>=\frac{\log_2 4}{\log_2 3}=\frac2{\log_2 3}</x-m></div>
+            <div class="ar"><i></i><span>代入原式</span><span class="why">前一个对数保留</span></div>
+            <div class="cl"><x-m>\log_2 3\cdot\frac2{\log_2 3}=2</x-m></div>
+          </div>
+          <p class="st ans">原式等于 2。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>计算 <x-m>\log_4 8</x-m>，并化简 <x-m>2^{\log_2 5}</x-m>。</div><div class="qt-a">
+          <p class="st">第一问换底，第二问用对数的定义。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\log_4 8</x-m></div>
+            <div class="ar"><i></i><span>换底</span><span class="why">换成以 2 为底</span></div>
+            <div class="cl"><x-m>=\frac{\log_2 8}{\log_2 4}=\frac32</x-m></div>
+            <div class="cl"><x-m>2^{\log_2 5}</x-m></div>
+            <div class="ar"><i></i><span>指对互化</span><span class="why">log_2 5 就是“2 的多少次方等于 5”的那个指数</span></div>
+            <div class="cl"><x-m>=5</x-m></div>
+          </div>
+          <p class="st ans"><x-m>\log_4 8=\frac32</x-m>，<x-m>2^{\log_2 5}=5</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>解方程 <x-m>2^{2x}-3\cdot2^x+2=0</x-m>。</div><div class="qt-a">
+          <p class="st">令 <x-m>t=2^x</x-m>，注意 <x-m>t\gt0</x-m>，把方程化成二次方程。</p>
+          <div class="calc">
+            <div class="cl"><x-m>t^2-3t+2=0</x-m></div>
+            <div class="ar"><i></i><span>因式分解</span><span class="why">(t−1)(t−2)=0</span></div>
+            <div class="cl"><x-m>t=1\ \text{或}\ t=2</x-m></div>
+            <div class="ar"><i></i><span>回代并检验</span><span class="why">t&gt;0 两个都满足</span></div>
+            <div class="cl"><x-m>2^x=1\Rightarrow x=0\quad 2^x=2\Rightarrow x=1</x-m></div>
+          </div>
+          <p class="st ans"><x-m>x=0</x-m> 或 <x-m>x=1</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>计算 <x-m>\lg25+\lg4</x-m>。</div><div class="qt-a">
+          <p class="st">同底对数相加，对应真数相乘。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\lg25+\lg4=\lg(25\times4)=\lg100=2</x-m></div>
+          </div>
+          <p class="st ans">原式等于 2。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 <x-m>f(x)=\ln\frac{1-x}{1+x}</x-m> 的奇偶性，并解不等式 <x-m>f(x)\lt0</x-m>。</div><div class="qt-a">
+          <p class="st">先求定义域，再验证奇偶性；解不等式时注意真数的范围。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\frac{1-x}{1+x}\gt0</x-m></div>
+            <div class="ar"><i></i><span>分子分母同号</span><span class="why">且分母不为 0</span></div>
+            <div class="cl"><x-m>-1\lt x\lt1</x-m></div>
+            <div class="ar"><i></i><span>关于原点对称</span><span class="why">数轴上 (−1,1) 左右对称</span></div>
+            <div class="cl"><x-m>f(-x)=\ln\frac{1+x}{1-x}=\ln\left(\frac{1-x}{1+x}\right)^{-1}</x-m></div>
+            <div class="ar"><i></i><span>用对数法则</span><span class="why"><x-m>\ln u^{-1}=-\ln u</x-m></span></div>
+            <div class="cl"><x-m>=-f(x)</x-m></div>
+          </div>
+          <p class="st">所以 <x-m>f</x-m> 是奇函数。再解 <x-m>f(x)\lt0</x-m>：在定义域内有 <x-m>0\lt\frac{1-x}{1+x}\lt1</x-m>。右边不等式化为 <x-m>\frac{1-x}{1+x}-1=\frac{-2x}{1+x}\lt0</x-m>，即 <x-m>\frac{x}{1+x}\gt0</x-m>，解得 <x-m>x\gt0</x-m> 或 <x-m>x\lt-1</x-m>；与定义域 <x-m>(-1,1)</x-m> 取交集得 <x-m>0\lt x\lt1</x-m>。</p>
+          <p class="st ans"><x-m>f</x-m> 是奇函数；<x-m>f(x)\lt0</x-m> 的解集为 <x-m>(0,1)</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch02-s3.html">← 2.3 奇偶性与对称性</a>
+<a href="ch02.html">本章目录</a>
+<a href="ch02-s5.html">2.5 三类基本函数的图象与性质 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

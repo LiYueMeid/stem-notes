@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.3 统计 · 十一 概率与统计 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">十一 概率与统计</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" class="on" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">十一</span>概率与统计</h1>
+  <nav class="secnav"><a href="ch11-s1.html">11.1 基本概率公式</a><a href="ch11-s2.html">11.2 随机变量及其分布</a><a href="ch11-s3.html" class="on" aria-current="page">11.3 统计</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">11.3 统计</h3>
+      <p class="note">统计研究如何从数据中提取信息。要了解一个总体（比如全校学生的身高），不可能每个人都测量，通常抽取一部分样本，用样本的平均数、方差等来估计总体的特征。抽样要有代表性，否则样本有偏、结论不可靠。这一节介绍抽样方法、样本数字特征、线性回归与独立性检验，所有公式都说明其含义和使用条件。</p>
+
+      <div class="item">
+        <div class="name">抽样方法<span class="lbl">概念</span></div>
+        <p class="note">总体是研究对象的全体，个体是总体中的每一个对象，样本是从总体中抽出的一部分个体，样本中个体的数目叫样本量。抽样的核心原则是每个个体被抽到的机会均等（或按设计比例），样本要能代表总体。</p>
+        <p class="note"><b>简单随机抽样。</b>从总体中逐个不放回地抽取，或一次性随机取出 n 个个体，使每个个体被抽到的机会相等。常用抽签法（把个体编号写在相同的签上，搅匀后抽取）或随机数法（用随机数表、计算机产生随机数）。适用于总体个体数较少、个体分布比较均匀的情形。</p>
+        <p class="note"><b>分层抽样。</b>当总体由差异明显的几部分组成时，按这些部分把总体分成若干层，然后按各层个体数在总体中所占的比例，从各层分别抽取样本，再合并成总样本。设总体有 <x-m>N</x-m> 个个体，分成若干层，第 <x-m>i</x-m> 层有 <x-m>N_i</x-m> 个个体，样本量为 <x-m>n</x-m>，则第 <x-m>i</x-m> 层应抽取 <x-m>n_i=n\cdot\frac{N_i}{N}</x-m> 个个体。分层抽样能保证样本结构与总体结构一致，减少抽样偏差。</p>
+        <div class="eg"><span class="q">例：某校高一有 300 人、高二有 500 人、高三有 200 人，共 1000 人。用分层抽样抽取 50 人，高一、高二、高三各应抽取多少人？抽样比 <x-m>\frac{50}{1000}=\frac1{20}</x-m>，所以高一抽 <x-m>300\times\frac1{20}=15</x-m> 人，高二抽 25 人，高三抽 10 人，共 50 人。</span></div>
+        <p class="note">抽样方法的共同要求是样本具有代表性；如果只从某一年级或某个班级抽，样本可能有偏。分层抽样按比例分配，计算时先求抽样比，再分别乘以各层人数。总体、样本与集合的关系见 <a href="ch01-s1.html">1.1 集合</a>，统计中数据的整理与 <a href="ch11-s2.html">11.1 概率</a>中古典概型的计数方法相通。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">样本的数字特征<span class="lbl">公式</span></div>
+        <p class="note">设样本数据为 <x-m>x_1,x_2,\cdots,x_n</x-m>。描述集中趋势的量有平均数、中位数、众数和百分位数；描述分散程度的量有方差、标准差、极差。</p>
+        <div class="fml"><x-m>\bar x=\frac{x_1+x_2+\cdots+x_n}n,\qquad s^2=\frac1n\sum_{i=1}^n(x_i-\bar x)^2</x-m></div>
+        <p class="note">平均数 <x-m>\bar x</x-m> 是全部数据之和除以个数，反映整体平均水平；若数据分组给出频数（如每个分数段有多少人），用加权平均：每组取组中值乘以频数，再除以总频数。中位数是把数据从小到大排列后位于中间的那个数（n 为奇数）或中间两个数的平均数（n 为偶数），反映“一半数据在其下、一半数据在其上”的位置。众数是出现次数最多的数（可能不唯一）。极差是最大值减最小值，最简单但容易受极端值影响。</p>
+        <p class="note">方差 <x-m>s^2</x-m> 是每个数据与平均数之差的平方的平均数，反映数据围绕平均数的分散程度；标准差 <x-m>s=\sqrt{s^2}</x-m> 与原始数据单位相同。方差（标准差）越大，数据越分散、波动越大；越小越集中、越稳定。方差公式还有等价形式 <x-m>s^2=\frac1n\sum x_i^2-\bar x^2</x-m>，计算时先算平方的平均再减平均的平方。</p>
+        <p class="note">线性变换对数字特征的影响：如果每个数据都加同一个常数 a，平均数加 a，方差不变；每个数据都乘同一个正数 k，平均数乘 k，方差乘 <x-m>k^2</x-m>，标准差乘 k。这与随机变量期望、方差的性质（<a href="ch11-s2.html">11.2</a>）完全一致：样本数字特征就是数据分布的“经验版”。</p>
+        <div class="eg"><span class="q">例：数据 2,4,4,6,9。平均数 <x-m>\bar x=\frac{2+4+4+6+9}5=5</x-m>；从小到大排列后中间是 4，中位数 4；出现最多的是 4（两次），众数 4。方差 <x-m>s^2=\frac{(2-5)^2+(4-5)^2+(4-5)^2+(6-5)^2+(9-5)^2}5=\frac{9+1+1+1+16}5=\frac{28}5=5.6</x-m>，标准差 <x-m>s\approx2.37</x-m>。</span></div>
+        <p class="note">百分位数：把数据从小到大排列，第 p 百分位数是这样一个数，使得至少有 p% 的数据不大于它，且至少有 (100−p)% 的数据不小于它。中位数就是第 50 百分位数。考试中求百分位数按题目规定的方法（如用 <x-m>n\times p\%</x-m> 判断位置）计算。频率分布直方图中，中位数是使左右面积各为 0.5 的分界点，平均数用每组组中值乘频率再求和。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">线性回归<span class="lbl">公式</span></div>
+        <p class="note">当两个变量 x、y 之间存在相关关系时，把 n 对数据 <x-m>(x_i,y_i)</x-m> 画成散点图，若点大致分布在一条直线附近，可以用一条直线 <x-m>\hat y=bx+a</x-m> 近似表示它们的关系，这条直线叫回归直线，<x-m>\hat y</x-m> 表示预测值。</p>
+        <div class="fml"><x-m>\hat b=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^n(x_i-\bar x)^2},\qquad \hat a=\bar y-\hat b\bar x</x-m></div>
+        <p class="note">回归直线一定经过样本中心点 <x-m>(\bar x,\bar y)</x-m>，因为 <x-m>\hat a=\bar y-\hat b\bar x</x-m> 代入 <x-m>\hat y=\hat bx+\hat a=\hat b(x-\bar x)+\bar y</x-m>，当 <x-m>x=\bar x</x-m> 时 <x-m>\hat y=\bar y</x-m>。计算 b 的分子、分母时可以先列辅助表：分别算 <x-m>x_i-\bar x</x-m>、<x-m>y_i-\bar y</x-m> 及其乘积、<x-m>(x_i-\bar x)^2</x-m>，再求和。</p>
+        <p class="note">相关系数 <x-m>r=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^2\sum(y_i-\bar y)^2}}</x-m> 用来衡量线性相关的强弱和方向，<x-m>|r|\le1</x-m>。<x-m>r\gt0</x-m> 表示正相关（x 增大 y 大致增大），<x-m>r\lt0</x-m> 表示负相关；<x-m>|r|</x-m> 越接近 1，线性相关越强，越接近 0，线性相关越弱。注意相关系数只衡量线性关系，<x-m>r</x-m> 接近 0 不代表没有其他关系（可能是曲线关系）；相关也不等于因果，不能因为回归线斜率大就说 x 导致 y。</p>
+        <div class="eg"><span class="q">例：已知 x=1,2,3,4 时 y=2,3,5,6。求回归直线并预测 x=5 时的 y。<x-m>\bar x=2.5,\bar y=4</x-m>。计算 <x-m>\sum(x_i-\bar x)(y_i-\bar y)=(-1.5)(-2)+(-0.5)(-1)+(0.5)(1)+(1.5)(2)=7</x-m>，<x-m>\sum(x_i-\bar x)^2=5</x-m>，所以 <x-m>\hat b=\frac75=1.4</x-m>，<x-m>\hat a=4-1.4\times2.5=0.5</x-m>。回归直线 <x-m>\hat y=1.4x+0.5</x-m>，x=5 时预测 <x-m>\hat y=1.4\times5+0.5=7.5</x-m>。</span></div>
+        <p class="note">回归分析是“用已知数据估计关系，再做预测”，与函数拟合（<a href="ch02-s7.html">2.7 零点与函数模型</a>）思想相通；求系数时的求和计算可对照 <a href="ch07-s5.html">7.5 数列求和</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">独立性检验<span class="lbl">公式</span></div>
+        <p class="note">要判断两个分类变量有没有关联，例如“吸烟与患肺癌是否有关”“性别与是否喜欢数学是否有关”，通常收集一批数据列成 2×2 列联表。记两个分类变量分别有“是/否”两种取值，表格中四个频数为 a、b、c、d，总数 <x-m>n=a+b+c+d</x-m>。</p>
+        <table class="tbl">
+          <tr><th></th><th>变量 B 是</th><th>变量 B 否</th><th>合计</th></tr>
+          <tr><td>变量 A 是</td><td>a</td><td>b</td><td>a+b</td></tr>
+          <tr><td>变量 A 否</td><td>c</td><td>d</td><td>c+d</td></tr>
+          <tr><td>合计</td><td>a+c</td><td>b+d</td><td>n</td></tr>
+        </table>
+        <p class="note">检验的假设是“两个变量相互独立”。构造统计量</p>
+        <div class="fml"><x-m>\chi^2=\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}</x-m></div>
+        <p class="note">如果两个变量真的独立，观测频数应与“按合计比例推算的期望频数”接近，此时 ad 与 bc 相差不大，<x-m>\chi^2</x-m> 较小；若实际数据偏离独立假设很远，<x-m>\chi^2</x-m> 会较大。判断标准查临界值表：显著性水平 α=0.05 时临界值约 3.841，α=0.01 时约 6.635，α=0.001 时约 10.828。如果算出的 <x-m>\chi^2\ge</x-m> 某个临界值，就认为在相应的显著性水平下拒绝独立假设，即认为两个变量有关联，常表述为“有 95%（或 99%、99.9%）的把握认为 A 与 B 有关联”。</p>
+        <p class="note">注意表述的严谨：<x-m>\chi^2\lt3.841</x-m> 时只能说“没有充分的证据说明两个变量有关联”，不能说“两个变量一定无关”；<x-m>\chi^2\ge3.841</x-m> 时认为有关联，这是统计推断，不是绝对的逻辑证明。公式中的四个频数必须是实际观测频数，不能把百分比直接代入。</p>
+        <div class="eg"><span class="q">例：调查 100 人是否吸烟与是否患某种疾病，得 2×2 列联表：吸烟患病 a=30，吸烟未患病 b=20，不吸烟患病 c=10，不吸烟未患病 d=40。n=100，<x-m>\chi^2=\frac{100(30\times40-20\times10)^2}{(30+20)(10+40)(30+10)(20+40)}=\frac{100\times(1000)^2}{50\times50\times40\times60}=\frac{100000000}{6000000}\approx16.67</x-m>。因为 16.67&gt;10.828，所以有 99.9% 的把握认为吸烟与患该病有关。</span></div>
+        <p class="note">独立性检验与 <a href="ch11-s1.html">11.1</a>中“独立事件”的乘法公式是同一个概念在两个层面的应用：前者用概率判断两个随机事件独立，后者用样本频数检验两个分类变量是否独立；计算公式中的来源是基于“独立时按合计比例应有 ad=bc”的偏差大小，不需要死记推导。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>某校高一 300 人、高二 500 人、高三 200 人，用分层抽样抽取 50 人，各年级应抽多少人？</div><div class="qt-a">
+          <p class="st">抽样比为 <x-m>\frac{50}{1000}=\frac1{20}</x-m>。</p>
+          <div class="calc">
+            <div class="cl">高一：<x-m>300\times\frac1{20}=15</x-m></div>
+            <div class="ar"><i></i><span>高二：<x-m>500\times\frac1{20}=25</x-m></span></div>
+            <div class="ar"><i></i><span>高三：<x-m>200\times\frac1{20}=10</x-m></span></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求数据 2,4,4,6,9 的平均数、中位数、众数和方差。</div><div class="qt-a">
+          <p class="st">平均数 <x-m>\bar x=\frac{25}5=5</x-m>；按大小排列中间的是 4，中位数为 4；4 出现两次最多，众数为 4。</p>
+          <p class="st">方差 <x-m>s^2=\frac{9+1+1+1+16}5=5.6</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 x=1,2,3,4 时 y=2,3,5,6，求回归直线方程，并预测 x=5 时的 y 值。</div><div class="qt-a">
+          <p class="st"><x-m>\bar x=2.5,\bar y=4</x-m>；<x-m>\sum(x_i-\bar x)(y_i-\bar y)=7</x-m>，<x-m>\sum(x_i-\bar x)^2=5</x-m>。</p>
+          <p class="st"><x-m>\hat b=\frac75=1.4</x-m>，<x-m>\hat a=4-1.4\times2.5=0.5</x-m>，回归直线 <x-m>\hat y=1.4x+0.5</x-m>。</p>
+          <p class="st">x=5 时预测 <x-m>\hat y=1.4\times5+0.5=7.5</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>调查 100 人得 <x-m>a=30,b=20,c=10,d=40</x-m>，用这些数据做独立性检验。</div><div class="qt-a">
+          <p class="st"><x-m>\chi^2=\frac{100(30\times40-20\times10)^2}{50\times50\times40\times60}\approx16.67</x-m>。</p>
+          <p class="st">16.67&gt;10.828，所以有 99.9% 的把握认为两个分类变量有关联。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch11-s2.html">← 11.2 随机变量及其分布</a>
+<a href="ch11.html">本章目录</a>
+<a href="ch12.html">十二 二级结论与易错速查 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
-<body class="subj-phy">
+<body class="subj-phy has-rail">
 <header class="bar"><div class="bar-in">
   <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
   <span class="crumb">物理 · 运动的描述与牛顿定律</span>
@@ -17,24 +17,13 @@
 <div class="wrap"><main>
 <div class="page-head">
   <h1><span class="n">一</span>运动的描述与牛顿定律</h1>
-  <nav class="secnav"><a href="#s1">匀变速直线运动</a><a href="#s2">牛顿三定律</a></nav>
+  <nav class="secnav"><a href="ph01-s1.html">匀变速直线运动</a><a href="ph01-s2.html">牛顿三定律</a></nav>
 </div>
 <section class="ch">
 <p class="lead">这一章是力学的地基。三个运动学公式只在匀变速时成立，用之前先确认加速度恒定；牛顿第二定律是把“受力”与“加速度”连起来的那根线，绝大多数力学题都从受力分析开始。</p>
 <p class="note flow">运动学三公式解决直线运动，牛顿三定律解决“为什么这样动”。</p>
-  <h3 class="sec" id="s1">1.1 匀变速直线运动</h3>
-<figure class="fig"><svg class="figsvg vt" data-name="vt" data-geo="40,26,396,270,0,6.4,-0.6,5.2" data-w="460" data-h="330" data-anim="vt" viewBox="0 0 460 330" width="460" height="330" role="img" aria-label="速度-时间图像"><rect x="0" y="0" width="460" height="330" fill="#ffffff"/><g class="fg"><line x1="101.9" y1="296" x2="101.9" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="163.8" y1="296" x2="163.8" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="225.6" y1="296" x2="225.6" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="287.5" y1="296" x2="287.5" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="349.4" y1="296" x2="349.4" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="411.2" y1="296" x2="411.2" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="40" y1="221.5" x2="436" y2="221.5" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="40" y1="175" x2="436" y2="175" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="40" y1="128.4" x2="436" y2="128.4" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="40" y1="81.9" x2="436" y2="81.9" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="40" y1="35.3" x2="436" y2="35.3" stroke="#dfe6ef" stroke-width="1"/>
-<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="40" y1="268.1" x2="436" y2="268.1"/><path class="hd" d="M436,268.1 L428,264.5 L428,271.7 Z" fill="#33465c" stroke="none"/></g>
+  
+<div class="sec-overview"><div class="sec-overview-head"><h3>本章小节</h3><a class="sec-full-link" href="ph01-full.html">整章连续阅读 / 打印 →</a></div><div class="sec-cards"><a class="sec-card" href="ph01-s1.html"><span class="sec-card-no">1.1</span><h4>匀变速直线运动</h4><p></g>
 <g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="40" y1="296" x2="40" y2="26"/><path class="hd" d="M40,26 L36.4,34 L43.6,34 Z" fill="#33465c" stroke="none"/></g>
 <line x1="101.9" y1="272.7" x2="101.9" y2="263.4" stroke="#33465c" stroke-width="1"/>
 <text x="101.9" y="282.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
@@ -75,50 +64,9 @@
   <div class="item">
     <div class="name">三个基本公式<span class="lbl">公式</span></div>
     <div class="fml"><x-m>v=v_0+at\qquad x=v_0t+\frac12at^2\qquad v^2-v_0^2=2ax</x-m></div>
-    <p class="note d">三个式子共用同一个前提：加速度恒定。</p>
-    <p class="note">第三个式子不含时间 t，凡是题目不给时间也不问时间，优先用它。三个式子中任意知道三个量，就能求出另外两个。</p>
-<details class="deriv"><summary>推导与依据</summary><p class="note">三个公式不是三条独立结论：第一条是定义直接变形，第二条是 v-t 图下的面积，第三条由前两条消去时间得到。</p><div class="calc"><div class="cl">起点：加速度的定义 <x-m>a=\frac{\Delta v}{\Delta t}</x-m></div><div class="ar"><i></i><span>直接变形</span><span class="why">把 Δv 写成 v−v₀、Δt 写成 t，移项即得第一条</span></div><div class="cl"><x-m>v=v_0+at</x-m></div><div class="ar"><i></i><span>看图象面积</span><span class="why">v-t 图是一条斜线，下方梯形面积就是位移</span></div><div class="cl"><x-m>x=\frac{v_0+v}{2}t</x-m></div><div class="ar"><i></i><span>代入第一条</span><span class="why">把 v = v₀+at 代进去，整理成含 t² 的形式</span></div><div class="cl"><x-m>x=v_0t+\frac12at^2</x-m></div><div class="ar"><i></i><span>消去时间</span><span class="why">从第一条解出 t = (v−v₀)/a，代入第二条</span></div><div class="cl"><x-m>x=\frac{v^2-v_0^2}{2a}</x-m></div><div class="ar"><i></i><span>变形</span><span class="why">两边乘 2a</span></div><div class="cl"><x-m>v^2-v_0^2=2ax</x-m></div></div><p class="note">这也解释了为什么第三条不含 t：它是把时间消掉后的结果。凡是“不涉及时间”的题，用它能一步到位，避免先解出 t 再代回。</p></details>
-  </div>
-  <div class="item">
-    <div class="name">平均速度与中间速度<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>\bar v=\frac{x}{t}=\frac{v_0+v}{2}\qquad v_{\frac t2}=\bar v\qquad v_{\frac x2}=\sqrt{\frac{v_0^2+v^2}{2}}</x-m></div>
-    <p class="note d">平均速度与中间时刻速度相等，但中间位置速度更大。</p>
-    <p class="note">匀变速时平均速度等于中间时刻的速度，这是选择题的常见入口。</p>
-<details class="deriv"><summary>推导与依据</summary><p class="note">两个“中间”容易混：中间时刻的速度与平均速度相同，中间位置的速度比它大。差别来自一个是按时间平分、一个是按位移平分。</p><div class="calc"><div class="cl">目标：比较 <x-m>v_{t/2}</x-m> 与 <x-m>v_{x/2}</x-m></div><div class="ar"><i></i><span>算平均速度</span><span class="why">由位移公式与梯形面积，平均速度等于 (v₀+v)/2</span></div><div class="cl"><x-m>\bar v=\frac{v_0+v}{2}</x-m></div><div class="ar"><i></i><span>算中间时刻</span><span class="why">t/2 时刻的速度由第一条公式直接得</span></div><div class="cl"><x-m>v_{t/2}=v_0+a\cdot\frac t2=\frac{2v_0+at}{2}=\frac{v_0+v}{2}</x-m></div><div class="ar"><i></i><span>两者相同</span><span class="why">所以匀变速时平均速度等于中间时刻速度，这是结论而非巧合</span></div><div class="cl"><x-m>v_{t/2}=\bar v</x-m></div><div class="ar"><i></i><span>算中间位置</span><span class="why">用不含时间的公式，位移取一半时的速度</span></div><div class="cl"><x-m>v_{x/2}=\sqrt{\frac{v_0^2+v^2}{2}}</x-m></div><div class="ar"><i></i><span>比较两者</span><span class="why">这是两个数的平方平均与算术平均，平方平均不小于算术平均</span></div><div class="cl"><x-m>v_{x/2}\ge v_{t/2}</x-m>，取等只在匀速或静止时</div></div><p class="note">为什么中间位置更快：前半段速度小、走得慢，所以“走到一半位置”用的时间超过总时间的一半，此时已经加速到比 t/2 时刻更高的速度。</p></details>
-  </div>
-  <div class="item">
-    <div class="name">自由落体与竖直上抛<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>h=\frac12gt^2,\quad v=gt\qquad h_{\max}=\frac{v_0^2}{2g}</x-m></div>
-    <p class="note d">把 a 换成 g，符号按取向上为正还是向下为正规整。</p>
-    <p class="note">竖直上抛到最高点再落回，整个过程可以统一用 a=−g 处理，不必分段。</p>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>汽车以 20 m/s 匀减速刹车，加速度大小 5 m/s²，求 6 s 内的位移。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 20 m/s，a = 5 m/s²，求 6 s 内位移</div><div class="ar"><i></i><span>先判停车</span><span class="why">刹车题第一步必须确认车会不会提前停下</span></div><div class="cl">0 = 20 − 5t ⇒ t = 4 s</div><div class="ar"><i></i><span>比时间</span><span class="why">6 s 已超过 4 s，说明车在第 5 秒前就停了</span></div><div class="cl">后 2 s 车是静止的，位移只算前 4 s</div><div class="ar"><i></i><span>用平均速度</span><span class="why">匀减速到零，平均速度等于 v₀/2</span></div><div class="cl">x = (20/2) × 4 = 40 m</div><div class="ar"><i></i><span>验算</span><span class="why">直接代 t = 6 会得 30 m，比 40 m 还小，不合物理</span></div><div class="cl">位移 40 m</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若刹车加速度变为 2 m/s²，求 6 s 内的位移。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 20 m/s，a = 2 m/s²，6 s 内位移</div><div class="ar"><i></i><span>先判停车</span><span class="why">换加速度后停车时间也变了，必须重算</span></div><div class="cl">t = 20/2 = 10 s > 6 s</div><div class="ar"><i></i><span>判断</span><span class="why">10 s 超过 6 s，6 s 内车一直在动</span></div><div class="cl">可按公式直接算</div><div class="ar"><i></i><span>代入位移公式</span><span class="why">已知时间、初速、加速度</span></div><div class="cl">x = 20×6 − ½×2×36 = 120 − 36 = 84 m</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体从静止开始匀加速，第 3 s 内位移为 5 m，求加速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：第 3 s 内位移 5 m，初速为零</div><div class="ar"><i></i><span>拆成差</span><span class="why">“第 k 秒内”等于前 k 秒减前 k−1 秒</span></div><div class="cl">x₃ = ½a·9 − ½a·4 = (5/2)a</div><div class="ar"><i></i><span>代方程</span><span class="why">这一个式子里只剩 a</span></div><div class="cl">(5/2)a = 5 ⇒ a = 2 m/s²</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>汽车以 10 m/s 行驶，刹车后加速度大小 2 m/s²，求最后 1 s 的位移。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 10 m/s，a = 2 m/s²，求最后 1 s 位移</div><div class="ar"><i></i><span>逆向思考</span><span class="why">匀减速到零的逆过程是初速为零的匀加速，末段最好算</span></div><div class="cl">最后 1 s 的位移 = 从静止加速 1 s 的位移</div><div class="ar"><i></i><span>代入</span><span class="why">初速为零，位移只与 a 和时间有关</span></div><div class="cl">x = ½×2×1² = 1 m</div></div></div></div>
-  </details>
-  <h3 class="sec" id="s2">1.2 牛顿三定律</h3>
-  <div class="item">
-    <div class="name">牛顿第二定律<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>F_{\text{合}}=ma</x-m></div>
-    <p class="note d">合外力与加速度同向，且成正比。</p>
-    <p class="note">列式前必须先做受力分析，且所有力都要在同一个方向上投影；加速度方向就是合力方向。</p>
-  </div>
-  <div class="item">
-    <div class="name">第三定律<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>F_{AB}=-F_{BA}</x-m></div>
-    <p class="note d">作用力与反作用力等大反向，但作用在不同物体上。</p>
-    <p class="note">这一对力不能互相抵消，因为它们不在同一个物体上；能抵消的只有同一物体受到的平衡力。</p>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 2 kg 的物体在水平面上受 10 N 水平拉力，摩擦力 4 N，求加速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：m = 2 kg，拉力 10 N，摩擦力 4 N</div><div class="ar"><i></i><span>竖直方向</span><span class="why">重力与支持力等大反向，合力为零，不影响水平运动</span></div><div class="cl">竖直方向平衡</div><div class="ar"><i></i><span>水平求合力</span><span class="why">拉力与摩擦力反向，相减</span></div><div class="cl">F合 = 10 − 4 = 6 N</div><div class="ar"><i></i><span>用牛顿第二定律</span><span class="why">合力方向就是加速度方向，同向为正</span></div><div class="cl">a = 6/2 = 3 m/s²</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质量 2 kg 的物体放在水平面上，受 10 N 拉力，拉力与水平方向成 37° 斜向上，摩擦因数 0.2，求加速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：拉力 10 N 与水平成 37°，μ = 0.2</div><div class="ar"><i></i><span>分解拉力</span><span class="why">斜向拉力要拆成水平和竖直两个分量</span></div><div class="cl">水平 8 N，竖直 6 N</div><div class="ar"><i></i><span>求支持力</span><span class="why">竖直方向仍有平衡：N + 6 = mg，所以 N 比 mg 小</span></div><div class="cl">N = 20 − 6 = 14 N</div><div class="ar"><i></i><span>求摩擦力</span><span class="why">滑动摩擦力 = μN，N 变了摩擦力也变</span></div><div class="cl">f = 0.2 × 14 = 2.8 N</div><div class="ar"><i></i><span>求加速度</span><span class="why">水平合力除以质量</span></div><div class="cl">a = (8 − 2.8)/2 = 2.6 m/s²</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电梯以 2 m/s² 向上加速，质量 50 kg 的人对地板的压力是多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：人 50 kg，电梯向上加速 2 m/s²</div><div class="ar"><i></i><span>定正方向</span><span class="why">取向上为正，加速度为正</span></div><div class="cl">向上为正</div><div class="ar"><i></i><span>列方程</span><span class="why">人受支持力 N 与重力 mg，合力向上</span></div><div class="cl">N − mg = ma</div><div class="ar"><i></i><span>求解</span><span class="why">N = m(g + a)，比重力大</span></div><div class="cl">N = 500 + 100 = 600 N，超重</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电梯以 2 m/s² 向下加速，人对地板的压力是多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：人 50 kg，电梯向下加速 2 m/s²</div><div class="ar"><i></i><span>定正方向</span><span class="why">改取向下为正，加速度为正、重力为正</span></div><div class="cl">向下为正</div><div class="ar"><i></i><span>列方程</span><span class="why">重力减支持力等于合外力</span></div><div class="cl">mg − N = ma</div><div class="ar"><i></i><span>求解</span><span class="why">N = m(g − a)，比重力小</span></div><div class="cl">N = 500 − 100 = 400 N，失重</div></div></div></div>
-  </details>
+    <p class="note d">三个式子共用同一个前提：加速度恒定。</p><div class="sec-card-meta">3 个条目 · 4 道题 · 1 幅图</div></a><a class="sec-card" href="ph01-s2.html"><span class="sec-card-no">1.2</span><h4>牛顿三定律</h4><p>合外力与加速度同向，且成正比。</p><div class="sec-card-meta">2 个条目 · 4 道题</div></a></div></div>
+</section>
+
 <section class="ch caselist">
 <h2 style="font-size:22px">常见情形速查</h2>
 <p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
@@ -221,10 +169,12 @@
   <a href="ph02.html">下一章 →</a>
 </nav>
 <p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
-</main></div>
+</main>
+</div>
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/math.js"></script>
 <script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
 <script src="assets/nav.js"></script>
@@ -232,4 +182,5 @@
 <script src="assets/fx.js"></script>
 <script src="assets/guide.js"></script>
 <script src="assets/assoc.js"></script>
-</body></html>
+</body>
+</html>

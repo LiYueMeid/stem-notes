@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4 带电粒子在电场中的运动 · 电场与电路 · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 电场与电路</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html">P3</a><a href="ph04.html" class="on">P4</a><a href="ph05.html">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">四</span>电场与电路</h1>
+  <nav class="secnav"><a href="ph04-s1.html">库仑定律与电场强度</a><a href="ph04-s2.html">电势与电势能</a><a href="ph04-s3.html">直流电路</a><a href="ph04-s4.html" class="on" aria-current="page">带电粒子在电场中的运动</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s4">4.4 带电粒子在电场中的运动</h3>
+  <div class="item">
+    <div class="name">加速<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>qU=\frac12mv^2</x-m></div>
+    <p class="note d">电场力做功，动能增加。</p>
+    <p class="note">初速为零时，加速后的速度只与加速电压有关，与场强分布无关。</p>
+  </div>
+  <div class="item">
+    <div class="name">偏转<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>a=\frac{qE}{m}\qquad y=\frac{qUL^2}{2mdv_0^2}</x-m></div>
+    <p class="note d">垂直进入匀强电场，做类平抛运动。</p>
+    <p class="note">水平方向匀速，竖直方向匀加速，与平抛完全同构。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>电子经 U=100 V 加速，求末动能（用 eV 表示）。</div><div class="qt-a"><div class="calc"><div class="cl">解：电子经 U = 100 V 加速</div><div class="ar"><i></i><span>用加速公式</span><span class="why">电场力做功全部转化为动能</span></div><div class="cl">W = qU</div><div class="ar"><i></i><span>换算单位</span><span class="why">1 eV 就是一个电子过 1 V 获得的能量，所以 100 V 直接对应 100 eV</span></div><div class="cl">Ek = 100 eV</div><div class="ar"><i></i><span>换成焦耳</span><span class="why">乘以 1.6×10⁻¹⁹</span></div><div class="cl">Ek = 1.6×10⁻¹⁷ J</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电子以 10⁷ m/s 垂直进入场强 10³ V/m 的匀强电场，求加速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：E = 10³ V/m，电子</div><div class="ar"><i></i><span>求电场力</span><span class="why">F = qE</span></div><div class="cl">F = 1.6×10⁻¹⁶ N</div><div class="ar"><i></i><span>用牛顿第二定律</span><span class="why">a = F/m，电子质量很小所以加速度极大</span></div><div class="cl">a = 1.76×10¹⁴ m/s²</div><div class="ar"><i></i><span>估数量级</span><span class="why">10¹⁴ 量级符合电子在场中的典型加速度</span></div><div class="cl">a ≈ 1.8×10¹⁴ m/s²</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电子以 10⁷ m/s 垂直进入场强 10³ V/m 的匀强电场，沿初速度方向前进 0.1 m，求偏移量。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 10⁷ m/s，L = 0.1 m，求偏移</div><div class="ar"><i></i><span>拆方向</span><span class="why">类平抛：水平匀速、竖直匀加速，两方向独立</span></div><div class="cl">水平：t = L/v₀ = 10⁻⁸ s</div><div class="ar"><i></i><span>求竖直位移</span><span class="why">竖直初速为零，y = ½at²</span></div><div class="cl">y = ½ × 1.76×10¹⁴ × 10⁻¹⁶</div><div class="ar"><i></i><span>算数值</span><span class="why">指数相乘后得 10⁻² 量级</span></div><div class="cl">y ≈ 8.8×10⁻³ m</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>加速电压加倍，末速度变为原来的多少倍？</div><div class="qt-a"><div class="calc"><div class="cl">解：加速电压加倍，求速度的变化</div><div class="ar"><i></i><span>写速度公式</span><span class="why">由 qU = ½mv² 解出 v</span></div><div class="cl">v = √(2qU/m)</div><div class="ar"><i></i><span>看依赖</span><span class="why">v 与 U 的平方根成正比，不是正比</span></div><div class="cl">v ∝ √U</div><div class="ar"><i></i><span>代入倍数</span><span class="why">电压 2 倍，速度是 √2 倍</span></div><div class="cl">v 变为 √2 倍</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ph04-s3.html">← 4.3 直流电路</a>
+<a href="ph04.html">本章目录</a>
+<a href="ph04.html">回本章目录</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

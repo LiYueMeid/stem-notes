@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.2 圆 · 九 解析几何 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">九 解析几何</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" class="on" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">九</span>解析几何</h1>
+  <nav class="secnav"><a href="ch09-s1.html">9.1 直线</a><a href="ch09-s2.html" class="on" aria-current="page">9.2 圆</a><a href="ch09-s3.html">9.3 椭圆</a><a href="ch09-s4.html">9.4 双曲线</a><a href="ch09-s5.html">9.5 抛物线</a><a href="ch09-s6.html">9.6 直线与圆锥曲线</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">9.2 圆</h3>
+      <p class="note">圆是最熟悉的曲线：平面内到定点（圆心）的距离等于定长（半径）的点的集合。在坐标系中，这个定义直接翻译成方程。直线与圆、圆与圆的位置关系都可以通过“圆心到直线的距离与半径的大小”或“联立方程看判别式”来判断。这一节从圆的标准方程出发，讲清判定方法、弦长与切线。</p>
+
+      <div class="item">
+        <div class="name">圆的方程<span class="lbl">公式</span></div>
+        <p class="note">设圆心为 <x-m>C(a,b)</x-m>，半径为 <x-m>r</x-m>（<x-m>r\gt0</x-m>）。圆上任意一点 <x-m>P(x,y)</x-m> 满足 <x-m>|PC|=r</x-m>，由两点间距离公式 <x-m>\sqrt{(x-a)^2+(y-b)^2}=r</x-m>，两边平方得标准方程。</p>
+        <div class="fml"><x-m>(x-a)^2+(y-b)^2=r^2</x-m></div>
+        <p class="note">把标准方程展开：<x-m>x^2+y^2-2ax-2by+a^2+b^2-r^2=0</x-m>，令 <x-m>D=-2a,E=-2b,F=a^2+b^2-r^2</x-m>，得到一般式 <x-m>x^2+y^2+Dx+Ey+F=0</x-m>。反过来，对一般式配方：</p>
+        <div class="fml"><x-m>\left(x+\frac D2\right)^2+\left(y+\frac E2\right)^2=\frac{D^2+E^2-4F}4</x-m></div>
+        <p class="note d">配方后右边是半径的平方。因此一般式表示圆的条件是 <x-m>D^2+E^2-4F\gt0</x-m>，此时圆心为 <x-m>\left(-\frac D2,-\frac E2\right)</x-m>，半径 <x-m>r=\frac12\sqrt{D^2+E^2-4F}</x-m>。若右边等于 0，方程只表示一个点 <x-m>\left(-\frac D2,-\frac E2\right)</x-m>，不是圆；若小于 0，没有实点。看到 <x-m>x^2+y^2</x-m> 系数相同且有 <x-m>Dx,Ey</x-m> 项的方程，先配方判断它是不是圆、圆心和半径是什么。</p>
+        <div class="eg"><span class="q">例：求圆心为 <x-m>(1,2)</x-m>、过原点 <x-m>O(0,0)</x-m> 的圆的方程。半径 <x-m>r=|CO|=\sqrt{(1-0)^2+(2-0)^2}=\sqrt5</x-m>，圆方程 <x-m>(x-1)^2+(y-2)^2=5</x-m>。展开为 <x-m>x^2+y^2-2x-4y=0</x-m>，配方检验圆心 <x-m>(1,2)</x-m>、<x-m>r^2=1+4=5</x-m>。</span></div>
+        <p class="note">圆的位置由圆心决定，大小由半径决定；求圆的方程通常用待定系数法：已知圆心坐标和半径用标准式，已知圆过几个点用一般式列方程组，三种条件下三个方程解 <x-m>D,E,F</x-m>。这在 <a href="ch09-s1.html">9.1 直线</a>的方程求法中是同一套待定系数思想。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">直线与圆的位置关系<span class="lbl">判定</span></div>
+        <p class="note">设圆心 <x-m>C(a,b)</x-m> 到直线 l 的距离为 d，圆半径为 r。比较 d 与 r 的大小，就能判断直线与圆有几个公共点。</p>
+        <table class="tbl">
+          <tr><th>位置关系</th><th>公共点个数</th><th>d 与 r 的关系</th><th>联立方程组的判别式</th></tr>
+          <tr><td>相交</td><td>2 个</td><td><x-m>d\lt r</x-m></td><td><x-m>\Delta\gt0</x-m></td></tr>
+          <tr><td>相切</td><td>1 个</td><td><x-m>d=r</x-m></td><td><x-m>\Delta=0</x-m></td></tr>
+          <tr><td>相离</td><td>0 个</td><td><x-m>d\gt r</x-m></td><td><x-m>\Delta\lt0</x-m></td></tr>
+        </table>
+        <p class="note d">为什么两种判定一致：直线与圆相交，等价于圆心到直线的垂线段（长度 d）小于半径 r；当垂足在圆内时直线穿过圆。若 d=r，直线与圆只有一个公共点；d&gt;r 时没有公共点。联立直线与圆方程消元后得到的一元二次方程，其根的个数就是交点个数，判别式的符号与上述三种情况一致。</p>
+        <p class="note">弦长公式：直线与圆相交于 A、B 两点时，圆心到直线的距离 d、半径 r 与弦长 <x-m>|AB|</x-m> 构成直角三角形（半弦、d、半径）：<x-m>\left(\frac{|AB|}{2}\right)^2+d^2=r^2</x-m>，所以</p>
+        <div class="fml"><x-m>|AB|=2\sqrt{r^2-d^2}</x-m></div>
+        <p class="note">用几何法（点到直线距离公式算 d，再与 r 比较）通常比联立方程快，尤其只问位置关系或弦长时；若题目要交点坐标或涉及其他条件，才联立方程。使用 d 法前注意直线方程要化为一般式，且圆要写成标准式读出圆心和半径。</p>
+        <figure class="fig cm">
+          <svg class="figsvg circline" data-name="circline" data-geo="49.3,26,335.4,350,-2.3,2.3,-2.5,2.3" data-w="420" data-h="400" data-anim="circline" viewBox="0 0 420 400" width="420" height="400" role="img" aria-label="直线与圆的位置关系"><rect x="0" y="0" width="420" height="400" fill="#ffffff"/><g class="fg"><g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="49.3" y1="193.7" x2="384.7" y2="193.7"/><path class="hd" d="M384.7,193.7 L376.7,190.1 L376.7,197.3 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="217" y1="376" x2="217" y2="26"/><path class="hd" d="M217,26 L213.4,34 L220.6,34 Z" fill="#33465c" stroke="none"/></g>
+<text x="208" y="206.7" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="416" y="206.7" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="229" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<path d="M289.9,193.7 L289.9,192.9 L289.9,192.2 L289.9,191.4 L289.9,190.6 L289.8,189.9 L289.8,189.1 L289.7,188.4 L289.7,187.6 L289.6,186.8 L289.5,186.1 L289.4,185.3 L289.3,184.6 L289.2,183.8 L289.1,183 L289,182.3 L288.9,181.5 L288.8,180.8 L288.6,180 L288.5,179.3 L288.3,178.5 L288.2,177.8 L288,177 L287.8,176.3 L287.6,175.5 L287.4,174.8 L287.2,174.1 L287,173.3 L286.8,172.6 L286.6,171.9 L286.3,171.1 L286.1,170.4 L285.8,169.7 L285.6,169 L285.3,168.3 L285.1,167.5 L284.8,166.8 L284.5,166.1 L284.2,165.4 L283.9,164.7 L283.6,164 L283.3,163.3 L283,162.6 L282.6,161.9 L282.3,161.2 L281.9,160.6 L281.6,159.9 L281.2,159.2 L280.9,158.5 L280.5,157.9 L280.1,157.2 L279.7,156.5 L279.3,155.9 L278.9,155.2 L278.5,154.6 L278.1,153.9 L277.7,153.3 L277.3,152.7 L276.8,152 L276.4,151.4 L275.9,150.8 L275.5,150.2 L275,149.6 L274.6,149 L274.1,148.4 L273.6,147.8 L273.1,147.2 L272.6,146.6 L272.1,146 L271.6,145.4 L271.1,144.9 L270.6,144.3 L270.1,143.7 L269.6,143.2 L269,142.6 L268.5,142.1 L267.9,141.5 L267.4,141 L266.8,140.5 L266.3,140 L265.7,139.5 L265.1,138.9 L264.6,138.4 L264,137.9 L263.4,137.5 L262.8,137 L262.2,136.5 L261.6,136 L261,135.6 L260.4,135.1 L259.8,134.7 L259.1,134.2 L258.5,133.8 L257.9,133.3 L257.3,132.9 L256.6,132.5 L256,132.1 L255.3,131.7 L254.7,131.3 L254,130.9 L253.3,130.5 L252.7,130.1 L252,129.7 L251.3,129.4 L250.7,129 L250,128.7 L249.3,128.3 L248.6,128 L247.9,127.7 L247.2,127.4 L246.5,127 L245.8,126.7 L245.1,126.4 L244.4,126.1 L243.7,125.9 L243,125.6 L242.3,125.3 L241.6,125.1 L240.8,124.8 L240.1,124.6 L239.4,124.3 L238.7,124.1 L237.9,123.9 L237.2,123.6 L236.5,123.4 L235.7,123.2 L235,123 L234.2,122.9 L233.5,122.7 L232.7,122.5 L232,122.4 L231.2,122.2 L230.5,122.1 L229.7,121.9 L229,121.8 L228.2,121.7 L227.5,121.5 L226.7,121.4 L226,121.3 L225.2,121.3 L224.4,121.2 L223.7,121.1 L222.9,121 L222.2,121 L221.4,120.9 L220.6,120.9 L219.9,120.8 L219.1,120.8 L218.3,120.8 L217.6,120.8 L216.8,120.8 L216,120.8 L215.3,120.8 L214.5,120.8 L213.8,120.9 L213,120.9 L212.2,120.9 L211.5,121 L210.7,121.1 L209.9,121.1 L209.2,121.2 L208.4,121.3 L207.7,121.4 L206.9,121.5 L206.1,121.6 L205.4,121.7 L204.6,121.8 L203.9,122 L203.1,122.1 L202.4,122.3 L201.6,122.4 L200.9,122.6 L200.1,122.8 L199.4,122.9 L198.7,123.1 L197.9,123.3 L197.2,123.5 L196.4,123.8 L195.7,124 L195,124.2 L194.2,124.4 L193.5,124.7 L192.8,124.9 L192.1,125.2 L191.4,125.4 L190.6,125.7 L189.9,126 L189.2,126.3 L188.5,126.6 L187.8,126.9 L187.1,127.2 L186.4,127.5 L185.7,127.8 L185,128.2 L184.4,128.5 L183.7,128.9 L183,129.2 L182.3,129.6 L181.7,129.9 L181,130.3 L180.3,130.7 L179.7,131.1 L179,131.5 L178.4,131.9 L177.7,132.3 L177.1,132.7 L176.4,133.1 L175.8,133.5 L175.2,134 L174.5,134.4 L173.9,134.9 L173.3,135.3 L172.7,135.8 L172.1,136.3 L171.5,136.7 L170.9,137.2 L170.3,137.7 L169.7,138.2 L169.1,138.7 L168.6,139.2 L168,139.7 L167.4,140.2 L166.9,140.7 L166.3,141.3 L165.8,141.8 L165.2,142.4 L164.7,142.9 L164.2,143.4 L163.6,144 L163.1,144.6 L162.6,145.1 L162.1,145.7 L161.6,146.3 L161.1,146.9 L160.6,147.5 L160.1,148.1 L159.7,148.7 L159.2,149.3 L158.7,149.9 L158.3,150.5 L157.8,151.1 L157.4,151.7 L156.9,152.3 L156.5,153 L156.1,153.6 L155.7,154.3 L155.3,154.9 L154.9,155.6 L154.5,156.2 L154.1,156.9 L153.7,157.5 L153.3,158.2 L152.9,158.9 L152.6,159.5 L152.2,160.2 L151.9,160.9 L151.5,161.6 L151.2,162.3 L150.9,163 L150.6,163.7 L150.3,164.4 L149.9,165.1 L149.7,165.8 L149.4,166.5 L149.1,167.2 L148.8,167.9 L148.5,168.6 L148.3,169.3 L148,170.1 L147.8,170.8 L147.5,171.5 L147.3,172.2 L147.1,173 L146.9,173.7 L146.7,174.4 L146.5,175.2 L146.3,175.9 L146.1,176.7 L145.9,177.4 L145.8,178.1 L145.6,178.9 L145.5,179.6 L145.3,180.4 L145.2,181.2 L145,181.9 L144.9,182.7 L144.8,183.4 L144.7,184.2 L144.6,184.9 L144.5,185.7 L144.4,186.5 L144.4,187.2 L144.3,188 L144.3,188.7 L144.2,189.5 L144.2,190.3 L144.1,191 L144.1,191.8 L144.1,192.6 L144.1,193.3 L144.1,194.1 L144.1,194.9 L144.1,195.6 L144.1,196.4 L144.2,197.1 L144.2,197.9 L144.3,198.7 L144.3,199.4 L144.4,200.2 L144.4,201 L144.5,201.7 L144.6,202.5 L144.7,203.2 L144.8,204 L144.9,204.8 L145,205.5 L145.2,206.3 L145.3,207 L145.5,207.8 L145.6,208.5 L145.8,209.3 L145.9,210 L146.1,210.8 L146.3,211.5 L146.5,212.2 L146.7,213 L146.9,213.7 L147.1,214.5 L147.3,215.2 L147.5,215.9 L147.8,216.6 L148,217.4 L148.3,218.1 L148.5,218.8 L148.8,219.5 L149.1,220.2 L149.4,220.9 L149.7,221.7 L149.9,222.4 L150.3,223.1 L150.6,223.8 L150.9,224.5 L151.2,225.1 L151.5,225.8 L151.9,226.5 L152.2,227.2 L152.6,227.9 L152.9,228.6 L153.3,229.2 L153.7,229.9 L154.1,230.6 L154.5,231.2 L154.9,231.9 L155.3,232.5 L155.7,233.2 L156.1,233.8 L156.5,234.4 L156.9,235.1 L157.4,235.7 L157.8,236.3 L158.3,236.9 L158.7,237.6 L159.2,238.2 L159.7,238.8 L160.1,239.4 L160.6,240 L161.1,240.5 L161.6,241.1 L162.1,241.7 L162.6,242.3 L163.1,242.8 L163.6,243.4 L164.2,244 L164.7,244.5 L165.2,245.1 L165.8,245.6 L166.3,246.1 L166.9,246.7 L167.4,247.2 L168,247.7 L168.6,248.2 L169.1,248.7 L169.7,249.2 L170.3,249.7 L170.9,250.2 L171.5,250.7 L172.1,251.2 L172.7,251.6 L173.3,252.1 L173.9,252.5 L174.5,253 L175.2,253.4 L175.8,253.9 L176.4,254.3 L177.1,254.7 L177.7,255.1 L178.4,255.5 L179,255.9 L179.7,256.3 L180.3,256.7 L181,257.1 L181.7,257.5 L182.3,257.9 L183,258.2 L183.7,258.6 L184.4,258.9 L185,259.2 L185.7,259.6 L186.4,259.9 L187.1,260.2 L187.8,260.5 L188.5,260.8 L189.2,261.1 L189.9,261.4 L190.6,261.7 L191.4,262 L192.1,262.2 L192.8,262.5 L193.5,262.7 L194.2,263 L195,263.2 L195.7,263.4 L196.4,263.7 L197.2,263.9 L197.9,264.1 L198.7,264.3 L199.4,264.5 L200.1,264.6 L200.9,264.8 L201.6,265 L202.4,265.1 L203.1,265.3 L203.9,265.4 L204.6,265.6 L205.4,265.7 L206.1,265.8 L206.9,265.9 L207.7,266 L208.4,266.1 L209.2,266.2 L209.9,266.3 L210.7,266.4 L211.5,266.4 L212.2,266.5 L213,266.5 L213.8,266.6 L214.5,266.6 L215.3,266.6 L216,266.6 L216.8,266.6 L217.6,266.6 L218.3,266.6 L219.1,266.6 L219.9,266.6 L220.6,266.5 L221.4,266.5 L222.2,266.4 L222.9,266.4 L223.7,266.3 L224.4,266.2 L225.2,266.2 L226,266.1 L226.7,266 L227.5,265.9 L228.2,265.8 L229,265.6 L229.7,265.5 L230.5,265.4 L231.2,265.2 L232,265.1 L232.7,264.9 L233.5,264.7 L234.2,264.6 L235,264.4 L235.7,264.2 L236.5,264 L237.2,263.8 L237.9,263.6 L238.7,263.3 L239.4,263.1 L240.1,262.9 L240.8,262.6 L241.6,262.4 L242.3,262.1 L243,261.8 L243.7,261.6 L244.4,261.3 L245.1,261 L245.8,260.7 L246.5,260.4 L247.2,260.1 L247.9,259.7 L248.6,259.4 L249.3,259.1 L250,258.7 L250.7,258.4 L251.3,258 L252,257.7 L252.7,257.3 L253.3,256.9 L254,256.5 L254.7,256.1 L255.3,255.7 L256,255.3 L256.6,254.9 L257.3,254.5 L257.9,254.1 L258.5,253.7 L259.1,253.2 L259.8,252.8 L260.4,252.3 L261,251.9 L261.6,251.4 L262.2,250.9 L262.8,250.4 L263.4,250 L264,249.5 L264.6,249 L265.1,248.5 L265.7,248 L266.3,247.5 L266.8,246.9 L267.4,246.4 L267.9,245.9 L268.5,245.3 L269,244.8 L269.6,244.2 L270.1,243.7 L270.6,243.1 L271.1,242.6 L271.6,242 L272.1,241.4 L272.6,240.8 L273.1,240.3 L273.6,239.7 L274.1,239.1 L274.6,238.5 L275,237.9 L275.5,237.2 L275.9,236.6 L276.4,236 L276.8,235.4 L277.3,234.8 L277.7,234.1 L278.1,233.5 L278.5,232.8 L278.9,232.2 L279.3,231.5 L279.7,230.9 L280.1,230.2 L280.5,229.6 L280.9,228.9 L281.2,228.2 L281.6,227.5 L281.9,226.9 L282.3,226.2 L282.6,225.5 L283,224.8 L283.3,224.1 L283.6,223.4 L283.9,222.7 L284.2,222 L284.5,221.3 L284.8,220.6 L285.1,219.9 L285.3,219.2 L285.6,218.4 L285.8,217.7 L286.1,217 L286.3,216.3 L286.6,215.5 L286.8,214.8 L287,214.1 L287.2,213.3 L287.4,212.6 L287.6,211.9 L287.8,211.1 L288,210.4 L288.2,209.6 L288.3,208.9 L288.5,208.1 L288.6,207.4 L288.8,206.6 L288.9,205.9 L289,205.1 L289.1,204.4 L289.2,203.6 L289.3,202.9 L289.4,202.1 L289.5,201.3 L289.6,200.6 L289.7,199.8 L289.7,199.1 L289.8,198.3 L289.8,197.5 L289.9,196.8 L289.9,196 L289.9,195.2 L289.9,194.5 L289.9,193.7" fill="none" stroke="#33465c" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<line x1="56.6" y1="66.1" x2="377.4" y2="66.1" stroke="#b83a2e" stroke-width="1.40" stroke-opacity="0.4"/>
+<text x="373.8" y="57.1" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#b83a2e" text-anchor="end" dominant-baseline="central" fill-opacity="0.6">d &gt; r 相离</text>
+<line x1="56.6" y1="120.8" x2="377.4" y2="120.8" stroke="#c1761a" stroke-width="1.40" stroke-opacity="0.4"/>
+<text x="373.8" y="111.8" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#c1761a" text-anchor="end" dominant-baseline="central" fill-opacity="0.6">d = r 相切</text>
+<line x1="56.6" y1="168.2" x2="377.4" y2="168.2" stroke="#1d7a56" stroke-width="1.40" stroke-opacity="0.4"/>
+<text x="373.8" y="159.2" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#1d7a56" text-anchor="end" dominant-baseline="central" fill-opacity="0.6">d &lt; r 相交</text>
+<circle cx="217" cy="193.7" r="3" fill="#33465c"/>
+<text x="221.4" y="155.8" font-family="'Times New Roman',Times,serif" font-size="11" fill="#8a97a8" text-anchor="start" dominant-baseline="central" font-style="italic">r</text>
+<text x="217" y="362.9" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">比较圆心到直线的距离 d 与半径 r</text>
+<line x1="56.6" y1="135.4" x2="377.4" y2="135.4" stroke="#b83a2e" stroke-width="1.80" class="dv" id="cc-line"/>
+<line x1="217" y1="193.7" x2="217" y2="135.4" stroke="#b83a2e" stroke-width="1" stroke-dasharray="3 3" class="dv" id="cc-seg"/>
+<text x="373.8" y="126.4" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#b83a2e" text-anchor="end" dominant-baseline="central" id="cc-lab">d &lt; r 相交</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#33465c"></i>圆（半径 r）</span><span class="lgi"><i class="lgm seg" style="background:#c9d2de"></i>相离 / 相切 / 相交</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>移动中的直线</span><span class="lgi"><i class="lgm dash" style="border-top-color:#b83a2e"></i>圆心到直线的距离 d</span></div>
+          <figcaption>图 16　圆心到直线的距离与半径的大小关系，决定了三种位置关系</figcaption>
+        </figure>
+        <div class="eg"><span class="q">例：直线 <x-m>3x+4y-5=0</x-m> 与圆 <x-m>(x-1)^2+(y-2)^2=4</x-m>。圆心 <x-m>(1,2)</x-m>，半径 r=2。圆心到直线距离 <x-m>d=\frac{|3+8-5|}{5}=\frac65\lt2</x-m>，所以相交。弦长 <x-m>|AB|=2\sqrt{4-\left(\frac65\right)^2}=2\sqrt{\frac{64}{25}}=\frac{16}{5}</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">切线方程与切点弦<span class="lbl">方法</span></div>
+        <p class="note">直线与圆相切，有两个常用入手点：圆心到直线的距离等于半径；或圆心与切点的连线垂直于切线。根据使用哪一个条件，可以得到不同的解法。</p>
+        <p class="note">过圆上一点 <x-m>P(x_0,y_0)</x-m> 的切线：圆 <x-m>x^2+y^2=r^2</x-m>，切点 P 处的半径 OP 斜率（P 不在坐标轴上时）为 <x-m>\frac{y_0}{x_0}</x-m>，切线垂直于 OP，斜率为 <x-m>-\frac{x_0}{y_0}</x-m>，点斜式整理得 <x-m>x_0x+y_0y=r^2</x-m>。这个结论对 P 在坐标轴上也成立（此时 <x-m>x_0=0</x-m> 或 <x-m>y_0=0</x-m>，直接得水平或竖直线）。对一般圆 <x-m>(x-a)^2+(y-b)^2=r^2</x-m>，过圆上一点 <x-m>P(x_0,y_0)</x-m> 的切线为 <x-m>(x_0-a)(x-a)+(y_0-b)(y-b)=r^2</x-m>。</p>
+        <p class="note">过圆外一点 <x-m>Q(x_1,y_1)</x-m> 作圆的切线：一般有两条。设切线斜率 k（先检查斜率是否存在），写成点斜式 <x-m>y-y_1=k(x-x_1)</x-m>，用圆心到直线距离等于 r 列方程，解出 k；若二次方程只有一个解，说明另一条切线是竖直的，别漏。也可以设切点 <x-m>P(x_0,y_0)</x-m>，联立 P 在圆上与 OP⊥QP 两个条件解切点。</p>
+        <p class="note">切点弦方程：过圆外一点 <x-m>Q(x_1,y_1)</x-m> 作圆的两条切线，切点分别为 A、B，则过 A、B 的直线（切点弦）方程为 <x-m>x_1x+y_1y=r^2</x-m>（对圆 <x-m>x^2+y^2=r^2</x-m>；一般圆相应替换）。它看起来和过圆上一点的切线方程形式相同，但这里的 <x-m>(x_1,y_1)</x-m> 是把 Q 代入左边得到的法线方向，意义是两切点都满足这个一次方程，因此两点确定这条直线。</p>
+        <div class="eg"><span class="q">例：求过点 <x-m>Q(3,0)</x-m> 且与圆 <x-m>x^2+y^2=1</x-m> 相切的直线方程。设切线斜率 k，方程 <x-m>y=k(x-3)</x-m>，即 <x-m>kx-y-3k=0</x-m>。圆心到直线距离 <x-m>\frac{|{-3k}|}{\sqrt{k^2+1}}=1</x-m>，平方得 <x-m>9k^2=k^2+1</x-m>，<x-m>8k^2=1</x-m>，<x-m>k=\pm\frac{1}{2\sqrt2}=\pm\frac{\sqrt2}4</x-m>。所以两条切线为 <x-m>y=\pm\frac{\sqrt2}4(x-3)</x-m>。竖直直线 <x-m>x=3</x-m> 到圆心距离为 3，不相切，没有漏解。</span></div>
+        <p class="note">切线问题中“斜率是否存在”一定要先讨论。若设斜率的二次方程解出两个 k，说明两条切线都不竖直；若只解出一个 k，别忘了检查竖直直线 <x-m>x=x_1</x-m>。切线与半径垂直的依据是圆的切线定义；圆与直线相切的位置关系判定见上一张卡片。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">圆与圆的位置关系<span class="lbl">判定</span></div>
+        <p class="note">两个圆的位置关系由圆心距 d 与两半径 <x-m>r_1,r_2</x-m> 的大小决定。设两圆圆心距为 d：</p>
+        <table class="tbl">
+          <tr><th>关系</th><th>条件</th><th>公共点个数</th></tr>
+          <tr><td>外离</td><td><x-m>d\gt r_1+r_2</x-m></td><td>0</td></tr>
+          <tr><td>外切</td><td><x-m>d=r_1+r_2</x-m></td><td>1</td></tr>
+          <tr><td>相交</td><td><x-m>|r_1-r_2|\lt d\lt r_1+r_2</x-m></td><td>2</td></tr>
+          <tr><td>内切</td><td><x-m>d=|r_1-r_2|</x-m></td><td>1</td></tr>
+          <tr><td>内含</td><td><x-m>d\lt|r_1-r_2|</x-m></td><td>0（重合是特殊情况）</td></tr>
+        </table>
+        <p class="note d">这些条件来自三角形三边关系：两圆相交时，两个圆心和交点构成三角形，三边为 <x-m>r_1,r_2,d</x-m>，三角形两边之和大于第三边、两边之差小于第三边，恰好给出 <x-m>|r_1-r_2|\lt d\lt r_1+r_2</x-m>；取等号时三点共线，两圆相切。</p>
+        <p class="note">两圆相交时，公共弦所在直线的方程可以用两个圆的一般方程相减得到：<x-m>C_1:x^2+y^2+D_1x+E_1y+F_1=0</x-m>，<x-m>C_2:x^2+y^2+D_2x+E_2y+F_2=0</x-m>，相减消去二次项得 <x-m>(D_1-D_2)x+(E_1-E_2)y+(F_1-F_2)=0</x-m>，这就是两圆公共弦所在直线（或根轴）的方程。若两圆相切，这条直线就是公切线在切点处的切线。</p>
+        <div class="eg"><span class="q">例：<x-m>C_1:x^2+y^2-4x=0</x-m>（圆心 <x-m>(2,0)</x-m>，r=2）与 <x-m>C_2:x^2+y^2-2y=0</x-m>（圆心 <x-m>(0,1)</x-m>，r=1）。圆心距 <x-m>d=\sqrt{(2-0)^2+(0-1)^2}=\sqrt5</x-m>，而 <x-m>|r_1-r_2|=1\lt\sqrt5\lt3=r_1+r_2</x-m>，所以两圆相交。两式相减得 <x-m>-4x+2y=0</x-m>，即 <x-m>y=2x</x-m>，这是公共弦所在直线。</span></div>
+        <p class="note">圆与圆的位置关系、直线与圆的位置关系都是“距离与半径比较”，和后面圆锥曲线中“联立方程判别式”的思路一脉相承。圆的一般方程配方与一元二次方程配方相似，见 <a href="ch01-s4.html">1.4 一元二次不等式</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求圆心为 <x-m>C(1,2)</x-m> 且经过原点 O 的圆的方程。</div><div class="qt-a">
+          <p class="st">半径等于圆心到圆上一点的距离。</p>
+          <div class="calc">
+            <div class="cl"><x-m>r=|CO|=\sqrt{(1-0)^2+(2-0)^2}=\sqrt5</x-m></div>
+            <div class="ar"><i></i><span>两点距离公式</span></div>
+            <div class="cl"><x-m>(x-1)^2+(y-2)^2=5</x-m></div>
+            <div class="ar"><i></i><span>标准方程</span><span class="why">圆心 (1,2)，半径平方 5</span></div>
+          </div>
+          <p class="st">展开为 <x-m>x^2+y^2-2x-4y=0</x-m>，可作为一般式答案。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断直线 <x-m>3x+4y-5=0</x-m> 与圆 <x-m>(x-1)^2+(y-2)^2=4</x-m> 的位置关系，若相交求弦长。</div><div class="qt-a">
+          <p class="st">圆心 <x-m>(1,2)</x-m>，半径 <x-m>r=2</x-m>。点到直线距离 <x-m>d=\frac{|3+8-5|}{5}=\frac65</x-m>。</p>
+          <p class="st">因为 <x-m>d\lt r</x-m>，相交。弦长 <x-m>2\sqrt{r^2-d^2}=2\sqrt{4-\frac{36}{25}}=2\cdot\frac85=\frac{16}{5}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求过点 <x-m>Q(3,0)</x-m> 且与圆 <x-m>x^2+y^2=1</x-m> 相切的直线方程。</div><div class="qt-a">
+          <p class="st">设切线 <x-m>y=k(x-3)</x-m>（先设斜率存在），圆心到切线的距离等于半径：</p>
+          <p class="st"><x-m>\frac{|{-3k}|}{\sqrt{k^2+1}}=1\Rightarrow 9k^2=k^2+1\Rightarrow k=\pm\frac{\sqrt2}4</x-m>。</p>
+          <p class="st">两条切线为 <x-m>y=\frac{\sqrt2}4(x-3)</x-m> 与 <x-m>y=-\frac{\sqrt2}4(x-3)</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断圆 <x-m>C_1:x^2+y^2-4x=0</x-m> 与圆 <x-m>C_2:x^2+y^2-2y=0</x-m> 的位置关系，并求公共弦所在直线。</div><div class="qt-a">
+          <p class="st"><x-m>C_1</x-m> 配方 <x-m>(x-2)^2+y^2=4</x-m>，圆心 <x-m>(2,0)</x-m>，半径 2；<x-m>C_2</x-m> 配方 <x-m>x^2+(y-1)^2=1</x-m>，圆心 <x-m>(0,1)</x-m>，半径 1。</p>
+          <p class="st">圆心距 <x-m>d=\sqrt{2^2+(-1)^2}=\sqrt5</x-m>，满足 <x-m>|2-1|\lt\sqrt5\lt3</x-m>，两圆相交。</p>
+          <p class="st">两圆方程相减：<x-m>-4x+2y=0</x-m>，即公共弦所在直线 <x-m>y=2x</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch09-s1.html">← 9.1 直线</a>
+<a href="ch09.html">本章目录</a>
+<a href="ch09-s3.html">9.3 椭圆 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

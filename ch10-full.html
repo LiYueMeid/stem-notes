@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十 计数原理与二项式定理（整章） · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">十 计数原理与二项式定理</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" class="on" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">十</span>计数原理与二项式定理</h1>
+  <nav class="secnav"><a href="#s1">10.1 两个基本原理</a><a href="#s2">10.2 排列与组合</a><a href="#s3">10.3 二项式定理</a></nav>
+</div>
+<p class="full-hint">当前是整章连续阅读版，适合通读或打印。想按小节分开看：<a href="ch10.html">回到本章导览</a>。</p>
+<section class="ch" id="c10">
+      <p class="lead">数数看起来简单，但在“有多少种不同的方法”“有多少个不同的排列”这类问题里，数错、重复数、漏数非常常见。计数原理这一章给出两个最基本的计数原则：分类用加法，分步用乘法；再由此推出排列数、组合数公式，并用它们展开 <x-m>(a+b)^n</x-m>，得到二项式定理。高考中这一部分常出现在选择、填空，也会作为概率问题的基础。</p>
+      <p class="note flow">需要的前置知识只有整数运算和加法、乘法。新的记号如 <x-m>A_n^m</x-m>（排列数）、<x-m>C_n^m</x-m>（组合数）、<x-m>n!</x-m>（阶乘）都会在读到时解释含义和读法。计数时每一步都问自己两个问题：这步是在分类还是分步？有没有重复或遗漏？</p>
+
+      <details class="deriv">
+        <summary>本章记号与读法（点击展开）</summary>
+        <table class="tbl">
+          <tr><th style="width:24%">记号</th><th style="width:30%">读法</th><th>含义</th></tr>
+          <tr><td><x-m>n!</x-m></td><td>n 的阶乘</td><td><x-m>n!=n\times(n-1)\times\cdots\times2\times1</x-m>，规定 <x-m>0!=1</x-m></td></tr>
+          <tr><td><x-m>A_n^m</x-m></td><td>从 n 个不同元素中取 m 个的排列数</td><td>取出 m 个并按顺序排成一列的方法数</td></tr>
+          <tr><td><x-m>C_n^m</x-m></td><td>从 n 个不同元素中取 m 个的组合数</td><td>取出 m 个作为一组、不计顺序的方法数（也写作 <x-m>\binom nm</x-m>）</td></tr>
+          <tr><td><x-m>\binom nk</x-m></td><td>n 选 k</td><td>与 <x-m>C_n^k</x-m> 相同，二项式定理中常用这个写法</td></tr>
+          <tr><td><x-m>\sum</x-m></td><td>求和号（sigma）</td><td><x-m>\sum_{k=0}^n a_k=a_0+a_1+\cdots+a_n</x-m></td></tr>
+        </table>
+        <p class="note">约定 <x-m>m,n</x-m> 是正整数且 <x-m>m\le n</x-m>；部分记号中 <x-m>A_n^m</x-m> 也写成 <x-m>P_n^m</x-m>。本章的公式都从乘法原理或排列组合定义推出，不要求死记。</p>
+      </details>
+
+      <h3 class="sec" id="s1">10.1 两个基本原理</h3>
+      <p class="note">从甲地到乙地有三条火车路线、两条汽车路线。如果只坐一种交通工具，共有 3+2=5 种不同的走法；如果先从甲地到丙地有 3 条路，再从丙地到乙地有 2 条路，走完全程共有 3×2=6 种走法。前一种情况每一类办法都能独立完成“到达乙地”这件事，用加法；后一种情况必须依次完成两步，用乘法。整个计数的基本规则就是这两种。</p>
+
+      <div class="item">
+        <div class="name">分类加法计数原理<span class="lbl">原理</span></div>
+        <p class="note">完成一件事有几类不同的方案，每一类中的任何一种方法都能单独把这件事做完，且各类方法互不重复、没有遗漏，那么完成这件事的方法总数等于各类方法数之和。</p>
+        <div class="fml"><x-m>N=m_1+m_2+\cdots+m_k</x-m></div>
+        <p class="note">例如从 3 本不同的数学书和 2 本不同的物理书中任选一本：选数学书有 3 类方法、选物理书有 2 类方法，任一本都能达到“选一本书”的目的，共 5 种。若书架上还有 4 本不同的语文书，共 <x-m>3+2+4=9</x-m> 种。</p>
+        <p class="note">用加法原理的关键是分类的标准要“不重不漏”：每一类里的办法彼此不能重复（同一件事不能既算在数学书里又算在物理书里），所有可能的办法都要被某一类覆盖。如果发现某些方法被数了两次，要把重复的部分减掉，或者调整分类标准；如果有方法没有归入任何一类，要补上。</p>
+        <div class="eg"><span class="q">例：用数字 1、2、3、4、5 组成没有重复数字的两位数，其中个位是偶数的有多少个？个位只能是 2 或 4，分成两类：个位为 2 时十位有 4 种选择；个位为 4 时十位也有 4 种选择。两类互不重复，共 <x-m>4+4=8</x-m> 个。</span></div>
+        <p class="note">分类加法原理与集合的容斥原理（<a href="ch01-s1.html">1.1 集合</a>）相关：分类不重不漏，就是各类方案对应的集合两两不交且并集是全部方案。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">分步乘法计数原理<span class="lbl">原理</span></div>
+        <p class="note">完成一件事需要依次经过 n 个步骤，完成每一步分别有 <x-m>m_1,m_2,\cdots,m_n</x-m> 种不同的方法，并且每一步的选择不影响其他步骤的方法数，那么完成这件事的方法总数等于各步方法数的乘积。</p>
+        <div class="fml"><x-m>N=m_1\times m_2\times\cdots\times m_n</x-m></div>
+        <p class="note">上面“甲经丙到乙”的例子中，第一步选甲到丙的路线有 3 种，第二步选丙到乙的路线有 2 种，两步缺一不可，完成全程的方法数是 3×2=6。又如从 4 名同学中选 1 名班长、再选 1 名副班长（可以不同人兼任？如果不允许兼任，第二步剩 3 人），若允许同一人兼任则有 4×4=16 种；若班长和副班长必须不同，则 4×3=12 种。每一步的选择数取决于上一步是否有限制，写乘法前要把这种依赖关系考虑清楚。</p>
+        <p class="note">分步乘法原理与排列数公式直接相关：从 n 个不同元素中依次取 m 个排好，每一步的选法数为 n, n−1, …, n−m+1，全部相乘就是 <x-m>A_n^m</x-m>，见 <a href="#s2">10.2</a>。</p>
+        <div class="eg"><span class="q">例：用数字 1、2、3、4 组成没有重复数字的三位数，有多少个？第一步选百位有 4 种，第二步选十位有剩下 3 种，第三步选个位有剩下 2 种，三步完成一个三位数，共 <x-m>4\times3\times2=24</x-m> 个。</span></div>
+        <p class="note">分步乘法与分类加法容易混：问“还能不能再分情况”用分类（加法），问“先做完哪一步再接着做”用分步（乘法）。一道题也可以先分类、每一类内再分步：例如选男生女生各一名当班长和副班长，先分类“班长是男生还是女生”（2 类），每一类里再分步选人（3×5），总数 <x-m>2\times3\times5=30</x-m>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>书架上层有 5 本不同的数学书，下层有 4 本不同的语文书，从中任取一本书，有多少种不同的取法？</div><div class="qt-a">
+          <p class="st">取一本数学书或一本语文书都能完成“取一本书”，这是分类。</p>
+          <p class="st">两类互不重复，共 <x-m>5+4=9</x-m> 种。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>从 A 地到 B 地有 3 条不同的路，从 B 地到 C 地有 2 条不同的路，从 A 地经过 B 地到 C 地有多少种走法？</div><div class="qt-a">
+          <p class="st">先选 A 到 B 的路（3 种），再选 B 到 C 的路（2 种），两步都完成才能从 A 到 C，这是分步。</p>
+          <p class="st">共 <x-m>3\times2=6</x-m> 种走法。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>用数字 1、2、3、4、5 可以组成多少个没有重复数字的三位偶数？</div><div class="qt-a">
+          <p class="st">先看个位：只能是 2 或 4，有 2 种选法。</p>
+          <p class="st">个位选好后，百位从剩下的 4 个数字中选（4 种），十位再从剩下的 3 个中选（3 种）。分步完成，共 <x-m>2\times4\times3=24</x-m> 个。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>某班有 3 名男生、5 名女生，从中选出 1 名男生和 1 名女生分别担任班长和副班长（一人一职），有多少种不同的选法？</div><div class="qt-a">
+          <p class="st">先定性别分工：班长是男生、副班长是女生，或者班长是女生、副班长是男生，两类，共 2 种情况。</p>
+          <p class="st">每一类中：选男生有 3 种，选女生有 5 种，分步相乘 3×5=15 种。</p>
+          <p class="st">两类相加：<x-m>2\times15=30</x-m> 种。</p>
+        </div></div>
+      </details>
+
+      <h3 class="sec" id="s2">10.2 排列与组合</h3>
+      <p class="note">从 5 名同学中选 3 名排成一排，和从 5 名同学中选 3 名作为一组参加某项活动，有什么不同？前者要考虑顺序：谁是第一、第二、第三；后者只看选了哪 3 个人，不考虑顺序。前者叫排列，后者叫组合。把“是否讲顺序”分清，是这一节的核心。</p>
+
+      <div class="item">
+        <div class="name">排列与排列数<span class="lbl">定义</span></div>
+        <p class="note">从 n 个不同的元素中取出 m（<x-m>m\le n</x-m>）个元素，按照一定的顺序排成一列，叫从 n 个不同元素中取出 m 个元素的一个排列；所有不同排列的个数叫排列数，记作 <x-m>A_n^m</x-m>，读作“A n 取 m”。</p>
+        <div class="fml"><x-m>A_n^m=n(n-1)(n-2)\cdots(n-m+1)=\frac{n!}{(n-m)!}\qquad(n\ge m\ge1)</x-m></div>
+        <p class="note d">推导：按位置依次选。第一个位置有 n 种选法；第二个位置不能选已经用过的，有 <x-m>n-1</x-m> 种；第三个位置有 <x-m>n-2</x-m> 种；……；第 m 个位置有 <x-m>n-m+1</x-m> 种。每一步都必须完成才能排成 m 个位置，用分步乘法原理，全部相乘得第一个等式。又 <x-m>n!=n(n-1)\cdots(n-m+1)\cdot(n-m)!</x-m>，两边除以 <x-m>(n-m)!</x-m> 得第二个等式（要求 <x-m>(n-m)!</x-m> 有意义，规定 <x-m>0!=1</x-m>）。</p>
+        <p class="note">特例：从 n 个元素中取 n 个的排列数 <x-m>A_n^n=n!</x-m>，叫全排列；<x-m>1!=1</x-m>，<x-m>0!=1</x-m> 是人为规定的，这样公式 <x-m>A_n^m=\frac{n!}{(n-m)!}</x-m> 在 <x-m>m=n</x-m> 时也成立。</p>
+        <div class="eg"><span class="q">例：从 5 名同学中选 3 名排成一排，第一个位置有 5 种、第二个 4 种、第三个 3 种，共 <x-m>A_5^3=5\times4\times3=60</x-m> 种。<br>若选 3 名分别担任语文、数学、英语课代表，也是 60 种，因为职位不同相当于顺序不同。</span></div>
+        <p class="note">排列数是“有序选取”，与后面直线上点的排列、比赛中名次等“顺序有意义”的问题对应；只问“选哪些人”“组成一个集合”不计顺序的，用下一张卡片的组合数。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">组合与组合数<span class="lbl">定义</span></div>
+        <p class="note">从 n 个不同元素中取出 m（<x-m>m\le n</x-m>）个元素合成一组，不考虑这 m 个元素之间的顺序，叫一个组合；不同组合的个数叫组合数，记作 <x-m>C_n^m</x-m>，读作“C n 取 m”或“从 n 个中选 m 个”。</p>
+        <div class="fml"><x-m>C_n^m=\frac{A_n^m}{A_m^m}=\frac{n!}{m!(n-m)!}\qquad(0\le m\le n)</x-m></div>
+        <p class="note d">推导：从 n 个元素中选 m 个排成一列有 <x-m>A_n^m</x-m> 种排法。每一种“组合”里的 m 个元素，内部还可以有 <x-m>A_m^m=m!</x-m> 种不同的排列。所以 <x-m>A_n^m=C_n^m\cdot m!</x-m>，两边除以 m! 得公式。约定 <x-m>C_n^0=C_n^n=1</x-m>：从 n 个里一个都不选或全选，都只有一种选法。这个公式也可写成 <x-m>C_n^m=\frac{n(n-1)\cdots(n-m+1)}{m(m-1)\cdots1}</x-m>，计算时上下都是 m 个数相乘，往往更好算。</p>
+        <p class="note">组合数有对称性 <x-m>C_n^m=C_n^{n-m}</x-m>：从 n 个里选出 m 个，等价于确定“剩下不选的 n−m 个”；两边的公式直接验证也对。<x-m>C_n^0=C_n^n=1</x-m>，<x-m>C_n^1=n</x-m>。</p>
+        <div class="eg"><span class="q">例：从 5 名同学中选 3 名参加座谈会（不分顺序），是组合问题：<x-m>C_5^3=\frac{5\times4\times3}{3\times2\times1}=10</x-m> 种。<br>若题目是“选 3 名分别担任三个不同职务”，则是排列：<x-m>A_5^3=60</x-m> 种。同一批人，排不排列差 3! 倍。</span></div>
+        <p class="note">组合数公式与二项式系数是同一个数，下一节展开 <x-m>(a+b)^n</x-m> 时会看到 <x-m>\binom nk=C_n^k</x-m>；排列组合也是概率中古典概型计数的工具，见 <a href="ch11-s1.html">11.1 基本概率公式</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">常见计数策略<span class="lbl">方法</span></div>
+        <p class="note">有了排列数和组合数公式，具体题目还需要选择“先固定哪个元素/位置”“是否允许相邻”“是否要分类”等策略。常见有五种。</p>
+        <p class="note"><b>特殊元素或特殊位置优先。</b>如果题目对某个元素或位置有特别要求（如甲不能站中间、首位不能为 0），先安排它，再用排列组合数安排剩下的，可以避免分类过多。</p>
+        <p class="note"><b>捆绑法（相邻问题）。</b>要求几个元素必须相邻时，把它们看成一个整体，与其余元素一起排列，再考虑整体内部这几个元素的排列。例如 5 人排队，甲乙必须相邻：把甲乙捆成一个整体，共 4 个单位排列有 <x-m>A_4^4=4!</x-m> 种，内部甲乙有 <x-m>2!=2</x-m> 种，共 <x-m>4!\times2!=48</x-m> 种。</p>
+        <p class="note"><b>插空法（不相邻问题）。</b>要求几个元素不能相邻时，先排好其他元素，再把不能相邻的元素插到它们之间的空隙中。例如 3 个男生和 2 个女生排队，女生不相邻：先排 3 个男生有 <x-m>3!=6</x-m> 种，3 个男生形成 4 个空位（包括两端），选 2 个给女生并排列有 <x-m>A_4^2=12</x-m> 种，共 <x-m>6\times12=72</x-m> 种。</p>
+        <p class="note"><b>间接法（正难则反）。</b>直接计算情况多时，可以先算全部，再减去不合要求的情况。例如从 5 男 3 女中选 3 人，至少 1 名女生：全部选法 <x-m>C_8^3=56</x-m>，全为男生的选法 <x-m>C_5^3=10</x-m>，所以至少 1 名女生有 <x-m>56-10=46</x-m> 种。</p>
+        <p class="note"><b>分组与分配。</b>把元素分成若干组，若各组人数相同（平均分组），组与组之间交换不产生新的分组，要除以组数的阶乘；若还要把不同的组分配给不同的对象，再乘上分配的方式数。例如 6 人平均分成 3 组，每组 2 人：先分步选人有 <x-m>C_6^2C_4^2C_2^2</x-m> 种，但三组交换顺序被重复计算了 <x-m>3!</x-m> 次，所以分组数为 <x-m>\frac{C_6^2C_4^2C_2^2}{3!}=15</x-m> 种。若再把这三组分别派到三个不同的岗位，每组可任选一个岗位，有 <x-m>15\times3!=90</x-m> 种。</p>
+        <div class="eg"><span class="q">例：从 4 名男生、3 名女生中选 3 人参加比赛，要求至少有 1 名女生。用间接法：全部 <x-m>C_7^3=35</x-m>，全为男生 <x-m>C_4^3=4</x-m>，故有 <x-m>35-4=31</x-m> 种。</span></div>
+        <p class="note">排列组合题的关键是先定性（有序/无序），再定策略（分类/分步、特殊优先、捆绑/插空、间接）。检查结果时可以换一种方法或从另一个角度验证，避免重复计数。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>从 5 名同学中选 3 名排成一排，有多少种不同的排法？</div><div class="qt-a">
+          <p class="st">位置有顺序，是排列问题。</p>
+          <div class="calc">
+            <div class="cl"><x-m>A_5^3=5\times4\times3</x-m></div>
+            <div class="ar"><i></i><span>依次选三个位置</span><span class="why">第一位 5 种，第二位 4 种，第三位 3 种</span></div>
+            <div class="cl"><x-m>=60</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>从 5 名同学中选 3 名参加座谈会（不区分顺序），有多少种选法？</div><div class="qt-a">
+          <p class="st">不区分顺序，是组合问题：<x-m>C_5^3=\frac{5\times4\times3}{3\times2\times1}=10</x-m> 种。</p>
+          <p class="st">也可以由排列数除以内部顺序：<x-m>A_5^3/A_3^3=60/6=10</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>从 5 名男生和 3 名女生中选 3 人，要求至少有 1 名女生，有多少种选法？</div><div class="qt-a">
+          <p class="st">用间接法：总数减去全是男生的选法。</p>
+          <p class="st"><x-m>C_8^3-C_5^3=56-10=46</x-m> 种。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>5 个人排成一排，甲、乙两人必须相邻，有多少种排法？</div><div class="qt-a">
+          <p class="st">把甲乙捆成一个整体，与其余 3 人共 4 个对象排列，<x-m>4!=24</x-m> 种；甲乙内部有 <x-m>2!=2</x-m> 种顺序。</p>
+          <p class="st">共 <x-m>24\times2=48</x-m> 种。</p>
+        </div></div>
+      </details>
+
+      <h3 class="sec" id="s3">10.3 二项式定理</h3>
+      <p class="note">计算 <x-m>(a+b)^2=a^2+2ab+b^2</x-m>，<x-m>(a+b)^3=a^3+3a^2b+3ab^2+b^3</x-m>。系数 1,2,1 和 1,3,3,1 看起来有规律；再展开四次方，规律更明显。这些系数正是组合数 <x-m>C_n^k</x-m>，原因可以直接用上一节的组合计数解释：展开 <x-m>(a+b)^n</x-m> 时，从每个括号里选 a 或 b，一共会乘出 <x-m>a^{n-k}b^k</x-m> 这样的项，而能得到它的选法数就是从 n 个括号中选 k 个出 b 的方法数。</p>
+
+      <div class="item">
+        <div class="name">二项式定理<span class="lbl">定理</span></div>
+        <div class="fml"><x-m>(a+b)^n=\sum_{k=0}^{n}C_n^k a^{n-k}b^k=C_n^0a^n+C_n^1a^{n-1}b+\cdots+C_n^nb^n</x-m></div>
+        <p class="note d">推导（组合解释）：<x-m>(a+b)^n</x-m> 是 n 个括号 <x-m>(a+b)</x-m> 相乘。展开时每个括号里选 a 或选 b，若其中恰有 k 个括号选了 b、其余 <x-m>n-k</x-m> 个选了 a，乘出来的项就是 <x-m>a^{n-k}b^k</x-m>。先决定“哪些括号选 b”，从 n 个位置中选 k 个，有 <x-m>C_n^k</x-m> 种选法，所以 <x-m>a^{n-k}b^k</x-m> 的系数是 <x-m>C_n^k</x-m>。把所有 k=0,1,…,n 的项加起来就是右边的和式。这个系数 <x-m>C_n^k</x-m> 叫二项式系数（区别于后面“项的系数”）。</p>
+        <p class="note">展开式一共有 n+1 项，按 a 的指数从 n 递减到 0、b 的指数从 0 递增到 n 排列；每一项中 a、b 的指数之和都是 n。注意 <x-m>(a+b)^n</x-m> 与 <x-m>(a-b)^n</x-m> 的区别：后者是 <x-m>(a+(-b))^n</x-m>，通项中 b 要带上 <x-m>(-1)^k</x-m> 的符号。</p>
+        <div class="eg"><span class="q">例：展开 <x-m>(x+2)^4</x-m>。<x-m>C_4^0 x^4+C_4^1 x^3\cdot2+C_4^2x^2\cdot2^2+C_4^3x\cdot2^3+C_4^4\cdot2^4=x^4+8x^3+24x^2+32x+16</x-m>。这里 <x-m>a=x,b=2</x-m>，每一项的 b 的幂次和系数 2 都要算进去。</span></div>
+        <p class="note">二项式定理和 <a href="ch01-s1.html">1.1 集合</a>中子集个数 <x-m>2^n</x-m> 的联系：令 <x-m>a=b=1</x-m>，左边 <x-m>2^n</x-m>，右边 <x-m>\sum C_n^k</x-m>；组合数的求和恰好也是子集计数，因为选 k 个元素组成子集有 <x-m>C_n^k</x-m> 种方法，所有子集共 <x-m>2^n</x-m> 个。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">通项公式与项的系数<span class="lbl">核心</span></div>
+        <p class="note">展开式中第 <x-m>k+1</x-m> 项叫通项，记作 <x-m>T_{k+1}</x-m>（因为 k 从 0 开始）。由定理，</p>
+        <div class="fml"><x-m>T_{k+1}=C_n^k a^{n-k}b^k\qquad(k=0,1,2,\cdots,n)</x-m></div>
+        <p class="note">使用通项时最容易错的是三处：指数—k 是 b 的指数，a 的指数是 n−k；系数—<x-m>C_n^k</x-m> 只是二项式系数，如果 a、b 本身带有数字系数，项的系数还要乘上它们的幂；符号—如果式子是 <x-m>(a-b)^n</x-m>，要把 b 看成 <x-m>-b</x-m>，每一项带上 <x-m>(-1)^k</x-m>。</p>
+        <p class="note">“二项式系数”与“项的系数”不是一回事：<x-m>C_n^k</x-m> 只与 n、k 有关，永远是正数；项的系数是展开后该项中数字部分，可能含负号，可能含 a、b 的系数幂。例如 <x-m>(2x-1)^5</x-m> 的第 4 项（k=3）：<x-m>T_4=C_5^3(2x)^2(-1)^3=10\cdot4x^2\cdot(-1)=-40x^2</x-m>，二项式系数是 <x-m>C_5^3=10</x-m>，项的系数是 −40。</p>
+        <p class="note">求某个特定项（如常数项、x 的某次幂项）时，先写出通项，把 a、b 的具体式子代入并整理成“系数 × x^m”的形式，让 x 的指数等于题目要求的数，解出 k，再代回通项。</p>
+        <div class="eg"><span class="q">例：求 <x-m>\left(x-\frac1x\right)^6</x-m> 展开式中的常数项。通项 <x-m>T_{k+1}=C_6^k x^{6-k}\left(-\frac1x\right)^k=C_6^k(-1)^kx^{6-2k}</x-m>。常数项要求 x 的指数为 0：<x-m>6-2k=0</x-m>，<x-m>k=3</x-m>。所以常数项 <x-m>T_4=C_6^3(-1)^3=20\times(-1)=-20</x-m>。</span></div>
+        <p class="note">通项公式来自二项式定理，二项式定理来自分步乘法与组合计数，见 <a href="#s2">10.2</a>；求系数问题时也要注意把“项的系数”算全，这是需要与二项式系数区分开的常见陷阱。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">二项式系数的性质与赋值法<span class="lbl">性质</span></div>
+        <p class="note">将 <x-m>(1+x)^n</x-m> 展开得 <x-m>\sum_{k=0}^n C_n^k x^k</x-m>，令 x 取特殊值可以得到二项式系数的几个重要和。</p>
+        <div class="fml"><x-m>C_n^k=C_n^{n-k};\qquad \sum_{k=0}^n C_n^k=2^n;\qquad \sum_{k=0}^n(-1)^kC_n^k=0</x-m></div>
+        <p class="note d">对称性来自组合意义：从 n 个元素中选 k 个，等价于选 n−k 个剩下的。令 x=1 得 <x-m>\sum C_n^k=2^n</x-m>；令 x=−1 得 <x-m>C_n^0-C_n^1+C_n^2-\cdots+(-1)^nC_n^n=0</x-m>。两式相加除以 2，得奇数项二项式系数和等于偶数项二项式系数和，都等于 <x-m>2^{n-1}</x-m>（n≥1 时）。</p>
+        <p class="note">赋值法不仅能求和，还能求系数：例如求 <x-m>(2x+1)^5</x-m> 展开式中所有项系数之和，令 x=1 得 <x-m>(2+1)^5=3^5=243</x-m>；求奇数次项系数和与偶数次项系数和，分别令 x=1 和 x=−1 再加减。注意“二项式系数之和”和“各项系数之和”不同：前者令 x 为使得 a、b 的系数都变成 1 的值（如 <x-m>(1+x)^n</x-m> 中 x=1），后者要代入具体的 a、b。</p>
+        <p class="note">二项式系数还有一个性质：当 n 为偶数时，中间项 <x-m>C_n^{n/2}</x-m> 最大；当 n 为奇数时，中间两项 <x-m>C_n^{(n-1)/2}</x-m> 与 <x-m>C_n^{(n+1)/2}</x-m> 最大且相等。可以通过相邻系数比 <x-m>\frac{C_n^{k+1}}{C_n^k}=\frac{n-k}{k+1}</x-m> 与 1 比大小推出。若题目求“项的系数最大项”，要考虑 a、b 的系数，不能只比较二项式系数。</p>
+        <div class="eg"><span class="q">例：求 <x-m>(1+2x)^5</x-m> 展开式中所有项系数之和，以及 x² 项的系数。所有项系数和令 x=1：<x-m>(1+2)^5=243</x-m>。x² 项：通项 <x-m>T_{k+1}=C_5^k(2x)^k</x-m>，x 的指数为 k，要求 k=2，系数 <x-m>C_5^2\cdot2^2=10\cdot4=40</x-m>。</span></div>
+        <p class="note">赋值法与函数思想相通：把展开式看成关于 x 的多项式，令 x 取 0、1、−1 等特殊值得到系数之间的关系，与 <a href="ch02-s1.html">2.1 定义域与值域</a>中“用特殊点确定函数”的思路相似。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求 <x-m>(2x+1)^6</x-m> 展开式中的第 4 项。</div><div class="qt-a">
+          <p class="st">第 k+1 项的通项，k=3。</p>
+          <div class="calc">
+            <div class="cl"><x-m>T_{k+1}=C_6^k(2x)^{6-k}\cdot1^k</x-m></div>
+            <div class="ar"><i></i><span>通项公式</span><span class="why">a=2x，b=1，n=6</span></div>
+            <div class="cl"><x-m>T_4=C_6^3(2x)^3</x-m></div>
+            <div class="ar"><i></i><span>k=3</span><span class="why">第 4 项对应 k=3，不是 k=4</span></div>
+            <div class="cl"><x-m>=20\cdot8x^3=160x^3</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>\left(x-\frac1x\right)^6</x-m> 展开式中的常数项。</div><div class="qt-a">
+          <p class="st">通项 <x-m>T_{k+1}=C_6^kx^{6-k}(-1)^kx^{-k}=C_6^k(-1)^kx^{6-2k}</x-m>。</p>
+          <p class="st">常数项要求 <x-m>6-2k=0</x-m>，得 <x-m>k=3</x-m>，所以常数项 <x-m>C_6^3(-1)^3=20\times(-1)=-20</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>(1+2x)^5</x-m> 展开式中 x² 项的系数。</div><div class="qt-a">
+          <p class="st">通项 <x-m>T_{k+1}=C_5^k(2x)^k</x-m>，x 的指数为 k，令 k=2。</p>
+          <p class="st">系数为 <x-m>C_5^2\cdot2^2=10\cdot4=40</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>C_n^0+C_n^1+\cdots+C_n^n=2^n</x-m>，并说明当 <x-m>n\ge1</x-m> 时奇数项与偶数项二项式系数之和都等于 <x-m>2^{n-1}</x-m>。</div><div class="qt-a">
+          <p class="st">在 <x-m>(1+x)^n=\sum_{k=0}^nC_n^kx^k</x-m> 中令 x=1，得 <x-m>\sum C_n^k=2^n</x-m>。</p>
+          <p class="st">令 x=−1，得 <x-m>\sum_{k=0}^n(-1)^kC_n^k=0</x-m>，即偶数项系数和等于奇数项系数和。</p>
+          <p class="st">两者相加除以 2，各为 <x-m>2^n/2=2^{n-1}</x-m>（n≥1 时）。</p>
+        </div></div>
+      </details>
+    </section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>相邻 / 不相邻</td><td>“相邻”用捆绑，“不相邻”用插空</td><td>捆绑后视为一个整体，插空先排其余再看空位</td><td>5 人甲乙相邻有 <x-m>2\times4!=48</x-m> 种</td></tr>
+<tr><td>至少 / 至多</td><td>带“至少”“至多”</td><td>优先用反面：总数减去不满足的情况</td><td>至少 1 名女生 = 全部 − 全是男生</td></tr>
+<tr><td>含 0 的排列</td><td>数字里出现 0</td><td>首位不能为 0，先定首位再排其余</td><td>0,1,2,3 组成三位数有 18 个</td></tr>
+<tr><td>二项式</td><td>问常数项 / 指定次数 / 系数最大</td><td>写通项令指数等于目标；系数最大看相邻之比</td><td><x-m>(x^2+\frac1x)^6</x-m> 的 <x-m>x^3</x-m> 项系数是 20</td></tr>
+<tr><td>均分与不均分</td><td>分组是否等量</td><td>均分要除以组数阶乘</td><td>6 人分 3 组：<x-m>\frac{C_6^2C_4^2C_2^2}{3!}</x-m></td></tr>
+<tr><td>隔板法</td><td>相同元素分给不同对象</td><td>插 <x-m>n-1</x-m> 块板</td><td>10 个球分 3 人 <x-m>C_9^2</x-m> 种</td></tr>
+<tr><td>有理项</td><td>展开式中的整数次幂</td><td>令指数为整数求 <x-m>k</x-m></td><td>—</td></tr>
+<tr><td>相邻与间隔并存</td><td>既有相邻又有不相邻</td><td>先捆绑再插空</td><td>—</td></tr>
+</table></section>
+<section class="ch hard" id="hard">
+<h2 style="font-size:24px">进阶与压轴</h2>
+<p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
+<h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
+<div class="item hitem"><div class="name">至少一名女生<span class="lbl">进阶</span></div><p class="qt-q"><span class="tag">题</span>从 5 名男生和 4 名女生中选 3 人，要求至少 1 名女生，有多少种选法？</p><div class="qt-a"><p class="st">“至少一名”用反面算最快：先算不设限制的全部选法 <x-m>C_9^3</x-m>。</p><p class="st"><x-m>C_9^3=\frac{9\times8\times7}{3\times2\times1}=84</x-m>。</p><p class="st">反面是“一个女生都没有”，即全从 5 名男生里选：<x-m>C_5^3=10</x-m>。</p><p class="st">相减：<x-m>84-10=74</x-m>。</p><p class="st ans">74 种。看到“至少”先想反面，比分类讨论快。</p></div></div>
+<div class="item hitem"><div class="name">有 0 的数字排列<span class="lbl">进阶</span></div><p class="qt-q"><span class="tag">题</span>用 0、1、2、3 组成没有重复数字的三位数，共有多少个？</p><div class="qt-a"><p class="st">三位数的首位不能是 0，所以首位只能从 1、2、3 里选，有 3 种。</p><p class="st">剩下两位从其余 3 个数中选 2 个排列：<x-m>A_3^2=6</x-m>。</p><p class="st">相乘：<x-m>3\times6=18</x-m>。</p><p class="st ans">18 个。含 0 的排列题，先处理“首位不能为 0”这个特殊位置。</p></div></div>
+<h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
+<div class="item hitem"><div class="name">二项式中指定次数项<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>求 <x-m>\left(x^2+\frac1x\right)^6</x-m> 展开式中 <x-m>x^3</x-m> 项的系数。</p><div class="qt-a"><p class="st">写出通项：第 <x-m>k+1</x-m> 项为 <x-m>C_6^k\,(x^2)^{6-k}\left(\frac1x\right)^{k}</x-m>。</p><p class="st">整理指数：<x-m>x^{2(6-k)-k}=x^{12-3k}</x-m>。</p><p class="st">要求 <x-m>12-3k=3</x-m>，得 <x-m>k=3</x-m>。</p><p class="st">系数为 <x-m>C_6^3=20</x-m>。</p><p class="st ans">系数是 20。先把通项的指数写成一个式子，再令它等于目标，比一项项展开稳。</p></div></div>
+<div class="item hitem"><div class="name">相邻与位置的双重限制<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>5 个人排成一排，甲、乙不相邻，且丙不在两端，共有多少种排法？</p><div class="qt-a"><p class="st">丙的位置只有 2、3、4 三种，逐个计数比容斥更省事。</p><p class="st">固定丙之后，剩下的 4 个位置排 4 个人，共 <x-m>4!=24</x-m> 种。</p><p class="st">丙在 2 号位时，其余位置是 1、3、4、5，其中相邻的只有 3-4 和 4-5 两对。甲乙占据某一对：2 种选对 × 2（内部顺序）× 2（其余两人）= 8 种不合要求。</p><p class="st">所以丙在 2 号位有 <x-m>24-8=16</x-m> 种。丙在 3 号位时，剩下的是 1、2、4、5，相邻的只有 1-2 和 4-5，同样是 8 种不合要求，也是 16 种。</p><p class="st">丙在 4 号位与 2 号位对称，16 种。</p><p class="st ans"><x-m>16\times3=48</x-m> 种。</p></div></div>
+<h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
+<div class="item hitem"><div class="name">二项式系数最大的项<span class="lbl">竞赛</span></div><p class="qt-q"><span class="tag">题</span>求 <x-m>(1+x)^{10}</x-m> 展开式中系数最大的项。</p><svg class="figsvg" data-name="mpascal" data-geo="36,26,402,230,-0.7,10.7,0,6.4" data-w="460" data-h="280" viewBox="0 0 460 280" width="460" height="280" role="img" aria-label="二项式系数先增后减"><rect x="0" y="0" width="460" height="280" fill="#ffffff"/><g class="fg"><line x1="43.1" y1="241.6" x2="430.9" y2="241.6" stroke="#33465c" stroke-width="1.20"/>
+<line x1="60.7" y1="241.6" x2="60.7" y2="240.9" stroke="#1f4e8c" stroke-width="8"/>
+<text x="60.7" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="60.7" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">0</text>
+<line x1="95.9" y1="241.6" x2="95.9" y2="234.2" stroke="#1f4e8c" stroke-width="8"/>
+<text x="95.9" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">10</text>
+<text x="95.9" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="131.2" y1="241.6" x2="131.2" y2="208.3" stroke="#1f4e8c" stroke-width="8"/>
+<text x="131.2" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">45</text>
+<text x="131.2" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="166.5" y1="241.6" x2="166.5" y2="152.6" stroke="#1f4e8c" stroke-width="8"/>
+<text x="166.5" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">120</text>
+<text x="166.5" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">3</text>
+<line x1="201.7" y1="241.6" x2="201.7" y2="85.9" stroke="#1f4e8c" stroke-width="8"/>
+<text x="201.7" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">210</text>
+<text x="201.7" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">4</text>
+<line x1="237" y1="241.6" x2="237" y2="54.7" stroke="#1f4e8c" stroke-width="8"/>
+<text x="237" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">252</text>
+<text x="237" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">5</text>
+<line x1="272.3" y1="241.6" x2="272.3" y2="85.9" stroke="#1f4e8c" stroke-width="8"/>
+<text x="272.3" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">210</text>
+<text x="272.3" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">6</text>
+<line x1="307.5" y1="241.6" x2="307.5" y2="152.6" stroke="#1f4e8c" stroke-width="8"/>
+<text x="307.5" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">120</text>
+<text x="307.5" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">7</text>
+<line x1="342.8" y1="241.6" x2="342.8" y2="208.3" stroke="#1f4e8c" stroke-width="8"/>
+<text x="342.8" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">45</text>
+<text x="342.8" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">8</text>
+<line x1="378.1" y1="241.6" x2="378.1" y2="234.2" stroke="#1f4e8c" stroke-width="8"/>
+<text x="378.1" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">10</text>
+<text x="378.1" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">9</text>
+<line x1="413.3" y1="241.6" x2="413.3" y2="240.9" stroke="#1f4e8c" stroke-width="8"/>
+<text x="413.3" y="229.6" font-family="'Times New Roman',Times,serif" font-size="9" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="413.3" y="255.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">10</text>
+<circle cx="237" cy="54.7" r="3.4" fill="#b83a2e"/>
+<text x="237" y="44" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#b83a2e" text-anchor="middle" dominant-baseline="central">第 6 项最大 252</text>
+<text x="16" y="266" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#8a97a8" text-anchor="start" dominant-baseline="central">横坐标是 r，纵坐标是组合数 C(10, r)</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>组合数 C(10,r)</span><span class="lgi"><i class="lgm dot" style="background:#b83a2e"></i>最大值</span></div><div class="qt-a"><p class="st">展开后第 <x-m>r+1</x-m> 项的系数是组合数 <x-m>C_{10}^{r}</x-m>。</p><p class="st">组合数先增后减，中间那一项最大：<x-m>n=10</x-m> 时中间是 <x-m>r=5</x-m>。</p><p class="st">该项为 <x-m>C_{10}^{5}x^5</x-m>，系数 <x-m>C_{10}^5=252</x-m>。</p><p class="st ans">第 6 项 <x-m>252x^5</x-m>。若展开式是 <x-m>(a+b)^{10}</x-m> 且 <x-m>a,b</x-m> 不为 1，要比较相邻两项系数之比。</p></div></div>
+</section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
+<nav class="pager">
+  <a href="ch09.html">← 九 解析几何</a>
+  <a href="math.html">目录</a>
+  <a href="ch11.html">十一 概率与统计 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功、能与动量（整章） · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 功、能与动量</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html" class="on">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">三</span>功、能与动量</h1>
+  <nav class="secnav"><a href="#s1">功与功率</a><a href="#s2">动能定理</a><a href="#s3">机械能守恒</a><a href="#s4">动量与碰撞</a></nav>
+</div>
+<p class="full-hint">当前是整章连续阅读版，适合通读或打印。想按小节分开看：<a href="ph03.html">回到本章导览</a>。</p>
+<section class="ch">
+<p class="lead">力学综合题的两条主线：能量与动量。能量关注“做了多少功、转化了多少”，动量关注“碰撞前后速度怎么变”。两套工具的选择依据是题目问的是位移还是速度变化。</p>
+<p class="note flow">能量守恒管“过程”，动量守恒管“碰撞”。</p>
+  <h3 class="sec" id="s1">3.1 功与功率</h3>
+  <div class="item">
+    <div class="name">功<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>W=Fx\cos\theta</x-m></div>
+    <p class="note d">力与位移在力方向上的投影之积。</p>
+    <p class="note">力的方向与位移垂直时不做功；摩擦力做负功，但摩擦生热不等于摩擦力做的功。</p>
+  </div>
+  <div class="item">
+    <div class="name">功率<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>P=\frac{W}{t}=Fv\cos\theta</x-m></div>
+    <p class="note d">平均功率与瞬时功率两个层次。</p>
+    <p class="note">瞬时功率用 P=Fv，车辆启动问题里 v 与 F 相互制约。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>水平拉力 10 N 与水平方向成 60°，拉着物体前进 5 m，求拉力做的功。</div><div class="qt-a"><div class="calc"><div class="cl">解：F = 10 N，θ = 60°，位移 5 m</div><div class="ar"><i></i><span>用功的公式</span><span class="why">功只看力在位移方向上的分量，所以要乘 cosθ</span></div><div class="cl">W = Fx·cosθ</div><div class="ar"><i></i><span>代入</span><span class="why">cos60° = 1/2</span></div><div class="cl">W = 10 × 5 × 1/2 = 25 J</div><div class="ar"><i></i><span>检查符号</span><span class="why">拉力与位移夹角为锐角，功为正</span></div><div class="cl">拉力的功 25 J</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若物体质量 2 kg，摩擦因数 0.1，求摩擦力做的功（g=10）。</div><div class="qt-a"><div class="calc"><div class="cl">解：m = 2 kg，μ = 0.1，斜向上拉</div><div class="ar"><i></i><span>先求支持力</span><span class="why">拉力有竖直分量，支持力不再是 mg；先分解再平衡</span></div><div class="cl">N = mg − F·sin60° ≈ 11.3 N</div><div class="ar"><i></i><span>求摩擦力</span><span class="why">f = μN，N 变了摩擦力也变</span></div><div class="cl">f ≈ 1.13 N</div><div class="ar"><i></i><span>算功</span><span class="why">摩擦力与位移反向，夹角 180°，功为负</span></div><div class="cl">W = −f·x ≈ −5.7 J</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体以 2 m/s 匀速上升，受拉力 20 N，求拉力的功率。</div><div class="qt-a"><div class="calc"><div class="cl">解：v = 2 m/s，F = 20 N，匀速上升</div><div class="ar"><i></i><span>用功率公式</span><span class="why">力与速度同向时 P = Fv</span></div><div class="cl">P = 20 × 2</div><div class="ar"><i></i><span>结果</span><span class="why">匀速说明合力为零，但拉力的功率仍按 F 单独算</span></div><div class="cl">P = 40 W</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>汽车以恒定功率 60 kW 行驶，速度 20 m/s，求牵引力。</div><div class="qt-a"><div class="calc"><div class="cl">解：P = 60 kW，v = 20 m/s，求 F</div><div class="ar"><i></i><span>用 P = Fv</span><span class="why">恒定功率下，力与速度成反比</span></div><div class="cl">F = P/v = 60000/20</div><div class="ar"><i></i><span>结果</span><span class="why">速度越大牵引力越小，这是额定功率下的基本关系</span></div><div class="cl">F = 3000 N</div></div></div></div>
+  </details>
+  <h3 class="sec" id="s2">3.2 动能定理</h3>
+  <div class="item">
+    <div class="name">定理<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>W_{\text{合}}=\frac12mv^2-\frac12mv_0^2</x-m></div>
+    <p class="note d">合外力做的总功等于动能的变化。</p>
+    <p class="note">动能定理不关心过程细节，只看初末动能，凡是求“速度”或“位移”且力变化时优先用它。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">这条定理可以只用牛顿第二定律和运动学公式推出来，推的过程也说明了它为什么只跟初末速度有关。</p><div class="calc"><div class="cl">起点：牛顿第二定律 <x-m>F=ma</x-m>，运动学 <x-m>v^2-v_0^2=2ax</x-m></div><div class="ar"><i></i><span>消去加速度</span><span class="why">由第二定律 a = F/m，代进运动学公式</span></div><div class="cl"><x-m>v^2-v_0^2=2\frac Fm x</x-m></div><div class="ar"><i></i><span>两边乘 m/2</span><span class="why">把 F·x 单独留在一边，它就是功</span></div><div class="cl"><x-m>Fx=\frac12mv^2-\frac12mv_0^2</x-m></div><div class="ar"><i></i><span>认出来</span><span class="why">左边是合外力做的功，右边是动能的变化量</span></div><div class="cl"><x-m>W_{\text{合}}=\Delta E_k</x-m></div><div class="ar"><i></i><span>说明适用范围</span><span class="why">推导用了恒力，但定理对变力也成立：把过程切成无穷小段，每段近似恒力再求和</span></div><div class="cl">对变力同样成立</div><div class="ar"><i></i><span>说明好处</span><span class="why">式子只含初末状态，与中间路径无关，所以能绕过过程细节</span></div><div class="cl">只看初末，不问过程</div></div><p class="note">这就是它比牛顿定律好用的原因：牛顿定律要跟踪每一时刻的受力，动能定理只需首尾两个状态。凡是题目问“末速度”“滑行距离”而中间力在变（摩擦、变力、曲线轨道），优先用它。</p></details>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 2 kg 的物体从静止起受 10 N 合力作用前进 2 m，求末速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：m = 2 kg，F合 = 10 N，x = 2 m，初速为零</div><div class="ar"><i></i><span>先求总功</span><span class="why">动能定理只关心合外力做的总功，过程细节不用管</span></div><div class="cl">W = 10 × 2 = 20 J</div><div class="ar"><i></i><span>用动能定理</span><span class="why">总功等于末动能减初动能，这里初动能为零</span></div><div class="cl">20 = ½ × 2 × v²</div><div class="ar"><i></i><span>解出 v</span><span class="why">v² = 20，开方取正</span></div><div class="cl">v = 2√5 m/s</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质量 2 kg 的物体从静止起受 10 N 水平拉力，同时受 4 N 摩擦力，前进 2 m，求末速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：拉力 10 N，摩擦力 4 N，前进 2 m</div><div class="ar"><i></i><span>求合力</span><span class="why">拉力与摩擦力反向，先合成再算总功</span></div><div class="cl">F合 = 6 N</div><div class="ar"><i></i><span>求总功</span><span class="why">合力做的功就是总功</span></div><div class="cl">W = 6 × 2 = 12 J</div><div class="ar"><i></i><span>用动能定理</span><span class="why">初动能为零</span></div><div class="cl">12 = ½ × 2 × v² ⇒ v = 2√3 m/s</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体以 10 m/s 滑上粗糙水平面，摩擦因数 0.2，求滑行距离。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 10 m/s，μ = 0.2，求滑行距离</div><div class="ar"><i></i><span>认做功的力</span><span class="why">水平面上只有摩擦力做功，重力与支持力不做功</span></div><div class="cl">W = −μmgx</div><div class="ar"><i></i><span>用动能定理</span><span class="why">末速度为零，末动能为零</span></div><div class="cl">−μmgx = 0 − ½mv₀²</div><div class="ar"><i></i><span>解出 x</span><span class="why">质量约掉，x = v₀²/(2μg)</span></div><div class="cl">x = 100/4 = 25 m</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体从 5 m 高的光滑斜面滑下，求底端速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：h = 5 m，光滑斜面，求底端速度</div><div class="ar"><i></i><span>认做功的力</span><span class="why">光滑说明无摩擦，只有重力做功</span></div><div class="cl">只有重力做功</div><div class="ar"><i></i><span>列方程</span><span class="why">重力势能减少量等于动能增加量</span></div><div class="cl">mgh = ½mv²</div><div class="ar"><i></i><span>解出 v</span><span class="why">质量约掉，与斜面倾角无关</span></div><div class="cl">v = √(2gh) = 10 m/s</div></div></div></div>
+  </details>
+  <h3 class="sec" id="s3">3.3 机械能守恒</h3>
+<figure class="fig"><svg class="figsvg energy" data-name="energy" data-geo="44,26,390,270,0,5.2,0,5.6" data-w="460" data-h="330" data-anim="energy" viewBox="0 0 460 330" width="460" height="330" role="img" aria-label="机械能守恒中的能量转换"><rect x="0" y="0" width="460" height="330" fill="#ffffff"/><g class="fg"><line x1="119" y1="296" x2="119" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="194" y1="296" x2="194" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="269" y1="296" x2="269" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="344" y1="296" x2="344" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="419" y1="296" x2="419" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="247.8" x2="434" y2="247.8" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="199.6" x2="434" y2="199.6" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="151.4" x2="434" y2="151.4" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="103.1" x2="434" y2="103.1" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="54.9" x2="434" y2="54.9" stroke="#dfe6ef" stroke-width="1"/>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="44" y1="296" x2="434" y2="296"/><path class="hd" d="M434,296 L426,292.4 L426,299.6 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="44" y1="296" x2="44" y2="26"/><path class="hd" d="M44,26 L40.4,34 L47.6,34 Z" fill="#33465c" stroke="none"/></g>
+<line x1="119" y1="300.8" x2="119" y2="291.2" stroke="#33465c" stroke-width="1"/>
+<text x="119" y="310" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="194" y1="300.8" x2="194" y2="291.2" stroke="#33465c" stroke-width="1"/>
+<text x="194" y="310" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="269" y1="300.8" x2="269" y2="291.2" stroke="#33465c" stroke-width="1"/>
+<text x="269" y="310" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">3</text>
+<line x1="344" y1="300.8" x2="344" y2="291.2" stroke="#33465c" stroke-width="1"/>
+<text x="344" y="310" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">4</text>
+<line x1="419" y1="300.8" x2="419" y2="291.2" stroke="#33465c" stroke-width="1"/>
+<text x="419" y="310" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">5</text>
+<line x1="36.5" y1="247.8" x2="51.5" y2="247.8" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="247.8" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">1</text>
+<line x1="36.5" y1="199.6" x2="51.5" y2="199.6" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="199.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">2</text>
+<line x1="36.5" y1="151.4" x2="51.5" y2="151.4" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="151.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">3</text>
+<line x1="36.5" y1="103.1" x2="51.5" y2="103.1" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="103.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">4</text>
+<line x1="36.5" y1="54.9" x2="51.5" y2="54.9" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="54.9" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">5</text>
+<text x="35" y="309" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="456" y="309" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="56" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<path d="M44,54.9 L389,276.7" fill="none" stroke="#1f4e8c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<path d="M44,276.7 L389,54.9" fill="none" stroke="#b83a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<line x1="44" y1="35.6" x2="404" y2="35.6" stroke="#1d7a56" stroke-width="2" stroke-dasharray="6 4" class="cv"/>
+<text x="201.5" y="153.8" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#1d7a56" text-anchor="start" dominant-baseline="central">E_k + E_p = 常量</text>
+<text x="70.2" y="86.3" font-family="'Times New Roman',Times,serif" font-size="11" fill="#1f4e8c" text-anchor="start" dominant-baseline="central" font-style="italic">E_p = mgh</text>
+<text x="235.2" y="86.3" font-family="'Times New Roman',Times,serif" font-size="11" fill="#b83a2e" text-anchor="start" dominant-baseline="central" font-style="italic">E_k</text>
+<line x1="216.5" y1="281.5" x2="216.5" y2="33.2" stroke="#8a97a8" stroke-width="1" stroke-dasharray="3 4" class="dv" id="en-guide"/>
+<circle cx="216.5" cy="165.8" r="3.2" fill="#ffffff" stroke="#1f4e8c" stroke-width="1.6" class="dv" id="en-ep"/>
+<circle cx="216.5" cy="165.8" r="3.2" fill="#ffffff" stroke="#b83a2e" stroke-width="1.6" class="dv" id="en-ek"/>
+<text x="227.8" y="173.1" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#8a97a8" text-anchor="start" dominant-baseline="central">任意位置两者之和不变</text>
+<text x="20" y="320" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#8a97a8" text-anchor="start" dominant-baseline="central">只有重力做功时，动能减少多少，势能就增加多少</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>势能 E_p</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>动能 E_k</span><span class="lgi"><i class="lgm dash" style="border-top-color:#1d7a56"></i>总机械能</span><span class="lgi"><i class="lgm ring" style="border-color:#22303f"></i>任意位置</span></div><figcaption>图 3.3　只有重力做功时，动能与势能此消彼长，总和不变</figcaption></figure>
+  <div class="item">
+    <div class="name">条件与表达式<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>E_{k1}+E_{p1}=E_{k2}+E_{p2}</x-m></div>
+    <p class="note d">只有重力或弹力做功时，机械能守恒。</p>
+    <p class="note">有摩擦或外力做功时不能用守恒，要改用能量守恒或动能定理。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 1 kg 的物体从 5 m 高处自由下落，求落地速度（g=10）。</div><div class="qt-a"><div class="calc"><div class="cl">解：m = 1 kg，h = 5 m，自由下落</div><div class="ar"><i></i><span>判守恒条件</span><span class="why">只有重力做功，没有摩擦和拉力，机械能守恒</span></div><div class="cl">机械能守恒</div><div class="ar"><i></i><span>列等式</span><span class="why">重力势能全部转化为动能</span></div><div class="cl">mgh = ½mv²</div><div class="ar"><i></i><span>解出</span><span class="why">质量约掉，与质量无关</span></div><div class="cl">v = √(2gh) = 10 m/s</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>小球用 1 m 长的绳从水平位置释放，求最低点速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：绳长 1 m，从水平位置释放</div><div class="ar"><i></i><span>找准高度差</span><span class="why">水平位置到最低点，下降的高度正好等于绳长</span></div><div class="cl">h = L = 1 m</div><div class="ar"><i></i><span>用守恒</span><span class="why">绳的拉力始终垂直于速度，不做功，只有重力做功</span></div><div class="cl">mgL = ½mv²</div><div class="ar"><i></i><span>解出</span><span class="why">v = √(2gL)</span></div><div class="cl">v ≈ 4.5 m/s</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若最低点速度需要达到 5 m/s，绳长至少多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：要求最低点速度 5 m/s，求绳长</div><div class="ar"><i></i><span>反解公式</span><span class="why">由 v² = 2gL 解出 L</span></div><div class="cl">L = v²/(2g)</div><div class="ar"><i></i><span>代入</span><span class="why">v = 5，v² = 25</span></div><div class="cl">L = 25/20 = 1.25 m</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体沿粗糙斜面下滑，机械能还守恒吗？</div><div class="qt-a"><div class="calc"><div class="cl">解：粗糙斜面下滑，判断机械能是否守恒</div><div class="ar"><i></i><span>查条件</span><span class="why">机械能守恒要求只有重力或弹力做功，这里摩擦力也做功</span></div><div class="cl">不守恒</div><div class="ar"><i></i><span>算损失量</span><span class="why">机械能的减少量等于摩擦力做的功</span></div><div class="cl">ΔE = μmg·cosθ·x</div><div class="ar"><i></i><span>改写方程</span><span class="why">此时用能量守恒：重力势能减少 = 动能增加 + 摩擦生热</span></div><div class="cl">mgh = ½mv² + μmg·cosθ·x</div></div></div></div>
+  </details>
+  <h3 class="sec" id="s4">3.4 动量与碰撞</h3>
+  <div class="item">
+    <div class="name">动量与冲量<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>p=mv\qquad I=Ft=\Delta p</x-m></div>
+    <p class="note d">动量是矢量，方向与速度相同。</p>
+    <p class="note">求动量变化时必须规定正方向，否则正负号会出错。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">动量定理是牛顿第二定律的另一种写法，只是把“力”换成了“力乘时间”，把“加速度”换成了“速度变化”。</p><div class="calc"><div class="cl">起点：<x-m>F=ma</x-m>，<x-m>a=\frac{v-v_0}{t}</x-m></div><div class="ar"><i></i><span>代入</span><span class="why">把加速度用速度变化与时间表示</span></div><div class="cl"><x-m>F=m\frac{v-v_0}{t}</x-m></div><div class="ar"><i></i><span>两边乘 t</span><span class="why">把时间从分母挪到力上，左边就成了冲量</span></div><div class="cl"><x-m>Ft=mv-mv_0</x-m></div><div class="ar"><i></i><span>认出来</span><span class="why">左边是冲量，右边是动量的变化量</span></div><div class="cl"><x-m>I=\Delta p</x-m></div><div class="ar"><i></i><span>说明用处</span><span class="why">碰撞时间极短时，力很大但难测，用冲量只需知道动量变化</span></div><div class="cl">撞击类问题首选</div><div class="ar"><i></i><span>为什么是矢量式</span><span class="why">p 与 v 同向，所以先规定正方向，符号才对得上</span></div><div class="cl">必须先定正方向</div></div><p class="note">这就是为什么求动量变化必须先规定正方向：动量和冲量都是矢量，方向反了整道题就废了。撞击、缓冲（安全气囊、跳高垫）都用这条：延长作用时间 t，在 Δp 不变的前提下减小 F。</p></details>
+  </div>
+  <div class="item">
+    <div class="name">动量守恒<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>m_1v_1+m_2v_2=m_1v_1'+m_2v_2'</x-m></div>
+    <p class="note d">系统不受外力或合外力为零时，总动量保持不变。</p>
+    <p class="note">碰撞、爆炸、反冲都适用；完全非弹性碰撞时两物体碰后共速。</p>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 1 kg 的球以 4 m/s 与静止的 1 kg 球发生弹性正碰，求碰后两球速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：等质量弹性正碰，v₁ = 4 m/s，v₂ = 0</div><div class="ar"><i></i><span>判类型</span><span class="why">弹性碰撞动量守恒且动能守恒，两个方程都要用</span></div><div class="cl">动量守恒 + 动能守恒</div><div class="ar"><i></i><span>用结论</span><span class="why">等质量弹性碰撞的结论是交换速度，可直接用</span></div><div class="cl">v₁′ = 0，v₂′ = 4 m/s</div><div class="ar"><i></i><span>公式验证</span><span class="why">v₁′ = (m₁−m₂)/(m₁+m₂)·v₁，分子为零</span></div><div class="cl">结果一致</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若两球发生完全非弹性碰撞，求碰后共同速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：完全非弹性碰撞，碰后共速</div><div class="ar"><i></i><span>只用动量守恒</span><span class="why">完全非弹性碰撞动能不守恒，只能用动量</span></div><div class="cl">1 × 4 = (1 + 1)v′</div><div class="ar"><i></i><span>解出</span><span class="why">总质量加倍，速度减半</span></div><div class="cl">v′ = 2 m/s</div><div class="ar"><i></i><span>验算动能</span><span class="why">初动能 8 J，末动能 4 J，损失一半，符合完全非弹性碰撞</span></div><div class="cl">共同速度 2 m/s</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质量 2 kg 的球以 3 m/s 撞静止的 1 kg 球后共速，求共同速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：m₁ = 2 kg，v₁ = 3 m/s，m₂ = 1 kg</div><div class="ar"><i></i><span>用动量守恒</span><span class="why">碰后共速，这是完全非弹性碰撞</span></div><div class="cl">2 × 3 = (2 + 1)v′</div><div class="ar"><i></i><span>解出</span><span class="why">6 除以 3</span></div><div class="cl">v′ = 2 m/s</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>小球以 5 m/s 垂直撞墙后以 4 m/s 反弹，质量 0.2 kg，求动量变化。</div><div class="qt-a"><div class="calc"><div class="cl">解：m = 0.2 kg，撞前 5 m/s，反弹 4 m/s</div><div class="ar"><i></i><span>规定正方向</span><span class="why">动量是矢量，不规定方向正负号必错</span></div><div class="cl">取反弹方向为正</div><div class="ar"><i></i><span>写初末动量</span><span class="why">撞前速度方向与正方向相反，取负号</span></div><div class="cl">p₁ = −1.0，p₂ = 0.8</div><div class="ar"><i></i><span>求变化量</span><span class="why">末减初，负号被减成加号</span></div><div class="cl">Δp = 0.8 + 1 = 1.8 kg·m/s</div><div class="ar"><i></i><span>说方向</span><span class="why">变化量为正，方向与反弹方向相同</span></div><div class="cl">方向沿反弹方向</div></div></div></div>
+  </details>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>动能定理还是机械能守恒</td><td>有没有摩擦、有没有外力做功</td><td>有摩擦用动能定理；只有重力弹力做功才用守恒</td><td>斜面接粗糙水平面只能用动能定理</td></tr>
+<tr><td>动量守恒的条件</td><td>系统合外力是否为零或可忽略</td><td>碰撞、爆炸瞬间近似守恒</td><td>子弹打木块用动量守恒 + 能量损失</td></tr>
+<tr><td>三种碰撞</td><td>碰后是否粘在一起、动能是否损失</td><td>弹性：动量与动能都守恒；完全非弹性：只守恒动量</td><td><x-m>m_1v=(m_1+m_2)v'</x-m></td></tr>
+<tr><td>功率的两种</td><td>平均还是瞬时</td><td><x-m>P=\frac{W}{t}</x-m> 是平均，<x-m>P=Fv</x-m> 是瞬时</td><td>机车启动用 <x-m>P=Fv</x-m></td></tr>
+<tr><td>机车启动</td><td>恒定功率还是恒定加速度</td><td>恒定功率：<x-m>a</x-m> 减小直到匀速；恒定加速度：功率先增后恒定</td><td>最大速度都是 <x-m>v=\frac{P}{f}</x-m></td></tr>
+<tr><td>弹性碰撞</td><td>一维正碰</td><td><x-m>v_1'=\frac{m_1-m_2}{m_1+m_2}v_1</x-m>（<x-m>v_2=0</x-m>）</td><td>—</td></tr>
+<tr><td>机械能守恒条件</td><td>只有重力或弹力做功</td><td>有摩擦就不能用</td><td>—</td></tr>
+<tr><td>效率</td><td>有用功与总功</td><td><x-m>\eta=\frac{W_{\text{有用}}}{W_{\text{总}}}</x-m></td><td>—</td></tr>
+<tr><td>爆炸与反冲</td><td>内力远大于外力</td><td>动量守恒、动能增加</td><td>—</td></tr>
+</table></section>
+<section class="ch opslist">
+<h2 style="font-size:22px">应用题与操作题</h2>
+<p class="note">应用题是把公式放回真实场景，操作题是实验与流程题。两类都不考技巧，考的是条件是否看全、步骤是否漏项。</p>
+<div class="item hitem">
+<div class="name">安全气囊为什么有用<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>汽车以 <x-m>20\,\mathrm{m/s}</x-m> 撞墙，司机质量 <x-m>60\,\mathrm{kg}</x-m>。有气囊时作用时间 <x-m>0.2\,\mathrm{s}</x-m>，无气囊时 <x-m>0.02\,\mathrm{s}</x-m>。求两种情况下司机受到的平均作用力。</p>
+<div class="qt-a">
+<p class="st">动量变化量相同：<x-m>\Delta p=mv=60\times20=1200\,\mathrm{kg\cdot m/s}</x-m>。</p>
+<p class="st">由动量定理 <x-m>F=\frac{\Delta p}{\Delta t}</x-m>。</p>
+<p class="st">有气囊：<x-m>F=\frac{1200}{0.2}=6000\,\mathrm{N}</x-m>；无气囊：<x-m>\frac{1200}{0.02}=60000\,\mathrm{N}</x-m>。</p>
+<p class="st ans">相差 10 倍。气囊的作用是延长作用时间，从而减小作用力。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">起重机的功率<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>起重机把 <x-m>2\,\mathrm{t}</x-m> 的货物在 <x-m>10\,\mathrm{s}</x-m> 内匀速吊高 <x-m>10\,\mathrm{m}</x-m>，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求起重机的平均功率，并说明若改为匀加速吊起功率怎么变。</p>
+<div class="qt-a">
+<p class="st">货物质量 <x-m>2000\,\mathrm{kg}</x-m>，重力 <x-m>2\times10^4\,\mathrm{N}</x-m>。</p>
+<p class="st">匀速时拉力等于重力，做功 <x-m>W=2\times10^4\times10=2\times10^5\,\mathrm{J}</x-m>。</p>
+<p class="st">平均功率 <x-m>P=\frac{W}{t}=2\times10^4\,\mathrm{W}</x-m>。</p>
+<p class="st">匀加速吊起时拉力大于重力，且速度增大，瞬时功率随时间增大。</p>
+<p class="st ans">平均 <x-m>20\,\mathrm{kW}</x-m>；加速阶段功率更大。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">验证机械能守恒<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>用自由落体装置验证机械能守恒，说明纸带的选取与数据处理。</p>
+<div class="qt-a">
+<p class="st">安装：打点计时器竖直固定，纸带穿过限位孔，重物靠近打点计时器。</p>
+<p class="st">操作：先接通电源，再释放纸带。</p>
+<p class="st">选纸带：选点迹清晰、第 1、2 点间距接近 2 mm 的那条（说明初速度接近零）。</p>
+<p class="st">算数据：测某点到起点的距离 <x-m>h</x-m>，用 <x-m>v=\frac{s_{n+1}-s_{n-1}}{2T}</x-m> 求该点速度。</p>
+<p class="st">结论：比较 <x-m>mgh</x-m> 与 <x-m>\frac12mv^2</x-m>，前者略大是因为摩擦与空气阻力。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">验证动量守恒<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>用气垫导轨验证动量守恒，说明为什么它比在水平面上做更可靠。</p>
+<div class="qt-a">
+<p class="st">气垫导轨用气流把滑块托起，几乎消除摩擦力，合外力更接近零。</p>
+<p class="st">用光电门测两个滑块经过的时间，得到各自速度。</p>
+<p class="st">碰撞前后分别测速度，验证 <x-m>m_1v_1+m_2v_2=m_1v_1'+m_2v_2'</x-m>。</p>
+<p class="st">在粗糙水平面上做，摩擦冲量不可忽略，守恒条件不成立。</p>
+<p class="st ans">导轨消除了摩擦，动量守恒的条件更干净；数据也更稳定。</p>
+</div></div>
+</section>
+<section class="ch hard" id="hard">
+<h2 style="font-size:24px">进阶与压轴</h2>
+<p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
+<h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
+<div class="item hitem"><div class="name">额定功率下的最大速度<span class="lbl">进阶</span></div><p class="qt-q"><span class="tag">题</span>汽车质量 <x-m>1000\,\mathrm{kg}</x-m>，额定功率 <x-m>60\,\mathrm{kW}</x-m>，行驶中所受阻力恒为 <x-m>2000\,\mathrm{N}</x-m>。求它能达到的最大速度。</p><div class="qt-a"><p class="st">速度最大时，牵引力与阻力平衡：<x-m>F=f=2000\,\mathrm{N}</x-m>。</p><p class="st">功率 <x-m>P=Fv</x-m>，所以 <x-m>v=\frac{P}{F}</x-m>。</p><p class="st"><x-m>v=\frac{60000}{2000}=30\,\mathrm{m/s}</x-m>。</p><p class="st ans"><x-m>30\,\mathrm{m/s}</x-m>。机车启动的两种模式里，只有“恒定功率”才用 <x-m>P=Fv</x-m> 直接求最大速度。</p></div></div>
+<div class="item hitem"><div class="name">碰撞中的平均作用力<span class="lbl">进阶</span></div><p class="qt-q"><span class="tag">题</span>质量 <x-m>0.5\,\mathrm{kg}</x-m> 的球以 <x-m>10\,\mathrm{m/s}</x-m> 垂直撞墙，以 <x-m>8\,\mathrm{m/s}</x-m> 反弹，与墙接触时间 <x-m>0.1\,\mathrm{s}</x-m>。求墙对球的平均作用力。</p><div class="qt-a"><p class="st">取反弹方向为正，初速度 <x-m>-10</x-m>，末速度 <x-m>8\,\mathrm{m/s}</x-m>。</p><p class="st">动量变化量 <x-m>\Delta p=m(v_2-v_1)=0.5\times(8+10)=9\,\mathrm{kg\cdot m/s}</x-m>。</p><p class="st">由动量定理 <x-m>F\Delta t=\Delta p</x-m>，得 <x-m>F=\frac{9}{0.1}=90\,\mathrm{N}</x-m>。</p><p class="st ans"><x-m>90\,\mathrm{N}</x-m>，方向与反弹方向相同。动量是矢量，正负号丢掉就只剩 <x-m>10\,\mathrm{N}</x-m> 了。</p></div></div>
+<h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
+<div class="item hitem"><div class="name">斜面下滑的动能定理<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>质量 <x-m>2\,\mathrm{kg}</x-m> 的物块从倾角 <x-m>30^\circ</x-m>、高 <x-m>5\,\mathrm{m}</x-m> 的斜面顶端由静止滑下，动摩擦因数 <x-m>\mu=\frac{\sqrt3}{5}</x-m>，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求到达底端的速度。</p><div class="qt-a"><p class="st">斜面长 <x-m>s=\frac{h}{\sin30^\circ}=10\,\mathrm{m}</x-m>。</p><p class="st">摩擦力大小 <x-m>f=\mu mg\cos30^\circ=\frac{\sqrt3}{5}\times20\times\frac{\sqrt3}{2}=6\,\mathrm{N}</x-m>。</p><p class="st">对此过程用动能定理：<x-m>mgh-fs=\frac12mv^2</x-m>。</p><p class="st">代入：<x-m>20\times5-6\times10=100-60=40\,\mathrm{J}</x-m>，即 <x-m>\frac12\times2\times v^2=40</x-m>。</p><p class="st"><x-m>v=\sqrt{40}=2\sqrt{10}\approx6.3\,\mathrm{m/s}</x-m>。</p><p class="st ans"><x-m>2\sqrt{10}\,\mathrm{m/s}</x-m>。有摩擦时用动能定理，把每个力做的功算清楚比套公式稳。</p></div></div>
+<div class="item hitem"><div class="name">完全非弹性碰撞<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>质量 <x-m>2\,\mathrm{kg}</x-m> 的物体以 <x-m>6\,\mathrm{m/s}</x-m> 的速度撞击静止的 <x-m>4\,\mathrm{kg}</x-m> 物体，碰后粘在一起。求碰后共同速度与损失的动能。</p><div class="qt-a"><p class="st">碰撞过程动量守恒（外力冲量忽略）：<x-m>m_1v_1=(m_1+m_2)v</x-m>。</p><p class="st"><x-m>v=\frac{2\times6}{6}=2\,\mathrm{m/s}</x-m>。</p><p class="st">碰前动能 <x-m>E_k=\frac12\times2\times36=36\,\mathrm{J}</x-m>。</p><p class="st">碰后动能 <x-m>E_k'=\frac12\times6\times4=12\,\mathrm{J}</x-m>。</p><p class="st">损失 <x-m>36-12=24\,\mathrm{J}</x-m>，变成了内能。</p><p class="st ans">共同速度 <x-m>2\,\mathrm{m/s}</x-m>，损失动能 <x-m>24\,\mathrm{J}</x-m>。完全非弹性碰撞动能损失最大，但动量一定守恒。</p></div></div>
+<h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
+<div class="item hitem"><div class="name">斜面接水平面<span class="lbl">竞赛</span></div><p class="qt-q"><span class="tag">题</span>物块从高 <x-m>1\,\mathrm{m}</x-m> 的光滑斜面顶端滑下，进入同一高度的粗糙水平面，动摩擦因数 <x-m>0.2</x-m>，<x-m>g=10\,\mathrm{m/s^2}</x-m>。求在水平面上滑行的距离。</p><svg class="figsvg" data-name="pramp2" data-geo="36,26,402,190,0,9.6,0,5.4" data-w="460" data-h="240" viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="斜面接水平面"><rect x="0" y="0" width="460" height="240" fill="#ffffff"/><g class="fg"><path d="M61.1,54.1 L300.5,170.3" fill="none" stroke="#33465c" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<line x1="300.5" y1="170.3" x2="421.2" y2="170.3" stroke="#33465c" stroke-width="1.80"/>
+<line x1="61.1" y1="54.1" x2="61.1" y2="180.8" stroke="#8a97a8" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="66.2" y="117.5" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#8a97a8" text-anchor="start" dominant-baseline="central">h = 1 m</text>
+<line x1="77.9" y1="54.1" x2="77.9" y2="173.8" stroke="#b83a2e" stroke-width="1.40"/>
+<text x="82.9" y="110.4" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#b83a2e" text-anchor="start" dominant-baseline="central">光滑</text>
+<line x1="300.5" y1="170.3" x2="412.9" y2="170.3" stroke="#c1761a" stroke-width="2.60"/>
+<text x="350.7" y="159" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#c1761a" text-anchor="start" dominant-baseline="central">粗糙 μ = 0.2</text>
+<path d="M73.7,62.9 L88.3,62.9 L88.3,71.7 L73.7,71.7 Z" fill="#e7eef8" stroke="#22303f" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<text x="16" y="226" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#8a97a8" text-anchor="start" dominant-baseline="central">斜面光滑：到水平面时速度由高度决定</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#33465c"></i>斜面与水平面</span><span class="lgi"><i class="lgm seg" style="background:#c1761a"></i>粗糙段</span><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>物块</span></div><div class="qt-a"><p class="st">斜面光滑，机械能守恒：<x-m>mgh=\frac12mv^2</x-m>，到水平面时动能全由高度转化而来。</p><p class="st">水平面上只有摩擦力做功：<x-m>-\mu mgs=0-\frac12mv^2</x-m>。</p><p class="st">两式联立消去速度：<x-m>\mu mgs=mgh</x-m>，即 <x-m>s=\frac{h}{\mu}</x-m>。</p><p class="st"><x-m>s=\frac{1}{0.2}=5\,\mathrm{m}</x-m>。</p><p class="st ans"><x-m>5\,\mathrm{m}</x-m>。这个结果与重力加速度无关，只由高度和摩擦因数决定。</p></div></div>
+</section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
+<nav class="pager">
+  <a href="ph02.html">← 上一章</a>
+  <a href="physics.html">物理目录</a>
+  <a href="ph04.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main></div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body></html>

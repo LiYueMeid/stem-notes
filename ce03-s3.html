@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3 电离与水解 · 化学反应原理 · 化学</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-chem has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">化学 · 化学反应原理</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ce01.html">C1</a><a href="ce02.html">C2</a><a href="ce03.html" class="on">C3</a><a href="ce04.html">C4</a><a href="ce05.html">C5</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">三</span>化学反应原理</h1>
+  <nav class="secnav"><a href="ce03-s1.html">热化学与盖斯定律</a><a href="ce03-s2.html">速率与化学平衡</a><a href="ce03-s3.html" class="on" aria-current="page">电离与水解</a><a href="ce03-s4.html">电化学</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">3.3 电离与水解</h3>
+  <div class="item">
+    <div class="name">弱电解质电离<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>K_a=\frac{[H^+][A^-]}{[HA]}</x-m></div>
+    <p class="note d">部分电离，存在电离平衡。</p>
+    <p class="note">Ka 越大酸性越强；稀释促进电离，但浓度减小。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">弱酸求 pH 的那个近似式 x²/c ≈ Ka 不是凭空来的，它来自“电离度很小”这一条判断，用之前要先确认条件成立。</p><div class="calc"><div class="cl">起点：<x-m>HA\rightleftharpoons H^++A^-</x-m>，浓度 c，设电离出 x</div><div class="ar"><i></i><span>列平衡式</span><span class="why">平衡时 [H⁺] = [A⁻] = x，[HA] = c − x</span></div><div class="cl"><x-m>K_a=\frac{x^2}{c-x}</x-m></div><div class="ar"><i></i><span>引入近似</span><span class="why">弱酸电离度很小，x 远小于 c，分母可近似为 c</span></div><div class="cl"><x-m>K_a\approx\frac{x^2}{c}\Rightarrow x=\sqrt{K_ac}</x-m></div><div class="ar"><i></i><span>求 pH</span><span class="why">x 就是 [H⁺]，取负对数</span></div><div class="cl"><x-m>pH\approx-\lg\sqrt{K_ac}=\frac12(pK_a-\lg c)</x-m></div><div class="ar"><i></i><span>检查条件</span><span class="why">要求 x/c &lt; 5% 左右，否则近似失效，必须解二次方程</span></div><div class="cl">电离度大时不能用近似</div><div class="ar"><i></i><span>看稀释的影响</span><span class="why">c 减小，由 x = √(Kac) 看 [H⁺] 减小，但电离度反而增大</span></div><div class="cl">稀释：pH 升高、电离度增大</div></div><p class="note">这条近似解释了为什么“稀释促进电离但 pH 增大”：电离度是比例，比例增大不代表浓度增大。c 减半时 x 只变成原来的 1/√2，所以 [H⁺] 还是变小了。</p></details>
+    <p class="use"><span class="k">用在</span>比较酸性强弱、计算电离度。</p>
+    <div class="warn"><b>易错：</b>稀释促进电离，但离子浓度减小，pH 增大。</div>
+  </div>
+  <div class="item">
+    <div class="name">pH 与水解<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>pH=-\lg[H^+]</x-m></div>
+    <p class="note d">pH 由氢离子浓度决定，盐类水解改变溶液酸碱性。</p>
+    <p class="note">强酸强碱盐不水解；强酸弱碱盐水解显酸性。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">盐类水解不是新反应，只是“水自身电离被打乱”的结果。判断显酸性还是碱性，只需看谁的水解更强。</p><div class="calc"><div class="cl">起点：水自身电离 <x-m>H_2O\rightleftharpoons H^++OH^-</x-m>，常温下 <x-m>K_w=10^{-14}</x-m></div><div class="ar"><i></i><span>看强酸弱碱盐</span><span class="why">如 NH₄Cl，NH₄⁺ 会结合水电离出的 OH⁻</span></div><div class="cl"><x-m>NH_4^++H_2O\rightleftharpoons NH_3\cdot H_2O+H^+</x-m></div><div class="ar"><i></i><span>看结果</span><span class="why">OH⁻ 被消耗，H⁺ 相对过剩</span></div><div class="cl">显酸性</div><div class="ar"><i></i><span>看强碱弱酸盐</span><span class="why">如 CH₃COONa，CH₃COO⁻ 结合 H⁺，留下 OH⁻</span></div><div class="cl">显碱性</div><div class="ar"><i></i><span>看强酸强碱盐</span><span class="why">阴阳离子都不水解，水的电离平衡不受影响</span></div><div class="cl">显中性</div><div class="ar"><i></i><span>说强弱规律</span><span class="why">谁弱谁水解、谁强显谁性；双弱则比较两者水解程度</span></div><div class="cl">口诀背后的判据</div><div class="ar"><i></i><span>连到 pH</span><span class="why">算出 [H⁺] 后取负对数即得 pH；碱性溶液先用 Kw 换算出 [H⁺]</span></div><div class="cl"><x-m>pH=-\lg[H^+]</x-m></div></div><p class="note">为什么水解程度通常很小：水解的产物又会中和回去，平衡偏向未水解一侧。所以一般盐溶液的 pH 偏离 7 不多，只有弱得厉害（如 CO₃²⁻）才明显偏碱。</p></details>
+    <p class="use"><span class="k">用在</span>计算溶液 pH、判断盐溶液酸碱性。</p>
+    <div class="warn"><b>易错：</b>强酸强碱盐不水解，不要套水解规律。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>0.01 mol/L 盐酸的 pH 是多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：盐酸 0.01 mol/L，求 pH</div><div class="ar"><i></i><span>判强弱</span><span class="why">盐酸是强酸，完全电离，浓度直接就是氢离子浓度</span></div><div class="cl">[H⁺] = 0.01 mol/L</div><div class="ar"><i></i><span>用 pH 定义</span><span class="why">pH = −lg[H⁺]</span></div><div class="cl">pH = −lg(10⁻²) = 2</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>0.01 mol/L 醋酸（Ka=1.8×10⁻⁵）的 pH 约为多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：醋酸 0.01 mol/L，Ka = 1.8×10⁻⁵</div><div class="ar"><i></i><span>判强弱</span><span class="why">醋酸是弱酸，只部分电离，不能直接用浓度当 [H⁺]</span></div><div class="cl">设电离出 x</div><div class="ar"><i></i><span>列 Ka 表达式</span><span class="why">近似认为分母仍是 0.01，因为电离度很小</span></div><div class="cl">x²/0.01 ≈ 1.8×10⁻⁵</div><div class="ar"><i></i><span>解出 x</span><span class="why">x ≈ 4.2×10⁻⁴</span></div><div class="cl">[H⁺] ≈ 4.2×10⁻⁴</div><div class="ar"><i></i><span>求 pH</span><span class="why">−lg(4.2×10⁻⁴) ≈ 3.4，比强酸大</span></div><div class="cl">pH ≈ 3.4</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>Na₂CO₃ 溶液为什么显碱性？</div><div class="qt-a"><div class="calc"><div class="cl">解：解释 Na₂CO₃ 溶液显碱性</div><div class="ar"><i></i><span>判盐的类型</span><span class="why">NaOH 是强碱、H₂CO₃ 是弱酸，这是强碱弱酸盐</span></div><div class="cl">强碱弱酸盐</div><div class="ar"><i></i><span>写水解</span><span class="why">弱酸根 CO₃²⁻ 结合水电离出的 H⁺</span></div><div class="cl">CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻</div><div class="ar"><i></i><span>得结论</span><span class="why">产生 OH⁻，溶液显碱性</span></div><div class="cl">显碱性</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>稀释醋酸溶液，pH 如何变化？</div><div class="qt-a"><div class="calc"><div class="cl">解：稀释醋酸，判断 pH 变化</div><div class="ar"><i></i><span>看主要效应</span><span class="why">加水使 [H⁺] 减小，pH 增大</span></div><div class="cl">pH 增大</div><div class="ar"><i></i><span>看次要效应</span><span class="why">稀释同时促进电离，抵消一部分减小</span></div><div class="cl">增大得比强酸慢</div><div class="ar"><i></i><span>对比记忆</span><span class="why">弱酸稀释：pH 增大但变化幅度小；强酸稀释 10 倍 pH 加 1</span></div><div class="cl">两者规律不同</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ce03-s2.html">← 3.2 速率与化学平衡</a>
+<a href="ce03.html">本章目录</a>
+<a href="ce03-s4.html">3.4 电化学 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

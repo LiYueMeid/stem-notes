@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
-<body class="subj-chem">
+<body class="subj-chem has-rail">
 <header class="bar"><div class="bar-in">
   <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
   <span class="crumb">化学 · 物质结构与元素周期律</span>
@@ -17,61 +17,13 @@
 <div class="wrap"><main>
 <div class="page-head">
   <h1><span class="n">二</span>物质结构与元素周期律</h1>
-  <nav class="secnav"><a href="#s1">原子结构与电子排布</a><a href="#s2">化学键与分子</a><a href="#s3">周期律</a></nav>
+  <nav class="secnav"><a href="ce02-s1.html">原子结构与电子排布</a><a href="ce02-s2.html">化学键与分子</a><a href="ce02-s3.html">周期律</a></nav>
 </div>
 <section class="ch">
 <p class="lead">这一章把“原子怎么排电子”与“元素性质怎么变”连起来。判断性质先用三条：电子层数、最外层电子数、原子半径；再结合金属性、非金属性、电离能、电负性的递变方向。</p>
 <p class="note flow">结构决定性质，周期表是结构的排列。</p>
-  <h3 class="sec" id="s1">2.1 原子结构与电子排布</h3>
-  <div class="item">
-    <div class="name">核外电子排布<span class="lbl">规律</span></div>
-    <div class="fml"><x-m>1s<2s<2p<3s<3p<4s<3d</x-m></div>
-    <p class="note d">按能量由低到高、每层最多 2n² 个。</p>
-    <p class="note">最外层不超过 8 个，次外层不超过 18 个；能级交错要记住 4s 先于 3d。</p>
-    <p class="use"><span class="k">用在</span>由原子序数写排布式，或由排布推元素位置。</p>
-    <div class="warn"><b>易错：</b>4s 先于 3d 填充，能级交错不能按顺序硬填。</div>
-  </div>
-  <div class="item">
-    <div class="name">周期与族<span class="lbl">规律</span></div>
-    <div class="fml"><x-m>\text{周期数}=\text{电子层数}</x-m></div>
-    <p class="note d">周期数等于电子层数，主族序数等于最外层电子数。</p>
-    <p class="note">这是判断位置与结构互推的唯一依据。</p>
-    <p class="use"><span class="k">用在</span>结构与位置互推。</p>
-    <div class="warn"><b>易错：</b>主族序数等于最外层电子数，但副族不满足这条。</div>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>写出钠原子（Z=11）的电子排布式。</div><div class="qt-a"><div class="calc"><div class="cl">解：Na，Z = 11，写电子排布</div><div class="ar"><i></i><span>按能级顺序填</span><span class="why">能量从低到高填：1s → 2s → 2p → 3s</span></div><div class="cl">1s² 2s² 2p⁶ 3s¹</div><div class="ar"><i></i><span>核对总数</span><span class="why">2+2+6+1 = 11，与原子序数一致</span></div><div class="cl">电子数正确</div><div class="ar"><i></i><span>定位周期与族</span><span class="why">电子层数 = 周期数，最外层电子数 = 主族序数</span></div><div class="cl">第三周期第 ⅠA 族</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>写出氯离子（Cl⁻，Z=17）的电子排布式。</div><div class="qt-a"><div class="calc"><div class="cl">解：Cl⁻ 的电子排布</div><div class="ar"><i></i><span>先写原子</span><span class="why">氯原子有 17 个电子</span></div><div class="cl">1s²2s²2p⁶3s²3p⁵</div><div class="ar"><i></i><span>得电子</span><span class="why">Cl⁻ 比原子多 1 个电子，填进最外层空位</span></div><div class="cl">1s²2s²2p⁶3s²3p⁶</div><div class="ar"><i></i><span>对比稀有气体</span><span class="why">18 个电子与氩相同，达到稳定结构</span></div><div class="cl">与 Ar 同排布</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>比较 Na、Mg、Al 的原子半径。</div><div class="qt-a"><div class="calc"><div class="cl">解：比较 Na、Mg、Al 的半径</div><div class="ar"><i></i><span>看是否同周期</span><span class="why">三者都是第三周期，电子层数相同</span></div><div class="cl">电子层数相同</div><div class="ar"><i></i><span>看核电荷数</span><span class="why">核电荷数依次增大，对外层电子吸引增强</span></div><div class="cl">吸引力依次增强</div><div class="ar"><i></i><span>下结论</span><span class="why">同周期从左到右半径递减</span></div><div class="cl">Na > Mg > Al</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>某元素最外层 2 个电子，位于第四周期，写出它的原子序数。</div><div class="qt-a"><div class="calc"><div class="cl">解：最外层 2 个电子，第四周期</div><div class="ar"><i></i><span>定族</span><span class="why">最外层 2 个电子且是主族，为第 ⅡA 族</span></div><div class="cl">第 ⅡA 族</div><div class="ar"><i></i><span>数前几周期元素数</span><span class="why">前三周期共 2 + 8 + 8 = 18 种</span></div><div class="cl">18 种</div><div class="ar"><i></i><span>加族序号</span><span class="why">第四周期第 ⅡA 族是第 18+2 号</span></div><div class="cl">Z = 20，为钙</div></div></div></div>
-  </details>
-  <h3 class="sec" id="s2">2.2 化学键与分子</h3>
-  <div class="item">
-    <div class="name">三类化学键<span class="lbl">规律</span></div>
-    <div class="fml"><x-m>\text{离子键}:\ \text{阴阳离子间静电作用}</x-m></div>
-    <p class="note d">离子键、共价键、金属键。</p>
-    <p class="note">共价键分极性键与非极性键；离子化合物中一定含离子键，可能含共价键。</p>
-    <p class="use"><span class="k">用在</span>判断物质含哪类键，进而判断晶体类型与熔沸点。</p>
-    <div class="warn"><b>易错：</b>离子化合物中可能同时含共价键，如 NaOH。</div>
-  </div>
-  <div class="item">
-    <div class="name">分子间作用力<span class="lbl">规律</span></div>
-    <div class="fml"><x-m>\text{氢键}:\ \text{N,O,F 与 H}</x-m></div>
-    <p class="note d">范德华力与氢键，影响熔沸点，不影响化学性质。</p>
-    <p class="note">H₂O 沸点高于 H₂S 就是氢键造成的。</p>
-    <p class="use"><span class="k">用在</span>解释熔沸点高低、溶解性差异。</p>
-    <div class="warn"><b>易错：</b>氢键不是化学键，不影响化学性质，只影响物理性质。</div>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>判断 NaCl、HCl、NaOH 中含有的化学键类型。</div><div class="qt-a"><div class="calc"><div class="cl">解：判断三种物质的键型</div><div class="ar"><i></i><span>看 NaCl</span><span class="why">由 Na⁺ 与 Cl⁻ 构成，靠静电作用结合</span></div><div class="cl">只含离子键</div><div class="ar"><i></i><span>看 HCl</span><span class="why">H 与 Cl 共用电子对，没有离子</span></div><div class="cl">只含极性共价键</div><div class="ar"><i></i><span>看 NaOH</span><span class="why">它是离子化合物，要分两层看：Na⁺ 与 OH⁻ 之间、OH⁻ 内部</span></div><div class="cl">离子键 + 极性共价键</div><div class="ar"><i></i><span>总结判据</span><span class="why">含离子的一定有离子键，但内部可能还有共价键</span></div><div class="cl">离子化合物可含共价键</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>为什么水的沸点比硫化氢高？</div><div class="qt-a"><div class="calc"><div class="cl">解：比较 H₂O 与 H₂S 的沸点</div><div class="ar"><i></i><span>先比结构</span><span class="why">两者都是分子晶体，结构与组成相似，本应沸点接近</span></div><div class="cl">结构相似</div><div class="ar"><i></i><span>找差异</span><span class="why">水分子间能形成氢键，因为 O 与 H 直接相连且 O 电负性大</span></div><div class="cl">H₂O 有氢键，H₂S 没有</div><div class="ar"><i></i><span>比强弱</span><span class="why">氢键作用强于范德华力，需更多能量才汽化</span></div><div class="cl">水的沸点更高</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 CO₂ 与 SiO₂ 的晶体类型。</div><div class="qt-a"><div class="calc"><div class="cl">解：判断 CO₂ 与 SiO₂ 的晶体类型</div><div class="ar"><i></i><span>看构成微粒</span><span class="why">CO₂ 以独立分子存在，SiO₂ 是硅氧共价网络</span></div><div class="cl">CO₂ 分子晶体，SiO₂ 共价晶体</div><div class="ar"><i></i><span>推性质</span><span class="why">分子间只有范德华力，共价网络要断键才熔化</span></div><div class="cl">前者熔点低，后者很高</div><div class="ar"><i></i><span>记住反例</span><span class="why">同为第 ⅣA 族氧化物，晶体类型完全不同</span></div><div class="cl">不能只看化学式相似</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>写出氮气的电子式并说明键的类型。</div><div class="qt-a"><div class="calc"><div class="cl">解：N₂ 的电子式与键型</div><div class="ar"><i></i><span>数最外层电子</span><span class="why">每个 N 有 5 个，各需 3 个才稳定</span></div><div class="cl">各提供 3 个电子</div><div class="ar"><i></i><span>成键</span><span class="why">形成三对共用电子，即三键</span></div><div class="cl">N≡N</div><div class="ar"><i></i><span>判极性</span><span class="why">两个原子相同，共用电子不偏移</span></div><div class="cl">非极性共价键</div><div class="ar"><i></i><span>连到性质</span><span class="why">三键键能很大，所以氮气很稳定</span></div><div class="cl">性质稳定</div></div></div></div>
-  </details>
-  <h3 class="sec" id="s3">2.3 周期律</h3>
-<figure class="fig"><svg class="figsvg trend" data-name="trend" data-geo="44,30,390,256,0,11,0,6.4" data-w="460" data-h="320" data-anim="trend" viewBox="0 0 460 320" width="460" height="320" role="img" aria-label="同周期原子半径的变化"><rect x="0" y="0" width="460" height="320" fill="#ffffff"/><g class="fg"><g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="44" y1="286" x2="434" y2="286"/><path class="hd" d="M434,286 L426,282.4 L426,289.6 Z" fill="#33465c" stroke="none"/></g>
+  
+<div class="sec-overview"><div class="sec-overview-head"><h3>本章小节</h3><a class="sec-full-link" href="ce02-full.html">整章连续阅读 / 打印 →</a></div><div class="sec-cards"><a class="sec-card" href="ce02-s1.html"><span class="sec-card-no">2.1</span><h4>原子结构与电子排布</h4><p>按能量由低到高、每层最多 2n² 个。</p><div class="sec-card-meta">2 个条目 · 4 道题</div></a><a class="sec-card" href="ce02-s2.html"><span class="sec-card-no">2.2</span><h4>化学键与分子</h4><p>离子键、共价键、金属键。</p><div class="sec-card-meta">2 个条目 · 4 道题</div></a><a class="sec-card" href="ce02-s3.html"><span class="sec-card-no">2.3</span><h4>周期律</h4><p></g>
 <g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="44" y1="286" x2="44" y2="30"/><path class="hd" d="M44,30 L40.4,38 L47.6,38 Z" fill="#33465c" stroke="none"/></g>
 <text x="35" y="299" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
 <text x="456" y="299" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
@@ -96,26 +48,9 @@
   <div class="item">
     <div class="name">递变规律<span class="lbl">规律</span></div>
     <div class="fml"><x-m>\text{金属性}:\ \text{Na}\gt\text{Mg}\gt\text{Al}</x-m></div>
-    <p class="note d">同周期从左到右金属性减弱、非金属性增强。</p>
-    <p class="note">同主族从上到下金属性增强；判断依据是比较最高价氧化物对应水化物的酸碱性强弱。</p>
-    <p class="use"><span class="k">用在</span>比较金属性、非金属性、最高价氧化物水化物酸碱性。</p>
-    <div class="warn"><b>易错：</b>比较酸性要用最高价氧化物对应的水化物，不能拿氢化物比。</div>
-  </div>
-  <div class="item">
-    <div class="name">电离能与电负性<span class="lbl">规律</span></div>
-    <div class="fml"><x-m>\text{第一电离能}:\ \text{同周期总体增大}</x-m></div>
-    <p class="note d">电离能越大越难失电子，电负性越大越易得电子。</p>
-    <p class="note">注意 ⅡA 与 ⅤA 的反常：半充满结构更稳定。</p>
-    <p class="use"><span class="k">用在</span>判断失电子难易、比较金属性强弱。</p>
-    <div class="warn"><b>易错：</b>ⅡA 与 ⅤA 存在反常，半充满或全充满更稳定。</div>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>比较 NaOH、Mg(OH)₂、Al(OH)₃ 的碱性强弱。</div><div class="qt-a"><div class="calc"><div class="cl">解：比较三种氢氧化物的碱性</div><div class="ar"><i></i><span>确认可比性</span><span class="why">三者都是最高价氧化物对应的水化物，属同类可比</span></div><div class="cl">同周期、同类物质</div><div class="ar"><i></i><span>用递变律</span><span class="why">同周期从左到右金属性减弱</span></div><div class="cl">金属性 Na > Mg > Al</div><div class="ar"><i></i><span>转成碱性</span><span class="why">金属性越强，最高价氧化物的水化物碱性越强</span></div><div class="cl">NaOH > Mg(OH)₂ > Al(OH)₃</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>比较 HCl、HBr、HI 的酸性。</div><div class="qt-a"><div class="calc"><div class="cl">解：比较三种氢化物的酸性</div><div class="ar"><i></i><span>先看非金属性</span><span class="why">同主族从上到下非金属性减弱</span></div><div class="cl">Cl > Br > I</div><div class="ar"><i></i><span>注意方向相反</span><span class="why">氢化物酸性看的是 H—X 键的易断裂程度，键能越小越易电离</span></div><div class="cl">酸性 HCl < HBr < HI</div><div class="ar"><i></i><span>记住这条</span><span class="why">非金属性减弱的同一方向，氢化物酸性却在增强</span></div><div class="cl">两个规律方向相反</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>为什么第一电离能 Mg 大于 Al？</div><div class="qt-a"><div class="calc"><div class="cl">解：比较 Mg 与 Al 的第一电离能</div><div class="ar"><i></i><span>写排布</span><span class="why">Mg 是 3s²，Al 是 3s²3p¹</span></div><div class="cl">Mg：3s² 全充满；Al：3s²3p¹</div><div class="ar"><i></i><span>看稳定性</span><span class="why">全充满的 3s² 更稳定，失去电子更难</span></div><div class="cl">Mg 难失电子</div><div class="ar"><i></i><span>得结论</span><span class="why">Al 失去 3p 电子更容易，所以电离能更小</span></div><div class="cl">Mg > Al</div><div class="ar"><i></i><span>记住反常</span><span class="why">这是 ⅡA 与 ⅢA 之间的反常，不能只看递变趋势</span></div><div class="cl">半充满与全充满处有凸起</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 K 与 Na 的金属性强弱并说明理由。</div><div class="qt-a"><div class="calc"><div class="cl">解：比较 K 与 Na 的金属性</div><div class="ar"><i></i><span>比电子层数</span><span class="why">K 比 Na 多一个电子层</span></div><div class="cl">K 层数更多</div><div class="ar"><i></i><span>比半径</span><span class="why">层数多则半径大，原子核对最外层电子吸引减弱</span></div><div class="cl">K 半径更大</div><div class="ar"><i></i><span>得结论</span><span class="why">越易失电子金属性越强，所以 K > Na</span></div><div class="cl">K 金属性更强</div></div></div></div>
-  </details>
+    <p class="note d">同周期从左到右金属性减弱、非金属性增强。</p><div class="sec-card-meta">2 个条目 · 4 道题 · 1 幅图</div></a></div></div>
+</section>
+
 <section class="ch caselist">
 <h2 style="font-size:22px">常见情形速查</h2>
 <p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
@@ -190,10 +125,11 @@
   <a href="ce03.html">下一章 →</a>
 </nav>
 <p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
-</main></div>
+</main>
+</div>
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/math.js"></script>
-<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
 <script src="assets/nav.js"></script>
@@ -201,4 +137,5 @@
 <script src="assets/fx.js"></script>
 <script src="assets/guide.js"></script>
 <script src="assets/assoc.js"></script>
-</body></html>
+</body>
+</html>

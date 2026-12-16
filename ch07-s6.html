@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.6 数学归纳法与放缩 · 七 数列 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">七 数列</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" class="on" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">七</span>数列</h1>
+  <nav class="secnav"><a href="ch07-s1.html">7.1 等差数列</a><a href="ch07-s2.html">7.2 等比数列</a><a href="ch07-s3.html">7.3 S_n 与 a_n 的关系</a><a href="ch07-s4.html">7.4 由递推式求通项</a><a href="ch07-s5.html">7.5 数列求和</a><a href="ch07-s6.html" class="on" aria-current="page">7.6 数学归纳法与放缩</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s6">7.6 数学归纳法与放缩</h3>
+      <p class="note">不少数列题要求证明一个与正整数 <x-m>n</x-m> 有关的等式或不等式对所有 <x-m>n</x-m> 成立。对等式，可以先猜后证，用数学归纳法；对和式不等式，常常要把每一项放大或缩小，使它变成一个可以求和、结果又好比较的数列，这叫放缩。这一节把两种方法的基本原理和常见做法讲清楚。</p>
+
+      <div class="item">
+        <div class="name">数学归纳法<span class="lbl">证明</span></div>
+        <p class="note">数学归纳法用于证明“对一切 <x-m>n\ge n_0</x-m>（<x-m>n_0</x-m> 是起始正整数）命题都成立”。它分两步：第一步，验证 <x-m>n=n_0</x-m> 时命题成立，这叫奠基；第二步，假设 <x-m>n=k</x-m>（<x-m>k\ge n_0</x-m>）时命题成立，推出 <x-m>n=k+1</x-m> 时命题也成立，这叫递推。</p>
+        <div class="fml"><x-m>\text{验证}\ n=n_0\ \text{成立};\qquad \text{若}\ n=k\ \text{成立}\ \Rightarrow\ n=k+1\ \text{成立}\ \Longrightarrow\ \text{对一切}\ n\ge n_0\ \text{成立}</x-m></div>
+        <p class="note d">为什么这两步就够了：第一步说明第 1 块骨牌倒了；第二步说明任何一块倒了，下一块必倒。于是从 <x-m>n_0</x-m> 开始，<x-m>n_0+1</x-m> 倒，<x-m>n_0+2</x-m> 倒，一路推下去，所有 <x-m>n\ge n_0</x-m> 都能成立。少了奠基，可能整个链条不启动；少了递推，只能验证有限几项。</p>
+        <p class="note">书写时第二步必须把“归纳假设”明确写出来，并用它来推出 <x-m>k+1</x-m> 的结论。常见错误是直接对 <x-m>n=k+1</x-m> 重新代公式证明一遍，那样没有用到假设，只是重复验证，不是归纳法。若不等式的方向在递推时需要额外条件（例如 <x-m>k\ge5</x-m>），要在假设中写清范围。</p>
+        <div class="eg"><span class="q">例：用数学归纳法证明 <x-m>1+3+5+\cdots+(2n-1)=n^2</x-m>。<br>（1）<x-m>n=1</x-m> 时左边 <x-m>=1</x-m>，右边 <x-m>=1^2=1</x-m>，成立。<br>（2）假设 <x-m>n=k</x-m> 时成立，即 <x-m>1+3+\cdots+(2k-1)=k^2</x-m>。当 <x-m>n=k+1</x-m> 时，左边在假设的基础上再加第 <x-m>k+1</x-m> 个奇数 <x-m>2(k+1)-1=2k+1</x-m>，得 <x-m>k^2+(2k+1)=(k+1)^2</x-m>，正是 <x-m>n=k+1</x-m> 的右边。由（1）（2）知等式对一切正整数成立。</span></div>
+        <p class="note">归纳法也常用于证明不等式，如 <x-m>2^n\gt n^2</x-m>（<x-m>n\ge5</x-m>）。这时奠基从 <x-m>n=5</x-m> 开始，递推一步需要 <x-m>2k^2\ge(k+1)^2</x-m> 在 <x-m>k\ge5</x-m> 时成立（它等价于 <x-m>(k-1)^2\ge2</x-m>，在 <x-m>k\ge5</x-m> 时显然），再把不等式传递过去即可，完整过程见本节例题。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">放缩的常见方法<span class="lbl">方法</span></div>
+        <p class="note">放缩就是把通项中的一部分改大或改小，使新的通项能够求和，并且和的结果容易与目标比较。原则是“放过之后还能算，方向要对，适度即可”。常见有三类。</p>
+        <p class="note"><b>裂项放缩。</b>把分母中的一项略去或调整，使分式能裂成相邻两项之差。例如对 <x-m>k\ge2</x-m>，分母 <x-m>k^2\gt k(k-1)</x-m>，所以 <x-m>\frac1{k^2}\lt\frac1{k(k-1)}=\frac1{k-1}-\frac1k</x-m>。右边可裂项求和，左边保留了原式。方向来自“分母变大，分数变小”：<x-m>k^2\gt k(k-1)</x-m> 推出 <x-m>\frac1{k^2}\lt\frac1{k(k-1)}</x-m>。</p>
+        <p class="note"><b>等比放缩。</b>把项放大成几何级数，例如 <x-m>\frac1{2^n-1}\le\frac1{2^{n-1}}</x-m> 或 <x-m>\frac{n}{2^n}\le\frac1{2^{n/2}}</x-m> 型，然后用等比求和公式比较。注意找到合适的公比，且首项要单独检查。</p>
+        <p class="note"><b>根式放缩。</b>用平方差有理化或 <x-m>\frac1{\sqrt n}=\frac2{2\sqrt n}\lt\frac2{\sqrt n+\sqrt{n-1}}=2(\sqrt n-\sqrt{n-1})</x-m>（因为 <x-m>2\sqrt n\gt\sqrt n+\sqrt{n-1}</x-m>）。这类放缩后会出现 <x-m>\sqrt n</x-m> 的望远镜求和，适合证明形如 <x-m>\sum\frac1{\sqrt k}\lt 2\sqrt n</x-m> 的结论。</p>
+        <div class="eg"><span class="q">例：证明对一切 <x-m>n\ge2</x-m>，<x-m>\frac1{1^2}+\frac1{2^2}+\cdots+\frac1{n^2}\lt2</x-m>。首项 1 单独保留；从第 2 项起，对 <x-m>k\ge2</x-m> 有 <x-m>\frac1{k^2}\lt\frac1{k(k-1)}=\frac1{k-1}-\frac1k</x-m>，所以
+<x-m>\sum_{k=1}^n\frac1{k^2}=1+\sum_{k=2}^n\frac1{k^2}\lt1+\sum_{k=2}^n\left(\frac1{k-1}-\frac1k\right)=1+\left(1-\frac1n\right)\lt2</x-m>。首项不能也用同一放缩（<x-m>k=1</x-m> 时 <x-m>k(k-1)=0</x-m>），所以要单独留下首项再放缩后面的项。</span></div>
+        <p class="note">放缩前先想“目标和是什么形式”：如果目标是一个常数，常保留有限项、其余项缩成望远镜；如果目标含 <x-m>n</x-m> 的函数，可能是要证 <x-m>S_n\lt f(n)</x-m>，此时直接逐项放缩后求和即可。放得太大或太小都证不出，需要调整放缩的起点、保留前几项，或改用更精细的裂项，见下一张卡片。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">数列不等式证明的整体思路<span class="lbl">综合</span></div>
+        <p class="note">拿到“证明数列和小于某个数”的题，可以按以下顺序尝试：</p>
+        <p class="note">第一，先看能不能直接求和。如果通项已经是等差、等比、可裂项、可错位的，先算出 <x-m>S_n</x-m> 的准确表达式，再证明 <x-m>S_n\lt M</x-m>，这样最稳妥。</p>
+        <p class="note">第二，如果不能直接求和，看是否能放缩成能求和的数列。常见目标：常数用裂项望远镜或等比；含 <x-m>n</x-m> 的用 <x-m>\sqrt n</x-m> 望远镜或归纳法。</p>
+        <p class="note">第三，放缩要注意首项和取等。例如 <x-m>\frac1{k^2}\lt\frac1{k(k-1)}</x-m> 只对 <x-m>k\ge2</x-m> 成立，首项必须留下；<x-m>\frac1{k(k+1)}=\frac1k-\frac1{k+1}</x-m> 是等式，可以直接求和。</p>
+        <p class="note">第四，和式的放缩与数学归纳法可以结合：归纳法适合“每一项与下一项之间有递推关系”的不等式；放缩适合“结构清楚、能拆项”的和式。两种方法都写出来时，注意归纳假设必须在 <x-m>n=k</x-m> 到 <x-m>n=k+1</x-m> 的那一步真正用到。</p>
+        <div class="eg"><span class="q">例：证明 <x-m>\frac1{1\times2}+\frac1{2\times3}+\cdots+\frac1{n(n+1)}\lt1</x-m>。直接裂项：<x-m>S_n=(1-\frac12)+(\frac12-\frac13)+\cdots+(\frac1n-\frac1{n+1})=1-\frac1{n+1}\lt1</x-m>，这里不需要放缩，只用了恒等变形。结论对一切正整数 <x-m>n</x-m> 成立，且 <x-m>S_n</x-m> 随着 <x-m>n</x-m> 增大越来越接近 1，但永远不等于 1。</span></div>
+        <p class="note">不等式放缩的严格依据是不等式的基本性质：正数同向相加、乘正数不变号等，见 <a href="ch01-s3.html">1.3 不等式的性质</a>；求和公式与裂项在 <a href="ch07-s5.html">7.5</a>；数列作为函数的最值、单调性可以对照 <a href="ch02-s2.html">2.2 单调性</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>证明 <x-m>1+\frac1{2^2}+\frac1{3^2}+\cdots+\frac1{n^2}\lt2</x-m>（<x-m>n\ge2</x-m>）。</div><div class="qt-a">
+          <p class="st">直接求和很难，把分母放大成相邻两数乘积后裂项放缩。</p>
+          <p class="st">首项单独保留。对 <x-m>k\ge2</x-m>，<x-m>\frac1{k^2}\lt\frac1{k(k-1)}=\frac1{k-1}-\frac1k</x-m>。</p>
+          <div class="calc">
+            <div class="cl"><x-m>1+\sum_{k=2}^n\frac1{k^2}\lt1+\sum_{k=2}^n\left(\frac1{k-1}-\frac1k\right)</x-m></div>
+            <div class="ar"><i></i><span>裂项相消</span><span class="why">从 1−1/2 到 1/(n−1)−1/n，只剩 1−1/n</span></div>
+            <div class="cl"><x-m>=1+\left(1-\frac1n\right)=2-\frac1n\lt2</x-m></div>
+          </div>
+          <p class="st">所以原不等式成立。注意第一步放缩从 <x-m>k=2</x-m> 开始，若对 <x-m>k=1</x-m> 用 <x-m>1/[k(k-1)]</x-m> 会出现分母为零。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>\frac1{1\times2}+\frac1{2\times3}+\cdots+\frac1{n(n+1)}\lt1</x-m>。</div><div class="qt-a">
+          <p class="st">分母是相邻两数之积，直接裂项。</p>
+          <p class="st"><x-m>\frac1{k(k+1)}=\frac1k-\frac1{k+1}</x-m>，所以 <x-m>S_n=1-\frac1{n+1}\lt1</x-m>。</p>
+          <p class="st">结论对一切正整数成立。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>1+2+\cdots+n=\frac{n(n+1)}{2}</x-m>。</div><div class="qt-a">
+          <p class="st">用数学归纳法。奠基：<x-m>n=1</x-m> 时左边 1，右边 <x-m>\frac{1\cdot2}{2}=1</x-m>，成立。</p>
+          <p class="st">递推：假设 <x-m>n=k</x-m> 时成立，即 <x-m>1+2+\cdots+k=\frac{k(k+1)}2</x-m>。则 <x-m>n=k+1</x-m> 时，左边 <x-m>=\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2</x-m>，正是把 <x-m>k+1</x-m> 代入右边所得。由数学归纳法原理，等式对一切正整数成立。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>2^n\gt n^2</x-m> 对一切 <x-m>n\ge5</x-m> 成立。</div><div class="qt-a">
+          <p class="st">起始值不是 1，而是 <x-m>n=5</x-m>。</p>
+          <p class="st">奠基：<x-m>n=5</x-m> 时 <x-m>2^5=32\gt25=5^2</x-m>，成立。</p>
+          <p class="st">递推：假设 <x-m>n=k</x-m>（<x-m>k\ge5</x-m>）时 <x-m>2^k\gt k^2</x-m>。则 <x-m>2^{k+1}=2\cdot2^k\gt2k^2</x-m>。又 <x-m>2k^2-(k+1)^2=k^2-2k-1=(k-1)^2-2\gt0</x-m>（<x-m>k\ge5</x-m> 时 <x-m>(k-1)^2\ge16\gt2</x-m>），所以 <x-m>2^{k+1}\gt(k+1)^2</x-m>。</p>
+          <p class="st">由归纳法，对一切 <x-m>n\ge5</x-m> 不等式成立。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch07-s5.html">← 7.5 数列求和</a>
+<a href="ch07.html">本章目录</a>
+<a href="ch08.html">八 立体几何 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

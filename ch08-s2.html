@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.2 平行与垂直的判定 · 八 立体几何 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">八 立体几何</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" class="on" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">八</span>立体几何</h1>
+  <nav class="secnav"><a href="ch08-s1.html">8.1 基本事实与线面位置关系</a><a href="ch08-s2.html" class="on" aria-current="page">8.2 平行与垂直的判定</a><a href="ch08-s3.html">8.3 空间向量法</a><a href="ch08-s4.html">8.4 表面积与体积</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">8.2 平行与垂直的判定</h3>
+      <p class="note">空间中证明“平行”或“垂直”，基本思路是把未知关系转化为已知关系。例如要证一条直线与一个平面平行，就找平面内一条与它平行的直线；要证一条直线与一个平面垂直，就找平面内两条相交直线都与它垂直。这一节把常用的判定定理和性质定理整理成几条“判定链”，并说明每个条件为什么不能少。</p>
+
+      <div class="item">
+        <div class="name">平行的判定与性质<span class="lbl">定理</span></div>
+        <p class="note">平行关系有三层：线线平行、线面平行、面面平行，相邻两层之间可以互相转化。</p>
+        <div class="fml"><x-m>\text{线面平行判定：}\ a\not\subset\alpha,\ b\subset\alpha,\ a\parallel b\ \Rightarrow\ a\parallel\alpha</x-m></div>
+        <div class="fml"><x-m>\text{面面平行判定：}\ a,b\subset\beta,\ a\cap b=P,\ a\parallel\alpha,\ b\parallel\alpha\ \Rightarrow\ \beta\parallel\alpha</x-m></div>
+        <div class="fml"><x-m>\text{线面平行性质：}\ a\parallel\alpha,\ a\subset\beta,\ \alpha\cap\beta=b\ \Rightarrow\ a\parallel b</x-m></div>
+        <div class="fml"><x-m>\text{面面平行性质：}\ \alpha\parallel\beta,\ \gamma\cap\alpha=a,\ \gamma\cap\beta=b\ \Rightarrow\ a\parallel b</x-m></div>
+        <p class="note d">线面平行判定为什么要有“<x-m>a\not\subset\alpha</x-m>”：如果 <x-m>a\subset\alpha</x-m>，那么 a 已经在平面内，不是“平行于平面”。为什么要有“<x-m>b\subset\alpha</x-m>”：没有平面内的直线，就找不到平行的对象。为什么要求 <x-m>a\parallel b</x-m>：这是把线面平行化归为线线平行的桥梁。证明时，先说明这三个条件都满足，再下结论。</p>
+        <p class="note">面面平行的判定需要平面 β 内有两条相交直线都平行于 α；只有一条平行线不够（想象一本打开的书，一页上的一条线平行于另一页，两个面仍相交）。线面平行的性质定理提供了“由线面平行推出线线平行”的路径：作一个过已知直线的平面与 α 相交，交线与已知直线平行。这些定理的用处就是找不到平行线时，先构造一个辅助平面。</p>
+        <div class="eg"><span class="q">例：正方体中证明 <x-m>AB_1\parallel</x-m> 平面 <x-m>C_1BD</x-m>。在正方体中，<x-m>AD</x-m> 与 <x-m>B_1C_1</x-m> 平行且相等，所以四边形 <x-m>ADC_1B_1</x-m> 是平行四边形，对边 <x-m>AB_1\parallel DC_1</x-m>。又 <x-m>DC_1\subset</x-m> 平面 <x-m>C_1BD</x-m>，且 <x-m>AB_1\not\subset</x-m> 平面 <x-m>C_1BD</x-m>。由线面平行判定定理得 <x-m>AB_1\parallel</x-m> 平面 <x-m>C_1BD</x-m>。</span></div>
+        <p class="note">把上面的证明写规范时，三个条件缺一不可：找面内平行线、说明线在面外、说明线在面内。只写“因为 <x-m>AB_1\parallel DC_1</x-m>，所以线面平行”会被扣分。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">垂直的判定与性质<span class="lbl">定理</span></div>
+        <p class="note">垂直关系以“线面垂直”为核心。线垂直于面，就垂直于面内所有直线；反过来，一条直线垂直于平面内两条相交直线，它就垂直于这个平面。</p>
+        <div class="fml"><x-m>\text{线面垂直判定：}\ m,n\subset\alpha,\ m\cap n=P,\ l\perp m,\ l\perp n\ \Rightarrow\ l\perp\alpha</x-m></div>
+        <div class="fml"><x-m>\text{面面垂直判定：}\ l\perp\alpha,\ l\subset\beta\ \Rightarrow\ \alpha\perp\beta</x-m></div>
+        <div class="fml"><x-m>\text{线面垂直性质：}\ a\perp\alpha,\ b\subset\alpha\Rightarrow a\perp b;\qquad a\perp\alpha,\ b\perp\alpha\Rightarrow a\parallel b</x-m></div>
+        <div class="fml"><x-m>\text{面面垂直性质：}\ \alpha\perp\beta,\ \alpha\cap\beta=l,\ a\subset\alpha,\ a\perp l\Rightarrow a\perp\beta</x-m></div>
+        <p class="note d">线面垂直判定为什么要求“两条相交直线”：只垂直于一条直线不能确定它垂直于整个平面（例如把一支铅笔斜放在桌面上，可以垂直于桌面上一条直线，但不垂直于桌面）；两条直线相交于平面内一点，才能“卡住”这个平面的方向。面面垂直的性质定理中，<x-m>a\subset\alpha</x-m> 与 <x-m>a\perp l</x-m> 这两个条件也必须同时有，否则 a 可能只是面内一条任意线。</p>
+        <p class="note">证明线面垂直的常见途径：找到平面内两条相交直线分别与已知直线垂直。其中一条常常来自“线面垂直的性质”（如一条棱垂直于底面，从而垂直于底面内所有直线），另一条来自平面图形中的直角（正方形的对角线互相垂直、勾股定理的逆定理等）。证明面面垂直则先证线面垂直，再找这条线所在的平面。</p>
+        <div class="eg"><span class="q">例：正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中证明 <x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。底面是正方形，对角线互相垂直，所以 <x-m>AC\perp BD</x-m>；又 <x-m>BB_1\perp</x-m> 底面 <x-m>ABCD</x-m>，而 <x-m>AC\subset</x-m> 底面，所以 <x-m>BB_1\perp AC</x-m>。在平面 <x-m>BB_1D_1D</x-m> 内，<x-m>BD</x-m> 与 <x-m>BB_1</x-m> 相交于点 B，所以由线面垂直判定定理，<x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。由此还能推出 <x-m>AC\perp BD_1</x-m>，因为 <x-m>BD_1</x-m> 在这个平面内。</span></div>
+        <p class="note">线与线的垂直判定可以借助线面垂直传递：若 <x-m>l\perp\alpha</x-m>，则 l 垂直于 α 内的任何直线。这与向量法中“平面法向量垂直于面内所有方向向量”是一回事，见 <a href="ch08-s3.html">8.3</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">证明题的书写策略<span class="lbl">方法</span></div>
+        <p class="note">立体几何证明题的花样多，但落笔的步骤可以固定为四步。第一步，把题目要证的结论翻译成“需要哪条判定定理”：证线面平行就找面内平行线，证线面垂直就找两条相交垂线，证面面平行/垂直就化为线面关系。第二步，在图中找或作出需要的辅助线（辅助面）：常连对角线、取中点、过一点作平行线，必要时说明辅助线的作法合乎基本事实。第三步，把判定定理的每个条件逐条写出来，尤其是“线在面外”“两条直线相交”这类容易漏的条件。第四步，下结论并检查是否有循环论证（不能用待证结论推出的结论来证明它）。</p>
+        <p class="note">找平行线的常见手段：中位线、平行四边形对边、棱柱/正方体中的对应棱、线面平行性质定理。找垂直的常见手段：正方形/菱形对角线、勾股定理逆定理、等腰三角形三线合一、线面垂直的性质、面面垂直的性质。</p>
+        <p class="note">书写时可以用“因为……所以……”“由……定理得”把理由挂在每一步后面；如果使用反证法，先写“假设结论不成立”，再推出矛盾。以上证法贯穿在 <a href="ch09-s6.html">9.6 直线与圆锥曲线</a>“设而不求”之前，几何证明的严谨要求是一样的，每一步都要有依据。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中，证明 <x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。</div><div class="qt-a">
+          <p class="st">要证线面垂直，需要平面内两条相交直线都与 AC 垂直。</p>
+          <p class="st">底面 ABCD 是正方形，对角线互相垂直：<x-m>AC\perp BD</x-m>。</p>
+          <p class="st">棱 <x-m>BB_1\perp</x-m> 底面 ABCD，而 <x-m>AC\subset</x-m> 平面 ABCD，所以 <x-m>BB_1\perp AC</x-m>。</p>
+          <p class="st">在平面 <x-m>BB_1D_1D</x-m> 内，<x-m>BD</x-m> 与 <x-m>BB_1</x-m> 相交于点 B。由线面垂直判定定理，<x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>AB_1\parallel</x-m> 平面 <x-m>C_1BD</x-m>。</div><div class="qt-a">
+          <p class="st">要找平面 <x-m>C_1BD</x-m> 内与 <x-m>AB_1</x-m> 平行的直线。</p>
+          <p class="st">在正方体中，<x-m>AD\parallel B_1C_1</x-m> 且 <x-m>AD=B_1C_1</x-m>，所以四边形 <x-m>ADC_1B_1</x-m> 是平行四边形（按顺序 A→D→C₁→B₁→A 连接），对边 <x-m>AB_1\parallel DC_1</x-m>。</p>
+          <p class="st">又 <x-m>DC_1\subset</x-m> 平面 <x-m>C_1BD</x-m>，<x-m>AB_1\not\subset</x-m> 平面 <x-m>C_1BD</x-m>，由线面平行判定定理，<x-m>AB_1\parallel</x-m> 平面 <x-m>C_1BD</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>BD_1\perp AC</x-m>。</div><div class="qt-a">
+          <p class="st">借用上一题的结论：<x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。</p>
+          <p class="st"><x-m>BD_1</x-m> 是平面 <x-m>BB_1D_1D</x-m> 内的直线，因为 B 和 D₁ 都在这个平面内。由线面垂直的性质（线垂直于面，则垂直于面内每条直线），得 <x-m>AC\perp BD_1</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>B_1D_1\parallel</x-m> 平面 <x-m>BC_1D</x-m>。</div><div class="qt-a">
+          <p class="st">在正方体中，上底面的对角线 <x-m>B_1D_1</x-m> 与下底面的对应对角线 <x-m>BD</x-m> 平行。</p>
+          <p class="st"><x-m>BD\subset</x-m> 平面 <x-m>BC_1D</x-m>，而 <x-m>B_1D_1\not\subset</x-m> 平面 <x-m>BC_1D</x-m>，由线面平行判定定理，<x-m>B_1D_1\parallel</x-m> 平面 <x-m>BC_1D</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch08-s1.html">← 8.1 基本事实与线面位置关系</a>
+<a href="ch08.html">本章目录</a>
+<a href="ch08-s3.html">8.3 空间向量法 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.5 抛物线 · 九 解析几何 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">九 解析几何</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" class="on" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">九</span>解析几何</h1>
+  <nav class="secnav"><a href="ch09-s1.html">9.1 直线</a><a href="ch09-s2.html">9.2 圆</a><a href="ch09-s3.html">9.3 椭圆</a><a href="ch09-s4.html">9.4 双曲线</a><a href="ch09-s5.html" class="on" aria-current="page">9.5 抛物线</a><a href="ch09-s6.html">9.6 直线与圆锥曲线</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s5">9.5 抛物线</h3>
+      <p class="note">抛出去的石头、喷泉的水流，轨迹都近似是抛物线。抛物线的几何定义只用一个点和一个平面内的直线：到定点的距离等于到定直线的距离。定点叫焦点，定直线叫准线。因为定义里是“距离相等”，抛物线的离心率固定为 1，它既不像椭圆那样“闭合”，也不像双曲线那样“两支”，而是只有一支、无限延伸。</p>
+
+      <div class="item">
+        <div class="name">抛物线的定义与标准方程<span class="lbl">核心</span></div>
+        <p class="note">平面内与一个定点 F 和一条定直线 l（F 不在 l 上）的距离相等的点的轨迹叫抛物线，F 叫焦点，l 叫准线。</p>
+        <div class="fml"><x-m>|PF|=d(P,l)\qquad(F\notin l)</x-m></div>
+        <p class="note d">标准方程怎么推：取过焦点 F 且垂直于准线 l 的直线为 x 轴，x 轴与准线的交点为 K，取 FK 的中点（顶点）为原点 O。设 <x-m>|FK|=p\ (p\gt0)</x-m>，则焦点 <x-m>F(\frac p2,0)</x-m>，准线 <x-m>l:x=-\frac p2</x-m>。设抛物线上任意点 <x-m>P(x,y)</x-m>，由定义 <x-m>\sqrt{(x-\frac p2)^2+y^2}=|x+\frac p2|</x-m>。两边平方：<x-m>(x-\frac p2)^2+y^2=(x+\frac p2)^2</x-m>，展开消去 <x-m>x^2</x-m> 和 <x-m>\frac{p^2}4</x-m>，得 <x-m>y^2=2px</x-m>。这里 <x-m>p</x-m> 是焦点到准线的距离，<x-m>p\gt0</x-m>，开口向右。</p>
+        <div class="fml"><x-m>y^2=2px\ (p\gt0):\ \text{焦点}\ F\left(\frac p2,0\right),\ \text{准线}\ x=-\frac p2</x-m></div>
+        <table class="tbl">
+          <tr><th>标准方程</th><th>开口方向</th><th>焦点</th><th>准线</th></tr>
+          <tr><td><x-m>y^2=2px\ (p\gt0)</x-m></td><td>向右</td><td><x-m>(\frac p2,0)</x-m></td><td><x-m>x=-\frac p2</x-m></td></tr>
+          <tr><td><x-m>y^2=-2px\ (p\gt0)</x-m></td><td>向左</td><td><x-m>(-\frac p2,0)</x-m></td><td><x-m>x=\frac p2</x-m></td></tr>
+          <tr><td><x-m>x^2=2py\ (p\gt0)</x-m></td><td>向上</td><td><x-m>(0,\frac p2)</x-m></td><td><x-m>y=-\frac p2</x-m></td></tr>
+          <tr><td><x-m>x^2=-2py\ (p\gt0)</x-m></td><td>向下</td><td><x-m>(0,-\frac p2)</x-m></td><td><x-m>y=\frac p2</x-m></td></tr>
+        </table>
+        <p class="note">四种形式只需要看清一次项：<x-m>y^2=2px</x-m> 里 x 是一次项，开口沿 x 轴，系数正向右、负向左；<x-m>x^2=2py</x-m> 里 y 是一次项，开口沿 y 轴，系数正向上、负向下。所有形式中参数 <x-m>p</x-m> 都大于 0，焦点在开口方向的对称轴上、离顶点 <x-m>\frac p2</x-m>，准线在顶点另一侧同样距离处。顶点是焦点与准线垂足的中点。</p>
+        <div class="eg"><span class="q">例：抛物线 <x-m>y^2=8x</x-m> 中 <x-m>2p=8</x-m>，所以 <x-m>p=4</x-m>，焦点 <x-m>F(2,0)</x-m>，准线 <x-m>x=-2</x-m>。若顶点在原点、对称轴为 y 轴、过点 <x-m>(2,4)</x-m>，设 <x-m>x^2=2py</x-m>，代入得 <x-m>4=8p</x-m>，<x-m>p=\frac12</x-m>，方程 <x-m>x^2=y</x-m>。</span></div>
+        <p class="note">抛物线定义与椭圆、双曲线定义对比：一个定点（焦点）对应一条定直线（准线），“距离相等”；椭圆是两个定点“距离之和”，双曲线是“距离之差”。抛物线的标准方程与二次函数 <x-m>y=ax^2</x-m> 有关：把它写成 <x-m>x^2=\frac1a y</x-m>，就得到 <x-m>2p=\frac1a</x-m> 的标准形式，开口方向和焦点、准线也随之确定；二次函数的内容见 <a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">抛物线的几何性质、焦半径与焦点弦<span class="lbl">性质</span></div>
+        <p class="note">以 <x-m>y^2=2px\ (p\gt0)</x-m> 为例，从方程读出性质：因为 <x-m>y^2\ge0</x-m>，所以 <x-m>x\ge0</x-m>，图形在 y 轴右侧；它关于 x 轴对称，顶点在原点，对称轴是 x 轴；离心率恒为 1（定义就是 <x-m>|PF|=d</x-m>）。</p>
+        <figure class="fig cm">
+          <svg class="figsvg parabola" data-name="parabola" data-geo="67.1,26,359.7,350,-2.2,5.2,-3.6,3.6" data-w="480" data-h="400" data-anim="parabola" viewBox="0 0 480 400" width="480" height="400" role="img" aria-label="抛物线的焦点与准线"><rect x="0" y="0" width="480" height="400" fill="#ffffff"/><g class="fg"><line x1="76.9" y1="376" x2="76.9" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="125.5" y1="376" x2="125.5" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="222.7" y1="376" x2="222.7" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="271.3" y1="376" x2="271.3" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="319.9" y1="376" x2="319.9" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="368.5" y1="376" x2="368.5" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="417.1" y1="376" x2="417.1" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="67.1" y1="346.8" x2="426.9" y2="346.8" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="67.1" y1="298.2" x2="426.9" y2="298.2" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="67.1" y1="249.6" x2="426.9" y2="249.6" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="67.1" y1="152.4" x2="426.9" y2="152.4" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="67.1" y1="103.8" x2="426.9" y2="103.8" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="67.1" y1="55.2" x2="426.9" y2="55.2" stroke="#dfe6ef" stroke-width="1"/>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="67.1" y1="201" x2="426.9" y2="201"/><path class="hd" d="M426.9,201 L418.9,197.4 L418.9,204.6 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="174.1" y1="376" x2="174.1" y2="26"/><path class="hd" d="M174.1,26 L170.5,34 L177.7,34 Z" fill="#33465c" stroke="none"/></g>
+<line x1="76.9" y1="205.9" x2="76.9" y2="196.1" stroke="#33465c" stroke-width="1"/>
+<text x="76.9" y="215" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">-2</text>
+<line x1="125.5" y1="205.9" x2="125.5" y2="196.1" stroke="#33465c" stroke-width="1"/>
+<text x="125.5" y="215" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">-1</text>
+<line x1="222.7" y1="205.9" x2="222.7" y2="196.1" stroke="#33465c" stroke-width="1"/>
+<text x="222.7" y="215" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="271.3" y1="205.9" x2="271.3" y2="196.1" stroke="#33465c" stroke-width="1"/>
+<text x="271.3" y="215" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="319.9" y1="205.9" x2="319.9" y2="196.1" stroke="#33465c" stroke-width="1"/>
+<text x="319.9" y="215" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">3</text>
+<line x1="368.5" y1="205.9" x2="368.5" y2="196.1" stroke="#33465c" stroke-width="1"/>
+<text x="368.5" y="215" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">4</text>
+<line x1="417.1" y1="205.9" x2="417.1" y2="196.1" stroke="#33465c" stroke-width="1"/>
+<text x="417.1" y="215" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">5</text>
+<line x1="169.2" y1="346.8" x2="178.9" y2="346.8" stroke="#33465c" stroke-width="1"/>
+<text x="165.1" y="346.8" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">-3</text>
+<line x1="169.2" y1="298.2" x2="178.9" y2="298.2" stroke="#33465c" stroke-width="1"/>
+<text x="165.1" y="298.2" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">-2</text>
+<line x1="169.2" y1="249.6" x2="178.9" y2="249.6" stroke="#33465c" stroke-width="1"/>
+<text x="165.1" y="249.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">-1</text>
+<line x1="169.2" y1="152.4" x2="178.9" y2="152.4" stroke="#33465c" stroke-width="1"/>
+<text x="165.1" y="152.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">1</text>
+<line x1="169.2" y1="103.8" x2="178.9" y2="103.8" stroke="#33465c" stroke-width="1"/>
+<text x="165.1" y="103.8" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">2</text>
+<line x1="169.2" y1="55.2" x2="178.9" y2="55.2" stroke="#33465c" stroke-width="1"/>
+<text x="165.1" y="55.2" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">3</text>
+<text x="165.1" y="214" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="476" y="214" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="186.1" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<path d="M314.6,366.3 L312.7,365.2 L310.8,364.1 L309,363 L307.2,361.9 L305.3,360.8 L303.5,359.6 L301.7,358.5 L299.9,357.4 L298.2,356.3 L296.4,355.2 L294.7,354.1 L292.9,353 L291.2,351.9 L289.5,350.8 L287.8,349.7 L286.1,348.6 L284.4,347.5 L282.8,346.4 L281.1,345.3 L279.5,344.2 L277.9,343.1 L276.3,342 L274.7,340.9 L273.1,339.7 L271.5,338.6 L270,337.5 L268.4,336.4 L266.9,335.3 L265.4,334.2 L263.8,333.1 L262.3,332 L260.9,330.9 L259.4,329.8 L257.9,328.7 L256.5,327.6 L255.1,326.5 L253.6,325.4 L252.2,324.3 L250.8,323.2 L249.4,322.1 L248.1,321 L246.7,319.8 L245.4,318.7 L244,317.6 L242.7,316.5 L241.4,315.4 L240.1,314.3 L238.8,313.2 L237.6,312.1 L236.3,311 L235.1,309.9 L233.8,308.8 L232.6,307.7 L231.4,306.6 L230.2,305.5 L229,304.4 L227.9,303.3 L226.7,302.2 L225.6,301.1 L224.4,299.9 L223.3,298.8 L222.2,297.7 L221.1,296.6 L220,295.5 L219,294.4 L217.9,293.3 L216.9,292.2 L215.8,291.1 L214.8,290 L213.8,288.9 L212.8,287.8 L211.8,286.7 L210.9,285.6 L209.9,284.5 L209,283.4 L208,282.3 L207.1,281.2 L206.2,280 L205.3,278.9 L204.4,277.8 L203.6,276.7 L202.7,275.6 L201.9,274.5 L201.1,273.4 L200.2,272.3 L199.4,271.2 L198.6,270.1 L197.9,269 L197.1,267.9 L196.3,266.8 L195.6,265.7 L194.9,264.6 L194.1,263.5 L193.4,262.4 L192.8,261.3 L192.1,260.1 L191.4,259 L190.8,257.9 L190.1,256.8 L189.5,255.7 L188.9,254.6 L188.3,253.5 L187.7,252.4 L187.1,251.3 L186.5,250.2 L186,249.1 L185.4,248 L184.9,246.9 L184.4,245.8 L183.9,244.7 L183.4,243.6 L182.9,242.5 L182.5,241.4 L182,240.2 L181.6,239.1 L181.1,238 L180.7,236.9 L180.3,235.8 L179.9,234.7 L179.6,233.6 L179.2,232.5 L178.8,231.4 L178.5,230.3 L178.2,229.2 L177.9,228.1 L177.6,227 L177.3,225.9 L177,224.8 L176.7,223.7 L176.5,222.6 L176.2,221.5 L176,220.3 L175.8,219.2 L175.6,218.1 L175.4,217 L175.2,215.9 L175.1,214.8 L174.9,213.7 L174.8,212.6 L174.7,211.5 L174.5,210.4 L174.4,209.3 L174.3,208.2 L174.3,207.1 L174.2,206 L174.2,204.9 L174.1,203.8 L174.1,202.7 L174.1,201.6 L174.1,200.4 L174.1,199.3 L174.1,198.2 L174.2,197.1 L174.2,196 L174.3,194.9 L174.3,193.8 L174.4,192.7 L174.5,191.6 L174.7,190.5 L174.8,189.4 L174.9,188.3 L175.1,187.2 L175.2,186.1 L175.4,185 L175.6,183.9 L175.8,182.8 L176,181.7 L176.2,180.5 L176.5,179.4 L176.7,178.3 L177,177.2 L177.3,176.1 L177.6,175 L177.9,173.9 L178.2,172.8 L178.5,171.7 L178.8,170.6 L179.2,169.5 L179.6,168.4 L179.9,167.3 L180.3,166.2 L180.7,165.1 L181.1,164 L181.6,162.9 L182,161.8 L182.5,160.6 L182.9,159.5 L183.4,158.4 L183.9,157.3 L184.4,156.2 L184.9,155.1 L185.4,154 L186,152.9 L186.5,151.8 L187.1,150.7 L187.7,149.6 L188.3,148.5 L188.9,147.4 L189.5,146.3 L190.1,145.2 L190.8,144.1 L191.4,143 L192.1,141.9 L192.8,140.7 L193.4,139.6 L194.1,138.5 L194.9,137.4 L195.6,136.3 L196.3,135.2 L197.1,134.1 L197.9,133 L198.6,131.9 L199.4,130.8 L200.2,129.7 L201.1,128.6 L201.9,127.5 L202.7,126.4 L203.6,125.3 L204.4,124.2 L205.3,123.1 L206.2,122 L207.1,120.8 L208,119.7 L209,118.6 L209.9,117.5 L210.9,116.4 L211.8,115.3 L212.8,114.2 L213.8,113.1 L214.8,112 L215.8,110.9 L216.9,109.8 L217.9,108.7 L219,107.6 L220,106.5 L221.1,105.4 L222.2,104.3 L223.3,103.2 L224.4,102.1 L225.6,100.9 L226.7,99.8 L227.9,98.7 L229,97.6 L230.2,96.5 L231.4,95.4 L232.6,94.3 L233.8,93.2 L235.1,92.1 L236.3,91 L237.6,89.9 L238.8,88.8 L240.1,87.7 L241.4,86.6 L242.7,85.5 L244,84.4 L245.4,83.3 L246.7,82.2 L248.1,81 L249.4,79.9 L250.8,78.8 L252.2,77.7 L253.6,76.6 L255.1,75.5 L256.5,74.4 L257.9,73.3 L259.4,72.2 L260.9,71.1 L262.3,70 L263.8,68.9 L265.4,67.8 L266.9,66.7 L268.4,65.6 L270,64.5 L271.5,63.4 L273.1,62.3 L274.7,61.1 L276.3,60 L277.9,58.9 L279.5,57.8 L281.1,56.7 L282.8,55.6 L284.4,54.5 L286.1,53.4 L287.8,52.3 L289.5,51.2 L291.2,50.1 L292.9,49 L294.7,47.9 L296.4,46.8 L298.2,45.7 L299.9,44.6 L301.7,43.5 L303.5,42.4 L305.3,41.2 L307.2,40.1 L309,39 L310.8,37.9 L312.7,36.8 L314.6,35.7" fill="none" stroke="#1f4e8c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<line x1="125.5" y1="366.3" x2="125.5" y2="35.7" stroke="#b83a2e" stroke-width="1.40" stroke-dasharray="6 4"/>
+<circle cx="222.7" cy="201" r="3.4" fill="#b83a2e"/>
+<text x="222.7" y="217.5" font-family="'Times New Roman',Times,serif" font-size="11" fill="#b83a2e" text-anchor="middle" dominant-baseline="central">F(p/2, 0)</text>
+<text x="119.6" y="55.2" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#b83a2e" text-anchor="end" dominant-baseline="central">准线 x = −p/2</text>
+<text x="239.7" y="145.1" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#c1761a" text-anchor="start" dominant-baseline="central">|PF| = d(P, 准线)</text>
+<text x="300.5" y="50.3" font-family="'Times New Roman',Times,serif" font-size="11" fill="#8a97a8" text-anchor="start" dominant-baseline="central">y² = 2px（p &gt; 0）</text>
+<line x1="222.7" y1="201" x2="222.7" y2="103.8" stroke="#b83a2e" stroke-width="1.30" class="dv" id="pb-f"/>
+<line x1="125.5" y1="103.8" x2="222.7" y2="103.8" stroke="#c1761a" stroke-width="1.30" class="dv" id="pb-d"/>
+<circle cx="125.5" cy="103.8" r="3" fill="#ffffff" stroke="#c1761a" stroke-width="1.6" class="dv" id="pb-q"/>
+<circle cx="222.7" cy="103.8" r="3.4" fill="#ffffff" stroke="#22303f" stroke-width="1.6" class="dv" id="pb-p"/>
+<text x="228.5" y="92.1" font-family="'Times New Roman',Times,serif" font-size="12" fill="#22303f" text-anchor="start" dominant-baseline="central" font-style="italic" id="pb-lab-p">P</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>y² = 2px</span><span class="lgi"><i class="lgm dash" style="border-top-color:#b83a2e"></i>准线</span><span class="lgi"><i class="lgm dot" style="background:#b83a2e"></i>焦点 F</span><span class="lgi"><i class="lgm seg" style="background:#c1761a"></i>到准线的距离</span><span class="lgi"><i class="lgm ring" style="border-color:#22303f"></i>动点 P</span></div>
+          <figcaption>图 19　抛物线：<x-m>|PF|</x-m> 恒等于 <x-m>P</x-m> 到准线的距离，这是它所有性质的源头</figcaption>
+        </figure>
+        <p class="note">焦半径公式：设抛物线上一点 <x-m>P(x_0,y_0)</x-m>，由定义，P 到焦点距离等于 P 到准线 <x-m>x=-\frac p2</x-m> 的距离，这个距离是 <x-m>x_0+\frac p2</x-m>，所以</p>
+        <div class="fml"><x-m>|PF|=x_0+\frac p2\qquad(y^2=2px)</x-m></div>
+        <p class="note">焦点弦：过焦点 F 的直线与抛物线交于 <x-m>A(x_1,y_1),B(x_2,y_2)</x-m>。设直线斜率不为 0 时方程为 <x-m>y=k(x-\frac p2)</x-m>，代入 <x-m>y^2=2px</x-m> 得关于 x 的二次方程 <x-m>k^2x^2-(pk^2+2p)x+\frac{p^2k^2}{4}=0</x-m>。由韦达定理，两根之积 <x-m>x_1x_2=\frac{p^2}4</x-m>；又由 <x-m>y_1^2=2px_1,y_2^2=2px_2</x-m> 和 <x-m>y_1y_2\lt0</x-m> 得 <x-m>y_1y_2=-2p\sqrt{x_1x_2}=-p^2</x-m>。当直线垂直于 x 轴（通径）时直接验证也成立。</p>
+        <p class="note">焦点弦长：<x-m>|AB|=|AF|+|BF|=(x_1+\frac p2)+(x_2+\frac p2)=x_1+x_2+p</x-m>。若直线倾斜角为 θ，可进一步算得 <x-m>|AB|=\frac{2p}{\sin^2\theta}</x-m>（记住结论即可，推导用斜率 <x-m>k=\tan\theta</x-m> 与韦达定理）。焦半径倒数之和为定值：</p>
+        <div class="fml"><x-m>\frac1{|AF|}+\frac1{|BF|}=\frac2p\qquad(\text{焦点弦})</x-m></div>
+        <p class="note d">倒数和的推导：由 <x-m>x_1x_2=\frac{p^2}4</x-m>，<x-m>|AF||BF|=(x_1+\frac p2)(x_2+\frac p2)=x_1x_2+\frac p2(x_1+x_2)+\frac{p^2}4=\frac{p^2}2+\frac p2(x_1+x_2)=\frac p2(x_1+x_2+p)=\frac p2|AB|</x-m>，所以 <x-m>\frac1{|AF|}+\frac1{|BF|}=\frac{|AF|+|BF|}{|AF||BF|}=\frac{|AB|}{\frac p2|AB|}=\frac2p</x-m>，与直线的斜率无关。这就是很多“定点定值”题的来源。</p>
+        <div class="eg"><span class="q">例：抛物线 <x-m>y^2=4x</x-m>，<x-m>p=2</x-m>，焦点 <x-m>F(1,0)</x-m>，准线 <x-m>x=-1</x-m>。若 P 在抛物线上且到焦点距离为 5，则 <x-m>x_0+\frac p2=x_0+1=5</x-m>，<x-m>x_0=4</x-m>，<x-m>y_0^2=16</x-m>，<x-m>y_0=\pm4</x-m>。若过焦点作弦 AB，已知 <x-m>x_1+x_2=6</x-m>，则 <x-m>|AB|=6+p=8</x-m>，且 <x-m>\frac1{|AF|}+\frac1{|BF|}=\frac2p=1</x-m>。</span></div>
+        <p class="note">抛物线焦半径公式与定义“距离等于到准线距离”是同一件事，不要另外死记；焦点弦性质由韦达定理推出，和 9.6 的联立方程法是同一条路线。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知抛物线 <x-m>y^2=8x</x-m>，求它的焦点坐标、准线方程；若抛物线上一点 P 到焦点的距离为 5，求 P 的横坐标。</div><div class="qt-a">
+          <p class="st">标准形式 <x-m>y^2=2px</x-m> 中 <x-m>2p=8</x-m>，所以 <x-m>p=4</x-m>。</p>
+          <div class="calc">
+            <div class="cl">焦点 <x-m>F(2,0)</x-m>，准线 <x-m>x=-2</x-m></div>
+            <div class="ar"><i></i><span>公式</span><span class="why">焦点 (p/2,0)，准线 x=−p/2</span></div>
+            <div class="cl"><x-m>|PF|=x_0+\frac p2=x_0+2=5</x-m></div>
+            <div class="ar"><i></i><span>焦半径公式</span></div>
+            <div class="cl"><x-m>x_0=3</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求抛物线 <x-m>x^2=8y</x-m> 的焦点坐标与准线方程。</div><div class="qt-a">
+          <p class="st">与 <x-m>x^2=2py</x-m> 对比，<x-m>2p=8</x-m>，<x-m>p=4</x-m>，开口向上。</p>
+          <p class="st">焦点 <x-m>(0,2)</x-m>，准线 <x-m>y=-2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>过抛物线 <x-m>y^2=4x</x-m> 的焦点作一条弦 AB，若 <x-m>x_1+x_2=6</x-m>，求弦长 <x-m>|AB|</x-m>。</div><div class="qt-a">
+          <p class="st">焦点弦长公式 <x-m>|AB|=x_1+x_2+p</x-m>，这里 <x-m>p=2</x-m>，所以 <x-m>|AB|=6+2=8</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知抛物线的顶点在原点，对称轴为 x 轴，且经过点 <x-m>(2,-4)</x-m>，求其标准方程。</div><div class="qt-a">
+          <p class="st">对称轴为 x 轴，设方程为 <x-m>y^2=2px\ (p\gt0)</x-m> 或 <x-m>y^2=-2px</x-m>。代入 <x-m>(2,-4)</x-m>：<x-m>16=4p</x-m> 得 <x-m>p=4\gt0</x-m>，取正向 <x-m>y^2=8x</x-m>（点 (2,-4) 在 y 轴右侧，<x-m>x=2\gt0</x-m>，不可能是负向开口）。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch09-s4.html">← 9.4 双曲线</a>
+<a href="ch09.html">本章目录</a>
+<a href="ch09-s6.html">9.6 直线与圆锥曲线 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

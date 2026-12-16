@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.1 直线 · 九 解析几何 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">九 解析几何</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" class="on" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">九</span>解析几何</h1>
+  <nav class="secnav"><a href="ch09-s1.html" class="on" aria-current="page">9.1 直线</a><a href="ch09-s2.html">9.2 圆</a><a href="ch09-s3.html">9.3 椭圆</a><a href="ch09-s4.html">9.4 双曲线</a><a href="ch09-s5.html">9.5 抛物线</a><a href="ch09-s6.html">9.6 直线与圆锥曲线</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s1">9.1 直线</h3>
+      <p class="note">在平面直角坐标系中，每个点用一对实数 <x-m>(x,y)</x-m> 表示。平面上一条直线可以看成满足某个一次方程 <x-m>Ax+By+C=0</x-m> 的所有点组成的集合。例如 <x-m>y=2x+1</x-m> 表示斜率为 2、与 y 轴交于 <x-m>(0,1)</x-m> 的直线。这一节先解决三件事：怎样用方程描述一条直线，怎样判断两条直线的位置关系，怎样求点到直线、两点之间的距离。</p>
+
+      <div class="item">
+        <div class="name">倾斜角与斜率<span class="lbl">概念</span></div>
+        <p class="note">一条直线与 x 轴相交时，直线向上的方向与 x 轴正方向所成的角叫倾斜角；当直线与 x 轴平行或重合时，倾斜角规定为 <x-m>0^\circ</x-m>。所以倾斜角 <x-m>\alpha</x-m> 的范围是 <x-m>0^\circ\le\alpha\lt180^\circ</x-m>。直线倾斜程度用倾斜角的正切 <x-m>k=\tan\alpha</x-m> 表示，叫直线的斜率。</p>
+        <div class="fml"><x-m>k=\tan\alpha\ (\alpha\ne90^\circ),\qquad k=\frac{y_2-y_1}{x_2-x_1}\ (x_1\ne x_2)</x-m></div>
+        <p class="note d">两点之间斜率公式为什么是 <x-m>\frac{y_2-y_1}{x_2-x_1}</x-m>：在直线上取两点 <x-m>A(x_1,y_1),B(x_2,y_2)</x-m>，过 A 作水平线、过 B 作竖直线，构成直角三角形，竖直边长为 <x-m>|y_2-y_1|</x-m>，水平边长为 <x-m>|x_2-x_1|</x-m>。倾斜角的正切等于竖直变化量与水平变化量之比（符号由直线方向决定），所以 <x-m>k=\frac{y_2-y_1}{x_2-x_1}</x-m>。与正切函数的定义一致，见 <a href="ch04-s2.html">4.2 三角函数的定义</a>。</p>
+        <p class="note">当 <x-m>\alpha=90^\circ</x-m> 时直线垂直于 x 轴（竖直直线），正切无意义，斜率不存在；但这样的直线依然存在，方程形如 <x-m>x=x_0</x-m>。当 <x-m>x_1=x_2</x-m> 时两点连线竖直，斜率也不存在，公式要求 <x-m>x_1\ne x_2</x-m>。当倾斜角为锐角时 <x-m>k\gt0</x-m>；为钝角时 <x-m>k\lt0</x-m>；为 <x-m>0^\circ</x-m> 时 <x-m>k=0</x-m>。</p>
+        <p class="note">两条直线平行的条件：若两条直线斜率都存在，则平行 <x-m>\iff</x-m> 斜率相等；若一条斜率不存在，另一条斜率也不存在时两直线平行或重合。两条直线垂直的条件：若斜率都存在，则垂直 <x-m>\iff k_1k_2=-1</x-m>；若一条斜率不存在（竖直），另一条斜率为 0（水平）时垂直。斜率的关系与向量方向的关系相通，见 <a href="ch05-s3.html">5.3 数量积</a>。</p>
+        <div class="eg"><span class="q">例：求过 <x-m>A(1,2)</x-m>、<x-m>B(3,6)</x-m> 两点的直线的斜率与倾斜角。<x-m>k=\frac{6-2}{3-1}=2</x-m>，由 <x-m>\tan\alpha=2</x-m> 得倾斜角 <x-m>\alpha=\arctan2</x-m>（一个锐角，约 <x-m>63.4^\circ</x-m>）。</span></div>
+        <p class="note">斜率是“每向右走 1 个单位，纵坐标变化多少”；斜率越大（正时）直线越陡，斜率为负时直线向右下方倾斜。下一张卡片用斜率和点写出直线方程。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">直线方程的五种形式<span class="lbl">公式</span></div>
+        <p class="note">确定一条直线需要两个独立条件，比如一个点和斜率，或者两个点。把条件写成方程，就有下面几种常用形式。</p>
+        <table class="tbl">
+          <tr><th style="width:20%">形式</th><th>方程</th><th>适用条件 / 限制</th></tr>
+          <tr><td>点斜式</td><td><x-m>y-y_0=k(x-x_0)</x-m></td><td>已知点 <x-m>(x_0,y_0)</x-m> 和斜率 k；不表示竖直直线</td></tr>
+          <tr><td>斜截式</td><td><x-m>y=kx+b</x-m></td><td>已知斜率 k 与 y 轴截距 b；不表示竖直直线</td></tr>
+          <tr><td>两点式</td><td><x-m>\frac{y-y_1}{y_2-y_1}=\frac{x-x_1}{x_2-x_1}</x-m></td><td>两点 <x-m>x_1\ne x_2</x-m> 且 <x-m>y_1\ne y_2</x-m>；否则需用另外形式</td></tr>
+          <tr><td>截距式</td><td><x-m>\frac xa+\frac yb=1</x-m></td><td>直线在 x、y 轴上的截距分别为 a、b，且 <x-m>a,b\ne0</x-m></td></tr>
+          <tr><td>一般式</td><td><x-m>Ax+By+C=0</x-m></td><td><x-m>A,B</x-m> 不同时为 0；可以表示所有直线</td></tr>
+        </table>
+        <p class="note d">点斜式的由来：设直线上任意一点 <x-m>P(x,y)</x-m>，它与已知点 <x-m>P_0(x_0,y_0)</x-m> 的连线斜率应等于 k，即 <x-m>\frac{y-y_0}{x-x_0}=k</x-m>，整理得 <x-m>y-y_0=k(x-x_0)</x-m>；当 <x-m>x=x_0</x-m> 时 <x-m>y=y_0</x-m>，也满足方程，所以整条直线都在方程上。斜截式是点斜式取 <x-m>x_0=0</x-m>、<x-m>y_0=b</x-m> 的特例。一般式 <x-m>Ax+By+C=0</x-m> 统一了所有直线：<x-m>B\ne0</x-m> 时化为 <x-m>y=-\frac ABx-\frac CB</x-m> 就是斜截式；<x-m>B=0</x-m> 时为 <x-m>x=-\frac CA</x-m>，是竖直直线。</p>
+        <p class="note">“截距”不是距离，是直线与坐标轴交点的坐标值，可正可负可为零。例如直线 <x-m>x-y+2=0</x-m> 在 x 轴截距为 −2、在 y 轴截距为 2，截距式写成 <x-m>\frac{x}{-2}+\frac y2=1</x-m>。过原点的直线截距都是 0，不能用截距式，直接写 <x-m>y=kx</x-m>。</p>
+        <div class="eg"><span class="q">例：过点 <x-m>A(1,2)</x-m> 且斜率为 3 的直线：<x-m>y-2=3(x-1)</x-m>，即 <x-m>y=3x-1</x-m>，一般式 <x-m>3x-y-1=0</x-m>。<br>过 <x-m>A(1,2)</x-m>、<x-m>B(3,4)</x-m> 的直线：两点式 <x-m>\frac{y-2}{4-2}=\frac{x-1}{3-1}</x-m>，化简 <x-m>y=x+1</x-m>。</span></div>
+        <p class="note">求直线方程时，先判断所给条件适合哪种形式，最后通常化为一般式或斜截式作答；如果条件中含参数、参数可能使直线变为竖直，要单独检查。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">两条直线的位置关系<span class="lbl">判定</span></div>
+        <p class="note">设两条直线 <x-m>l_1:y=k_1x+b_1</x-m>、<x-m>l_2:y=k_2x+b_2</x-m>（斜率都存在），则：<x-m>l_1\parallel l_2\iff k_1=k_2</x-m> 且 <x-m>b_1\ne b_2</x-m>；<x-m>l_1\perp l_2\iff k_1k_2=-1</x-m>；相交时交点坐标就是两方程联立后的解。</p>
+        <div class="fml"><x-m>l_1\parallel l_2\iff k_1=k_2\ \text{且}\ b_1\ne b_2;\qquad l_1\perp l_2\iff k_1k_2=-1</x-m></div>
+        <p class="note">用一般式 <x-m>l_1:A_1x+B_1y+C_1=0</x-m>、<x-m>l_2:A_2x+B_2y+C_2=0</x-m> 判定更完整：平行或重合 <x-m>\iff A_1B_2-A_2B_1=0</x-m>（此时还要比较常数项区分平行与重合）；垂直 <x-m>\iff A_1A_2+B_1B_2=0</x-m>。一般式不用考虑斜率不存在的特殊情形。</p>
+        <p class="note d">垂直条件为什么是 <x-m>k_1k_2=-1</x-m>：两条非竖直非水平直线垂直，可以画一个直角三角形，一条边的斜率是 <x-m>k_1</x-m>，另一条边的斜率是 <x-m>-\frac1{k_1}</x-m>（因为两条方向向量的数量积为 0：方向向量分别取 <x-m>(1,k_1)</x-m> 与 <x-m>(1,k_2)</x-m>，垂直要求 <x-m>1+k_1k_2=0</x-m>）。若一条是竖直（斜率不存在），另一条必须是水平（斜率 0），不能用该式，要单独判断。</p>
+        <p class="note">平行条件为什么还要 <x-m>b_1\ne b_2</x-m>：若 <x-m>k_1=k_2</x-m> 且 <x-m>b_1=b_2</x-m>，两条直线是重合的，不是狭义的平行。做题问“平行”时通常指不重合；问“位置关系”要说明平行、重合还是相交。在平面内，两条互相垂直的直线一定相交。</p>
+        <div class="eg"><span class="q">例：过点 <x-m>(2,-1)</x-m> 且与直线 <x-m>3x+4y-5=0</x-m> 平行的直线：已知直线斜率 <x-m>k=-\frac34</x-m>，设所求直线为 <x-m>y+1=-\frac34(x-2)</x-m>，即 <x-m>3x+4y-2=0</x-m>。过同一点且与它垂直的直线斜率为 <x-m>\frac43</x-m>，方程为 <x-m>y+1=\frac43(x-2)</x-m>，即 <x-m>4x-3y-11=0</x-m>。</span></div>
+        <p class="note">两直线垂直与平行的判定在 <a href="ch05-s3.html">5.3 数量积</a>中有向量版本：方向向量数量积为 0 对应垂直，方向向量成比例对应平行。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">距离公式<span class="lbl">核心</span></div>
+        <p class="note">先看两点间距离。平面上 <x-m>A(x_1,y_1)</x-m>、<x-m>B(x_2,y_2)</x-m>，过 A 作水平线、过 B 作竖直线，构成直角三角形，两条直角边长为 <x-m>|x_1-x_2|</x-m> 与 <x-m>|y_1-y_2|</x-m>，由勾股定理：</p>
+        <div class="fml"><x-m>|AB|=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}</x-m></div>
+        <p class="note">点到直线的距离公式：点 <x-m>P(x_0,y_0)</x-m> 到直线 <x-m>l:Ax+By+C=0</x-m> 的距离为</p>
+        <div class="fml"><x-m>d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}</x-m></div>
+        <p class="note d">公式的由来可以用向量投影说明（也可以只作验证）：直线 <x-m>Ax+By+C=0</x-m> 的一个法向量是 <x-m>\vec n=(A,B)</x-m>，因为法向量垂直于直线。在直线 l 上任取一点 <x-m>Q(x_1,y_1)</x-m>，则 <x-m>Ax_1+By_1+C=0</x-m>。点 P 到直线的距离等于向量 <x-m>\vec{PQ}</x-m> 在法向量方向上的投影的绝对值：<x-m>d=\frac{|\vec{PQ}\cdot\vec n|}{|\vec n|}=\frac{|A(x_1-x_0)+B(y_1-y_0)|}{\sqrt{A^2+B^2}}</x-m>。由 <x-m>Ax_1+By_1=-C</x-m>，分子化为 <x-m>|{-C}-Ax_0-By_0|=|Ax_0+By_0+C|</x-m>，得到公式。这是 <a href="ch05-s3.html">5.3 数量积</a>中投影概念的典型应用。</p>
+        <p class="note">公式只适用于一般式，使用前先把直线方程化为 <x-m>Ax+By+C=0</x-m>，并注意分母是 <x-m>\sqrt{A^2+B^2}</x-m>，不是 A+B。若直线是 <x-m>y=kx+b</x-m>，化为 <x-m>kx-y+b=0</x-m> 后再代：<x-m>d=\frac{|kx_0-y_0+b|}{\sqrt{k^2+1}}</x-m>。</p>
+        <p class="note">两条平行直线的距离：把两条直线化成一般式并使 <x-m>x,y</x-m> 的系数分别相同（或成比例且统一），即 <x-m>l_1:Ax+By+C_1=0</x-m>、<x-m>l_2:Ax+By+C_2=0</x-m>，则 <x-m>d=\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}</x-m>。例如 <x-m>3x+4y-1=0</x-m> 与 <x-m>6x+8y+5=0</x-m>，先把第二条除以 2 得 <x-m>3x+4y+\frac52=0</x-m>，再算 <x-m>d=\frac{|-1-\frac52|}{5}=\frac7{10}</x-m>。不统一系数直接代公式会得到错误结果。</p>
+        <figure class="fig cm">
+          <svg class="figsvg distance" data-name="distance" data-geo="36,26,382,280,-0.8,5,-1.4,4" data-w="440" data-h="330" data-anim="distance" viewBox="0 0 440 330" width="440" height="330" role="img" aria-label="点到直线的距离"><rect x="0" y="0" width="440" height="330" fill="#ffffff"/><g class="fg"><line x1="154.6" y1="306" x2="154.6" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="220.4" y1="306" x2="220.4" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="286.3" y1="306" x2="286.3" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="352.1" y1="306" x2="352.1" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="418" y1="306" x2="418" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="285.3" x2="418" y2="285.3" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="181.6" x2="418" y2="181.6" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="129.7" x2="418" y2="129.7" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="77.9" x2="418" y2="77.9" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="26" x2="418" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="36" y1="233.4" x2="418" y2="233.4"/><path class="hd" d="M418,233.4 L410,229.8 L410,237 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="88.7" y1="306" x2="88.7" y2="26"/><path class="hd" d="M88.7,26 L85.1,34 L92.3,34 Z" fill="#33465c" stroke="none"/></g>
+<line x1="154.6" y1="238.6" x2="154.6" y2="228.2" stroke="#33465c" stroke-width="1"/>
+<text x="154.6" y="247.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="220.4" y1="238.6" x2="220.4" y2="228.2" stroke="#33465c" stroke-width="1"/>
+<text x="220.4" y="247.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="286.3" y1="238.6" x2="286.3" y2="228.2" stroke="#33465c" stroke-width="1"/>
+<text x="286.3" y="247.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">3</text>
+<line x1="352.1" y1="238.6" x2="352.1" y2="228.2" stroke="#33465c" stroke-width="1"/>
+<text x="352.1" y="247.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">4</text>
+<line x1="418" y1="238.6" x2="418" y2="228.2" stroke="#33465c" stroke-width="1"/>
+<text x="418" y="247.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">5</text>
+<line x1="82.1" y1="285.3" x2="95.3" y2="285.3" stroke="#33465c" stroke-width="1"/>
+<text x="79.7" y="285.3" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">-1</text>
+<line x1="82.1" y1="181.6" x2="95.3" y2="181.6" stroke="#33465c" stroke-width="1"/>
+<text x="79.7" y="181.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">1</text>
+<line x1="82.1" y1="129.7" x2="95.3" y2="129.7" stroke="#33465c" stroke-width="1"/>
+<text x="79.7" y="129.7" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">2</text>
+<line x1="82.1" y1="77.9" x2="95.3" y2="77.9" stroke="#33465c" stroke-width="1"/>
+<text x="79.7" y="77.9" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">3</text>
+<line x1="82.1" y1="26" x2="95.3" y2="26" stroke="#33465c" stroke-width="1"/>
+<text x="79.7" y="26" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">4</text>
+<text x="79.7" y="246.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="436" y="246.4" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="100.7" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<line x1="49.2" y1="132.3" x2="391.7" y2="334.5" stroke="#1f4e8c" stroke-width="1.80"/>
+<text x="213.8" y="179" font-family="'Times New Roman',Times,serif" font-size="11" fill="#22303f" text-anchor="start" dominant-baseline="central">d = |Ax0+By0+C| / √(A²+B²)</text>
+<text x="322.5" y="279.2" font-family="'Times New Roman',Times,serif" font-size="11" fill="#1f4e8c" text-anchor="start" dominant-baseline="central">l: Ax+By+C=0</text>
+<circle cx="197.2" cy="219.7" r="3" fill="#1f4e8c" class="dv" id="ds-q"/>
+<line x1="312.6" y1="98.6" x2="197.2" y2="219.7" stroke="#b83a2e" stroke-width="1.60" stroke-dasharray="6 4" class="dv" id="ds-l"/>
+<circle cx="312.6" cy="98.6" r="3.4" fill="#ffffff" stroke="#b83a2e" stroke-width="1.6" class="dv" id="ds-p"/>
+<text x="319.2" y="88.2" font-family="'Times New Roman',Times,serif" font-size="11" fill="#b83a2e" text-anchor="start" dominant-baseline="central" id="ds-lab-p">P(x0, y0)</text>
+<text x="189.3" y="236.3" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#1f4e8c" text-anchor="end" dominant-baseline="central" id="ds-lab-q">垂足</text>
+<text x="223.7" y="142.7" font-family="'Times New Roman',Times,serif" font-size="11" fill="#b83a2e" text-anchor="start" dominant-baseline="central" id="ds-val">d = 1.8</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>直线 l</span><span class="lgi"><i class="lgm dash" style="border-top-color:#b83a2e"></i>垂线段</span><span class="lgi"><i class="lgm dot" style="background:#1f4e8c"></i>垂足</span><span class="lgi"><i class="lgm ring" style="border-color:#b83a2e"></i>动点 P</span></div>
+          <figcaption>图 15　点到直线的距离：把点与直线上任一点连线，向法线方向投影</figcaption>
+        </figure>
+        <div class="eg"><span class="q">例：求点 <x-m>P(1,2)</x-m> 到直线 <x-m>3x+4y-5=0</x-m> 的距离。<x-m>d=\frac{|3\cdot1+4\cdot2-5|}{\sqrt{9+16}}=\frac{6}{5}</x-m>。</span></div>
+        <p class="note">求点到直线距离时，如果垂足或距离容易由几何图形看出，也可以先求垂线方程再求交点；公式法更直接，且不会漏斜率不存在的情形。距离公式在下一节的圆、9.2 的切线，以及 9.6 的弦长问题里都会反复使用。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求过点 <x-m>A(1,2)</x-m> 且与直线 <x-m>l:3x+4y-5=0</x-m> 垂直的直线方程。</div><div class="qt-a">
+          <p class="st">先求已知直线的斜率，再求所求直线的斜率，用点斜式。</p>
+          <div class="calc">
+            <div class="cl"><x-m>l:3x+4y-5=0\Rightarrow y=-\frac34x+\frac54</x-m></div>
+            <div class="ar"><i></i><span>化为斜截式</span><span class="why">读出斜率 k = −3/4</span></div>
+            <div class="cl"><x-m>k_{\perp}=\frac43</x-m></div>
+            <div class="ar"><i></i><span>垂直条件</span><span class="why">k·k′=−1，所以 k′=4/3</span></div>
+            <div class="cl"><x-m>y-2=\frac43(x-1)</x-m></div>
+            <div class="ar"><i></i><span>点斜式</span></div>
+            <div class="cl"><x-m>4x-3y+2=0</x-m></div>
+            <div class="ar"><i></i><span>化简为一般式</span></div>
+          </div>
+          <p class="st">检验：原直线斜率为 −3/4，新的为 4/3，乘积为 −1，垂直；代入 (1,2) 得 4−6+2=0，过点。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求两平行直线 <x-m>3x+4y-1=0</x-m> 与 <x-m>6x+8y+5=0</x-m> 之间的距离。</div><div class="qt-a">
+          <p class="st">先统一系数：第二条乘 <x-m>\frac12</x-m> 得 <x-m>3x+4y+\frac52=0</x-m>。</p>
+          <p class="st">再套平行线距离公式：<x-m>d=\frac{|{-1}-\frac52|}{\sqrt{3^2+4^2}}=\frac{\frac72}{5}=\frac7{10}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>A(3,-2)</x-m>、<x-m>B(-1,2)</x-m>，求直线 AB 的方程与线段 AB 中点到直线 AB 的距离。</div><div class="qt-a">
+          <p class="st">斜率 <x-m>k=\frac{2-(-2)}{-1-3}=\frac4{-4}=-1</x-m>，用点 <x-m>A</x-m>：<x-m>y+2=-(x-3)</x-m>，即 <x-m>x+y-1=0</x-m>。</p>
+          <p class="st">中点 <x-m>M\left(\frac{3-1}2,\frac{-2+2}2\right)=(1,0)</x-m>。</p>
+          <p class="st">中点 M 在直线 AB 上，所以到 AB 的距离为 0。（若问的是到另一条直线的距离，再用点线距公式。）</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求过点 <x-m>P(0,3)</x-m> 且到点 <x-m>Q(2,0)</x-m> 距离为 2 的直线方程。</div><div class="qt-a">
+          <p class="st">设直线斜率为 k（先讨论斜率是否存在）：<x-m>y=kx+3</x-m>，即 <x-m>kx-y+3=0</x-m>。</p>
+          <p class="st">由点 <x-m>Q(2,0)</x-m> 到直线距离为 2：<x-m>\frac{|2k+3|}{\sqrt{k^2+1}}=2</x-m>，两边平方得 <x-m>4k^2+12k+9=4k^2+4</x-m>，解得 <x-m>12k=-5</x-m>，<x-m>k=-\frac5{12}</x-m>。直线为 <x-m>5x+12y-36=0</x-m>。</p>
+          <p class="st">斜率不存在的直线 <x-m>x=0</x-m>：Q 到它的距离为 2，也满足条件。所以答案有两条：<x-m>x=0</x-m> 或 <x-m>5x+12y-36=0</x-m>。只设斜率的做法会漏掉竖直直线。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch08.html">← 八 立体几何</a>
+<a href="ch09.html">本章目录</a>
+<a href="ch09-s2.html">9.2 圆 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

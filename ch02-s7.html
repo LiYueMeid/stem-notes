@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.7 零点与函数模型 · 二 函数 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">二 函数</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" class="on" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">二</span>函数</h1>
+  <nav class="secnav"><a href="ch02-s1.html">2.1 定义域与值域</a><a href="ch02-s2.html">2.2 单调性</a><a href="ch02-s3.html">2.3 奇偶性与对称性</a><a href="ch02-s4.html">2.4 指数与对数运算</a><a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a><a href="ch02-s6.html">2.6 函数图象变换</a><a href="ch02-s7.html" class="on" aria-current="page">2.7 零点与函数模型</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s7">2.7 零点与函数模型</h3>
+      <p class="note">解方程 <x-m>x^2-2x-3=0</x-m>，因式分解得 <x-m>(x-3)(x+1)=0</x-m>，根是 <x-m>x=3</x-m> 和 <x-m>x=-1</x-m>。把方程左边看成函数 <x-m>f(x)=x^2-2x-3</x-m>，这两个数正好是抛物线与 <x-m>x</x-m> 轴交点的横坐标。函数的零点、方程的实数根、图象与 <x-m>x</x-m> 轴的交点，说的是同一件事。把这种对应关系讲清楚之后，再介绍判断零点存在与近似求零点的二分法，最后归结到用函数描述实际问题的模型。</p>
+
+      <div class="item">
+        <div class="name">函数的零点<span class="lbl">概念</span></div>
+        <p class="note">对于函数 <x-m>y=f(x)</x-m>，如果存在实数 <x-m>x_0</x-m> 使得 <x-m>f(x_0)=0</x-m>，就把 <x-m>x_0</x-m> 叫做函数 <x-m>f</x-m> 的零点。零点是一个实数，不是点，也不一定是一个坐标对。例如 <x-m>f(x)=x^2-2x-3</x-m> 的零点是 <x-m>-1</x-m> 和 <x-m>3</x-m>；图象与 <x-m>x</x-m> 轴的交点是 <x-m>(-1,0)</x-m> 和 <x-m>(3,0)</x-m>，交点的横坐标才是零点。说“零点是 <x-m>(-1,0)</x-m>”是错的。</p>
+        <p class="note">由此得到三种等价的说法：方程 <x-m>f(x)=0</x-m> 有实数根 <x-m>x_0</x-m>；函数 <x-m>y=f(x)</x-m> 有零点 <x-m>x_0</x-m>；函数图象与 <x-m>x</x-m> 轴有交点 <x-m>(x_0,0)</x-m>。求零点个数就是求方程实数根的个数，也是求图象与 <x-m>x</x-m> 轴交点的个数。更一般地，方程 <x-m>f(x)=g(x)</x-m> 的实数根，是函数 <x-m>y=f(x)</x-m> 与 <x-m>y=g(x)</x-m> 图象交点的横坐标；把方程两边拆成两个熟悉的函数，画出它们的图象，交点个数就是根的个数。二次方程根的个数与判别式的关系见 <a href="ch01-s4.html">1.4 一元二次不等式</a>，更一般的零点个数问题可以用第 3 章的导数研究函数走势后再判断，见 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">零点存在定理<span class="lbl">定理</span></div>
+        <p class="note">如果函数 <x-m>f</x-m> 在闭区间 <x-m>[a,b]</x-m> 上的图象连续不断，并且 <x-m>f(a)\cdot f(b)\lt0</x-m>（这里“连续不断”可以直观理解为画图象时笔不离开纸面，没有断开或跳跃；多项式、指数函数、对数函数在它们的定义域内都满足），那么在开区间 <x-m>(a,b)</x-m> 内至少存在一点 <x-m>x_0</x-m>，使得 <x-m>f(x_0)=0</x-m>。</p>
+        <div class="fml"><x-m>f\ \text{在}\ [a,b]\ \text{上连续},\quad f(a)f(b)\lt0\ \Rightarrow\ \exists x_0\in(a,b),\ f(x_0)=0</x-m></div>
+        <p class="note">道理来自图象的连续性：<x-m>f(a)</x-m> 与 <x-m>f(b)</x-m> 一正一负，点 <x-m>(a,f(a))</x-m> 在 <x-m>x</x-m> 轴的一侧，点 <x-m>(b,f(b))</x-m> 在另一侧，图象从一侧走到另一侧，中间必然穿过 <x-m>x</x-m> 轴一次。量词“存在”只保证至少有一个零点，不保证只有一个；要判断唯一，还要加上单调性：若 <x-m>f</x-m> 在 <x-m>[a,b]</x-m> 上严格单调，那么它最多取一次每个函数值，零点至多一个，再结合存在性就恰好一个。</p>
+        <p class="note">定理的条件缺一不可。若去掉连续性，反例是 <x-m>f(x)=\frac1x</x-m> 在 <x-m>[-1,1]</x-m> 上，<x-m>f(-1)=-1\lt0</x-m>，<x-m>f(1)=1\gt0</x-m>，但函数在 <x-m>x=0</x-m> 处没有定义，图象在 0 处断开，整个区间上没有零点。若两个端点同号，定理给不出结论：<x-m>f(x)=x^2+1</x-m> 在 <x-m>[-2,2]</x-m> 上两端都是正的，没有零点；<x-m>f(x)=x^2-1</x-m> 在 <x-m>[-2,2]</x-m> 上两端也都是正的，却有两个零点 <x-m>\pm1</x-m>。所以 <x-m>f(a)f(b)\lt0</x-m> 是零点是存在的充分条件，不是必要条件。若 <x-m>f(a)=0</x-m> 或 <x-m>f(b)=0</x-m>，端点本身就是零点，不必用定理，也不属于开区间内的零点。</p>
+        <p class="note">用定理证明唯一零点，标准写法分两步：先由端点异号说明至少存在一个，再由单调性说明至多存在一个。以 <x-m>f(x)=x^3+x-1</x-m> 在 <x-m>(0,1)</x-m> 上为例，<x-m>x^3</x-m> 与 <x-m>x</x-m> 都是增函数，它们的和 <x-m>f</x-m> 在 <x-m>\mathbb R</x-m> 上递增；又 <x-m>f(0)=-1\lt0</x-m>，<x-m>f(1)=1\gt0</x-m>，所以区间内至少有一个零点；递增性保证至多一个。于是 <x-m>f</x-m> 在 <x-m>(0,1)</x-m> 内恰有一个零点。存在性用的是“任意”与“存在”的逻辑，见 <a href="ch01-s2.html">1.2</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">二分法求近似零点<span class="lbl">方法</span></div>
+        <p class="note">零点存在定理还能给出一套找近似零点的方法。设 <x-m>f</x-m> 在 <x-m>[a,b]</x-m> 上连续且 <x-m>f(a)f(b)\lt0</x-m>。取区间中点 <x-m>m=\frac{a+b}{2}</x-m>，计算 <x-m>f(m)</x-m>：若 <x-m>f(m)=0</x-m>，<x-m>m</x-m> 就是零点；若 <x-m>f(a)f(m)\lt0</x-m>，零点在 <x-m>(a,m)</x-m> 内，用 <x-m>[a,m]</x-m> 代替原来的区间；否则 <x-m>f(m)f(b)\lt0</x-m>，零点在 <x-m>(m,b)</x-m> 内，用 <x-m>[m,b]</x-m> 代替。每一步都把区间长度减半，重复下去，区间长度趋于 0。分 <x-m>n</x-m> 次以后区间长度是 <x-m>\frac{b-a}{2^n}</x-m>；如果取最后区间的中点作为近似值，误差不超过 <x-m>\frac{b-a}{2^{n+1}}</x-m>。题目要求的精度是 <x-m>\varepsilon</x-m> 时，选取 <x-m>n</x-m> 使这个误差不超过 <x-m>\varepsilon</x-m> 即可。</p>
+        <p class="note">以 <x-m>f(x)=x^2-2</x-m> 在 <x-m>[1,2]</x-m> 上求零点近似值为例。初始 <x-m>f(1)=-1\lt0</x-m>，<x-m>f(2)=2\gt0</x-m>。中点 <x-m>1.5</x-m> 处 <x-m>f(1.5)=0.25\gt0</x-m>，零点落在 <x-m>(1,1.5)</x-m>；再取中点 <x-m>1.25</x-m>，<x-m>f(1.25)=-0.4375\lt0</x-m>，零点落在 <x-m>(1.25,1.5)</x-m>；再取 <x-m>1.375</x-m>，<x-m>f(1.375)=-0.109375\lt0</x-m>，零点落在 <x-m>(1.375,1.5)</x-m>；再取 <x-m>1.4375</x-m>，<x-m>f(1.4375)\approx0.0664\gt0</x-m>，零点落在 <x-m>(1.375,1.4375)</x-m>。区间长度 <x-m>0.0625\lt0.1</x-m>，取中点 <x-m>1.40625</x-m> 作为近似值，误差不超过 <x-m>0.03125</x-m>，零点约为 1.41（精确到 0.1 为 1.4）。零点 <x-m>\sqrt2\approx1.414</x-m> 确实在这个区间里。</p>
+        <p class="note">二分法的前提是端点异号，所以它只能找“变号零点”。像 <x-m>f(x)=x^2</x-m> 在 <x-m>x=0</x-m> 处函数值非负，区间 <x-m>[-1,1]</x-m> 两端同号，虽然 0 是零点，二分法却无法启动；这种不变号零点要借助配方、因式分解或导数判断。二分法每一步只用到函数值的符号和连续性，计算简单但收敛是逐步逼近，不能给出精确根的公式。</p>
+        <p class="note">二分法只能找变号零点，结合单调性判断零点个数的完整讨论见 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">常见函数模型与增长速度<span class="lbl">应用</span></div>
+        <p class="note">实际问题里的函数模型通常来自几类基本函数。匀速变化用一次函数 <x-m>y=kx+b</x-m>；二次函数 <x-m>y=ax^2+bx+c</x-m> 用于先增后减或有恒定加速度的过程，例如匀变速直线运动的位移 <x-m>x=v_0t+\frac12at^2</x-m>，见 <a href="ph01-s1.html">1.1 匀变速直线运动</a>，平抛运动的轨迹消去时间后也是二次函数，见 <a href="ph02-s1.html">2.1 平抛运动</a>。指数函数 <x-m>y=a\cdot b^x</x-m>（<x-m>a\gt0</x-m>，<x-m>b\gt0</x-m>，<x-m>b\ne1</x-m>）用于按固定比例增长或衰减的过程，如细胞分裂、复利、药物在体内的衰减，离散情形就是等比数列，见 <a href="ch07-s2.html">7.2 等比数列</a>；<x-m>b\gt1</x-m> 时增长，<x-m>0\lt b\lt1</x-m> 时衰减。对数函数 <x-m>y=a\ln x+b</x-m> 描述增长越来越慢的过程，例如声音强度的分贝、化学中的 pH，见 <a href="ce03-s3.html">3.3 电离与水解</a>。幂函数 <x-m>y=ax^n</x-m> 介于对数与指数之间，面积、体积随边长的变化就是幂函数，见 <a href="ch08-s4.html">8.4 表面积与体积</a>。</p>
+        <table class="tbl">
+          <tr><th>模型</th><th>表达式</th><th>增长特点</th><th>典型情境</th></tr>
+          <tr><td>一次函数</td><td><x-m>y=kx+b</x-m></td><td>每增加相同的 <x-m>x</x-m>，<x-m>y</x-m> 增加相同的量</td><td>匀速行驶、固定单价</td></tr>
+          <tr><td>二次函数</td><td><x-m>y=ax^2+bx+c</x-m></td><td>先增后减或先减后增，有唯一顶点</td><td>抛体运动、面积最值</td></tr>
+          <tr><td>指数函数</td><td><x-m>y=a\cdot b^x</x-m></td><td>每增加固定的 <x-m>x</x-m>，函数值乘相同的倍数</td><td>细胞分裂、复利、衰减</td></tr>
+          <tr><td>对数函数</td><td><x-m>y=a\ln x+b</x-m></td><td>增长越来越慢</td><td>分贝、pH、信息量</td></tr>
+          <tr><td>幂函数</td><td><x-m>y=ax^n</x-m></td><td>随 <x-m>n</x-m> 的正负和大小变化</td><td>面积、体积、速度与能量</td></tr>
+        </table>
+        <p class="note">增长速度的比较在 <x-m>x\to+\infty</x-m> 时有一个确定顺序：<x-m>\ln x\ll x^n\ll a^x</x-m>，其中 <x-m>n\gt0</x-m>，<x-m>a\gt1</x-m>。符号 <x-m>\ll</x-m> 读作“远小于”，意思是当 <x-m>x</x-m> 足够大时，左边的函数值除以右边的函数值趋于 0。对数和幂函数比，幂函数最终快得多；幂函数和底数大于 1 的指数函数比，指数函数最终快得多。虽然某些指数函数在 <x-m>x</x-m> 不大时可能并不起眼（比如 <x-m>1.1^x</x-m> 在 <x-m>x=10</x-m> 时约 2.59，还不到 <x-m>10^2</x-m>），但 <x-m>x</x-m> 足够大以后它一定会超过任意正的幂函数。这个结论的严格证明要借助第 3 章的导数与放缩，见 <a href="ch03-s5.html">3.5 导数不等式（放缩）</a>；本章先用具体数值感受趋势，知道建模时“增长越来越快”对应指数模型、“增长越来越慢”对应对数或低次幂模型。</p>
+        <p class="note">建立模型的一般过程是：先设变量并写清实际取值范围（时间 <x-m>t\ge0</x-m>、人数为整数等），再根据“每增加一个单位乘几”“每增加一个单位加几”或“与边长的几次方成正比”确定函数类型，用给出的数据求出参数，最后回到实际情境检验答案。例如某种细菌初始有 100 个，每小时数量翻一倍，则 <x-m>t</x-m> 小时后数量为 <x-m>N(t)=100\cdot2^t</x-m>（<x-m>t\ge0</x-m>）。<x-m>t=5</x-m> 时 <x-m>N=100\cdot32=3200</x-m>；要问什么时候达到 6400，解 <x-m>100\cdot2^t=6400</x-m>，即 <x-m>2^t=64</x-m>，得 <x-m>t=6</x-m>，也就是 6 小时后。这里用到的指数方程解法见 <a href="ch02-s4.html">2.4</a>。实际数据往往带有误差，用函数拟合数据时可以选择线性、二次或指数等模型比较，统计中的回归直线见 <a href="ch11-s3.html">11.3 统计</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>判断 <x-m>f(x)=\ln x+x-3</x-m> 在区间 <x-m>(2,3)</x-m> 内的零点个数。</div><div class="qt-a">
+          <p class="st">先看有没有零点，再看有几个。</p>
+          <p class="st"><x-m>\ln x</x-m> 在 <x-m>(0,+\infty)</x-m> 上是增函数，<x-m>x</x-m> 也是增函数，两个增函数的和 <x-m>f</x-m> 在 <x-m>(0,+\infty)</x-m> 上递增，所以零点至多一个。</p>
+          <div class="calc">
+            <div class="cl"><x-m>f(2)=\ln2+2-3=\ln2-1</x-m></div>
+            <div class="ar"><i></i><span>判断符号</span><span class="why"><x-m>2\lt e\approx2.718</x-m>，所以 <x-m>\ln2\lt\ln e=1</x-m></span></div>
+            <div class="cl"><x-m>f(2)\lt0</x-m></div>
+            <div class="cl"><x-m>f(3)=\ln3+3-3=\ln3\gt0</x-m></div>
+            <div class="ar"><i></i><span>零点存在定理</span><span class="why">f 在 [2,3] 上连续，两端异号</span></div>
+            <div class="cl"><x-m>\exists x_0\in(2,3),\ f(x_0)=0</x-m></div>
+          </div>
+          <p class="st">由存在性知至少一个，由递增性知至多一个。</p>
+          <p class="st ans">在 <x-m>(2,3)</x-m> 内恰有一个零点。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>g(x)=\ln x+x-m</x-m> 有两个零点，求 <x-m>m</x-m> 的范围。</div><div class="qt-a">
+          <p class="st">先判断 <x-m>g</x-m> 的单调性。</p>
+          <p class="st"><x-m>g</x-m> 在 <x-m>(0,+\infty)</x-m> 上是增函数 <x-m>\ln x</x-m> 与 <x-m>x</x-m> 的和，因而严格递增，任意一条水平线与它的图象最多交一次，零点至多一个。</p>
+          <p class="st">所以无论 <x-m>m</x-m> 取什么值，<x-m>g</x-m> 都不可能有 2 个零点。事实上当 <x-m>x</x-m> 从 0 右侧趋向 0 时 <x-m>g(x)\to-\infty</x-m>，当 <x-m>x</x-m> 足够大时 <x-m>g(x)\gt0</x-m>，对每个实数 <x-m>m</x-m> 都恰好有一个零点，但不可能有两个。</p>
+          <p class="st ans">不存在这样的 <x-m>m</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>h(x)=x^3-3x+m</x-m> 在 <x-m>[0,2]</x-m> 上有两个零点，求 <x-m>m</x-m> 的范围。</div><div class="qt-a">
+          <p class="st">先看 <x-m>x^3-3x</x-m> 在 <x-m>[0,2]</x-m> 上的走势。设 <x-m>0\le x_1\lt x_2\le1</x-m>，作差：<x-m>h(x_1)-h(x_2)=(x_1-x_2)(x_1^2+x_1x_2+x_2^2-3)</x-m>。在 <x-m>[0,1]</x-m> 上 <x-m>x_1^2+x_1x_2+x_2^2\lt3</x-m>，括号为负，所以 <x-m>h(x_1)\gt h(x_2)</x-m>，<x-m>h</x-m> 在 <x-m>[0,1]</x-m> 上递减。同理，在 <x-m>[1,2]</x-m> 上 <x-m>x_1^2+x_1x_2+x_2^2\gt3</x-m>（<x-m>x_1\ge1</x-m>、<x-m>x_2\gt1</x-m>），<x-m>h</x-m> 递增。</p>
+          <p class="st">因此 <x-m>h</x-m> 先减后增，最小值在 <x-m>x=1</x-m> 处，<x-m>h(1)=m-2</x-m>；两端点 <x-m>h(0)=m</x-m>，<x-m>h(2)=m+2</x-m>。要恰有两个零点，需要左段 <x-m>[0,1]</x-m> 和右段 <x-m>[1,2]</x-m> 各有一个，条件是 <x-m>h(0)\ge0</x-m>，<x-m>h(1)\lt0</x-m>，<x-m>h(2)\ge0</x-m>。解得 <x-m>m\ge0</x-m>，<x-m>m\lt2</x-m>，<x-m>m\ge-2</x-m>，取交集得 <x-m>0\le m\lt2</x-m>。</p>
+          <p class="st">检验边界：<x-m>m=0</x-m> 时 <x-m>h(x)=x^3-3x</x-m>，在 <x-m>[0,2]</x-m> 上的零点是 0 和 <x-m>\sqrt3</x-m>，恰有两个；<x-m>m=2</x-m> 时 <x-m>h(1)=0</x-m>，另两个端点值为正，区间内只有 <x-m>x=1</x-m> 一个相异的零点，不符合。</p>
+          <p class="st ans"><x-m>0\le m\lt2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>用二分法求 <x-m>\ln x+x-3=0</x-m> 在 <x-m>(2,3)</x-m> 内的近似解，精确到 0.1。</div><div class="qt-a">
+          <p class="st">记 <x-m>f(x)=\ln x+x-3</x-m>，它有 <x-m>f(2)\approx-0.307\lt0</x-m>，<x-m>f(3)\approx1.099\gt0</x-m>，且 <x-m>f</x-m> 递增，零点唯一。</p>
+          <p class="st">取 <x-m>2</x-m> 与 <x-m>3</x-m> 的中点 2.5：<x-m>f(2.5)=\ln2.5-0.5\approx0.416\gt0</x-m>，零点在 <x-m>(2,2.5)</x-m>。</p>
+          <p class="st">取中点 2.25：<x-m>f(2.25)=\ln2.25-0.75\approx0.061\gt0</x-m>，零点在 <x-m>(2,2.25)</x-m>。</p>
+          <p class="st">取中点 2.125：<x-m>f(2.125)=\ln2.125-0.875\approx-0.121\lt0</x-m>，零点在 <x-m>(2.125,2.25)</x-m>。</p>
+          <p class="st">取中点 2.1875：<x-m>f(2.1875)=\ln2.1875-0.8125\approx-0.030\lt0</x-m>，零点在 <x-m>(2.1875,2.25)</x-m>，区间长度 0.0625。取中点 2.21875 作近似值，误差不超过 <x-m>0.03125\lt0.05</x-m>，所以精确到 0.1 为 2.2。</p>
+          <p class="st ans">近似解约为 <x-m>2.2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>某药物在体内每小时减少一半，初始 80 mg。求 3 小时后剩余量；何时剩余量低于 5 mg？</div><div class="qt-a">
+          <p class="st">设 <x-m>t</x-m> 小时后剩余 <x-m>y</x-m> mg，每小时乘 <x-m>\frac12</x-m>，模型为 <x-m>y=80\left(\frac12\right)^t</x-m>（<x-m>t\ge0</x-m>）。</p>
+          <p class="st">当 <x-m>t=3</x-m> 时，<x-m>y=80\left(\frac12\right)^3=80\times\frac18=10</x-m>，剩余 10 mg。</p>
+          <p class="st">要求 <x-m>80\left(\frac12\right)^t\lt5</x-m>，两边除以 80 得 <x-m>\left(\frac12\right)^t\lt\frac1{16}</x-m>，即 <x-m>2^t\gt16=2^4</x-m>。因为 <x-m>y=2^t</x-m> 递增，所以 <x-m>t\gt4</x-m>。</p>
+          <p class="st ans">3 小时后剩余 10 mg；经过 4 小时以后剩余量低于 5 mg。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch02-s6.html">← 2.6 函数图象变换</a>
+<a href="ch02.html">本章目录</a>
+<a href="ch03.html">三 导数 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

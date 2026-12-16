@@ -229,6 +229,7 @@
     s.onload = function () {
       IDX = window.QA_IDX || [];
       loading = false;
+      try { var tip = document.querySelector('.qa-tip'); if (tip) tip.textContent = '答案来自本站 ' + IDX.length + ' 条整理，不联网、不生成新内容'; } catch (e) {}
       callbacks.splice(0).forEach(function (f) { f(); });
     };
     s.onerror = function () {
@@ -257,7 +258,7 @@
       '<div class="qa-head"><h4>站内问答</h4>' +
       '<button class="x" type="button" aria-label="关闭">×</button></div>' +
       '<div class="qa-in"><input type="search" placeholder="问：椭圆焦点弦怎么算？" autocomplete="off"></div>' +
-      '<div class="qa-tip">答案来自本站 233 条整理，不联网、不生成新内容</div>' +
+      '<div class="qa-tip">答案来自本站整理，不联网、不生成新内容</div>' +
       '<div class="qa-list"></div>';
 
     document.body.appendChild(btn);

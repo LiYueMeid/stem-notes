@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学反应原理（整章） · 化学</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-chem has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">化学 · 化学反应原理</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ce01.html">C1</a><a href="ce02.html">C2</a><a href="ce03.html" class="on">C3</a><a href="ce04.html">C4</a><a href="ce05.html">C5</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">三</span>化学反应原理</h1>
+  <nav class="secnav"><a href="#s1">热化学与盖斯定律</a><a href="#s2">速率与化学平衡</a><a href="#s3">电离与水解</a><a href="#s4">电化学</a></nav>
+</div>
+<p class="full-hint">当前是整章连续阅读版，适合通读或打印。想按小节分开看：<a href="ce03.html">回到本章导览</a>。</p>
+<section class="ch">
+<p class="lead">这一章是化学里最像物理的部分。热化学解决能量变化，速率与平衡解决反应进行的快慢和限度，电离与水解是平衡在溶液中的具体形式，电化学则是把氧化还原拆成两半。</p>
+<p class="note flow">热、速率、平衡、电离、电化学，一条主线：能量与方向。</p>
+  <h3 class="sec" id="s1">3.1 热化学与盖斯定律</h3>
+  <div class="item">
+    <div class="name">反应热<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\Delta H=H_{\text{生成物}}-H_{\text{反应物}}</x-m></div>
+    <p class="note d">焓变等于生成物总焓减反应物总焓。</p>
+    <p class="note">ΔH<0 为放热；热化学方程式要标状态与符号。</p>
+    <p class="use"><span class="k">用在</span>写热化学方程式、判断吸放热。</p>
+    <div class="warn"><b>易错：</b>ΔH 的符号与方程式系数绑定，系数加倍 ΔH 也加倍。</div>
+  </div>
+  <div class="item">
+    <div class="name">盖斯定律<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\Delta H=\Delta H_1+\Delta H_2</x-m></div>
+    <p class="note d">反应热只与始态终态有关，与路径无关。</p>
+    <p class="note">把已知方程式加减拼出目标方程式，ΔH 同步加减。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">盖斯定律不是经验规律，它是“焓是状态函数”的直接推论。理解这一点，就知道为什么方程式能像代数式一样加减。</p><div class="calc"><div class="cl">起点：焓是<b>状态函数</b>，只由体系当前的状态决定</div><div class="ar"><i></i><span>定义焓变</span><span class="why">ΔH 等于终态焓减始态焓，中间怎么走不影响这个差</span></div><div class="cl"><x-m>\Delta H=H_{\text{终}}-H_{\text{始}}</x-m></div><div class="ar"><i></i><span>绕路走</span><span class="why">从始态经中间态到终态，焓变分两段相加</span></div><div class="cl"><x-m>\Delta H=\Delta H_1+\Delta H_2</x-m></div><div class="ar"><i></i><span>与直走对比</span><span class="why">两条路径的始末态相同，所以总焓变必然相同</span></div><div class="cl">路径无关</div><div class="ar"><i></i><span>说明加减规则</span><span class="why">方程式相加等于过程相接，方程式相减等于过程反向，ΔH 也跟着反号</span></div><div class="cl">正反应与逆反应的 ΔH 互为相反数</div><div class="ar"><i></i><span>说清前提</span><span class="why">前提是同一温度、同一压强下的始末态，状态不同则 H 不同</span></div><div class="cl">必须指明状态</div></div><p class="note">这就是热化学方程式必须标“固、液、气”的原因：同一物质不同状态的焓不同，不标状态，始末态就没有确定，ΔH 也无从谈起。</p></details>
+    <p class="use"><span class="k">用在</span>已知几个反应热，求目标反应的反应热。</p>
+    <div class="warn"><b>易错：</b>方程式相减时 ΔH 也要相减，不要只改符号。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 ①C+O₂=CO₂，ΔH₁=−393.5 kJ/mol；②CO+½O₂=CO₂，ΔH₂=−283 kJ/mol。求 C+½O₂=CO 的 ΔH。</div><div class="qt-a"><div class="calc"><div class="cl">解：已知 ①、②，求 C + ½O₂ = CO</div><div class="ar"><i></i><span>拼目标式</span><span class="why">观察：目标式里有 C 没有 CO₂，把 ① 减 ② 正好消掉 CO₂</span></div><div class="cl">目标式 = ① − ②</div><div class="ar"><i></i><span>同步处理 ΔH</span><span class="why">方程式怎么加减，ΔH 就怎么加减</span></div><div class="cl">ΔH = ΔH₁ − ΔH₂</div><div class="ar"><i></i><span>代数值</span><span class="why">减负数等于加正数，注意符号</span></div><div class="cl">ΔH = −393.5 − (−283) = −110.5 kJ/mol</div><div class="ar"><i></i><span>读结论</span><span class="why">ΔH 为负表示放热</span></div><div class="cl">放热 110.5 kJ/mol</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 2H₂+O₂=2H₂O 的 ΔH 与 H₂+½O₂=H₂O 的 ΔH 关系。</div><div class="qt-a"><div class="calc"><div class="cl">解：比较两个热化学方程式的 ΔH</div><div class="ar"><i></i><span>比系数</span><span class="why">前者所有系数都是后者的 2 倍</span></div><div class="cl">系数比 2:1</div><div class="ar"><i></i><span>用比例关系</span><span class="why">ΔH 与系数成正比，所以 ΔH 也是 2 倍</span></div><div class="cl">ΔH前 = 2ΔH后</div><div class="ar"><i></i><span>注意</span><span class="why">ΔH 的数值必须与方程式系数配套，不能单独记</span></div><div class="cl">两者要配套书写</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知某反应正反应放热，升温后平衡如何移动？</div><div class="qt-a"><div class="calc"><div class="cl">解：正反应放热，升温后判断移动方向</div><div class="ar"><i></i><span>用升温规律</span><span class="why">升温总是向吸热方向移动</span></div><div class="cl">平衡向吸热方向移动</div><div class="ar"><i></i><span>判断哪边吸热</span><span class="why">正反应放热，则逆反应吸热</span></div><div class="cl">逆向吸热</div><div class="ar"><i></i><span>得结论</span><span class="why">所以平衡逆向移动，转化率降低</span></div><div class="cl">逆向移动</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断：催化剂能改变反应的 ΔH 吗？</div><div class="qt-a"><div class="calc"><div class="cl">解：判断催化剂对 ΔH 的作用</div><div class="ar"><i></i><span>看 ΔH 的定义</span><span class="why">ΔH 只由始态与终态决定，与路径无关</span></div><div class="cl">ΔH 与路径无关</div><div class="ar"><i></i><span>看催化剂的作用</span><span class="why">催化剂只降低活化能，让反应更快到达终点</span></div><div class="cl">只改速率，不改始末态</div><div class="ar"><i></i><span>得结论</span><span class="why">始末态没变，ΔH 就不变</span></div><div class="cl">不能改变</div></div></div></div>
+  </details>
+  <h3 class="sec" id="s2">3.2 速率与化学平衡</h3>
+<figure class="fig"><svg class="figsvg rate" data-name="rate" data-geo="44,26,390,260,0,10,0,6.4" data-w="460" data-h="320" data-anim="rate" viewBox="0 0 460 320" width="460" height="320" role="img" aria-label="正逆反应速率随时间变化"><rect x="0" y="0" width="460" height="320" fill="#ffffff"/><g class="fg"><line x1="83" y1="286" x2="83" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="122" y1="286" x2="122" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="161" y1="286" x2="161" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="200" y1="286" x2="200" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="239" y1="286" x2="239" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="278" y1="286" x2="278" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="317" y1="286" x2="317" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="356" y1="286" x2="356" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="395" y1="286" x2="395" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="434" y1="286" x2="434" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="245.4" x2="434" y2="245.4" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="204.8" x2="434" y2="204.8" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="164.1" x2="434" y2="164.1" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="123.5" x2="434" y2="123.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="82.9" x2="434" y2="82.9" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="44" y1="42.3" x2="434" y2="42.3" stroke="#dfe6ef" stroke-width="1"/>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="44" y1="286" x2="434" y2="286"/><path class="hd" d="M434,286 L426,282.4 L426,289.6 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="44" y1="286" x2="44" y2="26"/><path class="hd" d="M44,26 L40.4,34 L47.6,34 Z" fill="#33465c" stroke="none"/></g>
+<line x1="83" y1="290.1" x2="83" y2="281.9" stroke="#33465c" stroke-width="1"/>
+<text x="83" y="300" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="122" y1="290.1" x2="122" y2="281.9" stroke="#33465c" stroke-width="1"/>
+<text x="122" y="300" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="161" y1="290.1" x2="161" y2="281.9" stroke="#33465c" stroke-width="1"/>
+<text x="161" y="300" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">3</text>
+<line x1="200" y1="290.1" x2="200" y2="281.9" stroke="#33465c" stroke-width="1"/>
+<text x="200" y="300" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">4</text>
+<line x1="239" y1="290.1" x2="239" y2="281.9" stroke="#33465c" stroke-width="1"/>
+<text x="239" y="300" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">5</text>
+<line x1="278" y1="290.1" x2="278" y2="281.9" stroke="#33465c" stroke-width="1"/>
+<text x="278" y="300" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">6</text>
+<line x1="317" y1="290.1" x2="317" y2="281.9" stroke="#33465c" stroke-width="1"/>
+<text x="317" y="300" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">7</text>
+<line x1="356" y1="290.1" x2="356" y2="281.9" stroke="#33465c" stroke-width="1"/>
+<text x="356" y="300" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">8</text>
+<line x1="395" y1="290.1" x2="395" y2="281.9" stroke="#33465c" stroke-width="1"/>
+<text x="395" y="300" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">9</text>
+<line x1="434" y1="290.1" x2="434" y2="281.9" stroke="#33465c" stroke-width="1"/>
+<text x="434" y="300" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">10</text>
+<line x1="40.1" y1="245.4" x2="47.9" y2="245.4" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="245.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">1</text>
+<line x1="40.1" y1="204.8" x2="47.9" y2="204.8" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="204.8" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">2</text>
+<line x1="40.1" y1="164.1" x2="47.9" y2="164.1" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="164.1" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">3</text>
+<line x1="40.1" y1="123.5" x2="47.9" y2="123.5" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="123.5" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">4</text>
+<line x1="40.1" y1="82.9" x2="47.9" y2="82.9" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="82.9" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">5</text>
+<line x1="40.1" y1="42.3" x2="47.9" y2="42.3" stroke="#33465c" stroke-width="1"/>
+<text x="35" y="42.3" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">6</text>
+<text x="35" y="299" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="456" y="299" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="56" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<path d="M47.9,71.3 L50.2,78.6 L52.6,85.6 L54.9,92.3 L57.2,98.8 L59.6,105 L61.9,110.9 L64.2,116.7 L66.5,122.2 L68.9,127.4 L71.2,132.5 L73.5,137.4 L75.9,142.1 L78.2,146.6 L80.5,150.9 L82.9,155.1 L85.2,159.1 L87.5,162.9 L89.8,166.6 L92.2,170.2 L94.5,173.6 L96.8,176.9 L99.2,180 L101.5,183.1 L103.8,186 L106.2,188.8 L108.5,191.5 L110.8,194 L113.1,196.5 L115.5,198.9 L117.8,201.2 L120.1,203.4 L122.5,205.5 L124.8,207.5 L127.1,209.5 L129.5,211.4 L131.8,213.2 L134.1,214.9 L136.4,216.6 L138.8,218.2 L141.1,219.7 L143.4,221.2 L145.8,222.6 L148.1,224 L150.4,225.3 L152.8,226.5 L155.1,227.8 L157.4,228.9 L159.7,230 L162.1,231.1 L164.4,232.1 L166.7,233.1 L169.1,234.1 L171.4,235 L173.7,235.9 L176.1,236.7 L178.4,237.6 L180.7,238.3 L183.1,239.1 L185.4,239.8 L187.7,240.5 L190,241.2 L192.4,241.8 L194.7,242.4 L197,243 L199.4,243.6 L201.7,244.1 L204,244.7 L206.4,245.2 L208.7,245.6 L211,246.1 L213.3,246.6 L215.7,247 L218,247.4 L220.3,247.8 L222.7,248.2 L225,248.5 L227.3,248.9 L229.7,249.2 L232,249.6 L234.3,249.9 L236.6,250.2 L239,250.5 L241.3,250.7 L243.6,251 L246,251.3 L248.3,251.5 L250.6,251.7 L253,252 L255.3,252.2 L257.6,252.4 L259.9,252.6 L262.3,252.8 L264.6,253 L266.9,253.2 L269.3,253.3 L271.6,253.5 L273.9,253.7 L276.3,253.8 L278.6,254 L280.9,254.1 L283.2,254.2 L285.6,254.4 L287.9,254.5 L290.2,254.6 L292.6,254.7 L294.9,254.8 L297.2,254.9 L299.6,255 L301.9,255.1 L304.2,255.2 L306.6,255.3 L308.9,255.4 L311.2,255.5 L313.5,255.6 L315.9,255.7 L318.2,255.7 L320.5,255.8 L322.9,255.9 L325.2,255.9 L327.5,256 L329.9,256.1 L332.2,256.1 L334.5,256.2 L336.8,256.2 L339.2,256.3 L341.5,256.3 L343.8,256.4 L346.2,256.4 L348.5,256.5 L350.8,256.5 L353.2,256.6 L355.5,256.6 L357.8,256.6 L360.1,256.7 L362.5,256.7 L364.8,256.7 L367.1,256.8 L369.5,256.8 L371.8,256.8 L374.1,256.9 L376.5,256.9 L378.8,256.9 L381.1,256.9 L383.4,257 L385.8,257 L388.1,257 L390.4,257 L392.8,257 L395.1,257.1 L397.4,257.1 L399.8,257.1 L402.1,257.1 L404.4,257.1 L406.7,257.2 L409.1,257.2 L411.4,257.2 L413.7,257.2 L416.1,257.2 L418.4,257.2" fill="none" stroke="#1f4e8c" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<path d="M47.9,247.1 L50.2,241.1 L52.6,235.4 L54.9,230 L57.2,224.7 L59.6,219.6 L61.9,214.8 L64.2,210.1 L66.5,205.6 L68.9,201.3 L71.2,197.1 L73.5,193.1 L75.9,189.3 L78.2,185.6 L80.5,182.1 L82.9,178.7 L85.2,175.4 L87.5,172.3 L89.8,169.3 L92.2,166.4 L94.5,163.6 L96.8,160.9 L99.2,158.4 L101.5,155.9 L103.8,153.5 L106.2,151.2 L108.5,149 L110.8,146.9 L113.1,144.9 L115.5,143 L117.8,141.1 L120.1,139.3 L122.5,137.6 L124.8,135.9 L127.1,134.3 L129.5,132.8 L131.8,131.3 L134.1,129.9 L136.4,128.5 L138.8,127.2 L141.1,126 L143.4,124.8 L145.8,123.6 L148.1,122.5 L150.4,121.4 L152.8,120.4 L155.1,119.4 L157.4,118.4 L159.7,117.5 L162.1,116.7 L164.4,115.8 L166.7,115 L169.1,114.2 L171.4,113.5 L173.7,112.8 L176.1,112.1 L178.4,111.4 L180.7,110.8 L183.1,110.1 L185.4,109.6 L187.7,109 L190,108.4 L192.4,107.9 L194.7,107.4 L197,106.9 L199.4,106.5 L201.7,106 L204,105.6 L206.4,105.2 L208.7,104.8 L211,104.4 L213.3,104.1 L215.7,103.7 L218,103.4 L220.3,103 L222.7,102.7 L225,102.4 L227.3,102.1 L229.7,101.9 L232,101.6 L234.3,101.3 L236.6,101.1 L239,100.9 L241.3,100.6 L243.6,100.4 L246,100.2 L248.3,100 L250.6,99.8 L253,99.6 L255.3,99.5 L257.6,99.3 L259.9,99.1 L262.3,99 L264.6,98.8 L266.9,98.7 L269.3,98.5 L271.6,98.4 L273.9,98.3 L276.3,98.1 L278.6,98 L280.9,97.9 L283.2,97.8 L285.6,97.7 L287.9,97.6 L290.2,97.5 L292.6,97.4 L294.9,97.3 L297.2,97.2 L299.6,97.1 L301.9,97 L304.2,97 L306.6,96.9 L308.9,96.8 L311.2,96.7 L313.5,96.7 L315.9,96.6 L318.2,96.6 L320.5,96.5 L322.9,96.4 L325.2,96.4 L327.5,96.3 L329.9,96.3 L332.2,96.2 L334.5,96.2 L336.8,96.2 L339.2,96.1 L341.5,96.1 L343.8,96 L346.2,96 L348.5,96 L350.8,95.9 L353.2,95.9 L355.5,95.9 L357.8,95.8 L360.1,95.8 L362.5,95.8 L364.8,95.7 L367.1,95.7 L369.5,95.7 L371.8,95.7 L374.1,95.6 L376.5,95.6 L378.8,95.6 L381.1,95.6 L383.4,95.6 L385.8,95.5 L388.1,95.5 L390.4,95.5 L392.8,95.5 L395.1,95.5 L397.4,95.4 L399.8,95.4 L402.1,95.4 L404.4,95.4 L406.7,95.4 L409.1,95.4 L411.4,95.4 L413.7,95.4 L416.1,95.3 L418.4,95.3" fill="none" stroke="#b83a2e" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<line x1="44" y1="95.1" x2="418.4" y2="95.1" stroke="#8a97a8" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="293.6" y="84.9" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#8a97a8" text-anchor="start" dominant-baseline="central">v正 = v逆，达到平衡</text>
+<text x="63.5" y="60.5" font-family="'Times New Roman',Times,serif" font-size="11" fill="#1f4e8c" text-anchor="start" dominant-baseline="central" font-style="italic">v正</text>
+<text x="63.5" y="267.7" font-family="'Times New Roman',Times,serif" font-size="11" fill="#b83a2e" text-anchor="start" dominant-baseline="central" font-style="italic">v逆</text>
+<line x1="161" y1="273.8" x2="161" y2="34.1" stroke="#8a97a8" stroke-width="1" stroke-dasharray="3 4" class="dv" id="rt-t"/>
+<circle cx="161" cy="230.6" r="3.2" fill="#ffffff" stroke="#1f4e8c" stroke-width="1.6" class="dv" id="rt-a"/>
+<circle cx="161" cy="117.1" r="3.2" fill="#ffffff" stroke="#b83a2e" stroke-width="1.6" class="dv" id="rt-b"/>
+<text x="20" y="310" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10.5" fill="#8a97a8" text-anchor="start" dominant-baseline="central">起始只有反应物时 v正 最大、v逆 为零；随反应进行两者相等即平衡</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>正反应速率</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>逆反应速率</span><span class="lgi"><i class="lgm dash" style="border-top-color:#8a97a8"></i>平衡</span></div><figcaption>图 3.2　正反应速率降到与逆反应速率相等时达到平衡</figcaption></figure>
+  <div class="item">
+    <div class="name">反应速率<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>v=\frac{\Delta c}{\Delta t}</x-m></div>
+    <p class="note d">单位时间内浓度的变化量。</p>
+    <p class="note">速率之比等于系数之比；固体与纯液体不写入速率表达式。</p>
+    <p class="use"><span class="k">用在</span>求平均速率、比较反应快慢。</p>
+    <div class="warn"><b>易错：</b>固体与纯液体不写入速率表达式，浓度视为常数。</div>
+  </div>
+  <div class="item">
+    <div class="name">平衡常数<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>K=\frac{[C]^c[D]^d}{[A]^a[B]^b}</x-m></div>
+    <p class="note d">生成物浓度幂之积比反应物浓度幂之积。</p>
+    <p class="note">K 只与温度有关；Q<K 时正向进行。</p>
+    <p class="use"><span class="k">用在</span>判断反应进行方向、计算转化率。</p>
+    <div class="warn"><b>易错：</b>K 只与温度有关，改变浓度或压强不改变 K。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>某反应 2A⇌B，2 s 内 A 的浓度由 1.0 mol/L 降到 0.4 mol/L，求 v(A) 与 v(B)。</div><div class="qt-a"><div class="calc"><div class="cl">解：2A ⇌ B，A 从 1.0 降到 0.4，用时 2 s</div><div class="ar"><i></i><span>先算浓度变化</span><span class="why">Δc 是末减初的绝对值</span></div><div class="cl">Δc(A) = 0.6 mol/L</div><div class="ar"><i></i><span>除以时间</span><span class="why">v = Δc/Δt</span></div><div class="cl">v(A) = 0.6/2 = 0.3 mol/(L·s)</div><div class="ar"><i></i><span>换成 v(B)</span><span class="why">速率之比等于系数之比，A 与 B 系数是 2:1</span></div><div class="cl">v(B) = 0.15 mol/(L·s)</div><div class="ar"><i></i><span>注意</span><span class="why">用某物质表示速率时必须说明是哪种物质，数值不同</span></div><div class="cl">两个数值都要标物质</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>增大压强，2NO₂⇌N₂O₄ 平衡如何移动？</div><div class="qt-a"><div class="calc"><div class="cl">解：2NO₂ ⇌ N₂O₄，加压后判断移动</div><div class="ar"><i></i><span>数气体分子数</span><span class="why">左边 2 个，右边 1 个</span></div><div class="cl">正反应分子数减少</div><div class="ar"><i></i><span>用加压规律</span><span class="why">加压向气体分子数少的方向移动</span></div><div class="cl">向分子数少的一侧</div><div class="ar"><i></i><span>得结论</span><span class="why">右侧分子数少，所以正向移动</span></div><div class="cl">平衡正向移动</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>写出 N₂+3H₂⇌2NH₃ 的平衡常数表达式。</div><div class="qt-a"><div class="calc"><div class="cl">解：写 N₂ + 3H₂ ⇌ 2NH₃ 的 K</div><div class="ar"><i></i><span>用定义</span><span class="why">生成物浓度幂之积除以反应物浓度幂之积</span></div><div class="cl">K = [NH₃]² / ([N₂][H₂]³)</div><div class="ar"><i></i><span>检查指数</span><span class="why">指数就是方程式系数，H₂ 的系数 3 不能丢</span></div><div class="cl">指数对系数</div><div class="ar"><i></i><span>记住限制</span><span class="why">纯固体与纯液体浓度视为常数，不写进表达式</span></div><div class="cl">只写气体与溶液</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>某时刻 Q=0.8，K=1.2，反应向哪个方向进行？</div><div class="qt-a"><div class="calc"><div class="cl">解：Q = 0.8，K = 1.2，判断方向</div><div class="ar"><i></i><span>比大小</span><span class="why">Q 与 K 的比较决定移动方向</span></div><div class="cl">Q < K</div><div class="ar"><i></i><span>读含义</span><span class="why">Q 小说明生成物还不够多，反应要往生成物方向走</span></div><div class="cl">正向进行</div><div class="ar"><i></i><span>记住判据</span><span class="why">Q < K 正向，Q = K 平衡，Q > K 逆向</span></div><div class="cl">三条判据一套记</div></div></div></div>
+  </details>
+  <h3 class="sec" id="s3">3.3 电离与水解</h3>
+  <div class="item">
+    <div class="name">弱电解质电离<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>K_a=\frac{[H^+][A^-]}{[HA]}</x-m></div>
+    <p class="note d">部分电离，存在电离平衡。</p>
+    <p class="note">Ka 越大酸性越强；稀释促进电离，但浓度减小。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">弱酸求 pH 的那个近似式 x²/c ≈ Ka 不是凭空来的，它来自“电离度很小”这一条判断，用之前要先确认条件成立。</p><div class="calc"><div class="cl">起点：<x-m>HA\rightleftharpoons H^++A^-</x-m>，浓度 c，设电离出 x</div><div class="ar"><i></i><span>列平衡式</span><span class="why">平衡时 [H⁺] = [A⁻] = x，[HA] = c − x</span></div><div class="cl"><x-m>K_a=\frac{x^2}{c-x}</x-m></div><div class="ar"><i></i><span>引入近似</span><span class="why">弱酸电离度很小，x 远小于 c，分母可近似为 c</span></div><div class="cl"><x-m>K_a\approx\frac{x^2}{c}\Rightarrow x=\sqrt{K_ac}</x-m></div><div class="ar"><i></i><span>求 pH</span><span class="why">x 就是 [H⁺]，取负对数</span></div><div class="cl"><x-m>pH\approx-\lg\sqrt{K_ac}=\frac12(pK_a-\lg c)</x-m></div><div class="ar"><i></i><span>检查条件</span><span class="why">要求 x/c &lt; 5% 左右，否则近似失效，必须解二次方程</span></div><div class="cl">电离度大时不能用近似</div><div class="ar"><i></i><span>看稀释的影响</span><span class="why">c 减小，由 x = √(Kac) 看 [H⁺] 减小，但电离度反而增大</span></div><div class="cl">稀释：pH 升高、电离度增大</div></div><p class="note">这条近似解释了为什么“稀释促进电离但 pH 增大”：电离度是比例，比例增大不代表浓度增大。c 减半时 x 只变成原来的 1/√2，所以 [H⁺] 还是变小了。</p></details>
+    <p class="use"><span class="k">用在</span>比较酸性强弱、计算电离度。</p>
+    <div class="warn"><b>易错：</b>稀释促进电离，但离子浓度减小，pH 增大。</div>
+  </div>
+  <div class="item">
+    <div class="name">pH 与水解<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>pH=-\lg[H^+]</x-m></div>
+    <p class="note d">pH 由氢离子浓度决定，盐类水解改变溶液酸碱性。</p>
+    <p class="note">强酸强碱盐不水解；强酸弱碱盐水解显酸性。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">盐类水解不是新反应，只是“水自身电离被打乱”的结果。判断显酸性还是碱性，只需看谁的水解更强。</p><div class="calc"><div class="cl">起点：水自身电离 <x-m>H_2O\rightleftharpoons H^++OH^-</x-m>，常温下 <x-m>K_w=10^{-14}</x-m></div><div class="ar"><i></i><span>看强酸弱碱盐</span><span class="why">如 NH₄Cl，NH₄⁺ 会结合水电离出的 OH⁻</span></div><div class="cl"><x-m>NH_4^++H_2O\rightleftharpoons NH_3\cdot H_2O+H^+</x-m></div><div class="ar"><i></i><span>看结果</span><span class="why">OH⁻ 被消耗，H⁺ 相对过剩</span></div><div class="cl">显酸性</div><div class="ar"><i></i><span>看强碱弱酸盐</span><span class="why">如 CH₃COONa，CH₃COO⁻ 结合 H⁺，留下 OH⁻</span></div><div class="cl">显碱性</div><div class="ar"><i></i><span>看强酸强碱盐</span><span class="why">阴阳离子都不水解，水的电离平衡不受影响</span></div><div class="cl">显中性</div><div class="ar"><i></i><span>说强弱规律</span><span class="why">谁弱谁水解、谁强显谁性；双弱则比较两者水解程度</span></div><div class="cl">口诀背后的判据</div><div class="ar"><i></i><span>连到 pH</span><span class="why">算出 [H⁺] 后取负对数即得 pH；碱性溶液先用 Kw 换算出 [H⁺]</span></div><div class="cl"><x-m>pH=-\lg[H^+]</x-m></div></div><p class="note">为什么水解程度通常很小：水解的产物又会中和回去，平衡偏向未水解一侧。所以一般盐溶液的 pH 偏离 7 不多，只有弱得厉害（如 CO₃²⁻）才明显偏碱。</p></details>
+    <p class="use"><span class="k">用在</span>计算溶液 pH、判断盐溶液酸碱性。</p>
+    <div class="warn"><b>易错：</b>强酸强碱盐不水解，不要套水解规律。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>0.01 mol/L 盐酸的 pH 是多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：盐酸 0.01 mol/L，求 pH</div><div class="ar"><i></i><span>判强弱</span><span class="why">盐酸是强酸，完全电离，浓度直接就是氢离子浓度</span></div><div class="cl">[H⁺] = 0.01 mol/L</div><div class="ar"><i></i><span>用 pH 定义</span><span class="why">pH = −lg[H⁺]</span></div><div class="cl">pH = −lg(10⁻²) = 2</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>0.01 mol/L 醋酸（Ka=1.8×10⁻⁵）的 pH 约为多少？</div><div class="qt-a"><div class="calc"><div class="cl">解：醋酸 0.01 mol/L，Ka = 1.8×10⁻⁵</div><div class="ar"><i></i><span>判强弱</span><span class="why">醋酸是弱酸，只部分电离，不能直接用浓度当 [H⁺]</span></div><div class="cl">设电离出 x</div><div class="ar"><i></i><span>列 Ka 表达式</span><span class="why">近似认为分母仍是 0.01，因为电离度很小</span></div><div class="cl">x²/0.01 ≈ 1.8×10⁻⁵</div><div class="ar"><i></i><span>解出 x</span><span class="why">x ≈ 4.2×10⁻⁴</span></div><div class="cl">[H⁺] ≈ 4.2×10⁻⁴</div><div class="ar"><i></i><span>求 pH</span><span class="why">−lg(4.2×10⁻⁴) ≈ 3.4，比强酸大</span></div><div class="cl">pH ≈ 3.4</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>Na₂CO₃ 溶液为什么显碱性？</div><div class="qt-a"><div class="calc"><div class="cl">解：解释 Na₂CO₃ 溶液显碱性</div><div class="ar"><i></i><span>判盐的类型</span><span class="why">NaOH 是强碱、H₂CO₃ 是弱酸，这是强碱弱酸盐</span></div><div class="cl">强碱弱酸盐</div><div class="ar"><i></i><span>写水解</span><span class="why">弱酸根 CO₃²⁻ 结合水电离出的 H⁺</span></div><div class="cl">CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻</div><div class="ar"><i></i><span>得结论</span><span class="why">产生 OH⁻，溶液显碱性</span></div><div class="cl">显碱性</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>稀释醋酸溶液，pH 如何变化？</div><div class="qt-a"><div class="calc"><div class="cl">解：稀释醋酸，判断 pH 变化</div><div class="ar"><i></i><span>看主要效应</span><span class="why">加水使 [H⁺] 减小，pH 增大</span></div><div class="cl">pH 增大</div><div class="ar"><i></i><span>看次要效应</span><span class="why">稀释同时促进电离，抵消一部分减小</span></div><div class="cl">增大得比强酸慢</div><div class="ar"><i></i><span>对比记忆</span><span class="why">弱酸稀释：pH 增大但变化幅度小；强酸稀释 10 倍 pH 加 1</span></div><div class="cl">两者规律不同</div></div></div></div>
+  </details>
+  <h3 class="sec" id="s4">3.4 电化学</h3>
+  <div class="item">
+    <div class="name">原电池<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\text{负极}:\ \text{氧化反应}</x-m></div>
+    <p class="note d">把化学能转化为电能，负极氧化、正极还原。</p>
+    <p class="note">电子由负极经外电路流向正极；阳离子向正极移动。</p>
+    <p class="use"><span class="k">用在</span>判断正负极、写电极反应。</p>
+    <div class="warn"><b>易错：</b>电子由负极经外电路流向正极，溶液中阳离子向正极移动。</div>
+  </div>
+  <div class="item">
+    <div class="name">电解池<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\text{阳极}:\ \text{接电源正极}</x-m></div>
+    <p class="note d">把电能转化为化学能，阳极氧化、阴极还原。</p>
+    <p class="note">电解时阳极材料可能参与反应，要注意活泼电极。</p>
+    <p class="use"><span class="k">用在</span>判断阴阳极产物、计算电解产物量。</p>
+    <div class="warn"><b>易错：</b>阳极材料若是活泼金属，会先于溶液中的离子放电。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>以稀硫酸为电解质的铜锌原电池中，指出正负极并写出电极反应。</div><div class="qt-a"><div class="calc"><div class="cl">解：Cu-Zn 原电池，稀硫酸电解质</div><div class="ar"><i></i><span>判负极</span><span class="why">原电池中较活泼的金属失电子，做负极</span></div><div class="cl">Zn 比 Cu 活泼，Zn 为负极</div><div class="ar"><i></i><span>写负极反应</span><span class="why">负极发生氧化，失去电子</span></div><div class="cl">Zn − 2e⁻ = Zn²⁺</div><div class="ar"><i></i><span>写正极反应</span><span class="why">正极发生还原，电解质中的阳离子得电子</span></div><div class="cl">2H⁺ + 2e⁻ = H₂↑</div><div class="ar"><i></i><span>定电子流向</span><span class="why">电子由负极经外电路流向正极</span></div><div class="cl">Zn → 导线 → Cu</div><div class="ar"><i></i><span>注意前提</span><span class="why">若电解质换成硫酸铜，正极反应变成 Cu²⁺ 得电子，电极反应跟着电解质走</span></div><div class="cl">换电解质就要重写正极</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>原电池中阳离子向哪一极移动？</div><div class="qt-a"><div class="calc"><div class="cl">解：判断阳离子的移动方向</div><div class="ar"><i></i><span>看正极反应</span><span class="why">正极是还原反应，消耗阳离子</span></div><div class="cl">正极缺阳离子</div><div class="ar"><i></i><span>得方向</span><span class="why">阳离子向正极移动，补充被消耗的</span></div><div class="cl">阳离子移向正极</div><div class="ar"><i></i><span>对比</span><span class="why">阴离子向负极移动，两者方向相反</span></div><div class="cl">阴离子移向负极</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>电解饱和食盐水，阳极产物是什么？</div><div class="qt-a"><div class="calc"><div class="cl">解：电解饱和食盐水，判断阳极产物</div><div class="ar"><i></i><span>定电极性质</span><span class="why">电解池中阳极接电源正极，发生氧化</span></div><div class="cl">阳极氧化</div><div class="ar"><i></i><span>比放电顺序</span><span class="why">Cl⁻ 比 OH⁻ 更易失电子，先放电</span></div><div class="cl">Cl⁻ 先放电</div><div class="ar"><i></i><span>写反应</span><span class="why">两个氯离子失电子生成氯气</span></div><div class="cl">2Cl⁻ − 2e⁻ = Cl₂↑</div><div class="ar"><i></i><span>对照阴极</span><span class="why">阴极是 H⁺ 得电子放氢，同时留下 NaOH</span></div><div class="cl">阴极产氢与 NaOH</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>为什么铁在潮湿空气中比在干燥空气中更易生锈？</div><div class="qt-a"><div class="calc"><div class="cl">解：比较两种环境下铁的腐蚀</div><div class="ar"><i></i><span>看条件</span><span class="why">潮湿空气中铁表面形成一层电解质溶液薄膜</span></div><div class="cl">形成电解质薄膜</div><div class="ar"><i></i><span>构成原电池</span><span class="why">铁与其中的碳接触，加上电解质，构成微小原电池</span></div><div class="cl">发生电化学腐蚀</span><div class="ar"><i></i><span>对比干燥</span><span class="why">干燥空气没有电解质，只能靠化学腐蚀，速率慢得多</span></div><div class="cl">干燥时腐蚀慢</div><div class="ar"><i></i><span>得结论</span><span class="why">电化学腐蚀比化学腐蚀快，所以潮湿处更易生锈</span></div><div class="cl">潮湿更易锈</div></div></div></div>
+  </details>
+<section class="ch caselist">
+<h2 style="font-size:22px">常见情形速查</h2>
+<p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
+<table class="tbl casetbl"><tr><th style="width:18%">情形</th><th style="width:26%">判断条件</th><th style="width:30%">算法</th><th>最小例子</th></tr>
+<tr><td>平衡常数</td><td>固体、纯液体是否参与</td><td>只写气体和溶液，指数等于系数</td><td><x-m>K=\frac{c^2(\mathrm{SO_3})}{c^2(\mathrm{SO_2})c(\mathrm{O_2})}</x-m></td></tr>
+<tr><td>转化率</td><td>起始量、变化量、平衡量</td><td>列三段式，用总量变化反推</td><td><x-m>1+x=1.6</x-m> ⇒ <x-m>x=0.6</x-m></td></tr>
+<tr><td>平衡移动</td><td>改变浓度、温度还是压强</td><td>勒夏特列原理：向减弱改变的方向移动</td><td>升温向吸热方向移动</td></tr>
+<tr><td>pH 计算</td><td>强酸、强碱还是弱电解质</td><td>强酸直接取 <x-m>-\lg c</x-m>，碱要先算 <x-m>\mathrm{OH^-}</x-m></td><td><x-m>0.01\,\mathrm{mol/L}</x-m> 的碱 pH 是 12</td></tr>
+<tr><td>电化学装置</td><td>原电池还是电解池</td><td>原电池电子从负极流出，电解池电子从电源负极流向阴极</td><td>先找哪一极失电子</td></tr>
+<tr><td>弱电解质电离</td><td>部分电离</td><td>写可逆号，用 <x-m>K_a</x-m> 计算</td><td>—</td></tr>
+<tr><td>盐类水解</td><td>强酸弱碱盐</td><td>谁弱谁水解，谁强显谁性</td><td>—</td></tr>
+<tr><td>沉淀溶解平衡</td><td>同类型难溶物</td><td>可直接比较 <x-m>K_{sp}</x-m></td><td>—</td></tr>
+<tr><td>盖斯定律</td><td>多个反应叠加</td><td>方程式相加，焓变也相加</td><td>—</td></tr>
+</table></section>
+<section class="ch opslist">
+<h2 style="font-size:22px">应用题与操作题</h2>
+<p class="note">应用题是把公式放回真实场景，操作题是实验与流程题。两类都不考技巧，考的是条件是否看全、步骤是否漏项。</p>
+<div class="item hitem">
+<div class="name">合成氨为什么选这个条件<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>工业合成氨的条件是 400～500 ℃、10～30 MPa、铁触媒。从平衡与速率两方面解释。</p>
+<div class="qt-a">
+<p class="st">反应 <x-m>\mathrm{N_2}+3\mathrm{H_2}\rightleftharpoons2\mathrm{NH_3}</x-m> 是放热、气体分子数减少的反应。</p>
+<p class="st">降温、加压都有利于平衡向正方向移动、提高转化率。</p>
+<p class="st">但温度过低反应速率太慢，催化剂在 400～500 ℃ 才有活性。</p>
+<p class="st ans">高温是为了速率与催化剂活性，高压是为了平衡转化率。实际选的是二者的折中。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">燃料电池与普通电池的区别<span class="lbl">应用</span></div>
+<p class="qt-q"><span class="tag">应用</span>燃料电池与一次电池、二次电池的区别在哪里？以氢氧燃料电池为例说明。</p>
+<div class="qt-a">
+<p class="st">一次电池放电后不可逆；二次电池可充电循环；燃料电池持续通入燃料。</p>
+<p class="st">氢氧燃料电池的燃料与氧化剂由外界不断供给，产物是水。</p>
+<p class="st">能量转换：化学能直接转成电能，中间不经过燃烧，效率高于热机。</p>
+<p class="st ans">燃料电池是把反应物不断送入、持续发电。电极本身不消耗，只起催化作用。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">中和滴定<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>用标准盐酸滴定未知浓度的氢氧化钠溶液，说明操作与终点判断。</p>
+<div class="qt-a">
+<p class="st">洗涤：滴定管用标准液润洗 2～3 次，锥形瓶只用水洗。</p>
+<p class="st">装液与排气：装标准液到零刻度以上，排除尖嘴处气泡。</p>
+<p class="st">滴加：锥形瓶下垫白纸，边滴边摇，先快后慢。</p>
+<p class="st">接近终点时改为逐滴加，直到滴入一滴后溶液变色且 30 s 内不褪色。</p>
+<p class="st ans">指示剂变色且半分钟内不恢复就是终点。读数要平视，视线与凹液面最低处相切。</p>
+</div></div>
+<div class="item hitem">
+<div class="name">浓度对速率的影响怎么控变量<span class="lbl">操作</span></div>
+<p class="qt-q"><span class="tag">操作</span>探究浓度对反应速率的影响时，为什么常用硫代硫酸钠与硫酸反应，怎样控制变量？</p>
+<div class="qt-a">
+<p class="st">反应 <x-m>\mathrm{Na_2S_2O_3}+\mathrm{H_2SO_4}</x-m> 生成硫沉淀，溶液变浑，用出现浑浊的时间判断快慢。</p>
+<p class="st">改变一种反应物的浓度，另一种保持相同。</p>
+<p class="st">总体积要相同，靠加入水来补齐，避免浓度之外的因素变化。</p>
+<p class="st">温度要相同，可在同一水浴中同时进行。</p>
+<p class="st ans">控制变量 = 只变浓度、其余全相同。出现浑浊所需时间越短，反应越快。</p>
+</div></div>
+</section>
+<section class="ch hard" id="hard">
+<h2 style="font-size:24px">进阶与压轴</h2>
+<p class="note">按难度分三档：进阶是转一步就能做，压轴要把常规方法走到底，竞赛接近高考最后一题。先自己做，再对解析。</p>
+<h3 class="lvhead">进阶题<span>多转一步，方法还是常规的</span></h3>
+<div class="item hitem"><div class="name">用变化量求反应速率<span class="lbl">进阶</span></div><p class="qt-q"><span class="tag">题</span>反应 <x-m>2A+B=3C</x-m> 中，<x-m>A</x-m> 的浓度在 <x-m>10\,\mathrm{s}</x-m> 内减少了 <x-m>0.2\,\mathrm{mol/L}</x-m>。求 <x-m>v(A)</x-m> 与 <x-m>v(C)</x-m>。</p><div class="qt-a"><p class="st">速率定义 <x-m>v=\frac{\Delta c}{\Delta t}</x-m>。</p><p class="st"><x-m>v(A)=\frac{0.2}{10}=0.02\,\mathrm{mol/(L\cdot s)}</x-m>。</p><p class="st">同一反应用不同物质表示时，速率之比等于系数之比：<x-m>\frac{v(A)}{2}=\frac{v(C)}{3}</x-m>。</p><p class="st"><x-m>v(C)=\frac32\times0.02=0.03\,\mathrm{mol/(L\cdot s)}</x-m>。</p><p class="st ans"><x-m>v(A)=0.02</x-m>，<x-m>v(C)=0.03\,\mathrm{mol/(L\cdot s)}</x-m>。换算时别忘了先除以系数再比较。</p></div></div>
+<div class="item hitem"><div class="name">强酸强碱的 pH<span class="lbl">进阶</span></div><p class="qt-q"><span class="tag">题</span>求 <x-m>0.01\,\mathrm{mol/L}</x-m> 的盐酸与 <x-m>0.01\,\mathrm{mol/L}</x-m> 的氢氧化钠溶液的 pH。</p><div class="qt-a"><p class="st">盐酸是一元强酸，完全电离，<x-m>c(\mathrm{H^+})=0.01=10^{-2}\,\mathrm{mol/L}</x-m>。</p><p class="st"><x-m>\mathrm{pH}=-\lg(10^{-2})=2</x-m>。</p><p class="st">氢氧化钠完全电离，<x-m>c(\mathrm{OH^-})=10^{-2}</x-m>，由 <x-m>K_w=10^{-14}</x-m> 得 <x-m>c(\mathrm{H^+})=10^{-12}</x-m>。</p><p class="st"><x-m>\mathrm{pH}=12</x-m>。</p><p class="st ans">盐酸 pH 为 2，氢氧化钠溶液 pH 为 12。两者浓度相同，pH 恰好关于 7 对称。</p></div></div>
+<h3 class="lvhead">压轴题<span>常规方法走到底，考的是耐心的分类</span></h3>
+<div class="item hitem"><div class="name">平衡常数的计算<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>某温度下反应 <x-m>2\mathrm{SO_2}+\mathrm{O_2}\rightleftharpoons 2\mathrm{SO_3}</x-m> 达到平衡时，<x-m>c(\mathrm{SO_2})=0.2\,\mathrm{mol/L}</x-m>，<x-m>c(\mathrm{O_2})=0.1\,\mathrm{mol/L}</x-m>，<x-m>c(\mathrm{SO_3})=0.4\,\mathrm{mol/L}</x-m>。求该温度下的平衡常数。</p><div class="qt-a"><p class="st">平衡常数只写气体（或溶液）浓度，固体、纯液体不写。</p><p class="st"><x-m>K=\frac{c^2(\mathrm{SO_3})}{c^2(\mathrm{SO_2})\cdot c(\mathrm{O_2})}</x-m>，指数就是方程式中的系数。</p><p class="st">代入：<x-m>K=\frac{0.4^2}{0.2^2\times0.1}=\frac{0.16}{0.004}=40</x-m>。</p><p class="st ans"><x-m>K=40</x-m>。写表达式时最容易漏掉系数带来的平方，先写式子再代数字。</p></div></div>
+<div class="item hitem"><div class="name">原电池的电子转移<span class="lbl">压轴</span></div><p class="qt-q"><span class="tag">题</span>铜锌原电池中，锌片溶解了 <x-m>0.1\,\mathrm{mol}</x-m>。求外电路中转移的电子物质的量与通过的电量（<x-m>N_A=6.02\times10^{23}</x-m>）。</p><div class="qt-a"><p class="st">负极反应：<x-m>\mathrm{Zn}-2e^-=\mathrm{Zn^{2+}}</x-m>，每溶解 <x-m>1\,\mathrm{mol}</x-m> 锌转移 <x-m>2\,\mathrm{mol}</x-m> 电子。</p><p class="st">溶解 <x-m>0.1\,\mathrm{mol}</x-m> 锌，转移电子 <x-m>0.2\,\mathrm{mol}</x-m>。</p><p class="st">电子个数 <x-m>N=0.2\times6.02\times10^{23}=1.204\times10^{23}</x-m>。</p><p class="st ans">转移 <x-m>0.2\,\mathrm{mol}</x-m> 电子，约 <x-m>1.204\times10^{23}</x-m> 个。原电池里电子只走外电路，溶液中靠离子迁移导电。</p></div></div>
+<h3 class="lvhead">竞赛题<span>接近高考最后一题，读完先别急着算</span></h3>
+<div class="item hitem"><div class="name">由总物质的量求转化率<span class="lbl">竞赛</span></div><p class="qt-q"><span class="tag">题</span>恒温恒容下，<x-m>1\,\mathrm{mol}</x-m> 的 <x-m>\mathrm{N_2O_4}</x-m> 发生 <x-m>\mathrm{N_2O_4}\rightleftharpoons 2\mathrm{NO_2}</x-m>，平衡时气体总物质的量为 <x-m>1.6\,\mathrm{mol}</x-m>。求 <x-m>\mathrm{N_2O_4}</x-m> 的转化率。</p><div class="qt-a"><p class="st">设转化了 <x-m>x</x-m> mol，则剩余 <x-m>1-x</x-m>，生成 <x-m>2x</x-m>。</p><p class="st">总物质的量 <x-m>(1-x)+2x=1+x=1.6</x-m>，得 <x-m>x=0.6\,\mathrm{mol}</x-m>。</p><p class="st">转化率 <x-m>\alpha=\frac{0.6}{1}=60\%</x-m>。</p><p class="st ans"><x-m>60\%</x-m>。这类题的关键是用“总物质的量的变化”反推转化量。</p></div></div>
+</section>
+<a class="hardbanner" href="hard.html"><span class="hb-k">进阶与压轴</span><span class="hb-t">115 道题，进阶 / 压轴 / 竞赛三档，全在一页</span><span class="hb-go">看题目 →</span></a>
+<nav class="pager">
+  <a href="ce02.html">← 上一章</a>
+  <a href="chemistry.html">化学目录</a>
+  <a href="ce04.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main></div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body></html>

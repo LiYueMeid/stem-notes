@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.6 绝对值不等式 · 一 集合、逻辑与不等式 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">一 集合、逻辑与不等式</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" class="on" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">一</span>集合、逻辑与不等式</h1>
+  <nav class="secnav"><a href="ch01-s1.html">1.1 集合</a><a href="ch01-s2.html">1.2 命题、量词与充要条件</a><a href="ch01-s3.html">1.3 不等式的性质</a><a href="ch01-s4.html">1.4 一元二次不等式</a><a href="ch01-s5.html">1.5 基本不等式</a><a href="ch01-s6.html" class="on" aria-current="page">1.6 绝对值不等式</a><a href="ch01-s7.html">1.7 拓展：柯西不等式</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s6">1.6 绝对值不等式</h3>
+      <p class="note">一个数 x 的绝对值 <x-m>|x|</x-m> 是数轴上点 x 到原点 0 的距离，所以 <x-m>|5|=5</x-m>，<x-m>|-3|=3</x-m>，绝对值总不小于 0。进一步，<x-m>|x-a|</x-m> 是点 x 到点 a 的距离：两点距离等于右边减左边，不知道谁在右边时加上绝对值来保证结果非负。把绝对值读成距离，许多不等式就会变成数轴上点与点的位置问题。</p>
+
+      <div class="item">
+        <div class="name">绝对值与距离<span class="lbl">定义</span></div>
+        <p class="note">解 <x-m>|x-1|\lt2</x-m>：问数轴上哪些点到 1 的距离小于 2。以 1 为中心，左右各走 2 得到区间 <x-m>(-1,3)</x-m>，端点距离恰好为 2，不满足严格小于，所以不取。</p>
+        <div class="fml"><x-m>|u|\lt a\iff -a\lt u\lt a\ (a\gt0);\qquad |u|\gt a\iff u\gt a\ \text{或}\ u\lt-a\ (a\gt0)</x-m></div>
+        <div class="fml"><x-m>|x-c|\lt a\iff c-a\lt x\lt c+a\ (a\gt0)</x-m></div>
+        <p class="note d">绝对值的定义是：x 为非负时 <x-m>|x|=x</x-m>，x 为负时 <x-m>|x|=-x</x-m>。规则里的 u 可以是任意式子，例如 <x-m>|2x-1|\lt3</x-m> 等价于 <x-m>-3\lt2x-1\lt3</x-m>，三部分同加 1 得 <x-m>-2\lt2x\lt4</x-m>，同除 2 得 <x-m>-1\lt x\lt2</x-m>。</p>
+        <p class="note">当 <x-m>a\le0</x-m> 时要单独讨论。<x-m>a=0</x-m> 时：<x-m>|x|\lt0</x-m> 无解，<x-m>|x|\gt0</x-m> 的解为 <x-m>x\ne0</x-m>，<x-m>|x|\le0</x-m> 的解为 x=0，<x-m>|x|\ge0</x-m> 对一切实数成立。a&lt;0 时 <x-m>|x|\lt a</x-m> 无解，<x-m>|x|\gt a</x-m> 恒成立。若不先看 a 的正负就套 <x-m>-a\lt x\lt a</x-m>，会得到荒谬的结果。</p>
+        <div class="eg"><span class="q">例：<x-m>|x-3|\le1</x-m> 表示到 3 的距离不超过 1，解为 <x-m>2\le x\le4</x-m>；<x-m>|x|\gt2</x-m> 表示到原点的距离大于 2，解为 <x-m>x\lt-2</x-m> 或 <x-m>x\gt2</x-m>。</span></div>
+        <p class="note">函数 <x-m>y=|x-a|</x-m> 的图象是 V 形，属于分段函数，见 <a href="ch02-s1.html">2.1 定义域与值域</a>；向量的模使用同样的记号，长度也满足绝对值的不等式，见 <a href="ch05-s1.html">5.1 基本概念</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">三角不等式<span class="lbl">放缩</span></div>
+        <p class="note">取 a=3，b=−2：<x-m>|3+(-2)|=1</x-m>，而 <x-m>|3|+|-2|=5</x-m>，和的绝对值不超过绝对值之和；若取同号的两个数 3 和 2，则 <x-m>|3+2|=5=|3|+|2|</x-m>，等号成立。差的绝对值也有上下界。</p>
+        <div class="fml"><x-m>\big||a|-|b|\big|\le|a\pm b|\le|a|+|b|</x-m></div>
+        <p class="note d">先证右边。平方后作差：<x-m>(|a|+|b|)^2-(|a+b|)^2=a^2+b^2+2|ab|-(a^2+b^2+2ab)=2(|ab|-ab)\ge0</x-m>，因为 |ab| 总不小于 ab。所以 <x-m>|a+b|\le|a|+|b|</x-m>，等号当且仅当 ab≥0（两个数同号或至少一个为零）。再证左边：把 a 写成 <x-m>(a+b)-b</x-m>，对 <x-m>a+b</x-m> 与 <x-m>-b</x-m> 用刚证的右边，得 <x-m>|a|\le|a+b|+|b|</x-m>，移项得 <x-m>|a|-|b|\le|a+b|</x-m>；交换 a、b 得 <x-m>|b|-|a|\le|a+b|</x-m>，合起来就是 <x-m>\big||a|-|b|\big|\le|a+b|</x-m>。把 b 换成 −b，得到带减号的版本。</p>
+        <p class="note">等号的含义：<x-m>|a-b|=|a|+|b|</x-m> 当且仅当 ab≤0，即 a、b 异号或有一个为零；<x-m>|a+b|=|a|+|b|</x-m> 当且仅当 ab≥0。右边的等号看同号，左边的等号看反号，这决定了下面求最值时取等点在哪里。</p>
+        <div class="eg"><span class="q">例：对任意实数 x，<x-m>|x-1|+|x+2|\ge|(x-1)-(x+2)|=3</x-m>。等号成立要求 <x-m>x-1</x-m> 与 <x-m>x+2</x-m> 异号或有一个为零，即 <x-m>-2\le x\le1</x-m>。取 x=−2 或 x=0 检验，左边都等于 3。所以最小值 3 在这一整段上取到。</span></div>
+        <p class="note">求含绝对值式子的最值，三角不等式可以先给一个界，再结合取等条件判断界能否达到。如果等号取不到，就要回到分段函数或图象求真正的最值。向量的三角不等式 <x-m>|\vec a+\vec b|\le|\vec a|+|\vec b|</x-m> 是同一个结论，见 <a href="ch05-s2.html">5.2 线性运算</a>；向量数量积的界见 <a href="ch01-s7.html">1.7 拓展：柯西不等式</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">距离和与距离差<span class="lbl">图象</span></div>
+        <p class="note">设 a&lt;b，考虑 <x-m>f(x)=|x-a|+|x-b|</x-m>，它是数轴上动点 x 到两个定点 a、b 的距离之和。当 x 在 a 与 b 之间时，到两端的距离恰好拼成整段 [a,b]，和为 b−a；当 x 在区间外时，离得越远和越大。图象中间是一条水平线段，两侧是斜线。</p>
+        <div class="fml"><x-m>|x-a|+|x-b|\ \text{的最小值为}\ b-a,\quad \text{在}\ x\in[a,b]\ \text{上取到}</x-m></div>
+        <p class="note d">分段写出来就能看清：x&lt;a 时两个绝对值内部都为负，<x-m>f=a+b-2x</x-m>；a≤x≤b 时 <x-m>f=(x-a)+(b-x)=b-a</x-m>；x&gt;b 时 <x-m>f=2x-a-b</x-m>。图象先下降到 b−a，保持一段时间，再上升。</p>
+        <p class="note">距离差 <x-m>g(x)=|x-a|-|x-b|</x-m> 的情况类似，按 x≤a、a&lt;x&lt;b、x≥b 三段看：x≤a 时 <x-m>|x-a|=a-x</x-m>、<x-m>|x-b|=b-x</x-m>，差为 a−b，是常数；a&lt;x&lt;b 时为 <x-m>2x-a-b</x-m>；x≥b 时为 b−a。它的取值范围是 <x-m>[a-b,b-a]</x-m>，最大值 b−a 在 x≥b 取到，最小值 a−b 在 x≤a 取到。</p>
+        <p class="warn"><b>注意：</b>“水平段”只对两个绝对值系数相等的一次式成立。像 <x-m>|x-1|+2|x+2|</x-m> 这样系数不同，中间区间内的值仍随 x 变化，最小值不一定在整段上取到，必须分段求。以它为例，<x-m>x\in[-2,1]</x-m> 时原式为 <x-m>(1-x)+2(x+2)=x+5</x-m>，最小值在 x=−2 处取到 3。</p>
+        <p class="note">分段函数的画法见 <a href="ch02-s1.html">2.1 定义域与值域</a>；平面内的两点距离公式见 <a href="ch09-s1.html">9.1 直线</a>；这类“平底锅”图形也是导数讨论单调区间的直观例子，见 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">零点分段法<span class="lbl">方法</span></div>
+        <p class="note">绝对值里是一次式、又不好直接用几何意义时，按绝对值内部的零点分区间，把每个绝对值符号去掉，这是通用做法。以 <x-m>|x+1|\gt2x</x-m> 为例。</p>
+        <p class="note">第一步，找零点：<x-m>|x+1|</x-m> 的零点是 x=−1，它把数轴分成 x≥−1 和 x&lt;−1 两段。第二步，在每一段里判断绝对值内式子的正负，去掉绝对值符号。第三步，在每段内解不等式，并和该段自己的范围取交集。第四步，把各段结果取并集。</p>
+        <p class="note">当 x≥−1 时，<x-m>|x+1|=x+1</x-m>，原不等式化为 <x-m>x+1\gt2x</x-m>，即 x&lt;1，与 x≥−1 取交集得 <x-m>-1\le x\lt1</x-m>。当 x&lt;−1 时，<x-m>|x+1|=-x-1</x-m>，原不等式化为 <x-m>-x-1\gt2x</x-m>，即 <x-m>x\lt-\frac13</x-m>，与 x&lt;−1 取交集得 x&lt;−1。合并：解集为 x&lt;1。</p>
+        <p class="note">平方法也能用，但只限两边都非负时：<x-m>|f(x)|\gt|g(x)|\iff f(x)^2\gt g(x)^2</x-m>。两边平方后不等号方向由原来的绝对值大小决定，因为非负数平方保序。若一边是可能会负的式子，比如 <x-m>|f(x)|\gt g(x)</x-m>，直接平方会改变解集，要先按 g(x) 的符号分段或移到一边讨论。</p>
+        <p class="note">分段后每段解要与该段范围取交集，最后取并集；含等号时端点是否保留要单独检查。也可以用图象核对：画出 V 形 <x-m>y=|x+1|</x-m> 和直线 <x-m>y=2x</x-m>，看 V 形在直线上方的部分，得到 x&lt;1。</p>
+        <p class="note">分段函数见 <a href="ch02-s1.html">2.1 定义域与值域</a>；与二次不等式、绝对值结合的问题见 <a href="ch01-s4.html">1.4 一元二次不等式</a>；导数证明中的绝对值放缩见 <a href="ch03-s5.html">3.5 导数不等式（放缩）</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>解不等式 <x-m>|x-1|+|x+2|\le5</x-m>。</div><div class="qt-a">
+          <p class="st">两个绝对值系数都是 1，可以用距离和：点 x 到 1 与到 −2 的距离之和。</p>
+          <p class="st">两个定点的距离是 3。x 在 [−2,1] 内时距离和恒为 3，满足不超过 5；在区间外时每向外移动 1，距离和增加 2。</p>
+          <p class="st">允许的距离和比 3 多 2，左右各能向外移动 1：左边界 −2−1=−3，右边界 1+1=2，所以解集为 [−3,2]。</p>
+          <p class="st">检验：x=3 时左边 2+5=7&gt;5，不在解集；x=−3 时左边 4+1=5，取等，符合。</p>
+          <p class="st ans">解集 [−3,2]。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>|x-1|+|x+2|\ge m</x-m> 对一切实数 x 成立，求 m 的范围。</div><div class="qt-a">
+          <p class="st">左边最小值为两定点距离 3，在 [−2,1] 上取到。恒成立要求 m 不超过左边的最小值，所以 m≤3。</p>
+          <p class="st">反过来验证：m≤3 时对每个 x，左边至少为 3，自然不小于 m；m&gt;3 时取 x=0，左边等于 3 小于 m，不成立。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>解不等式 <x-m>|2x-1|\lt3</x-m>。</div><div class="qt-a">
+          <p class="st">单个绝对值直接用等价转化 <x-m>|u|\lt a\iff -a\lt u\lt a</x-m>。</p>
+          <p class="st"><x-m>-3\lt2x-1\lt3</x-m>，三部分同加 1：<x-m>-2\lt2x\lt4</x-m>，同除 2：<x-m>-1\lt x\lt2</x-m>。解集 <x-m>(-1,2)</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>|x-1|-|x+2|</x-m> 的最大值。</div><div class="qt-a">
+          <p class="st">这是距离差，可以用三角不等式或分段。三角不等式给出 <x-m>\big||x-1|-|x+2|\big|\le|(x-1)-(x+2)|=3</x-m>，所以这个差不超过 3。</p>
+          <p class="st">看等号能否取到：当 x≤−2 时，<x-m>|x-1|=1-x</x-m>，<x-m>|x+2|=-x-2</x-m>，差为 <x-m>(1-x)-(-x-2)=3</x-m>。最大值 3 可以取到。</p>
+          <p class="st ans">最大值为 3。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch01-s5.html">← 1.5 基本不等式</a>
+<a href="ch01.html">本章目录</a>
+<a href="ch01-s7.html">1.7 拓展：柯西不等式 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

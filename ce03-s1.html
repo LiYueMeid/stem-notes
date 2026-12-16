@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 热化学与盖斯定律 · 化学反应原理 · 化学</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-chem has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">化学 · 化学反应原理</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ce01.html">C1</a><a href="ce02.html">C2</a><a href="ce03.html" class="on">C3</a><a href="ce04.html">C4</a><a href="ce05.html">C5</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">三</span>化学反应原理</h1>
+  <nav class="secnav"><a href="ce03-s1.html" class="on" aria-current="page">热化学与盖斯定律</a><a href="ce03-s2.html">速率与化学平衡</a><a href="ce03-s3.html">电离与水解</a><a href="ce03-s4.html">电化学</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s1">3.1 热化学与盖斯定律</h3>
+  <div class="item">
+    <div class="name">反应热<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\Delta H=H_{\text{生成物}}-H_{\text{反应物}}</x-m></div>
+    <p class="note d">焓变等于生成物总焓减反应物总焓。</p>
+    <p class="note">ΔH<0 为放热；热化学方程式要标状态与符号。</p>
+    <p class="use"><span class="k">用在</span>写热化学方程式、判断吸放热。</p>
+    <div class="warn"><b>易错：</b>ΔH 的符号与方程式系数绑定，系数加倍 ΔH 也加倍。</div>
+  </div>
+  <div class="item">
+    <div class="name">盖斯定律<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\Delta H=\Delta H_1+\Delta H_2</x-m></div>
+    <p class="note d">反应热只与始态终态有关，与路径无关。</p>
+    <p class="note">把已知方程式加减拼出目标方程式，ΔH 同步加减。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">盖斯定律不是经验规律，它是“焓是状态函数”的直接推论。理解这一点，就知道为什么方程式能像代数式一样加减。</p><div class="calc"><div class="cl">起点：焓是<b>状态函数</b>，只由体系当前的状态决定</div><div class="ar"><i></i><span>定义焓变</span><span class="why">ΔH 等于终态焓减始态焓，中间怎么走不影响这个差</span></div><div class="cl"><x-m>\Delta H=H_{\text{终}}-H_{\text{始}}</x-m></div><div class="ar"><i></i><span>绕路走</span><span class="why">从始态经中间态到终态，焓变分两段相加</span></div><div class="cl"><x-m>\Delta H=\Delta H_1+\Delta H_2</x-m></div><div class="ar"><i></i><span>与直走对比</span><span class="why">两条路径的始末态相同，所以总焓变必然相同</span></div><div class="cl">路径无关</div><div class="ar"><i></i><span>说明加减规则</span><span class="why">方程式相加等于过程相接，方程式相减等于过程反向，ΔH 也跟着反号</span></div><div class="cl">正反应与逆反应的 ΔH 互为相反数</div><div class="ar"><i></i><span>说清前提</span><span class="why">前提是同一温度、同一压强下的始末态，状态不同则 H 不同</span></div><div class="cl">必须指明状态</div></div><p class="note">这就是热化学方程式必须标“固、液、气”的原因：同一物质不同状态的焓不同，不标状态，始末态就没有确定，ΔH 也无从谈起。</p></details>
+    <p class="use"><span class="k">用在</span>已知几个反应热，求目标反应的反应热。</p>
+    <div class="warn"><b>易错：</b>方程式相减时 ΔH 也要相减，不要只改符号。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 ①C+O₂=CO₂，ΔH₁=−393.5 kJ/mol；②CO+½O₂=CO₂，ΔH₂=−283 kJ/mol。求 C+½O₂=CO 的 ΔH。</div><div class="qt-a"><div class="calc"><div class="cl">解：已知 ①、②，求 C + ½O₂ = CO</div><div class="ar"><i></i><span>拼目标式</span><span class="why">观察：目标式里有 C 没有 CO₂，把 ① 减 ② 正好消掉 CO₂</span></div><div class="cl">目标式 = ① − ②</div><div class="ar"><i></i><span>同步处理 ΔH</span><span class="why">方程式怎么加减，ΔH 就怎么加减</span></div><div class="cl">ΔH = ΔH₁ − ΔH₂</div><div class="ar"><i></i><span>代数值</span><span class="why">减负数等于加正数，注意符号</span></div><div class="cl">ΔH = −393.5 − (−283) = −110.5 kJ/mol</div><div class="ar"><i></i><span>读结论</span><span class="why">ΔH 为负表示放热</span></div><div class="cl">放热 110.5 kJ/mol</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 2H₂+O₂=2H₂O 的 ΔH 与 H₂+½O₂=H₂O 的 ΔH 关系。</div><div class="qt-a"><div class="calc"><div class="cl">解：比较两个热化学方程式的 ΔH</div><div class="ar"><i></i><span>比系数</span><span class="why">前者所有系数都是后者的 2 倍</span></div><div class="cl">系数比 2:1</div><div class="ar"><i></i><span>用比例关系</span><span class="why">ΔH 与系数成正比，所以 ΔH 也是 2 倍</span></div><div class="cl">ΔH前 = 2ΔH后</div><div class="ar"><i></i><span>注意</span><span class="why">ΔH 的数值必须与方程式系数配套，不能单独记</span></div><div class="cl">两者要配套书写</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知某反应正反应放热，升温后平衡如何移动？</div><div class="qt-a"><div class="calc"><div class="cl">解：正反应放热，升温后判断移动方向</div><div class="ar"><i></i><span>用升温规律</span><span class="why">升温总是向吸热方向移动</span></div><div class="cl">平衡向吸热方向移动</div><div class="ar"><i></i><span>判断哪边吸热</span><span class="why">正反应放热，则逆反应吸热</span></div><div class="cl">逆向吸热</div><div class="ar"><i></i><span>得结论</span><span class="why">所以平衡逆向移动，转化率降低</span></div><div class="cl">逆向移动</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断：催化剂能改变反应的 ΔH 吗？</div><div class="qt-a"><div class="calc"><div class="cl">解：判断催化剂对 ΔH 的作用</div><div class="ar"><i></i><span>看 ΔH 的定义</span><span class="why">ΔH 只由始态与终态决定，与路径无关</span></div><div class="cl">ΔH 与路径无关</div><div class="ar"><i></i><span>看催化剂的作用</span><span class="why">催化剂只降低活化能，让反应更快到达终点</span></div><div class="cl">只改速率，不改始末态</div><div class="ar"><i></i><span>得结论</span><span class="why">始末态没变，ΔH 就不变</span></div><div class="cl">不能改变</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ce02.html">← 上一章</a>
+<a href="ce03.html">本章目录</a>
+<a href="ce03-s2.html">3.2 速率与化学平衡 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

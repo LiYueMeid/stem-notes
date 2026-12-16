@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 定义与几何意义 · 三 导数 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">三 导数</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" class="on" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">三</span>导数</h1>
+  <nav class="secnav"><a href="ch03-s1.html" class="on" aria-current="page">3.1 定义与几何意义</a><a href="ch03-s2.html">3.2 基本导数公式</a><a href="ch03-s3.html">3.3 切线问题</a><a href="ch03-s4.html">3.4 单调性、极值与最值</a><a href="ch03-s5.html">3.5 导数不等式（放缩）</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s1">3.1 定义与几何意义</h3>
+      <p class="note">汽车的速度表在每一瞬间都有读数，一段曲线在每一点都不一样陡。这两件事都可以用同一个办法研究：先算一段区间上的平均变化率，再把这段区间缩短到一点。把这个做法写成算式，就是导数的定义；放到坐标平面上，它对应曲线在某点切线的斜率。极限在这里第一次出现，下面只用到“无限接近”的含义，并把它落实为可以检验的不等式。</p>
+
+      <div class="item">
+        <div class="name">平均变化率与瞬时变化率<span class="lbl">引入</span></div>
+        <p class="note">汽车从静止开始加速，设它在时间 <x-m>t</x-m>（单位：秒）内走过的路程为 <x-m>s(t)=5t^2</x-m>（单位：米），这里取重力加速度约为 <x-m>10\ \text{m/s}^2</x-m>。从时刻 <x-m>1</x-m> 到时刻 <x-m>1+h</x-m> 这 <x-m>h</x-m> 秒内，汽车走过的路程是 <x-m>s(1+h)-s(1)</x-m>，这段时间的平均速度为</p>
+        <div class="fml"><x-m>\frac{s(1+h)-s(1)}{h}=\frac{5(1+h)^2-5}{h}=\frac{10h+5h^2}{h}=10+5h</x-m></div>
+        <p class="note">只要 <x-m>h\ne 0</x-m>，约分就是合法的。把 <x-m>h</x-m> 取成几个越来越接近 0 的数，平均速度的值如下表。</p>
+        <table class="tbl">
+          <tr><th style="width:22%"><x-m>h</x-m>（秒）</th><td><x-m>0.1</x-m></td><td><x-m>0.01</x-m></td><td><x-m>0.001</x-m></td><td><x-m>-0.01</x-m></td><td><x-m>-0.001</x-m></td></tr>
+          <tr><th>平均速度（米每秒）</th><td><x-m>10.5</x-m></td><td><x-m>10.05</x-m></td><td><x-m>10.005</x-m></td><td><x-m>9.95</x-m></td><td><x-m>9.995</x-m></td></tr>
+        </table>
+        <p class="note">无论从 <x-m>1</x-m> 秒之后取时间间隔，还是从 <x-m>1</x-m> 秒之前取，平均速度都越来越接近 <x-m>10</x-m>。式子 <x-m>10+5h</x-m> 与 <x-m>10</x-m> 的差就是 <x-m>5h</x-m>；想让这个差小于 <x-m>0.001</x-m>，只要取 <x-m>|h|\lt 0.0002</x-m>。所以 <x-m>t=1</x-m> 秒这一时刻的速度应当是 <x-m>10</x-m> 米每秒。</p>
+        <p class="note">把具体数字换成一般的函数。设 <x-m>y=f(x)</x-m>，当自变量从 <x-m>x_0</x-m> 变到 <x-m>x_0+\Delta x</x-m> 时，函数值的改变量记作</p>
+        <div class="fml"><x-m>\Delta y=f(x_0+\Delta x)-f(x_0)</x-m></div>
+        <p class="note">比值 <x-m>\frac{\Delta y}{\Delta x}</x-m> 叫平均变化率，其中 <x-m>\Delta x\ne 0</x-m>。<x-m>\Delta</x-m> 是大写希腊字母 delta，读作“德尔塔”；<x-m>\Delta x</x-m> 是“x 的改变量”这一个整体记号，不是两个量相乘。在图形上，取曲线上的点 <x-m>A(x_0,f(x_0))</x-m> 和 <x-m>B(x_0+\Delta x,f(x_0+\Delta x))</x-m>，平均变化率就是直线 <x-m>AB</x-m> 的斜率（斜率公式见 <a href="ch09-s1.html">9.1 直线</a>）。这条经过两点的直线叫割线。</p>
+        <p class="note">把 <x-m>\Delta x</x-m> 取得越来越小（可正可负，但不等于 0），比值 <x-m>\frac{\Delta y}{\Delta x}</x-m> 可能会稳定地接近某个确定的数。如果无论从正的一侧还是负的一侧靠近 0，这个比值与数 <x-m>A</x-m> 的差都可以任意小，就说当 <x-m>\Delta x</x-m> 趋于 0 时，比值趋于 <x-m>A</x-m>，<x-m>A</x-m> 是它的极限，记作</p>
+        <div class="fml"><x-m>\lim_{\Delta x\to 0}\frac{\Delta y}{\Delta x}=A</x-m></div>
+        <p class="note">符号 <x-m>\to</x-m> 读作“趋于”，<x-m>\lim</x-m> 读作“极限”。这个记号说的是目标值，不是把 <x-m>\Delta x=0</x-m> 代进去：<x-m>\Delta x=0</x-m> 时分母为 0，比式没有意义，而且此时根本没有“从 <x-m>x_0</x-m> 到 <x-m>x_0</x-m>”的区间。先对 <x-m>\Delta x\ne0</x-m> 化简，再观察化简后的式子在 <x-m>\Delta x</x-m> 接近 0 时接近谁，这是本章每次取极限的实际做法。</p>
+        <p class="note">例如 <x-m>f(x)=x^2</x-m>、<x-m>x_0=1</x-m> 时，<x-m>\frac{\Delta y}{\Delta x}=\frac{(1+\Delta x)^2-1}{\Delta x}=2+\Delta x</x-m>；当 <x-m>\Delta x</x-m> 趋于 0 时它趋于 <x-m>2</x-m>，写出来就是 <x-m>\lim_{\Delta x\to 0}(2+\Delta x)=2</x-m>。这里的 <x-m>2</x-m> 就是下一小节要定义的导数。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">导数的定义与记号<span class="lbl">定义</span></div>
+        <p class="note">设函数 <x-m>y=f(x)</x-m> 在点 <x-m>x_0</x-m> 附近有定义。如果 <x-m>\Delta x</x-m> 从两侧趋于 0 时，差商</p>
+        <div class="fml"><x-m>\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}</x-m></div>
+        <p class="note">趋于一个确定的有限数，就称 <x-m>f</x-m> 在点 <x-m>x_0</x-m> 处可导，这个数称为 <x-m>f</x-m> 在 <x-m>x_0</x-m> 处的导数，记作</p>
+        <div class="fml"><x-m>f'(x_0)=\lim_{\Delta x\to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}</x-m></div>
+        <p class="note"><x-m>f'(x_0)</x-m> 读作“f 撇 x 零”，也读作“f 在 <x-m>x_0</x-m> 处的导数”；撇号 <x-m>'</x-m> 是求导的记号。导数是一个数，不是函数；它表示曲线在点 <x-m>(x_0,f(x_0))</x-m> 处切线的斜率，也表示函数在 <x-m>x_0</x-m> 这一点的瞬时变化率。点 <x-m>x_0</x-m> 处必须在左右两侧都有定义，差商的两侧才能真正比较。这里只用到函数在一点附近有定义，函数定义域的一般求法见 <a href="ch02-s1.html">2.1 定义域与值域</a>。</p>
+        <p class="note">有些情形下函数在 <x-m>x_0</x-m> 处写不出这个极限：可能是差商的两侧趋于不同的数，也可能是差商无界地增大。这两种情形都称 <x-m>f</x-m> 在 <x-m>x_0</x-m> 处不可导。第 1.3 条会各给一个例子。</p>
+        <p class="note">同一个导数可以换几副面孔。把 <x-m>x_0+\Delta x</x-m> 记成 <x-m>x</x-m>，<x-m>\Delta x</x-m> 就是 <x-m>x-x_0</x-m>；把 <x-m>\Delta x</x-m> 记成 <x-m>h</x-m>，得到另外两种常见写法：</p>
+        <div class="fml"><x-m>f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=\lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h}</x-m></div>
+        <p class="note">极限里的字母 <x-m>x</x-m>、<x-m>h</x-m>、<x-m>\Delta x</x-m> 只是代表自变量的改变，叫什么名字不影响结果，认准“分子是函数值之差、分母是相应的自变量之差”即可。题目中常见 <x-m>\Delta x\to 0</x-m> 写成 <x-m>h\to 0</x-m>，或者把 <x-m>x\to x_0</x-m> 写成 <x-m>x-x_0\to 0</x-m>，都是同一个定义。</p>
+        <p class="note">用定义算一次。设 <x-m>f(x)=x^2</x-m>，在 <x-m>x_0=1</x-m> 处：</p>
+        <div class="calc">
+          <div class="cl"><x-m>f'(1)=\lim_{h\to 0}\frac{(1+h)^2-1}{h}</x-m></div>
+          <div class="ar"><i></i><span>展开</span><span class="why"><x-m>(1+h)^2=1+2h+h^2</x-m>，减去 1 后剩下 <x-m>2h+h^2</x-m></span></div>
+          <div class="cl"><x-m>=\lim_{h\to 0}\frac{2h+h^2}{h}</x-m></div>
+          <div class="ar"><i></i><span>约分</span><span class="why"><x-m>h\ne0</x-m> 时才能约去 <x-m>h</x-m>；约分之后才可以把 <x-m>h</x-m> 趋于 0</span></div>
+          <div class="cl"><x-m>=\lim_{h\to 0}(2+h)=2</x-m></div>
+        </div>
+        <p class="note">所以 <x-m>f'(1)=2</x-m>。同样的计算把 <x-m>1</x-m> 换成一般的 <x-m>x</x-m>，得到 <x-m>f'(x)=2x</x-m>；<x-m>x=1</x-m> 时正好是 <x-m>2</x-m>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">可导的条件：尖角与竖直切线<span class="lbl">边界</span></div>
+        <p class="note">定义要求差商从左右两侧都趋于同一个有限数。用绝对值函数看最直接。设 <x-m>f(x)=|x|</x-m>，在 <x-m>x=0</x-m> 处：当 <x-m>h\gt0</x-m> 时，<x-m>|h|=h</x-m>，所以 <x-m>\frac{|h|-0}{h}=1</x-m>；当 <x-m>h\lt0</x-m> 时，<x-m>|h|=-h</x-m>，所以 <x-m>\frac{|h|-0}{h}=-1</x-m>。从右侧靠近 0 得到 1，从左侧靠近 0 得到 <x-m>-1</x-m>，两侧不趋于同一个数，因此 <x-m>f</x-m> 在 <x-m>x=0</x-m> 处不可导。图象上，原点是一个尖角，曲线在那里没有唯一确定的切线方向。</p>
+        <p class="note">再看 <x-m>f(x)=\sqrt[3]{x}</x-m> 在 <x-m>x=0</x-m> 处：<x-m>\frac{f(0+h)-f(0)}{h}=\frac{\sqrt[3]{h}}{h}=\frac{1}{\sqrt[3]{h^2}}</x-m>。无论 <x-m>h</x-m> 是正是负，<x-m>h^2\gt0</x-m>，当 <x-m>h\to0</x-m> 时这个比值无限增大，不趋于任何有限数，所以函数在 <x-m>x=0</x-m> 处不可导。几何上曲线在原点有一条竖直的切线 <x-m>x=0</x-m>，但竖直直线的斜率不存在，不能用一个有限数表示。</p>
+        <p class="note">可导与连续之间有这样的关系：<b>可导一定连续，连续不一定可导</b>。如果 <x-m>f</x-m> 在 <x-m>x_0</x-m> 处可导，那么 <x-m>\Delta y=\frac{\Delta y}{\Delta x}\cdot\Delta x</x-m>；当 <x-m>\Delta x\to0</x-m> 时，第一个因子趋于有限数 <x-m>f'(x_0)</x-m>，第二个因子趋于 0，所以 <x-m>\Delta y\to0</x-m>，即 <x-m>f(x_0+\Delta x)\to f(x_0)</x-m>，这正是函数在 <x-m>x_0</x-m> 处连续。几何上，切线斜率有限说明曲线在这一点没有断开或者竖直地窜上去；但可以有尖角。绝对值函数连续却在原点不可导，说明反过来推不回去。用 <a href="ch01-s2.html">1.2 充要条件</a>的话说，可导是连续的充分不必要条件。</p>
+        <p class="note">区间端点处只从一侧讨论差商，称为单侧导数；本章说“在区间上可导”时，通常指在区间内部每一点都可导，端点不影响后面单调性的结论。一个点的导数只和函数在该点附近的值有关，远处怎么改，只要不碰这一点附近，导数值不变。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">几何意义：割线趋于切线<span class="lbl">几何</span></div>
+        <p class="note">在图 6 中，<x-m>A</x-m> 是曲线 <x-m>y=x^2</x-m> 上横坐标为 <x-m>1</x-m> 的点，<x-m>B</x-m> 是横坐标为 <x-m>1+\Delta x</x-m> 的点。割线 <x-m>AB</x-m> 的斜率是平均变化率 <x-m>\frac{\Delta y}{\Delta x}</x-m>，也就是前面算过的 <x-m>2+\Delta x</x-m>。当 <x-m>B</x-m> 沿曲线滑向 <x-m>A</x-m> 时，割线绕 <x-m>A</x-m> 转动，最终趋于一条位置确定的直线，这条直线就是曲线在 <x-m>A</x-m> 处的切线；它的斜率是 <x-m>2</x-m>，也就是 <x-m>f'(1)</x-m>。</p>
+        <figure class="fig">
+          <svg class="figsvg secant" data-name="secant" data-geo="36,26,382,290,-0.3,3,-1.2,6.2" data-w="440" data-h="340" data-anim="secant" viewBox="0 0 440 340" width="440" height="340" role="img" aria-label="割线趋于切线"><rect x="0" y="0" width="440" height="340" fill="#ffffff"/><g class="fg"><line x1="186.5" y1="316" x2="186.5" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="302.2" y1="316" x2="302.2" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="418" y1="316" x2="418" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="308.2" x2="418" y2="308.2" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="229.8" x2="418" y2="229.8" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="190.6" x2="418" y2="190.6" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="151.4" x2="418" y2="151.4" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="112.2" x2="418" y2="112.2" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="73" x2="418" y2="73" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="33.8" x2="418" y2="33.8" stroke="#dfe6ef" stroke-width="1"/>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="36" y1="269" x2="418" y2="269"/><path class="hd" d="M418,269 L410,265.4 L410,272.6 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="70.7" y1="316" x2="70.7" y2="26"/><path class="hd" d="M70.7,26 L67.1,34 L74.3,34 Z" fill="#33465c" stroke="none"/></g>
+<line x1="186.5" y1="272.9" x2="186.5" y2="265.1" stroke="#33465c" stroke-width="1"/>
+<text x="186.5" y="283" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="302.2" y1="272.9" x2="302.2" y2="265.1" stroke="#33465c" stroke-width="1"/>
+<text x="302.2" y="283" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="418" y1="272.9" x2="418" y2="265.1" stroke="#33465c" stroke-width="1"/>
+<text x="418" y="283" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">3</text>
+<line x1="59.2" y1="308.2" x2="82.3" y2="308.2" stroke="#33465c" stroke-width="1"/>
+<text x="61.7" y="308.2" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">-1</text>
+<line x1="59.2" y1="229.8" x2="82.3" y2="229.8" stroke="#33465c" stroke-width="1"/>
+<text x="61.7" y="229.8" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">1</text>
+<line x1="59.2" y1="190.6" x2="82.3" y2="190.6" stroke="#33465c" stroke-width="1"/>
+<text x="61.7" y="190.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">2</text>
+<line x1="59.2" y1="151.4" x2="82.3" y2="151.4" stroke="#33465c" stroke-width="1"/>
+<text x="61.7" y="151.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">3</text>
+<line x1="59.2" y1="112.2" x2="82.3" y2="112.2" stroke="#33465c" stroke-width="1"/>
+<text x="61.7" y="112.2" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">4</text>
+<line x1="59.2" y1="73" x2="82.3" y2="73" stroke="#33465c" stroke-width="1"/>
+<text x="61.7" y="73" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">5</text>
+<line x1="59.2" y1="33.8" x2="82.3" y2="33.8" stroke="#33465c" stroke-width="1"/>
+<text x="61.7" y="33.8" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">6</text>
+<text x="61.7" y="282" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="436" y="282" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="82.7" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<path d="M36,265.4 L38.2,265.9 L40.4,266.3 L42.6,266.7 L44.8,267 L47,267.3 L49.2,267.6 L51.3,267.9 L53.5,268.1 L55.7,268.3 L57.9,268.5 L60.1,268.6 L62.3,268.8 L64.5,268.9 L66.7,268.9 L68.9,269 L71.1,269 L73.3,269 L75.5,268.9 L77.6,268.8 L79.8,268.7 L82,268.6 L84.2,268.4 L86.4,268.3 L88.6,268 L90.8,267.8 L93,267.5 L95.2,267.2 L97.4,266.9 L99.6,266.5 L101.8,266.2 L103.9,265.7 L106.1,265.3 L108.3,264.8 L110.5,264.3 L112.7,263.8 L114.9,263.3 L117.1,262.7 L119.3,262.1 L121.5,261.4 L123.7,260.8 L125.9,260.1 L128.1,259.4 L130.2,258.6 L132.4,257.8 L134.6,257 L136.8,256.2 L139,255.3 L141.2,254.4 L143.4,253.5 L145.6,252.6 L147.8,251.6 L150,250.6 L152.2,249.6 L154.4,248.5 L156.6,247.4 L158.7,246.3 L160.9,245.2 L163.1,244 L165.3,242.8 L167.5,241.6 L169.7,240.3 L171.9,239 L174.1,237.7 L176.3,236.4 L178.5,235 L180.7,233.6 L182.9,232.2 L185,230.8 L187.2,229.3 L189.4,227.8 L191.6,226.2 L193.8,224.7 L196,223.1 L198.2,221.5 L200.4,219.8 L202.6,218.1 L204.8,216.4 L207,214.7 L209.2,212.9 L211.3,211.1 L213.5,209.3 L215.7,207.5 L217.9,205.6 L220.1,203.7 L222.3,201.8 L224.5,199.8 L226.7,197.8 L228.9,195.8 L231.1,193.8 L233.3,191.7 L235.5,189.6 L237.7,187.5 L239.8,185.3 L242,183.1 L244.2,180.9 L246.4,178.7 L248.6,176.4 L250.8,174.1 L253,171.8 L255.2,169.5 L257.4,167.1 L259.6,164.7 L261.8,162.2 L264,159.8 L266.1,157.3 L268.3,154.8 L270.5,152.2 L272.7,149.6 L274.9,147 L277.1,144.4 L279.3,141.7 L281.5,139.1 L283.7,136.3 L285.9,133.6 L288.1,130.8 L290.3,128 L292.4,125.2 L294.6,122.3 L296.8,119.5 L299,116.5 L301.2,113.6 L303.4,110.6 L305.6,107.6 L307.8,104.6 L310,101.6 L312.2,98.5 L314.4,95.4 L316.6,92.2 L318.7,89.1 L320.9,85.9 L323.1,82.6 L325.3,79.4 L327.5,76.1 L329.7,72.8 L331.9,69.5 L334.1,66.1 L336.3,62.7 L338.5,59.3 L340.7,55.9 L342.9,52.4 L345.1,48.9 L347.2,45.4 L349.4,41.8 L351.6,38.2 L353.8,34.6 L356,30.9 L358.2,27.3 L360.4,23.6 L362.6,19.8 L364.8,16.1 L367,12.3 L369.2,8.5 L371.4,4.7 L373.5,0.8 L375.7,-3.1 L377.9,-7 L380.1,-11 L382.3,-15 L384.5,-19 L386.7,-23 L388.9,-27.1 L391.1,-31.2 L393.3,-35.3 L395.5,-39.4 L397.7,-43.6 L399.8,-47.8 L402,-52.1 L404.2,-56.3 L406.4,-60.6" fill="none" stroke="#1f4e8c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<line x1="117" y1="276.8" x2="377.5" y2="100.5" stroke="#1d7a56" stroke-width="1.60"/>
+<line x1="134.4" y1="265.1" x2="342.8" y2="124" stroke="#b83a2e" stroke-width="2.40"/>
+<circle cx="186.5" cy="229.8" r="3.4" fill="#22303f"/>
+<text x="192.3" y="225.9" font-family="'Times New Roman',Times,serif" font-size="12" fill="#22303f" text-anchor="start" dominant-baseline="central" font-style="italic">A</text>
+<text x="313.8" y="139.6" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#1d7a56" text-anchor="start" dominant-baseline="central">割线 AB</text>
+<text x="180.7" y="298.4" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#b83a2e" text-anchor="start" dominant-baseline="central">切线</text>
+<text x="313.8" y="247.4" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#8a97a8" text-anchor="start" dominant-baseline="central">Δx → 0 时割线趋于切线</text>
+<line x1="186.5" y1="229.8" x2="348.5" y2="43.2" stroke="#1d7a56" stroke-width="2.20" class="dv" id="sc-line"/>
+<circle cx="348.5" cy="43.2" r="3.4" fill="#c1761a" class="dv" id="sc-b"/>
+<text x="354.3" y="49.5" font-family="'Times New Roman',Times,serif" font-size="12" fill="#c1761a" text-anchor="start" dominant-baseline="auto" font-style="italic" id="sc-lab-b">B</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>y = x²</span><span class="lgi"><i class="lgm seg" style="background:#1d7a56"></i>割线 AB</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>切线</span><span class="lgi"><i class="lgm ring" style="border-color:#c1761a"></i>B：滑向 A</span></div>
+          <figcaption>图 6　割线 <x-m>AB</x-m> 的斜率是平均变化率；<x-m>\Delta x\to 0</x-m> 时它趋于切线斜率</figcaption>
+        </figure>
+        <p class="note">把上面的过程写成方程。曲线 <x-m>y=f(x)</x-m> 在点 <x-m>(x_0,f(x_0))</x-m> 处的切线斜率为 <x-m>k=f'(x_0)</x-m>，并且经过点 <x-m>(x_0,f(x_0))</x-m>，由直线的点斜式 <x-m>y-y_0=k(x-x_0)</x-m>（见 <a href="ch09-s1.html">9.1 直线</a>）得</p>
+        <div class="fml"><x-m>y-f(x_0)=f'(x_0)(x-x_0)</x-m></div>
+        <p class="note">这就是切线方程。它把几何问题变成两步计算：求导数得到斜率，把切点坐标代入点斜式。3.2 节的公式表给出后，这两步可以很快完成；3.3 节专门处理“点是否为切点”“过一点的切线有几条”这些容易混淆的问法。</p>
+        <p class="note">切线是局部概念，描述曲线在切点附近的方向，不保证和曲线只有一个公共点。例如曲线 <x-m>y=x^3</x-m> 在点 <x-m>(1,1)</x-m> 处的切线是 <x-m>y=3x-2</x-m>，而方程 <x-m>x^3=3x-2</x-m> 可以分解为 <x-m>(x-1)^2(x+2)=0</x-m>，切线还在点 <x-m>(-2,-8)</x-m> 处穿过曲线。反过来，一条直线即使与曲线只有一个公共点，也未必是切线：水平线 <x-m>y=2</x-m> 与 <x-m>y=x^3</x-m> 只交于一点，但在交点处曲线并不水平。判断是不是切线，看该点处的导数，而不是数交点个数。</p>
+        <p class="note">若 <x-m>f</x-m> 在 <x-m>x_0</x-m> 处不可导，就没有有限的切线斜率；尖角处有两条单侧方向不同的“半切线”，竖直切线则是斜率无限的情形。后面写切线方程时，默认切点处可导。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">导函数与导数值<span class="lbl">概念</span></div>
+        <p class="note">如果函数 <x-m>f</x-m> 在区间 <x-m>I</x-m> 内每一点都可导，那么对每个 <x-m>x\in I</x-m>，都有一个确定的导数值 <x-m>f'(x)</x-m> 和它对应。这样得到的函数 <x-m>x\mapsto f'(x)</x-m> 称为 <x-m>f</x-m> 的导函数，也记作 <x-m>y'</x-m>。符号 <x-m>f'(x_0)</x-m> 是导函数在 <x-m>x_0</x-m> 处的函数值，是一个数；符号 <x-m>f'(x)</x-m> 表示整个导函数，是一个函数。例如 <x-m>f(x)=x^2</x-m> 的导函数是 <x-m>f'(x)=2x</x-m>，代入 <x-m>x=1</x-m> 得 <x-m>f'(1)=2</x-m>。</p>
+        <p class="note">导函数的定义域不一定和原函数一样，它由原函数中所有可导的点组成。绝对值函数 <x-m>f(x)=|x|</x-m> 在 <x-m>x=0</x-m> 处不可导，但在其余点都可导，所以</p>
+        <div class="fml"><x-m>f'(x)=\begin{cases}1,&amp;x\gt0\\-1,&amp;x\lt0\end{cases}</x-m></div>
+        <p class="note">它的定义域是 <x-m>x\ne0</x-m>，比原函数的定义域 <x-m>\mathbb R</x-m> 少了一个点。求导函数的定义域也是求单调区间时要先做的检查之一，定义域与值域的一般概念见 <a href="ch02-s1.html">2.1 定义域与值域</a>。</p>
+        <div class="warn"><b>易错：</b><x-m>f'(2)</x-m> 表示“先求导函数，再代入 2”，而 <x-m>[f(2)]'</x-m> 表示“把 <x-m>f(2)</x-m> 这个常数对 <x-m>x</x-m> 求导”。<x-m>f(2)</x-m> 已经是固定的数，常数的导数是 0，所以对 <x-m>f(x)=x^2</x-m> 有 <x-m>f'(2)=4</x-m>，但 <x-m>[f(2)]'=0</x-m>。两者不是一回事，写题时不要混用。</div>
+      </div>
+
+      <div class="item">
+        <div class="name">用定义求导的三个例子<span class="lbl">方法</span></div>
+        <p class="note">用定义求导数有一套固定的动作：写出差商，通过展开、通分或有理化把它化成不含“分母为 0”的形式，再让增量趋于 0。每一步的目的都是把分母里的增量约掉，因为约分以后剩下的式子通常可以直接看出趋于谁。约分之前不能令增量为 0，约分之后才能取极限。</p>
+        <p class="note">设 <x-m>f(x)=\sqrt{x}</x-m>，<x-m>x_0\gt0</x-m>。差商里的根号不能直接约，把分子分母同乘 <x-m>\sqrt{x_0+h}+\sqrt{x_0}</x-m>，利用平方差公式消去根号：</p>
+        <div class="calc">
+          <div class="cl"><x-m>f'(x_0)=\lim_{h\to0}\frac{\sqrt{x_0+h}-\sqrt{x_0}}{h}</x-m></div>
+          <div class="ar"><i></i><span>有理化</span><span class="why">分子分母同乘 <x-m>\sqrt{x_0+h}+\sqrt{x_0}</x-m>，分子变成 <x-m>(x_0+h)-x_0</x-m></span></div>
+          <div class="cl"><x-m>=\lim_{h\to0}\frac{(x_0+h)-x_0}{h\left(\sqrt{x_0+h}+\sqrt{x_0}\right)}</x-m></div>
+          <div class="ar"><i></i><span>约去 h</span><span class="why">分子只剩 <x-m>h</x-m>，和分母的 <x-m>h</x-m> 约掉；<x-m>h\ne0</x-m> 保证了这一步合法</span></div>
+          <div class="cl"><x-m>=\lim_{h\to0}\frac{1}{\sqrt{x_0+h}+\sqrt{x_0}}=\frac{1}{2\sqrt{x_0}}</x-m></div>
+        </div>
+        <p class="note">所以 <x-m>(\sqrt{x})'=\frac{1}{2\sqrt{x}}</x-m>（<x-m>x\gt0</x-m>）。条件 <x-m>x_0\gt0</x-m> 不能去掉：在 <x-m>x_0=0</x-m> 处，差商是 <x-m>\frac{\sqrt h}{h}=\frac{1}{\sqrt h}</x-m>，随 <x-m>h\to0^+</x-m> 无限增大，函数 <x-m>y=\sqrt x</x-m> 在原点有竖直切线，导数不存在。</p>
+        <p class="note">设 <x-m>f(x)=\frac1x</x-m>，<x-m>x_0\ne0</x-m>。先把两个分式通分：</p>
+        <div class="calc">
+          <div class="cl"><x-m>f'(x_0)=\lim_{h\to0}\frac{\frac{1}{x_0+h}-\frac{1}{x_0}}{h}</x-m></div>
+          <div class="ar"><i></i><span>通分</span><span class="why">分子写成 <x-m>x_0-(x_0+h)</x-m> 除以 <x-m>x_0(x_0+h)</x-m></span></div>
+          <div class="cl"><x-m>=\lim_{h\to0}\frac{-h}{x_0(x_0+h)h}</x-m></div>
+          <div class="ar"><i></i><span>约去 h</span><span class="why"><x-m>h\ne0</x-m>；剩下 <x-m>-\frac{1}{x_0(x_0+h)}</x-m></span></div>
+          <div class="cl"><x-m>=\lim_{h\to0}\frac{-1}{x_0(x_0+h)}=-\frac{1}{x_0^2}</x-m></div>
+        </div>
+        <p class="note">所以 <x-m>\left(\frac1x\right)'=-\frac{1}{x^2}</x-m>（<x-m>x\ne0</x-m>）。这两个结果和平方函数的导数 <x-m>(x^2)'=2x</x-m> 一起，为下一节的幂函数公式提供了特例。根式与分式的求导还会在 3.2 节从公式的角度重新出现；根式化成分数指数幂、分式的负指数写法见 <a href="ch02-s4.html">2.4 指数与对数运算</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">瞬时速度、加速度与反应速率<span class="lbl">应用</span></div>
+        <p class="note">导数在物理和化学里通常以“瞬时变化率”的身份出现。设物体在时刻 <x-m>t</x-m> 的位置为 <x-m>s(t)</x-m>，则 <x-m>s'(t_0)</x-m> 是 <x-m>t_0</x-m> 时刻的瞬时速度；速度 <x-m>v(t)=s'(t)</x-m> 再对时间求导，得到加速度 <x-m>a(t)=v'(t)=s''(t)</x-m>。匀变速直线运动的速度与加速度会用到这些量，见 <a href="ph01-s1.html">物理 1.1 匀变速直线运动</a>。回到开头的 <x-m>s(t)=5t^2</x-m>，用定义可以算得 <x-m>s'(t)=10t</x-m>：<x-m>t=1</x-m> 时速度为 <x-m>10</x-m> 米每秒，与逐次缩短时间间隔得到的数一致；再求一次导得 <x-m>s''(t)=10</x-m>，加速度恒为 <x-m>10</x-m> 米每二次方秒。导数的数值大小表示变化的快慢，正负表示变化的方向。</p>
+        <p class="note">化学中，若某物质的浓度 <x-m>c(t)</x-m> 随时间变化，一段时间内的平均变化率是 <x-m>\frac{\Delta c}{\Delta t}</x-m>，某一时刻的瞬时变化率是 <x-m>c'(t)</x-m>。浓度减小时 <x-m>c'(t)\lt0</x-m>，化学上用取正值的变化率描述反应快慢，平均反应速率与瞬时反应速率的区别见 <a href="ce03-s2.html">化学 3.2 速率与化学平衡</a>。例如某反应中 <x-m>c(t)=\frac{2}{t+1}</x-m>，由上面的分式求导结果（把 <x-m>x</x-m> 换成 <x-m>t</x-m>）得 <x-m>c'(t)=-\frac{2}{(t+1)^2}\lt0</x-m>，浓度随 <x-m>t</x-m> 增大而减小，<x-m>t</x-m> 越大，减少得越慢。</p>
+        <p class="note">这类问题的算法和纯数学一样：写出函数，求导数，代入时刻，解释符号与单位。不同的是要检查实际含义，比如时间不能取负、浓度不能超过初始值。后面的单调性和最值会把“导数符号表示变化方向”发展成判断整段曲线升降的工具，见 <a href="ch03-s4.html">3.4</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex">
+          <div class="qt-q"><span class="tag">例</span>已知 <x-m>f'(1)=2</x-m>，求 <x-m>\lim_{h\to0}\frac{f(1+h)-f(1-h)}{2h}</x-m>。</div>
+          <div class="qt-a">
+            <p class="st">分子里的两个函数值分别偏离 <x-m>1</x-m>，先把它们拆成两个差商，各自与 <x-m>f'(1)</x-m> 对应起来。</p>
+            <div class="calc">
+              <div class="cl"><x-m>\lim_{h\to0}\frac{f(1+h)-f(1-h)}{2h}</x-m></div>
+              <div class="ar"><i></i><span>拆成两半</span><span class="why">分母 2h 拆成 2·h；分子中间加上又减去 f(1)，值不变</span></div>
+              <div class="cl"><x-m>=\lim_{h\to0}\frac12\left[\frac{f(1+h)-f(1)}{h}+\frac{f(1)-f(1-h)}{h}\right]</x-m></div>
+              <div class="ar"><i></i><span>认出差商</span><span class="why">第一项就是 <x-m>f</x-m> 在 1 处取增量 <x-m>h</x-m> 的差商；第二项令 <x-m>t=-h</x-m>，化为 <x-m>\frac{f(1+t)-f(1)}{t}</x-m></span></div>
+              <div class="cl"><x-m>=\frac12\left[f'(1)+f'(1)\right]</x-m></div>
+              <div class="ar"><i></i><span>代入</span><span class="why">已知 <x-m>f'(1)=2</x-m>，所以等于 <x-m>\frac{2+2}{2}</x-m></span></div>
+              <div class="cl"><x-m>=2</x-m></div>
+            </div>
+            <p class="st ans">极限为 2。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>已知 <x-m>f'(x_0)=-3</x-m>，求 <x-m>\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}</x-m>。</div>
+          <div class="qt-a">
+            <p class="st">这个式子和导数定义逐字相同：分子是函数值之差，分母是相应的自变量之差。</p>
+            <p class="st">所以它就是 <x-m>f'(x_0)</x-m>，代入已知得 <x-m>-3</x-m>。</p>
+            <p class="st ans"><x-m>-3</x-m>。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>已知 <x-m>f'(1)=2</x-m>，求 <x-m>\lim_{h\to0}\frac{f(1+2h)-f(1)}{h}</x-m>。</div>
+          <div class="qt-a">
+            <p class="st">分子里的增量是 <x-m>2h</x-m>，分母只有 <x-m>h</x-m>，先把分母配成 <x-m>2h</x-m>，外面补一个 2。</p>
+            <p class="st"><x-m>\frac{f(1+2h)-f(1)}{h}=2\cdot\frac{f(1+2h)-f(1)}{2h}</x-m>。令 <x-m>u=2h</x-m>，当 <x-m>h\to0</x-m> 时 <x-m>u\to0</x-m>，后面的分式趋于 <x-m>f'(1)</x-m>。极限等于 <x-m>2f'(1)=4</x-m>。</p>
+            <p class="st ans">4。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>用导数的定义求 <x-m>f(x)=\sqrt{x}</x-m> 在 <x-m>x=4</x-m> 处的导数。</div>
+          <div class="qt-a">
+            <p class="st">照着第 1.6 条对一般 <x-m>x_0</x-m> 的做法，把 <x-m>x_0</x-m> 换成 4。</p>
+            <div class="calc">
+              <div class="cl"><x-m>f'(4)=\lim_{h\to0}\frac{\sqrt{4+h}-2}{h}</x-m></div>
+              <div class="ar"><i></i><span>有理化</span><span class="why">分子分母同乘 <x-m>\sqrt{4+h}+2</x-m>，分子变成 <x-m>(4+h)-4=h</x-m></span></div>
+              <div class="cl"><x-m>=\lim_{h\to0}\frac{1}{\sqrt{4+h}+2}</x-m></div>
+              <div class="ar"><i></i><span>取极限</span><span class="why">h 趋于 0 时 √(4+h) 趋于 2，分母趋于 4</span></div>
+              <div class="cl"><x-m>=\frac14</x-m></div>
+            </div>
+            <p class="st ans"><x-m>f'(4)=\frac14</x-m>。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>已知 <x-m>f</x-m> 在 <x-m>x=2</x-m> 处可导，且 <x-m>\lim_{h\to0}\frac{f(2+3h)-f(2-h)}{h}=8</x-m>，求 <x-m>f'(2)</x-m>。</div>
+          <div class="qt-a">
+            <p class="st">把分子拆成从 <x-m>2</x-m> 到 <x-m>2+3h</x-m> 和从 <x-m>2-h</x-m> 到 <x-m>2</x-m> 的两段，各自配成差商。</p>
+            <div class="calc">
+              <div class="cl"><x-m>\lim_{h\to0}\frac{f(2+3h)-f(2-h)}{h}</x-m></div>
+              <div class="ar"><i></i><span>插入中间项</span><span class="why">分子写成 <x-m>[f(2+3h)-f(2)]+[f(2)-f(2-h)]</x-m></span></div>
+              <div class="cl"><x-m>=\lim_{h\to0}\left[\frac{f(2+3h)-f(2)}{h}+\frac{f(2)-f(2-h)}{h}\right]</x-m></div>
+              <div class="ar"><i></i><span>配平</span><span class="why">第一项 <x-m>=3\cdot\frac{f(2+3h)-f(2)}{3h}</x-m>；第二项 <x-m>=\frac{f(2+u)-f(2)}{u}</x-m>（<x-m>u=-h</x-m>）</span></div>
+              <div class="cl"><x-m>=3f'(2)+f'(2)=4f'(2)</x-m></div>
+            </div>
+            <p class="st">由 <x-m>4f'(2)=8</x-m> 得 <x-m>f'(2)=2</x-m>。</p>
+            <p class="st ans">2。</p>
+          </div>
+        </div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch02.html">← 二 函数</a>
+<a href="ch03.html">本章目录</a>
+<a href="ch03-s2.html">3.2 基本导数公式 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

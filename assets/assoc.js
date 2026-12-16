@@ -56,59 +56,76 @@
   document.body.appendChild(panel);
   var body = panel.querySelector('.assoc-body');
 
-  function navPage(file) {
+  function findDest(file, hash) {
     if (!window.NAV) return null;
+    var abs = file + (hash ? ('#' + hash) : '');
     for (var i = 0; i < window.NAV.length; i++) {
       var ps = window.NAV[i].pages || [];
       for (var j = 0; j < ps.length; j++) {
-        if (ps[j].u === file) return ps[j];
+        var p = ps[j];
+        if (p.u === file) {
+          if (hash && p.secs) {
+            for (var z = 0; z < p.secs.length; z++) {
+              if (p.secs[z].u === '#' + hash || p.secs[z].u === abs) {
+                return { page: p.t, label: p.secs[z].t };
+              }
+            }
+          }
+          return { page: p.t, label: null };
+        }
+        if (p.secs) {
+          for (var k = 0; k < p.secs.length; k++) {
+            if (p.secs[k].u === abs || p.secs[k].u === file) {
+              return { page: p.t, label: p.secs[k].t };
+            }
+          }
+        }
       }
     }
     return null;
   }
 
-  function titleOf(file) {
-    var p = navPage(file);
-    if (p && p.t) return p.t;
+  function titleOf(file, hash) {
+    var d = findDest(file, hash);
+    if (d && d.page) return d.page;
     var chips = document.querySelectorAll('.chips a');
     for (var i = 0; i < chips.length; i++) {
       if (chips[i].getAttribute('href') === file && chips[i].getAttribute('title')) {
         return chips[i].getAttribute('title');
       }
     }
-    return file.replace('.html', '');
+    return file.replace(/\.html$/, '');
   }
 
   function labelOf(file, hash, fallback) {
-    var p = navPage(file);
-    if (p && p.secs) {
-      for (var i = 0; i < p.secs.length; i++) {
-        if (p.secs[i].u === '#' + hash) return p.secs[i].t;
-      }
-    }
-    // 链接文字若只是编号（如 2.1），退回到完整标题；否则用原文字
-    if (/^\d+\.\d+$/.test(fallback)) return hash;
+    var d = findDest(file, hash);
+    if (d && d.label) return d.label;
+    if (/^\d+\.\d+$/.test(fallback)) return hash || fallback;
     return fallback;
   }
 
   function build() {
-    var links = document.querySelectorAll('main a[href*=".html"]');
+    var links = document.querySelectorAll('main a[href]');
     var byFile = {}, order = [], seen = {};
+    var skip = {'index.html':1,'search.html':1,'hard.html':1,'review.html':1,'comp.html':1,'404.html':1,
+                'math.html':1,'physics.html':1,'chemistry.html':1,'japanese.html':1,'geography.html':1,
+                'chinese.html':1,'english.html':1,'biology.html':1};
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       var href = a.getAttribute('href') || '';
-      if (href.indexOf('#') === -1) continue;
-      if (href.indexOf('search.html') === 0) continue;
+      if (href.indexOf('.html') === -1) continue;
       var parts = href.split('#');
-      var file = parts[0], hash = parts[1];
-      if (!file) continue;
+      var file = parts[0], hash = parts[1] || '';
+      if (!file || skip[file]) continue;
+      if (file === (location.pathname.split('/').pop() || '')) continue;
       var key = file + '#' + hash;
       if (seen[key]) continue;
       seen[key] = 1;
       var txt = (a.textContent || '').replace(/\s+/g, ' ').trim();
       if (!txt) continue;
-      if (!byFile[file]) { byFile[file] = []; order.push(file); }
-      byFile[file].push({ href: href, text: txt });
+      var groupKey = file.replace(/-s\d+\.html$/, '.html');
+      if (!byFile[groupKey]) { byFile[groupKey] = []; order.push(groupKey); }
+      byFile[groupKey].push({ href: href, text: txt, hash: hash, file: file });
     }
     if (!order.length) {
       body.innerHTML = '<p class="assoc-empty">这一页还没有指向其他小节的链接。</p>';
@@ -117,11 +134,10 @@
     var html = '';
     for (var k = 0; k < order.length; k++) {
       var f = order[k];
-      html += '<div class="assoc-g"><h5>' + titleOf(f) + '</h5>';
+      html += '<div class="assoc-g"><h5>' + titleOf(f, byFile[f][0].hash) + '</h5>';
       for (var j = 0; j < byFile[f].length; j++) {
         var it = byFile[f][j];
-        var hparts = it.href.split('#');
-        var label = labelOf(hparts[0], hparts[1], it.text);
+        var label = labelOf(it.file, it.hash, it.text);
         html += '<a href="' + it.href.replace(/"/g, '&quot;') + '">' + label + '</a>';
       }
       html += '</div>';

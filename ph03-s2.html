@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 动能定理 · 功、能与动量 · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 功、能与动量</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html" class="on">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">三</span>功、能与动量</h1>
+  <nav class="secnav"><a href="ph03-s1.html">功与功率</a><a href="ph03-s2.html" class="on" aria-current="page">动能定理</a><a href="ph03-s3.html">机械能守恒</a><a href="ph03-s4.html">动量与碰撞</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">3.2 动能定理</h3>
+  <div class="item">
+    <div class="name">定理<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>W_{\text{合}}=\frac12mv^2-\frac12mv_0^2</x-m></div>
+    <p class="note d">合外力做的总功等于动能的变化。</p>
+    <p class="note">动能定理不关心过程细节，只看初末动能，凡是求“速度”或“位移”且力变化时优先用它。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">这条定理可以只用牛顿第二定律和运动学公式推出来，推的过程也说明了它为什么只跟初末速度有关。</p><div class="calc"><div class="cl">起点：牛顿第二定律 <x-m>F=ma</x-m>，运动学 <x-m>v^2-v_0^2=2ax</x-m></div><div class="ar"><i></i><span>消去加速度</span><span class="why">由第二定律 a = F/m，代进运动学公式</span></div><div class="cl"><x-m>v^2-v_0^2=2\frac Fm x</x-m></div><div class="ar"><i></i><span>两边乘 m/2</span><span class="why">把 F·x 单独留在一边，它就是功</span></div><div class="cl"><x-m>Fx=\frac12mv^2-\frac12mv_0^2</x-m></div><div class="ar"><i></i><span>认出来</span><span class="why">左边是合外力做的功，右边是动能的变化量</span></div><div class="cl"><x-m>W_{\text{合}}=\Delta E_k</x-m></div><div class="ar"><i></i><span>说明适用范围</span><span class="why">推导用了恒力，但定理对变力也成立：把过程切成无穷小段，每段近似恒力再求和</span></div><div class="cl">对变力同样成立</div><div class="ar"><i></i><span>说明好处</span><span class="why">式子只含初末状态，与中间路径无关，所以能绕过过程细节</span></div><div class="cl">只看初末，不问过程</div></div><p class="note">这就是它比牛顿定律好用的原因：牛顿定律要跟踪每一时刻的受力，动能定理只需首尾两个状态。凡是题目问“末速度”“滑行距离”而中间力在变（摩擦、变力、曲线轨道），优先用它。</p></details>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>质量 2 kg 的物体从静止起受 10 N 合力作用前进 2 m，求末速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：m = 2 kg，F合 = 10 N，x = 2 m，初速为零</div><div class="ar"><i></i><span>先求总功</span><span class="why">动能定理只关心合外力做的总功，过程细节不用管</span></div><div class="cl">W = 10 × 2 = 20 J</div><div class="ar"><i></i><span>用动能定理</span><span class="why">总功等于末动能减初动能，这里初动能为零</span></div><div class="cl">20 = ½ × 2 × v²</div><div class="ar"><i></i><span>解出 v</span><span class="why">v² = 20，开方取正</span></div><div class="cl">v = 2√5 m/s</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质量 2 kg 的物体从静止起受 10 N 水平拉力，同时受 4 N 摩擦力，前进 2 m，求末速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：拉力 10 N，摩擦力 4 N，前进 2 m</div><div class="ar"><i></i><span>求合力</span><span class="why">拉力与摩擦力反向，先合成再算总功</span></div><div class="cl">F合 = 6 N</div><div class="ar"><i></i><span>求总功</span><span class="why">合力做的功就是总功</span></div><div class="cl">W = 6 × 2 = 12 J</div><div class="ar"><i></i><span>用动能定理</span><span class="why">初动能为零</span></div><div class="cl">12 = ½ × 2 × v² ⇒ v = 2√3 m/s</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体以 10 m/s 滑上粗糙水平面，摩擦因数 0.2，求滑行距离。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 10 m/s，μ = 0.2，求滑行距离</div><div class="ar"><i></i><span>认做功的力</span><span class="why">水平面上只有摩擦力做功，重力与支持力不做功</span></div><div class="cl">W = −μmgx</div><div class="ar"><i></i><span>用动能定理</span><span class="why">末速度为零，末动能为零</span></div><div class="cl">−μmgx = 0 − ½mv₀²</div><div class="ar"><i></i><span>解出 x</span><span class="why">质量约掉，x = v₀²/(2μg)</span></div><div class="cl">x = 100/4 = 25 m</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>物体从 5 m 高的光滑斜面滑下，求底端速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：h = 5 m，光滑斜面，求底端速度</div><div class="ar"><i></i><span>认做功的力</span><span class="why">光滑说明无摩擦，只有重力做功</span></div><div class="cl">只有重力做功</div><div class="ar"><i></i><span>列方程</span><span class="why">重力势能减少量等于动能增加量</span></div><div class="cl">mgh = ½mv²</div><div class="ar"><i></i><span>解出 v</span><span class="why">质量约掉，与斜面倾角无关</span></div><div class="cl">v = √(2gh) = 10 m/s</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ph03-s1.html">← 3.1 功与功率</a>
+<a href="ph03.html">本章目录</a>
+<a href="ph03-s3.html">3.3 机械能守恒 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

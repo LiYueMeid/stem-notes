@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
-<body class="subj-math">
+<body class="subj-math has-rail">
 <header class="bar"><div class="bar-in">
   <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
   <span class="crumb">十二 二级结论与易错速查</span>
@@ -25,280 +25,15 @@
 <main>
 <div class="page-head">
   <h1><span class="n">十二</span>二级结论与易错速查</h1>
-  <nav class="secnav"><a href="#s1">12.1 函数与导数</a><a href="#s2">12.2 三角函数与解三角形</a><a href="#s3">12.3 解析几何</a><a href="#s4">12.4 立体几何</a><a href="#s5">12.5 高频易错清单</a></nav>
+  <nav class="secnav"><a href="ch12-s1.html">12.1 函数与导数</a><a href="ch12-s2.html">12.2 三角函数与解三角形</a><a href="ch12-s3.html">12.3 解析几何</a><a href="ch12-s4.html">12.4 立体几何</a><a href="ch12-s5.html">12.5 高频易错清单</a></nav>
 </div>
 <section class="ch" id="c12">
-      <p class="lead">这一章是复习用的“工具与检查表”。前面各章按知识顺序展开，这里按考场上的用法把最常用的二级结论集中起来，每条结论都写清它从哪里来、成立条件是什么、什么时候不能用，并给出回到相应章节的链接。不要只背结论：先看懂推导和条件，再用例题验证。</p>
+<p class="lead">这一章是复习用的“工具与检查表”。前面各章按知识顺序展开，这里按考场上的用法把最常用的二级结论集中起来，每条结论都写清它从哪里来、成立条件是什么、什么时候不能用，并给出回到相应章节的链接。不要只背结论：先看懂推导和条件，再用例题验证。</p>
       <p class="note flow">读这一章之前应该已经学过前面的内容；如果某条结论的来历想不起来，点击链接回到对应小节重看。这里的“秒杀”只是说在选择题里可以加速，解答题仍需要写出依据；条件不满足时先用常规方法，不要硬套。</p>
 
-      <h3 class="sec" id="s1">12.1 函数与导数</h3>
-      <p class="note">导数部分的二级结论大多围绕“用切线近似函数”展开：把指数、对数这样的超越函数放缩成一次或二次函数，就能用代数方法比较大小或证明不等式。使用前要检查 x 的范围和等号条件。</p>
-
-      <div class="item">
-        <div class="name">切线放缩：e^x 与 ln x 的常用界<span class="lbl">放缩</span></div>
-        <p class="note">先看两个最基本的结论。它们分别是指数函数在 x=0 处的切线、对数函数在 x=1 处的切线。</p>
-        <div class="fml"><x-m>e^x\ge x+1\quad(\forall x\in\mathbb R),\qquad \text{当且仅当}\ x=0\ \text{取等}</x-m></div>
-        <div class="fml"><x-m>\ln x\le x-1\quad(x\gt0),\qquad \text{当且仅当}\ x=1\ \text{取等}</x-m></div>
-        <div class="fml"><x-m>\ln x\ge 1-\frac1x\quad(x\gt0),\qquad \text{当且仅当}\ x=1\ \text{取等}</x-m></div>
-        <p class="note d">为什么成立：令 <x-m>f(x)=e^x-x-1</x-m>，求导 <x-m>f'(x)=e^x-1</x-m>。当 <x-m>x\lt0</x-m> 时 <x-m>f'(x)\lt0</x-m>，f 递减；当 <x-m>x\gt0</x-m> 时 <x-m>f'(x)\gt0</x-m>，f 递增，所以 x=0 是唯一最小值点，<x-m>f(0)=0</x-m>，从而 <x-m>e^x\ge x+1</x-m>。令 <x-m>g(x)=\ln x-x+1</x-m>（<x-m>x\gt0</x-m>），<x-m>g'(x)=\frac1x-1=\frac{1-x}x</x-m>，在 <x-m>x=1</x-m> 左侧为正、右侧为负，x=1 是最大值点，<x-m>g(1)=0</x-m>，所以 <x-m>\ln x\le x-1</x-m>。第三条令 <x-m>h(x)=\ln x-1+\frac1x</x-m>，<x-m>h'(x)=\frac1x-\frac1{x^2}=\frac{x-1}{x^2}</x-m>，在 x=1 处取最小值 0。</p>
-        <p class="note">利用切线放缩可以比较数的大小：例如比较 <x-m>e^{0.01}</x-m> 与 1.01，由 <x-m>e^x\ge1+x</x-m> 取 <x-m>x=0.01</x-m> 得 <x-m>e^{0.01}\ge1.01</x-m>，又等号只在 x=0 时成立，所以严格大于。再如比较 <x-m>\ln1.1</x-m> 与 0.1，由 <x-m>\ln x\le x-1</x-m> 取 x=1.1 得 <x-m>\ln1.1\le0.1</x-m>，等号只在 x=1，所以严格小于。</p>
-        <div class="eg"><span class="q">例：证明对 <x-m>x\gt0</x-m> 有 <x-m>\ln x\ge1-\frac1x</x-m>。由上面对 h(x) 的讨论，h 在 x=1 取最小值 0，得 <x-m>\ln x-1+\frac1x\ge0</x-m>，即结论成立；当 x 接近 1 时两边接近相等，这是比 <x-m>\ln x\le x-1</x-m> 更紧的下界。</span></div>
-        <p class="note">这些不等式的完整推导见 <a href="ch03.html#s5">3.5 导数不等式（放缩）</a>；指数、对数函数的图象见 <a href="ch02.html#s5">2.5 三类基本函数的图象与性质</a>。放缩方向由切线在曲线的上方还是下方决定，e^x 的切线在下方，ln x 的切线在上方。</p>
-      </div>
-
-      <div class="item">
-        <div class="name">三次函数的对称中心与极值条件<span class="lbl">结构</span></div>
-        <p class="note">对三次函数 <x-m>f(x)=ax^3+bx^2+cx+d\ (a\ne0)</x-m>，它的图象是中心对称图形，对称中心的横坐标是 <x-m>-\frac{b}{3a}</x-m>，纵坐标是 <x-m>f\left(-\frac{b}{3a}\right)</x-m>。</p>
-        <div class="fml"><x-m>\text{对称中心}\ \left(-\frac{b}{3a},\ f\left(-\frac{b}{3a}\right)\right)</x-m></div>
-        <p class="note d">为什么：把 <x-m>x=t-\frac{b}{3a}</x-m> 代入 f，化简后 t² 项的系数为 0，函数变成 <x-m>at^3+pt+q</x-m> 的形式，这是奇函数（关于原点中心对称）加一个常数 q，所以原函数关于 <x-m>\left(-\frac{b}{3a},q\right)</x-m> 中心对称。若三次函数有三个零点 <x-m>x_1,x_2,x_3</x-m>，由韦达定理 <x-m>x_1+x_2+x_3=-\frac ba</x-m>，三个零点关于对称中心横坐标对称，和为对称中心横坐标的 3 倍。</p>
-        <p class="note">极值的条件：可导函数在 <x-m>x_0</x-m> 处取极值的必要条件是 <x-m>f'(x_0)=0</x-m>（或导数不存在），但不是充分条件。例如 <x-m>f(x)=x^3</x-m>，<x-m>f'(0)=0</x-m>，但 x=0 两侧导数都为正，函数一直递增，x=0 不是极值点。判断极值必须看导数在 <x-m>x_0</x-m> 两侧是否变号。</p>
-        <p class="note">对三次函数，<x-m>f'(x)=3ax^2+2bx+c</x-m> 是二次函数。要使三次函数有两个极值点，<x-m>f'</x-m> 必须有两个不相等实根，条件为 <x-m>\Delta=(2b)^2-12ac=4(b^2-3ac)\gt0</x-m>，即 <x-m>b^2-3ac\gt0</x-m>（且 <x-m>a\ne0</x-m>）。若 <x-m>\Delta\le0</x-m>，<x-m>f'</x-m> 不变号，三次函数单调。</p>
-        <div class="eg"><span class="q">例：<x-m>f(x)=x^3-3x^2+1</x-m>，对称中心横坐标 <x-m>-\frac{-3}{3}=1</x-m>，<x-m>f(1)=1-3+1=-1</x-m>，对称中心为 <x-m>(1,-1)</x-m>。<x-m>f'(x)=3x^2-6x=3x(x-2)</x-m>，极值点为 x=0 和 x=2，条件 <x-m>b^2-3ac=9-0=9\gt0</x-m> 满足。</span></div>
-        <p class="note">极值的严格定义与判定见 <a href="ch03.html#s4">3.4 单调性、极值与最值</a>；三次函数的具体讨论还可以借助 <a href="ch02.html#s5">2.5 三类基本函数的图象与性质</a>中的对称性。</p>
-      </div>
-
-      <div class="item">
-        <div class="name">单调性与导数的条件<span class="lbl">易错</span></div>
-        <p class="note">一个常见说法是“函数递增就是导数大于零”，这不对。正确的关系是：在区间上 <x-m>f'(x)\ge0</x-m> 恒成立（且导数不在任何子区间上恒为 0）时 <x-m>f</x-m> 在该区间单调递增；<x-m>f'(x)\gt0</x-m> 恒成立是充分条件，但函数递增时个别点导数可以等于 0，例如 <x-m>f(x)=x^3</x-m> 在 <x-m>\mathbb R</x-m> 上递增，但 <x-m>f'(0)=0</x-m>。</p>
-        <div class="fml"><x-m>f'(x)\gt0\ (\text{区间上})\ \Rightarrow\ f\ \text{递增};\qquad f\ \text{递增}\ \not\Rightarrow\ f'(x)\gt0\ (\text{个别点可为 0})</x-m></div>
-        <p class="note">由单调性求参数范围时，若用 <x-m>f'(x)\ge0</x-m> 恒成立列条件，必须排除 <x-m>f'(x)</x-m> 在区间上恒为 0 的情形（否则是常函数），并且要检查参数在边界处函数确实递增。如果题目要求“单调递增”而不是“不是减函数”，还要注意导数变号的点是否孤立。</p>
-        <p class="note">极值点与最值的区别：极值是局部概念，只要求在点附近最大或最小；最值是整个区间上的最大/最小值，可能出现在极值点，也可能出现在区间端点。开区间上的最值可能取不到；端点的导数不一定存在。求闭区间上的最值时要把所有极值点的函数值与端点函数值比较。</p>
-        <div class="eg"><span class="q">例：函数 <x-m>f(x)=x+2\sin x</x-m> 在 <x-m>\mathbb R</x-m> 上，<x-m>f'(x)=1+2\cos x</x-m>，在 <x-m>\cos x\lt-\frac12</x-m> 的区间上导数为负，所以不是恒递增；反过来 <x-m>f(x)=x^3</x-m> 递增但 <x-m>f'(0)=0</x-m>，说明递增不要求处处导数大于 0。</span></div>
-        <p class="note">单调性的定义证明见 <a href="ch02.html#s2">2.2 单调性</a>，导数判单调与极值的完整讨论见 <a href="ch03.html#s4">3.4</a>。用参数讨论时，先写出定义域，再求导、因式分解、判断符号，顺序不能颠倒。</p>
-      </div>
-
-      <details class="qbox">
-        <summary>例题与变式 · 4 道</summary>
-        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>比较 <x-m>e^{0.1}</x-m> 与 1.1 的大小。</div><div class="qt-a">
-          <p class="st">由 <x-m>e^x\ge1+x</x-m>（等号只在 x=0），取 x=0.1 得 <x-m>e^{0.1}\ge1.1</x-m>，因为 0.1≠0，所以 <x-m>e^{0.1}\gt1.1</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>比较 <x-m>e^{0.2}</x-m> 与 1.2 的大小。</div><div class="qt-a">
-          <p class="st">同理由 <x-m>e^x\ge1+x</x-m>，取 x=0.2，且 x≠0，得 <x-m>e^{0.2}\gt1.2</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>比较 <x-m>\ln1.1</x-m> 与 0.1 的大小。</div><div class="qt-a">
-          <p class="st">由 <x-m>\ln x\le x-1</x-m>（等号只在 x=1），取 x=1.1 得 <x-m>\ln1.1\le1.1-1=0.1</x-m>，因为 1.1≠1，所以 <x-m>\ln1.1\lt0.1</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断“若 <x-m>f'(x_0)=0</x-m>，则 <x-m>x_0</x-m> 是函数 <x-m>f(x)</x-m> 的极值点”是否正确，并说明理由。</div><div class="qt-a">
-          <p class="st">不正确。反例：<x-m>f(x)=x^3</x-m>，<x-m>f'(x)=3x^2</x-m>，<x-m>f'(0)=0</x-m>，但 <x-m>x^3</x-m> 在 <x-m>\mathbb R</x-m> 上单调递增，x=0 两侧导数都为正，x=0 不是极值点。</p>
-          <p class="st">极值点需要导数在该点两侧异号，或直接用极值定义判断。</p>
-        </div></div>
-      </details>
-
-      <h3 class="sec" id="s2">12.2 三角函数与解三角形</h3>
-      <p class="note">三角函数这一章的结论多，但真正容易混的是“角在三角形内时”的特殊性和“辅助角”公式中的范围。下面把高频结论与常见错误集中整理，每条都回到前面的定义和推导。</p>
-
-      <div class="item">
-        <div class="name">三角形中的边角关系<span class="lbl">结论</span></div>
-        <p class="note">设 <x-m>\triangle ABC</x-m> 的三内角为 A、B、C，对边分别为 a、b、c，外接圆半径为 R。由正弦定理 <x-m>\frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}=2R</x-m>，所以边与对角的正弦成正比；再由“大边对大角、大角对大边”，在三角形中有</p>
-        <div class="fml"><x-m>A\gt B\iff a\gt b\iff \sin A\gt \sin B</x-m></div>
-        <p class="note">这个等价关系只在三角形内部成立。离开三角形，<x-m>\sin A\gt\sin B</x-m> 不一定推出 A&gt;B，例如 <x-m>A=150^\circ,B=30^\circ</x-m> 时 sinA=sinB，但 A&gt;B；同一三角形内由于 <x-m>A+B\lt\pi</x-m>，可以避免这种互补角的情况。</p>
-        <p class="note">内角和关系：<x-m>A+B+C=\pi</x-m>，所以 <x-m>\sin(A+B)=\sin C</x-m>，<x-m>\cos(A+B)=-\cos C</x-m>，<x-m>\tan(A+B)=-\tan C</x-m>（正切存在时）。这些常用在化简或判断角的关系。余弦定理 <x-m>c^2=a^2+b^2-2ab\cos C</x-m> 把边角互化；射影定理 <x-m>a=b\cos C+c\cos B</x-m> 也可以由余弦定理相加减得到。</p>
-        <div class="eg"><span class="q">例：在 <x-m>\triangle ABC</x-m> 中，若 <x-m>\sin A=\sin B</x-m>，则 A、B 相等或互补 <x-m>A+B=\pi</x-m>。但在三角形中 <x-m>A+B=\pi</x-m> 会导致 <x-m>C=0</x-m>，不可能，所以只能 <x-m>A=B</x-m>，即 <x-m>a=b</x-m>，三角形为等腰三角形。</span></div>
-        <p class="note">正弦定理、余弦定理的推导见 <a href="ch04.html#s6">4.6 解三角形</a>；内角和与诱导公式见 <a href="ch04.html#s3">4.3 诱导公式</a>。</p>
-      </div>
-
-      <div class="item">
-        <div class="name">辅助角与最值<span class="lbl">公式</span></div>
-        <p class="note">形如 <x-m>a\sin x+b\cos x</x-m> 的式子可以合并成一个正弦函数。把 <x-m>(\sin x,\cos x)</x-m> 看成单位圆上的点，设 <x-m>\sqrt{a^2+b^2}=r</x-m>，取角 φ 使得 <x-m>\cos\varphi=\frac a r</x-m>、<x-m>\sin\varphi=\frac b r</x-m>，则</p>
-        <div class="fml"><x-m>a\sin x+b\cos x=\sqrt{a^2+b^2}\sin(x+\varphi),\qquad (a,b)\ne(0,0),\ \tan\varphi=\frac ba</x-m></div>
-        <p class="note d">展开右边：<x-m>r(\sin x\cos\varphi+\cos x\sin\varphi)=r\sin x\cdot\frac ar+r\cos x\cdot\frac br=a\sin x+b\cos x</x-m>，用的就是两角和的正弦公式（<a href="ch04.html#s4">4.4 和差倍半与辅助角</a>）。其中 φ 的象限由 <x-m>(a,b)</x-m> 的符号决定，不能只看 <x-m>\tan\varphi=\frac ba</x-m> 就是对的；如果 a 为负，φ 可能在第二或第三象限，需要按点 (a,b) 的位置确定。当 a=0 时，<x-m>\tan\varphi</x-m> 不存在，但此时直接是 <x-m>b\cos x</x-m>，不必套公式。</p>
-        <p class="note">用辅助角求最值时，一定要注意 x 的取值范围：<x-m>\sin(x+\varphi)</x-m> 的最大值 1、最小值 −1 只在 <x-m>x+\varphi</x-m> 能取到 <x-m>\frac\pi2+2k\pi</x-m> 或 <x-m>-\frac\pi2+2k\pi</x-m> 时成立。若题目限定 x 在某个区间内，要把 <x-m>x+\varphi</x-m> 的范围求出再判断。</p>
-        <p class="note">三角形面积与最值：面积公式 <x-m>S=\frac12ab\sin C</x-m>，周长、面积的最值常用余弦定理把边的关系化为一个变量，再用基本不等式或辅助角/导数求最值。例如已知 <x-m>a+b</x-m> 或 <x-m>C</x-m> 求 <x-m>a+b</x-m> 的范围，常结合余弦定理 <x-m>c^2=a^2+b^2-2ab\cos C</x-m> 与 <x-m>a^2+b^2\ge2ab</x-m>，注意取等条件能否满足。</p>
-        <div class="eg"><span class="q">例：求 <x-m>f(x)=\sin x+\sqrt3\cos x</x-m> 的最大值。<x-m>a=1,b=\sqrt3</x-m>，<x-m>r=\sqrt{1+3}=2</x-m>，f(x)=<x-m>2\sin\left(x+\frac\pi3\right)</x-m>，最大值 2，在 <x-m>x+\frac\pi3=\frac\pi2+2k\pi</x-m> 即 <x-m>x=\frac\pi6+2k\pi</x-m> 时取到。</span></div>
-      </div>
-
-      <div class="item">
-        <div class="name">解三角形的多解与角的范围<span class="lbl">易错</span></div>
-        <p class="note">已知两边和其中一边的对角（如已知 a、b、A），解三角形时可能出现零个、一个或两个解。判断的依据是：边 a 对应的高 <x-m>h=b\sin A</x-m>。当 A 为锐角时：若 <x-m>a\lt b\sin A</x-m>，无解；若 <x-m>a=b\sin A</x-m>，一个解（直角三角形）；若 <x-m>b\sin A\lt a\lt b</x-m>，两个解；若 <x-m>a\ge b</x-m>，一个解。当 A 为直角或钝角时：若 <x-m>a\gt b</x-m>，一个解；若 <x-m>a\le b</x-m>，无解。</p>
-        <p class="note">这是因为由正弦定理 <x-m>\sin B=\frac{b\sin A}{a}</x-m>，给定 sinB 的值，B 在 <x-m>(0,\pi)</x-m> 内可能有一个解或两个互补角；利用内角和 <x-m>A+B\lt\pi</x-m> 以及 a 与 b 的大小关系（大边对大角）才能确定哪个角可取。</p>
-        <p class="note">角的范围容易错的地方：三角形内角都在 <x-m>(0,\pi)</x-m>，正弦为正，余弦可正可负；由 sin 值求角时不要漏掉钝角可能，由 cos 值求角时在 <x-m>(0,\pi)</x-m> 内只有一个解。诱导公式、正弦型函数的周期、平移中 <x-m>\varphi</x-m> 的符号、五点法作图等，详见 <a href="ch04.html#s3">4.3 诱导公式</a>、<a href="ch04.html#s5">4.5 正弦型函数的图象与性质</a>。</p>
-        <div class="eg"><span class="q">例：已知 <x-m>a=\sqrt2,b=2,A=30^\circ</x-m>，判断三角形解的个数。<x-m>b\sin A=2\times\frac12=1</x-m>，而 <x-m>1\lt\sqrt2\lt2</x-m>，即 <x-m>b\sin A\lt a\lt b</x-m>，A 为锐角，所以有两个解。</span></div>
-      </div>
-
-      <details class="qbox">
-        <summary>例题与变式 · 4 道</summary>
-        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>在 <x-m>\triangle ABC</x-m> 中，“A&gt;B”是“sinA&gt;sinB”的什么条件？</div><div class="qt-a">
-          <p class="st">由正弦定理 <x-m>a=2R\sin A,b=2R\sin B</x-m>，所以 sinA&gt;sinB 等价于 a&gt;b。</p>
-          <p class="st">三角形中大边对大角、大角对大边，a&gt;b 等价于 A&gt;B。因此 A&gt;B 是 sinA&gt;sinB 的充要条件。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在 <x-m>\triangle ABC</x-m> 中，若 sinA=sinB，能推出什么？</div><div class="qt-a">
-          <p class="st">由正弦定理 a=b，等边对等角得 A=B，三角形为等腰三角形。</p>
-          <p class="st">注意：一般 sinA=sinB 可以得 A=B 或 A+B=π，但在三角形中 A+B=π 会使 C=0，不可能，所以只有 A=B。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在三角形中化简 sin(A+B)。</div><div class="qt-a">
-          <p class="st">三角形内角和 <x-m>A+B+C=\pi</x-m>，所以 <x-m>A+B=\pi-C</x-m>。</p>
-          <p class="st">由诱导公式 <x-m>\sin(A+B)=\sin(\pi-C)=\sin C</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求函数 <x-m>f(x)=\sin x+\sqrt3\cos x</x-m> 的最大值。</div><div class="qt-a">
-          <p class="st">用辅助角公式：<x-m>\sin x+\sqrt3\cos x=2\sin\left(x+\frac\pi3\right)</x-m>。</p>
-          <p class="st">正弦的最大值为 1，所以 f 的最大值为 2，在 <x-m>x+\frac\pi3=\frac\pi2+2k\pi</x-m> 即 <x-m>x=\frac\pi6+2k\pi</x-m> 时取到。</p>
-        </div></div>
-      </details>
-
-      <h3 class="sec" id="s3">12.3 解析几何</h3>
-      <p class="note">解析几何的二级结论多，但用错条件也最多。下面只列最常用、最容易在综合题中出现的几条，每条都标明适用对象和前提。</p>
-
-      <div class="item">
-        <div class="name">焦点三角形与焦半径<span class="lbl">结论</span></div>
-        <p class="note">设 P 在圆锥曲线上，<x-m>F_1,F_2</x-m> 为焦点，<x-m>\theta=\angle F_1PF_2</x-m>。三种曲线的焦点三角形面积公式不同，不要混。</p>
-        <table class="tbl">
-          <tr><th>曲线</th><th>定义关系</th><th>焦点三角形面积</th></tr>
-          <tr><td>椭圆（a&gt;b&gt;0）</td><td><x-m>|PF_1|+|PF_2|=2a</x-m></td><td><x-m>S=b^2\tan\frac\theta2</x-m></td></tr>
-          <tr><td>双曲线</td><td><x-m>\big||PF_1|-|PF_2|\big|=2a</x-m></td><td><x-m>S=\frac{b^2}{\tan\frac\theta2}=b^2\cot\frac\theta2</x-m></td></tr>
-          <tr><td>抛物线</td><td><x-m>|PF|=d(P,\text{准线})</x-m></td><td>由定义与坐标计算，无上述统一公式</td></tr>
-        </table>
-        <p class="note">椭圆焦半径（焦点在 x 轴）：<x-m>|PF_1|=a+ex_0,|PF_2|=a-ex_0</x-m>，其中 <x-m>e=\frac ca</x-m>，<x-m>x_0</x-m> 是 P 的横坐标（焦点在 y 轴时把 <x-m>x_0</x-m> 换成纵坐标 <x-m>y_0</x-m>，并按焦点位置对应）。抛物线的焦半径：对 <x-m>y^2=2px</x-m>，<x-m>|PF|=x_0+\frac p2</x-m>。</p>
-        <p class="note d">椭圆面积公式的推导：设 <x-m>m=|PF_1|,n=|PF_2|</x-m>，由定义 <x-m>m+n=2a</x-m> 和余弦定理 <x-m>4c^2=m^2+n^2-2mn\cos\theta=(m+n)^2-2mn(1+\cos\theta)</x-m>，解得 <x-m>mn=\frac{2b^2}{1+\cos\theta}</x-m>，面积 <x-m>\frac12mn\sin\theta=b^2\tan\frac\theta2</x-m>；双曲线同理用 <x-m>|m-n|=2a</x-m> 得 <x-m>mn=\frac{2b^2}{1-\cos\theta}</x-m>，面积 <x-m>b^2\cot\frac\theta2</x-m>。完整推导在 <a href="ch09.html#s3">9.3 椭圆</a>与 <a href="ch09.html#s4">9.4 双曲线</a>。</p>
-        <div class="eg"><span class="q">例：椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{16}=1</x-m>，<x-m>\theta=60^\circ</x-m>，面积 <x-m>b^2\tan30^\circ=16\cdot\frac{\sqrt3}3=\frac{16\sqrt3}3</x-m>；若换成双曲线 <x-m>\frac{x^2}9-\frac{y^2}{16}=1</x-m>，同样 <x-m>\theta=60^\circ</x-m>，面积 <x-m>b^2\cot30^\circ=16\sqrt3</x-m>。注意同一个 θ，椭圆用 tan、双曲线用 cot。</span></div>
-      </div>
-
-      <div class="item">
-        <div class="name">弦长、中点弦与韦达定理<span class="lbl">方法</span></div>
-        <p class="note">直线与椭圆、双曲线、抛物线相交于两点 A、B，联立后得到一元二次方程，判别式 <x-m>\Delta\gt0</x-m> 是前提；弦长用 <x-m>|AB|=\sqrt{1+k^2}|x_1-x_2|</x-m>（直线 <x-m>y=kx+m</x-m>）或 <x-m>|AB|=\sqrt{1+\frac1{k^2}}|y_1-y_2|</x-m>；更常用的是用韦达定理：<x-m>|AB|=\sqrt{1+k^2}\sqrt{(x_1+x_2)^2-4x_1x_2}</x-m>。</p>
-        <div class="fml"><x-m>|AB|=\sqrt{1+k^2}\sqrt{(x_1+x_2)^2-4x_1x_2}</x-m></div>
-        <p class="note">中点弦用点差法：设弦两端点坐标，分别代入曲线方程后相减，利用中点坐标 <x-m>x_1+x_2=2x_0,y_1+y_2=2y_0</x-m> 求弦斜率。椭圆 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m> 中，中点弦的斜率 <x-m>k=-\frac{b^2x_0}{a^2y_0}</x-m>（<x-m>y_0\ne0</x-m>）。</p>
-        <p class="note">注意点差法只给出“如果弦存在，必须满足的关系”，求出直线方程后还要代回曲线验证判别式 <x-m>\Delta\gt0</x-m>，确保弦真的存在；中点横坐标为 0 时公式无意义，要单独讨论。直线设 <x-m>y=kx+m</x-m> 时要单独讨论斜率不存在的情形；用 <x-m>x=my+n</x-m> 可以避免竖直直线的遗漏，但仍需注意水平直线的情形。</p>
-        <div class="eg"><span class="q">例：椭圆 <x-m>\frac{x^2}{16}+\frac{y^2}4=1</x-m> 中以 <x-m>M(2,1)</x-m> 为中点的弦，斜率 <x-m>k=-\frac{4\cdot2}{16\cdot1}=-\frac12</x-m>，直线 <x-m>x+2y-4=0</x-m>。联立验证有两个交点，说明弦存在。详细过程见 <a href="ch09.html#s6">9.6 直线与圆锥曲线</a>。</span></div>
-        <p class="note">抛物线的焦点弦还有特殊结论：对 <x-m>y^2=2px</x-m>，过焦点的弦 AB 有 <x-m>x_1x_2=\frac{p^2}4</x-m>，<x-m>y_1y_2=-p^2</x-m>，<x-m>|AB|=x_1+x_2+p</x-m>，且 <x-m>\frac1{|AF|}+\frac1{|BF|}=\frac2p</x-m>。推导见 <a href="ch09.html#s5">9.5 抛物线</a>。</p>
-      </div>
-
-      <div class="item">
-        <div class="name">离心率与定点定值<span class="lbl">综合</span></div>
-        <p class="note">离心率公式：椭圆 <x-m>e=\frac ca=\sqrt{1-\frac{b^2}{a^2}}\in(0,1)</x-m>，双曲线 <x-m>e=\frac ca=\sqrt{1+\frac{b^2}{a^2}}\gt1</x-m>，抛物线 <x-m>e=1</x-m>。求离心率范围时，把题目条件翻译成 a、b、c 的齐次关系，再化为关于 e 的方程或不等式；常见齐次条件来自焦点三角形、点到准线距离、直线与曲线交点等。</p>
-        <p class="note">定点定值问题的一般思路：设直线或点含参数，联立曲线方程，用韦达定理把目标量表示成参数形式，化简后若参数消去即为定值；若直线方程可整理成关于参数的一次式，令含参数项与常数项都为 0，解出定点。过程中注意“斜率不存在”“直线与曲线相切/退化”等特殊情形，最后补上检验。</p>
-        <p class="note">例：抛物线 <x-m>y^2=4x</x-m> 的焦点弦有 <x-m>\frac1{|AF|}+\frac1{|BF|}=1</x-m>；等轴双曲线（a=b）<x-m>e=\sqrt2</x-m>；椭圆焦点弦长度最小值为通径 <x-m>\frac{2b^2}{a}</x-m>，双曲线、抛物线的对应结论与曲线类型有关，不要混用。具体推导见 <a href="ch09.html#s3">9.3</a>、<a href="ch09.html#s4">9.4</a>、<a href="ch09.html#s5">9.5</a>。</p>
-        <div class="eg"><span class="q">例：双曲线 <x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=1</x-m> 的渐近线为 <x-m>y=\pm2x</x-m>，则 <x-m>\frac ba=2</x-m>，离心率 <x-m>e=\sqrt{1+\frac{b^2}{a^2}}=\sqrt5</x-m>。注意渐近线斜率是 <x-m>\frac ba</x-m>，e 的平方是 1 加斜率平方，不要把 <x-m>\frac ba</x-m> 和 <x-m>\frac ab</x-m> 搞反。</span></div>
-      </div>
-
-      <details class="qbox">
-        <summary>例题与变式 · 4 道</summary>
-        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{16}=1</x-m> 上一点 P 满足 <x-m>\angle F_1PF_2=60^\circ</x-m>，求三角形 <x-m>PF_1F_2</x-m> 的面积。</div><div class="qt-a">
-          <p class="st">a=5,b=4，椭圆焦点三角形面积 <x-m>S=b^2\tan\frac\theta2=16\tan30^\circ=\frac{16\sqrt3}3</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>双曲线 <x-m>\frac{x^2}9-\frac{y^2}{16}=1</x-m> 上一点 P 满足 <x-m>\angle F_1PF_2=60^\circ</x-m>，求焦点三角形面积。</div><div class="qt-a">
-          <p class="st">a=3,b=4，双曲线用 <x-m>S=b^2\cot\frac\theta2=\frac{16}{\tan30^\circ}=16\sqrt3</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>过抛物线 <x-m>y^2=4x</x-m> 的焦点作弦 AB，已知 <x-m>x_1+x_2=6</x-m>，求 <x-m>|AB|</x-m> 及 <x-m>\frac1{|AF|}+\frac1{|BF|}</x-m>。</div><div class="qt-a">
-          <p class="st">p=2，<x-m>|AB|=x_1+x_2+p=6+2=8</x-m>。</p>
-          <p class="st">焦点弦倒数和为定值 <x-m>\frac2p=1</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>直线 <x-m>y=x+m</x-m> 与椭圆 <x-m>\frac{x^2}4+y^2=1</x-m> 相交，求 m 的范围。</div><div class="qt-a">
-          <p class="st">联立得 <x-m>5x^2+8mx+4m^2-4=0</x-m>，<x-m>\Delta=80-16m^2\gt0</x-m>，所以 <x-m>|m|\lt\sqrt5</x-m>。</p>
-        </div></div>
-      </details>
-
-      <h3 class="sec" id="s4">12.4 立体几何</h3>
-      <p class="note">立体几何的结论不算多，关键是把每个判定定理的条件记全，以及分清各种角的取值范围。几何证明与向量计算可以配合：证明平行垂直用判定链，求角度距离用坐标和法向量。下面把最常用的链条和公式集中列出。</p>
-
-      <div class="item">
-        <div class="name">平行与垂直的判定链<span class="lbl">定理</span></div>
-        <p class="note">证明线面关系时，把“线线—线面—面面”之间的转化路径记清。下面每一条都必须在证明中把条件列全。</p>
-        <div class="fml"><x-m>\text{线面平行：}\ a\not\subset\alpha,\ b\subset\alpha,\ a\parallel b\Rightarrow a\parallel\alpha</x-m></div>
-        <div class="fml"><x-m>\text{面面平行：}\ a,b\subset\beta,\ a\cap b=P,\ a\parallel\alpha,\ b\parallel\alpha\Rightarrow\beta\parallel\alpha</x-m></div>
-        <div class="fml"><x-m>\text{线面垂直：}\ m,n\subset\alpha,\ m\cap n=P,\ l\perp m,\ l\perp n\Rightarrow l\perp\alpha</x-m></div>
-        <div class="fml"><x-m>\text{面面垂直：}\ l\perp\alpha,\ l\subset\beta\Rightarrow\alpha\perp\beta</x-m></div>
-        <p class="note">性质的方向反过来用：线面平行 <x-m>a\parallel\alpha</x-m>，过 a 的平面与 α 交于 b，则 a∥b；线面垂直 <x-m>l\perp\alpha</x-m>，则 l 垂直于 α 内任意直线；面面垂直，则一个面内垂直于交线的直线垂直于另一个面。“线不在面内”“两条直线相交”这两个条件最容易漏，漏了判定不成立。</p>
-        <div class="eg"><span class="q">例：正方体中证 <x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>：底面正方形对角线 <x-m>AC\perp BD</x-m>；侧棱 <x-m>BB_1\perp</x-m> 底面所以垂直于 AC；BD 与 BB₁ 相交于 B，由判定得线面垂直。进而因为 <x-m>BD_1\subset</x-m> 平面 <x-m>BB_1D_1D</x-m>，得 <x-m>AC\perp BD_1</x-m>。</span></div>
-        <p class="note">完整的定理与证明书写见 <a href="ch08.html#s2">8.2 平行与垂直的判定</a>。</p>
-      </div>
-
-      <div class="item">
-        <div class="name">空间向量：角与距离公式<span class="lbl">公式</span></div>
-        <p class="note">坐标系建好后，写出直线方向向量 <x-m>\vec a</x-m>、平面法向量 <x-m>\vec n</x-m>。设 <x-m>\theta</x-m> 为要求的角：</p>
-        <table class="tbl">
-          <tr><th>所求</th><th>公式</th><th>注意</th></tr>
-          <tr><td>异面直线所成角</td><td><x-m>\cos\theta=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}</x-m></td><td>范围 <x-m>(0^\circ,90^\circ]</x-m>，取绝对值</td></tr>
-          <tr><td>直线与平面所成角</td><td><x-m>\sin\theta=\frac{|\vec a\cdot\vec n|}{|\vec a||\vec n|}</x-m></td><td>用正弦，不是余弦；范围 <x-m>[0^\circ,90^\circ]</x-m></td></tr>
-          <tr><td>两平面所成角/二面角</td><td><x-m>|\cos\theta|=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}</x-m></td><td>法向量夹角与二面角可能互补，需结合图形判锐钝</td></tr>
-          <tr><td>点到平面距离</td><td><x-m>d=\frac{|\vec{AP}\cdot\vec n|}{|\vec n|}</x-m></td><td>A 在平面内，P 为平面外点</td></tr>
-        </table>
-        <p class="note">求法向量：在平面内取两个不共线向量 <x-m>\vec u,\vec v</x-m>，设 <x-m>\vec n=(x,y,z)</x-m>，由 <x-m>\vec n\cdot\vec u=0,\vec n\cdot\vec v=0</x-m> 解出（三个未知数两个方程，给一个变量取方便的非零值）。法向量不唯一，只差一个非零倍数，取任何倍数都不影响角度和距离的计算。</p>
-        <div class="eg"><span class="q">例：棱长 2 的正方体中，以 A 为原点，AB、AD、AA₁ 为 x、y、z 轴。直线 <x-m>A_1B</x-m> 的方向向量 <x-m>(2,0,-2)</x-m>，平面 <x-m>BB_1D_1D</x-m> 的一个法向量 <x-m>(1,1,0)</x-m>，线面角正弦 <x-m>\frac{|2|}{\sqrt8\cdot\sqrt2}=\frac12</x-m>，所以线面角为 <x-m>30^\circ</x-m>。点 A 到平面 <x-m>A_1BD</x-m> 的距离：法向量 <x-m>(1,1,1)</x-m>，<x-m>d=\frac{|(0,0,-2)\cdot(1,1,1)|}{\sqrt3}=\frac{2\sqrt3}3</x-m>。</span></div>
-        <p class="note">向量的建系、法向量求法与详细推导见 <a href="ch08.html#s3">8.3 空间向量法</a>；平面向量的数量积见 <a href="ch05.html#s3">5.3 数量积</a>。</p>
-      </div>
-
-      <div class="item">
-        <div class="name">外接球、内切球与等体积法<span class="lbl">模型</span></div>
-        <p class="note">球的模型主要记住几种“可以直接算半径”的情形，以及找球心的一般方法。</p>
-        <div class="fml"><x-m>\text{长方体：}\ 2R=\sqrt{a^2+b^2+c^2};\qquad \text{直棱柱：}\ R^2=r^2+\left(\frac h2\right)^2</x-m></div>
-        <div class="fml"><x-m>\text{多面体内切球：}\ r=\frac{3V}{S_{\text{表}}};\qquad \text{三棱锥等体积：}\ \frac13S_1h_1=\frac13S_2h_2</x-m></div>
-        <p class="note">外接球球心到每个顶点的距离相等；求球心的常用方法是找两个面的外接圆圆心，分别过圆心作面的垂线，两条垂线的交点就是球心（或补形为长方体/直棱柱）。内切球球心到每个面的距离都等于半径 r，把多面体分割成以球心为顶点、各面为底的小锥体，体积之和 <x-m>V=\frac13rS_{\text{表}}</x-m>，由此得 <x-m>r=\frac{3V}{S_{\text{表}}}</x-m>。等体积法换底求高，就是同一三棱锥用不同面作底，体积不变。</p>
-        <div class="eg"><span class="q">例：长宽高为 1、2、3 的长方体，外接球半径 <x-m>R=\frac{\sqrt{1+4+9}}2=\frac{\sqrt{14}}2</x-m>，表面积 <x-m>4\pi R^2=14\pi</x-m>。棱长 2 的正方体，外接球半径 <x-m>\sqrt3</x-m>，内切球半径 1，外接球与内切球体积之比 <x-m>(\sqrt3)^3=3\sqrt3</x-m>。</span></div>
-        <p class="note">球的截面关系 <x-m>R^2=r^2+d^2</x-m>、各种表面积体积公式见 <a href="ch08.html#s4">8.4 表面积与体积</a>；基本不等式在体积最值中的应用见 <a href="ch01.html#s5">1.5</a>。</p>
-      </div>
-
-      <details class="qbox">
-        <summary>例题与变式 · 4 道</summary>
-        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中，证明 <x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。</div><div class="qt-a">
-          <p class="st">底面是正方形，<x-m>AC\perp BD</x-m>；侧棱 <x-m>BB_1\perp</x-m> 底面，所以 <x-m>BB_1\perp AC</x-m>。</p>
-          <p class="st">平面 <x-m>BB_1D_1D</x-m> 内 BD 与 BB₁ 相交于 B，由线面垂直判定定理，<x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求正方体中异面直线 <x-m>AB</x-m> 与 <x-m>B_1C</x-m> 所成的角。</div><div class="qt-a">
-          <p class="st"><x-m>AB\perp</x-m> 平面 <x-m>BCC_1B_1</x-m>，而 <x-m>B_1C</x-m> 在该平面内，所以 <x-m>AB\perp B_1C</x-m>，所成角为 <x-m>90^\circ</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>棱长 2 的正方体中，求直线 <x-m>A_1B</x-m> 与平面 <x-m>BB_1D_1D</x-m> 所成的角。</div><div class="qt-a">
-          <p class="st">建系（A 为原点，AB、AD、AA₁ 为三轴），方向向量 <x-m>\vec{A_1B}=(2,0,-2)</x-m>，平面法向量 <x-m>(1,1,0)</x-m>。</p>
-          <p class="st"><x-m>\sin\theta=\frac{|2|}{\sqrt8\cdot\sqrt2}=\frac12</x-m>，所以 <x-m>\theta=30^\circ</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>长宽高分别为 1、2、3 的长方体，求其外接球的表面积。</div><div class="qt-a">
-          <p class="st"><x-m>(2R)^2=1^2+2^2+3^2=14</x-m>，<x-m>R^2=\frac{14}4</x-m>，<x-m>S=4\pi R^2=14\pi</x-m>。</p>
-        </div></div>
-      </details>
-
-      <h3 class="sec" id="s5">12.5 高频易错清单</h3>
-      <p class="note">最后把各章最容易失分的地方集中成一张检查表。每一条都给出正确的做法和回看位置。考前不必全做新题，可以把这些条目逐条自问：我是不是真的知道错在哪、为什么错。</p>
-
-      <div class="item">
-        <div class="name">高频易错点与正确做法<span class="lbl">清单</span></div>
-        <table class="tbl">
-          <tr><th style="width:26%">易错点</th><th>正确做法</th><th style="width:14%">出处</th></tr>
-          <tr><td>集合含参包含关系漏空集</td><td>先判断含参集合能否为 <x-m>\varnothing</x-m>，空集情形单独列出</td><td><a href="ch01.html#s1">1.1</a></td></tr>
-          <tr><td>二次不等式忘讨论二次项系数</td><td>先看 <x-m>a=0</x-m> 是否可能；<x-m>a\lt0</x-m> 时先乘 −1 化正并反向</td><td><a href="ch01.html#s4">1.4</a></td></tr>
-          <tr><td>基本不等式取等条件不成立</td><td>检查一正二定三相等；取不到等号改用单调性或换元</td><td><a href="ch01.html#s5">1.5</a></td></tr>
-          <tr><td>命题否定只否结论不换量词</td><td>全称否定是存在，存在否定是全称；结论真假取反，范围不动</td><td><a href="ch01.html#s2">1.2</a></td></tr>
-          <tr><td>求函数性质忘记定义域</td><td>先求定义域，再讨论单调、奇偶、最值；分段函数逐段看</td><td><a href="ch02.html#s2">2.2</a></td></tr>
-          <tr><td>由 <x-m>f'(x_0)=0</x-m> 断定极值点</td><td>检查导数在两侧是否变号；极值点要求局部最大/最小</td><td><a href="ch03.html#s4">3.4</a></td></tr>
-          <tr><td>三角函数平移量写错</td><td>左右平移针对 x 本身，提取 ω 后平移量是 <x-m>\frac\varphi\omega</x-m></td><td><a href="ch04.html#s5">4.5</a></td></tr>
-          <tr><td>解三角形已知两边一对角漏第二解</td><td>比较 a 与 <x-m>b\sin A</x-m>，判断解的个数；正弦求角考虑钝角</td><td><a href="ch04.html#s6">4.6</a></td></tr>
-          <tr><td>等比数列求和忽略 <x-m>q=1</x-m></td><td>含参先分 <x-m>q=1</x-m> 与 <x-m>q\ne1</x-m>；q=1 时为 <x-m>na_1</x-m></td><td><a href="ch07.html#s2">7.2</a></td></tr>
-          <tr><td>由 <x-m>S_n</x-m> 求 <x-m>a_n</x-m> 忘记验证 <x-m>n=1</x-m></td><td><x-m>a_1=S_1</x-m> 单独算；n≥2 用 <x-m>S_n-S_{n-1}</x-m>，再看能否合并</td><td><a href="ch07.html#s3">7.3</a></td></tr>
-          <tr><td>递推取倒数忽略分母为零</td><td>先说明各项非零，再取倒数；最后验证首项</td><td><a href="ch07.html#s4">7.4</a></td></tr>
-          <tr><td>空间角公式正弦余弦混用</td><td>线线角取 <x-m>|\cos|</x-m>，线面角用 <x-m>\sin</x-m>，二面角先判锐钝</td><td><a href="ch08.html#s3">8.3</a></td></tr>
-          <tr><td>解析几何联立忘判别式</td><td>联立后写 <x-m>\Delta\gt0</x-m>；斜率不存在、二次项系数为 0 单独讨论</td><td><a href="ch09.html#s6">9.6</a></td></tr>
-          <tr><td>点差法求中点弦不检验</td><td>求出直线后联立验证 <x-m>\Delta\gt0</x-m>；中点坐标分母为 0 单独看</td><td><a href="ch09.html#s6">9.6</a></td></tr>
-          <tr><td>二项式通项项数与系数</td><td>第 <x-m>k+1</x-m> 项用 <x-m>T_{k+1}=C_n^ka^{n-k}b^k</x-m>，系数含 <x-m>a,b</x-m> 自带数字</td><td><a href="ch10.html#s3">10.3</a></td></tr>
-          <tr><td>条件概率与积事件公式方向搞反</td><td><x-m>P(B|A)=\frac{P(AB)}{P(A)}</x-m>，先看清“在谁发生条件下”</td><td><a href="ch11.html#s1">11.1</a></td></tr>
-          <tr><td>互斥与独立混淆</td><td>互斥是 <x-m>P(AB)=0</x-m>，独立是 <x-m>P(AB)=P(A)P(B)</x-m>，一般不相等</td><td><a href="ch11.html#s1">11.1</a></td></tr>
-          <tr><td>统计结论表述过度</td><td><x-m>\chi^2</x-m> 小于临界值说“没有充分证据”，回归相关不等于因果</td><td><a href="ch11.html#s3">11.3</a></td></tr>
-        </table>
-      </div>
-
-      <div class="item">
-        <div class="name">答题与检查的固定动作<span class="lbl">习惯</span></div>
-        <p class="note">审题时先圈出定义域、取值范围和条件中的“不”“至少”“恰有”“当且仅当”等限定词；遇到参数，先问它在哪些值会让情形发生变化（分母为 0、二次项系数为 0、判别式为 0、斜率不存在、两根相等）。这些临界点就是分类讨论的分界。</p>
-        <p class="note">书写时把“因为—所以—依据”写清楚，特别是几何证明的判定条件、导数求单调性时定义域和符号表、概率中“互斥/独立”的条件。计算过程中保留适当中间结果，便于检查。字母较多时先设好未知量并写清其含义与范围。</p>
-        <p class="note">做完后检查：答案是否在定义域内；取等条件是否成立；参数讨论是否覆盖全部情况（尤其空集、零、负、斜率不存在）；结果的格式是否符合题目要求（区间、集合、一般式方程、精确值等）。检查方法可以从特殊值、量纲、图形或另一种解法验证，例如解析几何用几何法核对，立体几何用向量法核对，概率用列举样本空间核对。</p>
-      </div>
-
-      <details class="qbox">
-        <summary>例题与变式 · 4 道</summary>
-        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求 <x-m>x+\frac4x</x-m> 在 <x-m>x\ge3</x-m> 上的最小值。</div><div class="qt-a">
-          <p class="st">不能直接用基本不等式得 4，因为等号要在 x=2 取到，不在 [3,+∞) 内。</p>
-          <p class="st">函数 <x-m>f(x)=x+\frac4x</x-m> 的导数 <x-m>f'(x)=1-\frac4{x^2}\gt0</x-m>（x≥3），所以 f 在 [3,+∞) 上递增，最小值在 x=3：<x-m>3+\frac43=\frac{13}3</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>解分式不等式 <x-m>\frac{x-1}{x+2}\ge0</x-m>。</div><div class="qt-a">
-          <p class="st">转化为 <x-m>(x-1)(x+2)\ge0</x-m> 且 <x-m>x\ne-2</x-m>。</p>
-          <p class="st">乘积不等式解为 <x-m>x\le-2</x-m> 或 <x-m>x\ge1</x-m>，挖掉 −2 得 <x-m>(-\infty,-2)\cup[1,+\infty)</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知数列前 <x-m>n</x-m> 项和 <x-m>S_n=2^n-1</x-m>，求通项 <x-m>a_n</x-m>。</div><div class="qt-a">
-          <p class="st">n≥2 时 <x-m>a_n=S_n-S_{n-1}=2^n-1-(2^{n-1}-1)=2^{n-1}</x-m>。</p>
-          <p class="st">n=1 时 <x-m>a_1=S_1=1</x-m>，也满足 <x-m>2^{1-1}=1</x-m>，所以 <x-m>a_n=2^{n-1}</x-m>。</p>
-        </div></div>
-        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断“若 <x-m>f'(x_0)=0</x-m>，则 <x-m>x_0</x-m> 是 f(x) 的极值点”是否正确。</div><div class="qt-a">
-          <p class="st">不正确。反例 <x-m>f(x)=x^3</x-m>，<x-m>f'(0)=0</x-m>，但 x=0 两侧导数都为正，函数单调递增，x=0 不是极值点。</p>
-        </div></div>
-      </details>
-    </section>
+      
+<div class="sec-overview"><div class="sec-overview-head"><h3>本章小节</h3><a class="sec-full-link" href="ch12-full.html">整章连续阅读 / 打印 →</a></div><div class="sec-cards"><a class="sec-card" href="ch12-s1.html"><span class="sec-card-no">12.1</span><h4>函数与导数</h4><p>导数部分的二级结论大多围绕“用切线近似函数”展开：把指数、对数这样的超越函数放缩成一次或二次函数，就能用代数方法比较大小或证明不等式。使用前要检查 x 的范围和等号条件。</p><div class="sec-card-meta">3 个条目 · 4 道题</div></a><a class="sec-card" href="ch12-s2.html"><span class="sec-card-no">12.2</span><h4>三角函数与解三角形</h4><p>三角函数这一章的结论多，但真正容易混的是“角在三角形内时”的特殊性和“辅助角”公式中的范围。下面把高频结论与常见错误集中整理，每条都回到前面的定义和推导。</p><div class="sec-card-meta">3 个条目 · 4 道题</div></a><a class="sec-card" href="ch12-s3.html"><span class="sec-card-no">12.3</span><h4>解析几何</h4><p>解析几何的二级结论多，但用错条件也最多。下面只列最常用、最容易在综合题中出现的几条，每条都标明适用对象和前提。</p><div class="sec-card-meta">3 个条目 · 4 道题</div></a><a class="sec-card" href="ch12-s4.html"><span class="sec-card-no">12.4</span><h4>立体几何</h4><p>立体几何的结论不算多，关键是把每个判定定理的条件记全，以及分清各种角的取值范围。几何证明与向量计算可以配合：证明平行垂直用判定链，求角度距离用坐标和法向量。下面把最常用的链条和公式集中列出。</p><div class="sec-card-meta">3 个条目 · 4 道题</div></a><a class="sec-card" href="ch12-s5.html"><span class="sec-card-no">12.5</span><h4>高频易错清单</h4><p>最后把各章最容易失分的地方集中成一张检查表。每一条都给出正确的做法和回看位置。考前不必全做新题，可以把这些条目逐条自问：我是不是真的知道错在哪、为什么错。</p><div class="sec-card-meta">2 个条目 · 4 道题</div></a></div></div>
+</section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
 <section class="ch caselist">
 <h2 style="font-size:22px">常见情形速查</h2>
@@ -337,6 +72,7 @@
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/math.js"></script>
 <script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
 <script src="assets/nav.js"></script>

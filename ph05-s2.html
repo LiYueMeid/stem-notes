@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.2 洛伦兹力与带电粒子 · 磁场与电磁感应 · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 磁场与电磁感应</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html">P3</a><a href="ph04.html">P4</a><a href="ph05.html" class="on">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">五</span>磁场与电磁感应</h1>
+  <nav class="secnav"><a href="ph05-s1.html">磁场与安培力</a><a href="ph05-s2.html" class="on" aria-current="page">洛伦兹力与带电粒子</a><a href="ph05-s3.html">电磁感应定律</a><a href="ph05-s4.html">楞次定律与自感</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">5.2 洛伦兹力与带电粒子</h3>
+  <div class="item">
+    <div class="name">洛伦兹力<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>F=qvB</x-m></div>
+    <p class="note d">运动电荷在磁场中受到的力，方向垂直于速度与磁场。</p>
+    <p class="note">洛伦兹力永远不做功，只改变速度方向，不改变速度大小。</p>
+    <p class="use"><span class="k">用在</span>判断方向仍用左手定则，但负电荷要把结果反向。</p>
+    <div class="warn"><b>易错：</b>静止电荷不受洛伦兹力，这是与电场力的关键区别。</div>
+  </div>
+  <div class="item">
+    <div class="name">圆周运动半径与周期<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>r=\frac{mv}{qB}\qquad T=\frac{2\pi m}{qB}</x-m></div>
+    <p class="note d">垂直进入匀强磁场的带电粒子做匀速圆周运动。</p>
+    <p class="note">半径与速度成正比，周期与速度无关，这是回旋加速器的原理。</p>
+    <p class="use"><span class="k">用在</span>由 <x-m>qvB=m\frac{v^2}{r}</x-m> 直接推出，不需另记。</p>
+    <div class="warn"><b>易错：</b>周期只由比荷与磁场决定，与速度无关。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>电子以 10⁷ m/s 垂直进入 0.01 T 的匀强磁场，求轨道半径（m=9.1×10⁻³¹，q=1.6×10⁻¹⁹）。</div><div class="qt-a"><div class="calc"><div class="cl">解：v = 10⁷ m/s，B = 0.01 T，求 r</div><div class="ar"><i></i><span>找向心力来源</span><span class="why">洛伦兹力垂直于速度，正好提供向心力</span></div><div class="cl">qvB = mv²/r</div><div class="ar"><i></i><span>解出 r</span><span class="why">r = mv/(qB)，与速度成正比</span></div><div class="cl">r = (9.1×10⁻³¹ × 10⁷)/(1.6×10⁻¹⁹ × 0.01)</div><div class="ar"><i></i><span>估算</span><span class="why">分子 9.1×10⁻²⁴，分母 1.6×10⁻²¹</span></div><div class="cl">r ≈ 5.7×10⁻³ m</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该电子的圆周运动周期。</div><div class="qt-a"><div class="calc"><div class="cl">解：B、m、q 同上一题，求周期</div><div class="ar"><i></i><span>用周期公式</span><span class="why">T = 2πr/v，把 r 代进去消掉 v</span></div><div class="cl">T = 2πm/(qB)</div><div class="ar"><i></i><span>代入</span><span class="why">只剩 m、q、B，与速度无关</span></div><div class="cl">T ≈ 3.6×10⁻⁹ s</div><div class="ar"><i></i><span>理解意义</span><span class="why">周期与速度无关，这正是回旋加速器能工作的前提</span></div><div class="cl">周期固定</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若速度加倍，半径与周期如何变化？</div><div class="qt-a"><div class="calc"><div class="cl">解：速度加倍，判断 r 与 T 的变化</div><div class="ar"><i></i><span>看半径</span><span class="why">r = mv/(qB)，与 v 成正比</span></div><div class="cl">半径加倍</div><div class="ar"><i></i><span>看周期</span><span class="why">T = 2πm/(qB)，式子中根本没有 v</span></div><div class="cl">周期不变</div><div class="ar"><i></i><span>对比记忆</span><span class="why">半径随速度变、周期不随速度变，这一对结论必须一起记</span></div><div class="cl">r 加倍，T 不变</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质子与 α 粒子以相同速度垂直进入同一磁场，求半径之比（质子质量 m，电量 e；α 粒子质量 4m，电量 2e）。</div><div class="qt-a"><div class="calc"><div class="cl">解：同速、同磁场，比半径</div><div class="ar"><i></i><span>用半径公式</span><span class="why">r = mv/(qB)，同 v、同 B 时 r ∝ m/q</span></div><div class="cl">r ∝ m/q</div><div class="ar"><i></i><span>算比荷倒数</span><span class="why">质子的 m/q = m/e，α 粒子 = 4m/2e = 2m/e</span></div><div class="cl">r_p : r_α = 1 : 2</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ph05-s1.html">← 5.1 磁场与安培力</a>
+<a href="ph05.html">本章目录</a>
+<a href="ph05-s3.html">5.3 电磁感应定律 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

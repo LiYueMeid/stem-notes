@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3 化学计算中的守恒 · 物质的量与化学计量 · 化学</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-chem has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">化学 · 物质的量与化学计量</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ce01.html" class="on">C1</a><a href="ce02.html">C2</a><a href="ce03.html">C3</a><a href="ce04.html">C4</a><a href="ce05.html">C5</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">一</span>物质的量与化学计量</h1>
+  <nav class="secnav"><a href="ce01-s1.html">物质的量</a><a href="ce01-s2.html">溶液与浓度</a><a href="ce01-s3.html" class="on" aria-current="page">化学计算中的守恒</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">1.3 化学计算中的守恒</h3>
+  <div class="item">
+    <div class="name">质量守恒与元素守恒<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>\sum m_{\text{反应物}}=\sum m_{\text{生成物}}</x-m></div>
+    <p class="note d">反应前后原子种类与数目不变。</p>
+    <p class="note">复杂计算中抓住某一种元素守恒，往往一步到位。</p>
+    <p class="use"><span class="k">用在</span>复杂流程题中追踪某一种元素的去向。</p>
+    <div class="warn"><b>易错：</b>守恒的是元素，不是化合物，中间产物不必逐一写出。</div>
+  </div>
+  <div class="item">
+    <div class="name">电子守恒<span class="lbl">规律</span></div>
+    <div class="fml"><x-m>n_{\text{失}}=n_{\text{得}}</x-m></div>
+    <p class="note d">氧化还原中得失电子总数相等。</p>
+    <p class="note">配平与计算都可以用电子守恒，不必写完整方程式。</p>
+<details class="deriv"><summary>推导与依据</summary><p class="note">电子守恒不是额外假设，它是“氧化还原反应就是电子转移”这个定义的直接推论。抓住它，配平和计算都能绕开整个方程式。</p><div class="calc"><div class="cl">起点：氧化还原的定义是<b>有电子转移</b></div><div class="ar"><i></i><span>看电子去向</span><span class="why">还原剂失去的电子不会消失，必然被氧化剂得到</span></div><div class="cl">失电子数 = 得电子数</div><div class="ar"><i></i><span>换算成物质的量</span><span class="why">每个微粒转移的电子数乘上微粒的物质的量</span></div><div class="cl"><x-m>n(\text{还原剂})\times \text{失}e^-=n(\text{氧化剂})\times \text{得}e^-</x-m></div><div class="ar"><i></i><span>用它配平</span><span class="why">把系数设成未知数，列这个等式，一次定出比例</span></div><div class="cl">不必逐元素试凑</div><div class="ar"><i></i><span>用它直接计算</span><span class="why">只关心两种物质时，可以不写方程式，直接用等式求未知量</span></div><div class="cl">绕过配平</div><div class="ar"><i></i><span>检查前提</span><span class="why">反应必须真的发生了氧化还原；且要看清产物里该元素的价态，别把 NO₂ 当成 NO</span></div><div class="cl">先定价态再算电子</div></div><p class="note">为什么这一招好用：配平要照顾所有元素，电子守恒只管“转移了多少电子”这一件事。凡是一个反应里有明确的价态变化，且其他元素不参与变价，它就是最短路径。</p></details>
+    <p class="use"><span class="k">用在</span>氧化还原的配平与计算，尤其是不写方程式时。</p>
+    <div class="warn"><b>易错：</b>得失电子的物质的量要乘上每个微粒转移的电子数。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>3.2 g 铜与足量稀硝酸反应，求生成 NO 的物质的量（Cu 64，按电子守恒）。</div><div class="qt-a"><div class="calc"><div class="cl">解：Cu 3.2 g，稀硝酸足量，求 NO</div><div class="ar"><i></i><span>先算铜的物质的量</span><span class="why">n = m/M</span></div><div class="cl">n(Cu) = 3.2/64 = 0.05 mol</div><div class="ar"><i></i><span>算失电子</span><span class="why">Cu 被氧化成 Cu²⁺，每摩尔失 2 mol 电子</span></div><div class="cl">失电子 0.1 mol</div><div class="ar"><i></i><span>看氮的降价</span><span class="why">N 由 +5 降到 +2，每生成 1 mol NO 得 3 mol 电子</span></div><div class="cl">每摩尔 NO 得 3 mol 电子</div><div class="ar"><i></i><span>用电子守恒</span><span class="why">得电子总数等于失电子总数，可绕过配平直接算</span></div><div class="cl">n(NO) = 0.1/3 ≈ 0.033 mol</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>用守恒法说明：镁与盐酸反应，1 mol 镁生成多少摩尔氢气？</div><div class="qt-a"><div class="calc"><div class="cl">解：1 mol 镁与盐酸反应，求氢气</div><div class="ar"><i></i><span>算失电子</span><span class="why">Mg 变成 Mg²⁺，每摩尔失 2 mol 电子</span></div><div class="cl">失 2 mol</div><div class="ar"><i></i><span>算得电子</span><span class="why">H⁺ 变成 H₂，每生成 1 mol H₂ 得 2 mol 电子</span></div><div class="cl">每摩尔 H₂ 得 2 mol</div><div class="ar"><i></i><span>守恒得结论</span><span class="why">得失相等，所以氢气 1 mol</span></div><div class="cl">1 mol H₂</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>某金属 2.4 g 与足量酸反应生成 0.1 mol H₂，该金属的相对原子质量是多少（若为 +2 价）？</div><div class="qt-a"><div class="calc"><div class="cl">解：金属 2.4 g，产 H₂ 0.1 mol，金属为 +2 价</div><div class="ar"><i></i><span>反推电子</span><span class="why">0.1 mol H₂ 对应 0.2 mol 电子</span></div><div class="cl">得电子 0.2 mol</div><div class="ar"><i></i><span>联系价态</span><span class="why">+2 价金属每摩尔失 2 mol 电子，所以金属为 0.1 mol</span></div><div class="cl">n(金属) = 0.1 mol</div><div class="ar"><i></i><span>求摩尔质量</span><span class="why">M = m/n = 24，对应镁</span></div><div class="cl">M = 24</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>10 g 碳酸钙完全分解，生成二氧化碳多少摩尔？</div><div class="qt-a"><div class="calc"><div class="cl">解：CaCO₃ 10 g 完全分解</div><div class="ar"><i></i><span>算物质的量</span><span class="why">M(CaCO₃) = 100</span></div><div class="cl">n = 10/100 = 0.1 mol</div><div class="ar"><i></i><span>用系数比</span><span class="why">方程式里 CaCO₃ 与 CO₂ 系数都是 1</span></div><div class="cl">n(CO₂) = 0.1 mol</div><div class="ar"><i></i><span>换算体积</span><span class="why">标况下乘 22.4 L/mol</span></div><div class="cl">V = 2.24 L</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ce01-s2.html">← 1.2 溶液与浓度</a>
+<a href="ce01.html">本章目录</a>
+<a href="ce02.html">下一章 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

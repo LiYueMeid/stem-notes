@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.6 函数图象变换 · 二 函数 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">二 函数</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" class="on" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">二</span>函数</h1>
+  <nav class="secnav"><a href="ch02-s1.html">2.1 定义域与值域</a><a href="ch02-s2.html">2.2 单调性</a><a href="ch02-s3.html">2.3 奇偶性与对称性</a><a href="ch02-s4.html">2.4 指数与对数运算</a><a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a><a href="ch02-s6.html" class="on" aria-current="page">2.6 函数图象变换</a><a href="ch02-s7.html">2.7 零点与函数模型</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s6">2.6 函数图象变换</h3>
+      <p class="note">抛物线 <x-m>y=x^2</x-m> 的顶点在原点，把它改写成 <x-m>y=(x-1)^2+2</x-m> 后，顶点移到了 <x-m>(1,2)</x-m>，形状没有变，整条曲线向右平移 1 个单位、再向上平移 2 个单位，就能与新的抛物线重合。函数的解析式一变，图象往往可以通过平移、伸缩、翻折由原来的图象得到。弄清楚“变的是 <x-m>x</x-m> 还是 <x-m>y</x-m>”“先后顺序怎样影响平移量”，是看懂复合变换的关键。下一节会看到，三角函数的图象变换在 <a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a> 里会原样再用一遍。</p>
+
+      <div class="item">
+        <div class="name">平移变换<span class="lbl">变换</span></div>
+        <p class="note">设 <x-m>h\gt0</x-m>，<x-m>k\gt0</x-m>。把 <x-m>y=f(x)</x-m> 的图象向右平移 <x-m>h</x-m> 个单位，得到的是 <x-m>y=f(x-h)</x-m>；向左平移 <x-m>h</x-m> 个单位，得到 <x-m>y=f(x+h)</x-m>；向上平移 <x-m>k</x-m> 个单位得到 <x-m>y=f(x)+k</x-m>，向下平移 <x-m>k</x-m> 个单位得到 <x-m>y=f(x)-k</x-m>。这四句话可以靠点的对应来验证：若点 <x-m>(x_0,y_0)</x-m> 在 <x-m>y=f(x)</x-m> 的图象上，即 <x-m>y_0=f(x_0)</x-m>，那么把 <x-m>x=x_0+h</x-m> 代入 <x-m>y=f(x-h)</x-m> 得 <x-m>y=f(x_0)=y_0</x-m>，所以点 <x-m>(x_0+h,y_0)</x-m> 在新图象上，正好比原坐标向右移动了 <x-m>h</x-m>。上下平移同理，点的纵坐标整体加上或减去 <x-m>k</x-m>。</p>
+        <div class="fml"><x-m>y=f(x)\ \xrightarrow{\text{右移 }h}\ y=f(x-h),\qquad y=f(x)\ \xrightarrow{\text{左移 }h}\ y=f(x+h)</x-m></div>
+        <div class="fml"><x-m>y=f(x)\ \xrightarrow{\text{上移 }k}\ y=f(x)+k,\qquad y=f(x)\ \xrightarrow{\text{下移 }k}\ y=f(x)-k</x-m></div>
+        <p class="note">“左加右减”加在 <x-m>x</x-m> 本身上，不是加在别的部分上。例如 <x-m>y=(x+2)^2</x-m> 是把 <x-m>y=x^2</x-m> 向左平移 2 个单位；<x-m>y=\sqrt{x-1}</x-m> 是把 <x-m>y=\sqrt x</x-m> 向右平移 1 个单位；<x-m>y=2^{x-1}</x-m> 是把 <x-m>y=2^x</x-m> 向右平移 1 个单位。竖直方向的平移直接改整个函数值，例如 <x-m>y=2^x+3</x-m> 是把 <x-m>y=2^x</x-m> 向上平移 3 个单位。</p>
+        <p class="note">把 <x-m>y=f(x)</x-m> 变成 <x-m>y=f(2x-1)</x-m>，有两种顺序。第一种先平移再伸缩：把 <x-m>y=f(x)</x-m> 向右平移 1 个单位得 <x-m>y=f(x-1)</x-m>，再把横坐标缩短为原来的 <x-m>\frac12</x-m>（也就是把 <x-m>x</x-m> 换成 <x-m>2x</x-m>），得 <x-m>y=f(2x-1)</x-m>。第二种先伸缩再平移：先把横坐标缩短为原来的 <x-m>\frac12</x-m> 得 <x-m>y=f(2x)</x-m>，再向右平移 <x-m>\frac12</x-m> 个单位，得 <x-m>y=f\left(2\left(x-\frac12\right)\right)=f(2x-1)</x-m>。两种顺序都对，但平移量不同：平移 <x-m>1</x-m> 个单位的那一步放在伸缩之前，平移的是 <x-m>x</x-m>，之后横坐标减半，等效平移量也跟着减半；所以先伸缩时只需平移 <x-m>\frac12</x-m>。不用把 <x-m>2x-1</x-m> 拆成“向右 1 个单位”乱做，只要明确每一步 <x-m>x</x-m> 被换成了什么。</p>
+        <p class="note">三角函数的平移是同一规则的应用，见 <a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">伸缩变换<span class="lbl">变换</span></div>
+        <p class="note">横向伸缩由 <x-m>x</x-m> 前面的系数 <x-m>\omega</x-m>（读作 omega）决定。把 <x-m>y=f(x)</x-m> 中的 <x-m>x</x-m> 换成 <x-m>\omega x</x-m>（<x-m>\omega\gt0</x-m>），若 <x-m>\omega\gt1</x-m>，横坐标变为原来的 <x-m>\frac1\omega</x-m>，图象在水平方向被压窄；若 <x-m>0\lt\omega\lt1</x-m>，横坐标变为原来的 <x-m>\frac1\omega</x-m>，图象被拉宽。验证方法仍是看对应点：<x-m>(x_0,y_0)</x-m> 在 <x-m>y=f(x)</x-m> 上，令 <x-m>x=\frac{x_0}{\omega}</x-m>，则 <x-m>f(\omega\cdot\frac{x_0}{\omega})=f(x_0)=y_0</x-m>，所以新图象上的点是 <x-m>(\frac{x_0}{\omega},y_0)</x-m>。纵向伸缩由整个函数值前面的系数 <x-m>A</x-m> 决定：<x-m>y=Af(x)</x-m>（<x-m>A\gt0</x-m>），<x-m>A\gt1</x-m> 时纵坐标变为原来的 <x-m>A</x-m> 倍，<x-m>0\lt A\lt1</x-m> 时纵坐标缩短为原来的 <x-m>A</x-m> 倍。</p>
+        <div class="fml"><x-m>y=f(x)\ \longrightarrow\ y=f(\omega x):\quad \text{横坐标变为原来的}\ \frac1\omega\ (\omega\gt0)</x-m></div>
+        <div class="fml"><x-m>y=f(x)\ \longrightarrow\ y=Af(x):\quad \text{纵坐标变为原来的}\ A\ \text{倍}\ (A\gt0)</x-m></div>
+        <p class="note">例如 <x-m>y=2^{2x}</x-m> 的图象是把 <x-m>y=2^x</x-m> 的横坐标缩短为原来的 <x-m>\frac12</x-m> 得到的；<x-m>y=2^{\frac x2}</x-m> 是把横坐标拉长为原来的 2 倍。纵向伸缩只改变高度：<x-m>y=2x^2</x-m> 的纵坐标都变成 <x-m>y=x^2</x-m> 的 2 倍，横坐标不变。伸缩时把横、纵两个方向分开看，函数式里 <x-m>x</x-m> 的系数管横向，整个函数值的系数管纵向。</p>
+        <p class="note">遇到 <x-m>y=A f(\omega x+\varphi)</x-m>（<x-m>\varphi</x-m> 读作 phi）这种一般形式，可以把它写成 <x-m>y=A f\left(\omega\left(x+\frac{\varphi}{\omega}\right)\right)</x-m>。从 <x-m>y=f(x)</x-m> 出发有两条路：先左右平移 <x-m>|\varphi|</x-m>（<x-m>\varphi\gt0</x-m> 向左，<x-m>\varphi\lt0</x-m> 向右）得 <x-m>f(x+\varphi)</x-m>，再把横坐标变为原来的 <x-m>\frac1\omega</x-m> 得 <x-m>f(\omega x+\varphi)</x-m>，最后把纵坐标乘 <x-m>A</x-m>；也可以先横向伸缩得 <x-m>f(\omega x)</x-m>，再左右平移 <x-m>\left|\frac{\varphi}{\omega}\right|</x-m>。两条路的平移量不同，先平移时平移的是 <x-m>x</x-m>，之后会被伸缩系数缩放到 <x-m>\frac{\varphi}{\omega}</x-m>。同类的变换在第 4 章 <a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a> 里会再讲一遍，届时会先定义三角函数，这里的平移规则完全一致。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">对称变换<span class="lbl">变换</span></div>
+        <p class="note">把 <x-m>y=f(x)</x-m> 的图象关于 <x-m>y</x-m> 轴翻折，横坐标变成相反数，解析式是 <x-m>y=f(-x)</x-m>；关于 <x-m>x</x-m> 轴翻折，纵坐标变成相反数，解析式是 <x-m>y=-f(x)</x-m>；关于原点翻折，横纵坐标都变号，解析式是 <x-m>y=-f(-x)</x-m>。三种翻折的点的对应分别是 <x-m>(x_0,y_0)\mapsto(-x_0,y_0)</x-m>、<x-m>(x_0,y_0)\mapsto(x_0,-y_0)</x-m>、<x-m>(x_0,y_0)\mapsto(-x_0,-y_0)</x-m>。例如 <x-m>y=2^x</x-m> 关于 <x-m>y</x-m> 轴翻折得 <x-m>y=2^{-x}=\left(\frac12\right)^x</x-m>，关于 <x-m>x</x-m> 轴翻折得 <x-m>y=-2^x</x-m>，它们的图象分别在 <x-m>x</x-m> 轴上方翻到右、下。函数的奇偶性正是对称变换的特例：偶函数的图象关于 <x-m>y</x-m> 轴对称，奇函数的图象关于原点对称，见 <a href="ch02-s3.html">2.3</a>。</p>
+        <p class="note">关于直线 <x-m>y=x</x-m> 的对称变换把点 <x-m>(x_0,y_0)</x-m> 变成 <x-m>(y_0,x_0)</x-m>，相当于把 <x-m>x</x-m> 与 <x-m>y</x-m> 互换。对函数来说，这就是求反函数：若 <x-m>y=f(x)</x-m> 能反过来解出 <x-m>x</x-m>，交换 <x-m>x,y</x-m> 后写成 <x-m>y=f^{-1}(x)</x-m>。指数函数 <x-m>y=a^x</x-m> 与对数函数 <x-m>y=\log_a x</x-m> 就是一对反函数，图象关于 <x-m>y=x</x-m> 对称，见 <a href="ch02-s5.html">2.5</a>。不是每个函数都能求反函数，要求每个函数值只由一个自变量取到，并且交换 <x-m>x,y</x-m> 后仍能写成一个函数；最熟悉的一类是单调函数。记反函数为 <x-m>y=f^{-1}(x)</x-m>，读作“f 的逆函数”，这里的 <x-m>f^{-1}</x-m> 不表示 <x-m>\frac1f</x-m>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">含绝对值的翻折<span class="lbl">翻折</span></div>
+        <p class="note">在函数值外面加绝对值，得到 <x-m>y=|f(x)|</x-m>。当 <x-m>f(x)\ge0</x-m> 时绝对值不改变函数值，当 <x-m>f(x)\lt0</x-m> 时绝对值把负值变成它的相反数。反映在图象上：保留 <x-m>x</x-m> 轴上方的部分，把 <x-m>x</x-m> 轴下方的部分沿 <x-m>x</x-m> 轴翻到上方，得到的新图象全部在 <x-m>x</x-m> 轴上方或轴上。例如 <x-m>y=|x^2-1|</x-m> 是抛物线 <x-m>y=x^2-1</x-m> 在区间 <x-m>(-1,1)</x-m> 内的部分翻上去，顶点 <x-m>(0,-1)</x-m> 变成 <x-m>(0,1)</x-m> 的尖点。</p>
+        <p class="note">在自变量上加绝对值，得到 <x-m>y=f(|x|)</x-m>。当 <x-m>x\ge0</x-m> 时 <x-m>|x|=x</x-m>，所以右半边的图象与 <x-m>y=f(x)</x-m> 相同；当 <x-m>x\lt0</x-m> 时 <x-m>|x|=-x</x-m>，函数值等于 <x-m>f(-x)</x-m>，所以左半边是右半边关于 <x-m>y</x-m> 轴的镜像。不管 <x-m>f</x-m> 本身是否偶函数，<x-m>y=f(|x|)</x-m> 都是偶函数。例如 <x-m>y=|x|-1</x-m> 先画右半边 <x-m>y=x-1</x-m> 再向左镜像，得到以 <x-m>(0,-1)</x-m> 为顶点的 V 形；而 <x-m>y=||x|-1|</x-m> 还要再把 <x-m>x</x-m> 轴下方的部分翻上去。注意 <x-m>y=|f(x)|</x-m> 与 <x-m>y=f(|x|)</x-m> 是两种不同的翻法，前者翻下方的图象，后者复制右半边。绝对值不等式见 <a href="ch01-s6.html">1.6 绝对值不等式</a>，在导数里画含绝对值的函数图象也常用这两步，见 <a href="ch03-s4.html">3.4</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>把 <x-m>y=x^2</x-m> 的图象上各点横坐标缩短为原来的 <x-m>\frac12</x-m>，再向左平移 <x-m>\frac12</x-m>，求所得图象的解析式。</div><div class="qt-a">
+          <p class="st">按顺序做，每次只把 <x-m>x</x-m> 换成对应的式子。</p>
+          <div class="calc">
+            <div class="cl"><x-m>y=x^2</x-m></div>
+            <div class="ar"><i></i><span>横向压缩</span><span class="why">横坐标缩短为一半，把 <x-m>x</x-m> 换成 <x-m>2x</x-m></span></div>
+            <div class="cl"><x-m>y=(2x)^2=4x^2</x-m></div>
+            <div class="ar"><i></i><span>向左平移 1/2</span><span class="why">左移把 <x-m>x</x-m> 换成 <x-m>x+\frac12</x-m>，是对 <x-m>x</x-m> 本身换</span></div>
+            <div class="cl"><x-m>y=\left[2\left(x+\frac12\right)\right]^2</x-m></div>
+            <div class="ar"><i></i><span>去括号</span><span class="why"><x-m>2(x+\frac12)=2x+1</x-m></span></div>
+            <div class="cl"><x-m>y=(2x+1)^2</x-m></div>
+          </div>
+          <p class="st ans">解析式为 <x-m>y=(2x+1)^2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若先把 <x-m>y=x^2</x-m> 的图象向左平移 <x-m>\frac12</x-m>，再把横坐标缩短为原来的 <x-m>\frac12</x-m>，结果是什么？</div><div class="qt-a">
+          <p class="st">顺序相反，平移量在之后被缩放。</p>
+          <div class="calc">
+            <div class="cl"><x-m>y=x^2</x-m></div>
+            <div class="ar"><i></i><span>先左移</span><span class="why">把 <x-m>x</x-m> 换成 <x-m>x+\frac12</x-m></span></div>
+            <div class="cl"><x-m>y=\left(x+\frac12\right)^2</x-m></div>
+            <div class="ar"><i></i><span>再压缩</span><span class="why">横坐标减半，把 <x-m>x</x-m> 换成 <x-m>2x</x-m></span></div>
+            <div class="cl"><x-m>y=\left(2x+\frac12\right)^2</x-m></div>
+          </div>
+          <p class="st">先压缩后左移得到 <x-m>(2x+1)^2</x-m>，先左移后压缩得到 <x-m>(2x+\frac12)^2</x-m>，两者不同。先左移的那个式子可以写成 <x-m>\left(2\left(x+\frac14\right)\right)^2</x-m>，相对于 <x-m>y=(2x)^2</x-m> 只左移了 <x-m>\frac14</x-m>：先做的左移 <x-m>\frac12</x-m> 在横坐标减半后被缩成了 <x-m>\frac14</x-m>。先压缩后左移的那次，左移是在已经压缩过的变量上做的，所以平移量保持 <x-m>\frac12</x-m>。</p>
+          <p class="st ans"><x-m>y=\left(2x+\frac12\right)^2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>把 <x-m>y=2^x</x-m> 的图象向右平移 1 个单位，再关于 <x-m>x</x-m> 轴对称，求解析式。</div><div class="qt-a">
+          <p class="st">先平移改输入，再翻折改输出。</p>
+          <div class="calc">
+            <div class="cl"><x-m>y=2^x</x-m></div>
+            <div class="ar"><i></i><span>右移 1</span><span class="why">把 <x-m>x</x-m> 换成 <x-m>x-1</x-m></span></div>
+            <div class="cl"><x-m>y=2^{x-1}</x-m></div>
+            <div class="ar"><i></i><span>关于 x 轴翻折</span><span class="why">函数值整体取负</span></div>
+            <div class="cl"><x-m>y=-2^{x-1}</x-m></div>
+          </div>
+          <p class="st ans">解析式为 <x-m>y=-2^{x-1}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>把 <x-m>y=f(x)</x-m> 的图象关于 <x-m>y</x-m> 轴对称，再向下平移 2 个单位，求解析式。</div><div class="qt-a">
+          <p class="st">关于 <x-m>y</x-m> 轴翻折改的是输入，向下平移改的是输出。</p>
+          <div class="calc">
+            <div class="cl"><x-m>y=f(x)</x-m></div>
+            <div class="ar"><i></i><span>关于 y 轴翻折</span><span class="why">把 x 换成 −x</span></div>
+            <div class="cl"><x-m>y=f(-x)</x-m></div>
+            <div class="ar"><i></i><span>下移 2</span><span class="why">整体减 2</span></div>
+            <div class="cl"><x-m>y=f(-x)-2</x-m></div>
+          </div>
+          <p class="st ans">解析式为 <x-m>y=f(-x)-2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>说明怎样由 <x-m>y=f(x)</x-m> 的图象得到 <x-m>y=f(2x-1)</x-m> 的图象，写出两种不同的变换顺序。</div><div class="qt-a">
+          <p class="st">把 <x-m>f(2x-1)</x-m> 写成 <x-m>f(2(x-\frac12))</x-m>，就能看出平移量和伸缩量的关系。</p>
+          <p class="st">顺序一：先把 <x-m>y=f(x)</x-m> 向右平移 1 个单位，得 <x-m>y=f(x-1)</x-m>；再把横坐标缩短为原来的 <x-m>\frac12</x-m>（<x-m>x</x-m> 换成 <x-m>2x</x-m>），得 <x-m>y=f(2x-1)</x-m>。</p>
+          <p class="st">顺序二：先把横坐标缩短为原来的 <x-m>\frac12</x-m>，得 <x-m>y=f(2x)</x-m>；再向右平移 <x-m>\frac12</x-m> 个单位，得 <x-m>y=f\left(2\left(x-\frac12\right)\right)=f(2x-1)</x-m>。</p>
+          <p class="st ans">先右移 1 再横向压缩，或先横向压缩再右移 <x-m>\frac12</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch02-s5.html">← 2.5 三类基本函数的图象与性质</a>
+<a href="ch02.html">本章目录</a>
+<a href="ch02-s7.html">2.7 零点与函数模型 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

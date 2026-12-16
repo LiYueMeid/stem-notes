@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3 电磁感应定律 · 磁场与电磁感应 · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 磁场与电磁感应</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html">P3</a><a href="ph04.html">P4</a><a href="ph05.html" class="on">P5</a><a href="ph06.html">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">五</span>磁场与电磁感应</h1>
+  <nav class="secnav"><a href="ph05-s1.html">磁场与安培力</a><a href="ph05-s2.html">洛伦兹力与带电粒子</a><a href="ph05-s3.html" class="on" aria-current="page">电磁感应定律</a><a href="ph05-s4.html">楞次定律与自感</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">5.3 电磁感应定律</h3>
+  <div class="item">
+    <div class="name">法拉第定律<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>E=n\frac{\Delta\Phi}{\Delta t}</x-m></div>
+    <p class="note d">感应电动势与磁通量的变化率成正比。</p>
+    <p class="note">Φ=BS，S 是有效面积；n 是线圈匝数。</p>
+    <p class="use"><span class="k">用在</span>求平均电动势用 ΔΦ/Δt，求瞬时电动势用切割式。</p>
+    <div class="warn"><b>易错：</b>磁通量不变时电动势为零，与磁场强弱无关。</div>
+<details class="deriv"><summary>推导与依据</summary><p class="note">切割式 E = BLv 不是另一条独立公式，它是法拉第定律在“棒在动”这个特例下的展开。</p><div class="calc"><div class="cl">起点：法拉第定律 <x-m>E=\frac{\Delta\Phi}{\Delta t}</x-m></div><div class="ar"><i></i><span>写磁通量</span><span class="why">Φ = BS，B 不变时变化只来自面积</span></div><div class="cl"><x-m>\Delta\Phi=B\cdot\Delta S</x-m></div><div class="ar"><i></i><span>算面积增量</span><span class="why">棒移动 Δx 时扫过的面积是 L·Δx</span></div><div class="cl"><x-m>\Delta S=L\cdot\Delta x</x-m></div><div class="ar"><i></i><span>代回</span><span class="why">把面积增量代进法拉第定律</span></div><div class="cl"><x-m>E=\frac{B\cdot L\cdot\Delta x}{\Delta t}</x-m></div><div class="ar"><i></i><span>认出速度</span><span class="why">Δx/Δt 就是棒的速度 v</span></div><div class="cl"><x-m>E=BLv</x-m></div><div class="ar"><i></i><span>说明适用条件</span><span class="why">B、L、v 三者两两垂直时才没有 sinθ；不垂直要乘夹角的正弦</span></div><div class="cl">垂直时才是 BLv</div><div class="ar"><i></i><span>区分平均与瞬时</span><span class="why">ΔΦ/Δt 给的是平均电动势，BLv 用的 v 是瞬时速度，给的是瞬时值</span></div><div class="cl">两者对应不同问题</div></div><p class="note">为什么“磁通量不变时电动势为零”：公式里是 ΔΦ 而不是 Φ，稳恒磁场穿过不动线圈时 ΔΦ = 0，不管磁场多强都没有电动势。这一条解释了为什么强磁铁静止放在线圈上不产生电流。</p></details>
+  </div>
+  <div class="item">
+    <div class="name">切割式<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>E=BLv</x-m></div>
+    <p class="note d">导体棒切割磁感线时，电动势与速度成正比。</p>
+    <p class="note">B、L、v 三者两两垂直时成立；否则要乘 sinθ。</p>
+    <p class="use"><span class="k">用在</span>常用于导轨类问题，配合闭合电路欧姆定律求电流。</p>
+    <div class="warn"><b>易错：</b>v 是导体棒相对磁场的速度，不是外力速度。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>长 0.2 m 的导体棒以 5 m/s 垂直切割 0.5 T 的匀强磁场，求感应电动势。</div><div class="qt-a"><div class="calc"><div class="cl">解：L = 0.2 m，v = 5 m/s，B = 0.5 T，垂直切割</div><div class="ar"><i></i><span>选公式</span><span class="why">导体棒切割磁感线属于动生电动势，用 E = BLv</span></div><div class="cl">E = BLv</div><div class="ar"><i></i><span>代入</span><span class="why">三个量直接相乘，垂直时不用乘 sinθ</span></div><div class="cl">E = 0.5 × 0.2 × 5 = 0.5 V</div><div class="ar"><i></i><span>与另一个公式对比</span><span class="why">E = nΔΦ/Δt 求平均电动势，E = BLv 求瞬时电动势</span></div><div class="cl">瞬时电动势 0.5 V</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若回路总电阻 1 Ω，求感应电流。</div><div class="qt-a"><div class="calc"><div class="cl">解：E = 0.5 V，R = 1 Ω</div><div class="ar"><i></i><span>用闭合电路欧姆定律</span><span class="why">把感应电动势当成电源电动势处理</span></div><div class="cl">I = E/R</div><div class="ar"><i></i><span>代入</span><span class="why">分母是回路总电阻</span></div><div class="cl">I = 0.5 A</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>线圈 100 匝，面积 0.1 m²，磁场在 0.5 s 内由 0.2 T 均匀减到 0，求感应电动势。</div><div class="qt-a"><div class="calc"><div class="cl">解：n = 100，S = 0.1 m²，ΔB = 0.2 T，Δt = 0.5 s</div><div class="ar"><i></i><span>先算磁通量变化</span><span class="why">ΔΦ = ΔB·S，面积不变只有磁感应强度在变</span></div><div class="cl">ΔΦ = 0.2 × 0.1 = 0.02 Wb</div><div class="ar"><i></i><span>用法拉第定律</span><span class="why">E = nΔΦ/Δt，匝数不能漏</span></div><div class="cl">E = 100 × 0.02/0.5</div><div class="ar"><i></i><span>结果</span><span class="why">这是这段时间内的平均电动势</span></div><div class="cl">E = 4 V</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>导体棒匀速运动时，外力做功的功率与电功率有什么关系？</div><div class="qt-a"><div class="calc"><div class="cl">解：匀速运动时比较两种功率</div><div class="ar"><i></i><span>看平衡</span><span class="why">匀速说明外力与安培力等大反向</span></div><div class="cl">F外 = F安 = BIL</div><div class="ar"><i></i><span>算机械功率</span><span class="why">P = Fv，代入 BIL 得 BILv</span></div><div class="cl">P机 = BILv</div><div class="ar"><i></i><span>算电功率</span><span class="why">P = EI，而 E = BLv</span></div><div class="cl">P电 = BLv·I，与机械功率相同</div><div class="ar"><i></i><span>下结论</span><span class="why">机械能全部转化为电能，没有损耗</span></div><div class="cl">两者相等</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ph05-s2.html">← 5.2 洛伦兹力与带电粒子</a>
+<a href="ph05.html">本章目录</a>
+<a href="ph05-s4.html">5.4 楞次定律与自感 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

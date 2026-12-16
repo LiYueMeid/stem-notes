@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
-<body class="subj-phy">
+<body class="subj-phy has-rail">
 <header class="bar"><div class="bar-in">
   <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
   <span class="crumb">物理 · 曲线运动与万有引力</span>
@@ -17,25 +17,13 @@
 <div class="wrap"><main>
 <div class="page-head">
   <h1><span class="n">二</span>曲线运动与万有引力</h1>
-  <nav class="secnav"><a href="#s1">平抛运动</a><a href="#s2">圆周运动</a><a href="#s3">万有引力与天体</a></nav>
+  <nav class="secnav"><a href="ph02-s1.html">平抛运动</a><a href="ph02-s2.html">圆周运动</a><a href="ph02-s3.html">万有引力与天体</a></nav>
 </div>
 <section class="ch">
 <p class="lead">曲线运动的共同特征：合力与速度不在同一直线上。平抛是合力恒定，圆周是合力始终指向圆心，天体运动是万有引力提供向心力。抓住“合力方向”这一条，三类问题都能统一。</p>
 <p class="note flow">平抛、圆周、天体，本质都是“合力指向什么方向”。</p>
-  <h3 class="sec" id="s1">2.1 平抛运动</h3>
-<figure class="fig"><svg class="figsvg projectile" data-name="projectile" data-geo="36,26,412,290,-0.4,7.6,-0.5,5.4" data-w="470" data-h="340" data-anim="projectile" viewBox="0 0 470 340" width="470" height="340" role="img" aria-label="平抛运动的轨迹与速度分解"><rect x="0" y="0" width="470" height="340" fill="#ffffff"/><g class="fg"><line x1="108.1" y1="316" x2="108.1" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="159.6" y1="316" x2="159.6" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="211.1" y1="316" x2="211.1" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="262.6" y1="316" x2="262.6" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="314.1" y1="316" x2="314.1" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="365.6" y1="316" x2="365.6" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="417.1" y1="316" x2="417.1" y2="26" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="36" y1="242.3" x2="448" y2="242.3" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="36" y1="193.1" x2="448" y2="193.1" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="36" y1="144" x2="448" y2="144" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="36" y1="94.8" x2="448" y2="94.8" stroke="#dfe6ef" stroke-width="1"/>
-<line x1="36" y1="45.7" x2="448" y2="45.7" stroke="#dfe6ef" stroke-width="1"/>
-<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="36" y1="291.4" x2="448" y2="291.4"/><path class="hd" d="M448,291.4 L440,287.8 L440,295 Z" fill="#33465c" stroke="none"/></g>
+  
+<div class="sec-overview"><div class="sec-overview-head"><h3>本章小节</h3><a class="sec-full-link" href="ph02-full.html">整章连续阅读 / 打印 →</a></div><div class="sec-cards"><a class="sec-card" href="ph02-s1.html"><span class="sec-card-no">2.1</span><h4>平抛运动</h4><p></g>
 <g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="56.6" y1="316" x2="56.6" y2="26"/><path class="hd" d="M56.6,26 L53,34 L60.2,34 Z" fill="#33465c" stroke="none"/></g>
 <line x1="108.1" y1="296.3" x2="108.1" y2="286.5" stroke="#33465c" stroke-width="1"/>
 <text x="108.1" y="305.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
@@ -78,64 +66,9 @@
   <div class="item">
     <div class="name">分解式<span class="lbl">公式</span></div>
     <div class="fml"><x-m>x=v_0t\qquad y=\frac12gt^2\qquad v_y=gt</x-m></div>
-    <p class="note d">水平匀速、竖直自由落体，两方向独立。</p>
-    <p class="note">时间由竖直高度决定，与水平初速度无关，这是平抛题的第一判断。</p>
-  </div>
-  <div class="item">
-    <div class="name">两个角度<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>\tan\theta=\frac{v_y}{v_0}=\frac{gt}{v_0}\qquad \tan\alpha=\frac{y}{x}=\frac{gt}{2v_0}</x-m></div>
-    <p class="note d">速度方向与水平夹角的正切，是位移角正切的 2 倍。</p>
-    <p class="note">所以速度方向永远比位移方向“更陡”，两个角度不能混用。</p>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>小球以 10 m/s 水平抛出，下落高度 5 m，取 g=10，求水平位移与落地速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：v₀ = 10 m/s，h = 5 m，平抛</div><div class="ar"><i></i><span>先拆两个方向</span><span class="why">平抛的水平匀速、竖直自由落体互不影响，各自独立算</span></div><div class="cl">竖直：5 = ½×10×t²</div><div class="ar"><i></i><span>求时间</span><span class="why">时间只由竖直高度决定，与水平初速无关</span></div><div class="cl">t = 1 s</div><div class="ar"><i></i><span>求水平位移</span><span class="why">水平方向匀速，用 x = v₀t</span></div><div class="cl">x = 10 × 1 = 10 m</div><div class="ar"><i></i><span>求落地速度</span><span class="why">竖直分速度 gt，再与水平分量矢量合成</span></div><div class="cl">v = √(10² + 10²) = 10√2 m/s</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>小球从 5 m 高处水平抛出，初速度 20 m/s，取 g=10，求水平位移。</div><div class="qt-a"><div class="calc"><div class="cl">解：高度 5 m，初速 20 m/s</div><div class="ar"><i></i><span>先看时间</span><span class="why">高度没变，飞行时间就没变，仍为 1 s</span></div><div class="cl">t = 1 s</div><div class="ar"><i></i><span>水平位移</span><span class="why">时间相同，初速翻倍，位移也翻倍</span></div><div class="cl">x = 20 × 1 = 20 m</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>求例题中落地速度与水平方向的夹角。</div><div class="qt-a"><div class="calc"><div class="cl">解：落地时 v_y = 10 m/s，v₀ = 10 m/s</div><div class="ar"><i></i><span>用正切</span><span class="why">速度方向的角度看竖直分量比水平分量</span></div><div class="cl">tanθ = v_y / v₀ = 1</div><div class="ar"><i></i><span>得角</span><span class="why">正切为 1 对应 45°</span></div><div class="cl">θ = 45°</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>小球从 20 m 高处以 5 m/s 水平抛出，求落地时速度方向与水平夹角的正切。</div><div class="qt-a"><div class="calc"><div class="cl">解：h = 20 m，v₀ = 5 m/s</div><div class="ar"><i></i><span>先求时间</span><span class="why">由高度定时间，与初速无关</span></div><div class="cl">20 = ½×10×t² ⇒ t = 2 s</div><div class="ar"><i></i><span>求竖直分速度</span><span class="why">v_y = gt</span></div><div class="cl">v_y = 20 m/s</div><div class="ar"><i></i><span>求正切</span><span class="why">竖直分量除以水平分量</span></div><div class="cl">tanθ = 20/5 = 4</div></div></div></div>
-  </details>
-  <h3 class="sec" id="s2">2.2 圆周运动</h3>
-  <div class="item">
-    <div class="name">线量与角量<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>v=\omega r,\quad \omega=\frac{2\pi}{T}</x-m></div>
-    <p class="note d">线速度、角速度、周期三者互相换算。</p>
-    <p class="note">同轴转动角速度相同，皮带传动线速度相同，这是两类连接的判断依据。</p>
-  </div>
-  <div class="item">
-    <div class="name">向心力<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>F=m\frac{v^2}{r}=m\omega^2r</x-m></div>
-    <p class="note d">向心力是效果力，由合外力提供，不是额外多出来的力。</p>
-    <p class="note">列式时不要同时写向心力和提供它的力，否则会重复计算。</p>
-<details class="deriv"><summary>推导与依据</summary><p class="note">a = v²/r 是“速度方向在变”的必然结果。速度大小可以不变，但方向一变就有加速度，这一点靠矢量差才看得出来。</p><div class="calc"><div class="cl">目标：求匀速圆周运动的加速度</div><div class="ar"><i></i><span>看速度矢量</span><span class="why">速率不变，但速度方向一直变，所以速度是变化的</span></div><div class="cl">Δv ≠ 0，尽管 |v| 不变</div><div class="ar"><i></i><span>画矢量差</span><span class="why">两个时刻的速度首尾相接，Δv 指向圆心一侧</span></div><div class="cl">Δv 指向圆心</div><div class="ar"><i></i><span>用相似三角形</span><span class="why">速度三角形与位置三角形相似，对应边成比例</span></div><div class="cl"><x-m>\frac{|\Delta v|}{v}=\frac{|\Delta s|}{r}</x-m></div><div class="ar"><i></i><span>除以时间</span><span class="why">两边同除 Δt，左边是加速度，右边是速度</span></div><div class="cl"><x-m>a=\frac{v}{r}\cdot\frac{\Delta s}{\Delta t}=\frac{v^2}{r}</x-m></div><div class="ar"><i></i><span>换角速度</span><span class="why">用 v = ωr 代入，得到另一个常用形式</span></div><div class="cl"><x-m>a=\omega^2r</x-m></div><div class="ar"><i></i><span>乘以质量</span><span class="why">由牛顿第二定律，所需向心力 F = ma</span></div><div class="cl"><x-m>F=m\frac{v^2}{r}</x-m></div></div><p class="note">为什么向心力不是“新的一种力”：它只说明“需要的合力有多大、指向哪里”，具体由谁提供（绳的拉力、重力、摩擦力、万有引力）要看题目。列式时写成“某个力 = mv²/r”，而不是“某个力 + 向心力 = ...”，否则就重复计算了。</p></details>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>小球在长 0.5 m 的绳上做匀速圆周运动，线速度 2 m/s，球质量 1 kg，求向心加速度与绳的拉力。</div><div class="qt-a"><div class="calc"><div class="cl">解：r = 0.5 m，v = 2 m/s，m = 1 kg</div><div class="ar"><i></i><span>求向心加速度</span><span class="why">a = v²/r，速度平方除以半径</span></div><div class="cl">a = 4/0.5 = 8 m/s²</div><div class="ar"><i></i><span>找提供者</span><span class="why">向心力是效果力，必须由某个实际的力提供，这里是绳的拉力</span></div><div class="cl">T = ma</div><div class="ar"><i></i><span>代入</span><span class="why">水平面内拉力就是全部向心力</span></div><div class="cl">T = 8 N</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>若改为竖直平面内做圆周运动，最高点速度 2 m/s，求最高点绳的拉力。</div><div class="qt-a"><div class="calc"><div class="cl">解：竖直圆周，最高点 v = 2 m/s，r = 0.5 m</div><div class="ar"><i></i><span>列方程</span><span class="why">最高点重力与拉力同向，都指向圆心</span></div><div class="cl">T + mg = mv²/r</div><div class="ar"><i></i><span>代入</span><span class="why">mv²/r = 8 N，mg = 10 N</span></div><div class="cl">T = 8 − 10 = −2 N</div><div class="ar"><i></i><span>解读负值</span><span class="why">绳不能推，负号说明小球已经脱离圆周，2 m/s 小于最小速度</span></div><div class="cl">小球做不了这个圆周</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>质量 1 kg 的小球在长 0.5 m 的绳上做竖直平面内的圆周运动，求最高点绳刚好不松弛时的速度。</div><div class="qt-a"><div class="calc"><div class="cl">解：求最高点绳刚好不松弛的速度</div><div class="ar"><i></i><span>临界条件</span><span class="why">刚好不松弛就是拉力恰好为零，重力独自提供向心力</span></div><div class="cl">T = 0</div><div class="ar"><i></i><span>列方程</span><span class="why">只剩重力指向圆心</span></div><div class="cl">mg = mv²/r</div><div class="ar"><i></i><span>解出</span><span class="why">质量约掉</span></div><div class="cl">v = √(gr) = √5 m/s</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>两轮用皮带连接，半径之比 2:1，求角速度之比。</div><div class="qt-a"><div class="calc"><div class="cl">解：皮带连接，半径比 2:1</div><div class="ar"><i></i><span>找不变量</span><span class="why">皮带传动不滑动，两轮边缘的线速度相同</span></div><div class="cl">ω₁r₁ = ω₂r₂</div><div class="ar"><i></i><span>求比值</span><span class="why">角速度与半径成反比</span></div><div class="cl">ω₁:ω₂ = r₂:r₁ = 1:2</div></div></div></div>
-  </details>
-  <h3 class="sec" id="s3">2.3 万有引力与天体</h3>
-  <div class="item">
-    <div class="name">万有引力<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>F=G\frac{m_1m_2}{r^2}</x-m></div>
-    <p class="note d">两质点间的引力，方向沿连线。</p>
-    <p class="note">r 是球心距，不是表面距离；在地表附近 <x-m>mg=G\frac{Mm}{R^2}</x-m>。</p>
-<details class="deriv"><summary>推导与依据</summary><p class="note">“黄金代换”这个外号不神秘：它就是“地表物体受到的重力等于万有引力”这一句近似，把 GM 换成 gR²。</p><div class="calc"><div class="cl">起点：物体在地表附近 <x-m>mg=G\frac{Mm}{R^2}</x-m></div><div class="ar"><i></i><span>约掉质量</span><span class="why">两边的 m 是同一个物体，可以消去，说明 g 与物体质量无关</span></div><div class="cl"><x-m>g=\frac{GM}{R^2}</x-m></div><div class="ar"><i></i><span>反解</span><span class="why">把 GM 单独表示出来，这是解题时常用的替换</span></div><div class="cl"><x-m>GM=gR^2</x-m></div><div class="ar"><i></i><span>看用途</span><span class="why">题目只给 g 和 R 而不给 M 时，用它替换掉 GM</span></div><div class="cl">黄金代换</div><div class="ar"><i></i><span>明确适用条件</span><span class="why">必须是在星球表面或附近，且忽略自转；离表面很远时 g 不再是地表值</span></div><div class="cl">只在地表附近成立</div><div class="ar"><i></i><span>说明 r 的含义</span><span class="why">公式里的 r 是球心距，地表时等于星球半径 R</span></div><div class="cl">r = R + 高度</div></div><p class="note">为什么可以忽略自转：地球自转需要的向心力比重力小两个数量级，所以“重力≈万有引力”是个很好的近似。但正因如此，赤道与两极的 g 略有差别，赤道稍小——这一点在精密问题里不能忽略。</p></details>
-  </div>
-  <div class="item">
-    <div class="name">卫星运动<span class="lbl">公式</span></div>
-    <div class="fml"><x-m>G\frac{Mm}{r^2}=m\frac{v^2}{r}=m\frac{4\pi^2}{T^2}r</x-m></div>
-    <p class="note d">万有引力提供向心力，是“一个方程解决所有卫星”的关键。</p>
-    <p class="note">由此得 <x-m>v=\sqrt{\frac{GM}{r}}</x-m>，<x-m>T=2\pi\sqrt{\frac{r^3}{GM}}</x-m>。半径越大，速度越小，周期越大。</p>
-  </div>
-  <details class="qbox">
-    <summary>典型题与变式 · 4 道</summary>
-    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>地球半径 6400 km，表面重力加速度 10 m/s²，求地球质量（G=6.67×10⁻¹¹）。</div><div class="qt-a"><div class="calc"><div class="cl">解：R = 6.4×10⁶ m，g = 10 m/s²，求 M</div><div class="ar"><i></i><span>用黄金代换</span><span class="why">地表物体重力近似等于万有引力，这条式子把 M 与 g 连起来</span></div><div class="cl">mg = GMm/R²</div><div class="ar"><i></i><span>解出 M</span><span class="why">m 约掉，M = gR²/G</span></div><div class="cl">M = 10 × (6.4×10⁶)² / 6.67×10⁻¹¹</div><div class="ar"><i></i><span>估数量级</span><span class="why">先算 (6.4)² ≈ 41，再配 10 的幂次</span></div><div class="cl">M ≈ 6.1×10²⁴ kg</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>某卫星轨道半径为地球半径的 2 倍，求其线速度与第一宇宙速度之比。</div><div class="qt-a"><div class="calc"><div class="cl">解：轨道半径 r = 2R，求 v 与 v₁ 之比</div><div class="ar"><i></i><span>写速度公式</span><span class="why">万有引力提供向心力，解出 v ∝ 1/√r</span></div><div class="cl">v = √(GM/r)</div><div class="ar"><i></i><span>对比近地卫星</span><span class="why">第一宇宙速度对应 r = R</span></div><div class="cl">v/v₁ = √(R/2R)</div><div class="ar"><i></i><span>化简</span><span class="why">根号下是 1/2</span></div><div class="cl">= √2/2</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>求近地卫星的周期（R=6400 km，g=10）。</div><div class="qt-a"><div class="calc"><div class="cl">解：近地卫星，r ≈ R = 6.4×10⁶ m</div><div class="ar"><i></i><span>列向心力方程</span><span class="why">近地时万有引力近似等于 mg，直接用 g 比用 GM 方便</span></div><div class="cl">mg = m(4π²/T²)R</div><div class="ar"><i></i><span>解出 T</span><span class="why">m 约掉，T = 2π√(R/g)</span></div><div class="cl">T = 2π√(6.4×10⁶/10) ≈ 2π×800 s</div><div class="ar"><i></i><span>换算单位</span><span class="why">秒除以 60 换成分钟</span></div><div class="cl">≈ 84 min</div></div></div></div>
-    <div class="qt"><div class="qt-q"><span class="tag">变式</span>同质量的两颗卫星，轨道半径之比 1:4，求周期之比。</div><div class="qt-a"><div class="calc"><div class="cl">解：轨道半径比 1:4，求周期比</div><div class="ar"><i></i><span>用开普勒第三定律</span><span class="why">T² ∝ r³，所以 T ∝ r^(3/2)</span></div><div class="cl">T ∝ r^(3/2)</div><div class="ar"><i></i><span>代入比值</span><span class="why">半径 4 倍，周期是 4^(3/2) = 8 倍</span></div><div class="cl">T₁:T₂ = 1:8</div></div></div></div>
-  </details>
+    <p class="note d">水平匀速、竖直自由落体，两方向独立。</p><div class="sec-card-meta">2 个条目 · 4 道题 · 1 幅图</div></a><a class="sec-card" href="ph02-s2.html"><span class="sec-card-no">2.2</span><h4>圆周运动</h4><p>线速度、角速度、周期三者互相换算。</p><div class="sec-card-meta">2 个条目 · 4 道题</div></a><a class="sec-card" href="ph02-s3.html"><span class="sec-card-no">2.3</span><h4>万有引力与天体</h4><p>两质点间的引力，方向沿连线。</p><div class="sec-card-meta">2 个条目 · 4 道题</div></a></div></div>
+</section>
+
 <section class="ch caselist">
 <h2 style="font-size:22px">常见情形速查</h2>
 <p class="note">同一类计算，条件一变算法就变。这张表按“情形 → 判断 → 算法 → 最小例子”排，做错时先在这里找自己漏了哪一行。</p>
@@ -220,10 +153,12 @@
   
 </nav>
 <p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
-</main></div>
+</main>
+</div>
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/math.js"></script>
 <script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
 <script src="assets/symbols.js"></script>
 <script src="assets/qa.js"></script>
 <script src="assets/nav.js"></script>
@@ -231,4 +166,5 @@
 <script src="assets/fx.js"></script>
 <script src="assets/guide.js"></script>
 <script src="assets/assoc.js"></script>
-</body></html>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 基本导数公式 · 三 导数 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">三 导数</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" class="on" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">三</span>导数</h1>
+  <nav class="secnav"><a href="ch03-s1.html">3.1 定义与几何意义</a><a href="ch03-s2.html" class="on" aria-current="page">3.2 基本导数公式</a><a href="ch03-s3.html">3.3 切线问题</a><a href="ch03-s4.html">3.4 单调性、极值与最值</a><a href="ch03-s5.html">3.5 导数不等式（放缩）</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">3.2 基本导数公式</h3>
+      <p class="note">逐点用定义求导太慢。函数的变化有规律，常见函数的导数可以先用定义算出来，再作为公式直接使用；更多的函数靠四则运算和复合，由这些公式拼出来。这一节先把常数、幂、三角、指数、对数这几类基本函数的导数算清楚，再整理和、差、积、商的求导法则与复合函数的链式法则。公式表中的每一条都有来由，推导过程比结论更值得看一遍。</p>
+
+      <div class="item">
+        <div class="name">常函数与幂函数的导数<span class="lbl">公式</span></div>
+        <p class="note">常函数的图象是水平直线，斜率处处为 0。用定义验证：<x-m>f(x)=C</x-m> 时，<x-m>f(x+\Delta x)-f(x)=C-C=0</x-m>，差商恒为 0，所以 <x-m>C'=0</x-m>。自变量的一次函数 <x-m>y=x</x-m> 也类似，<x-m>\frac{(x+\Delta x)-x}{\Delta x}=1</x-m>，故 <x-m>(x)'=1</x-m>。</p>
+        <p class="note">平方函数的导数在 3.1 节已经算过：<x-m>(x^2)'=2x</x-m>。立方函数用同样的方式展开，<x-m>\frac{(x+h)^3-x^3}{h}=\frac{3x^2h+3xh^2+h^3}{h}=3x^2+3xh+h^2</x-m>，令 <x-m>h\to0</x-m> 得 <x-m>(x^3)'=3x^2</x-m>。一般来说，设 <x-m>n</x-m> 是正整数，由二项式定理（见 <a href="ch10-s3.html">10.3 二项式定理</a>）</p>
+        <div class="fml"><x-m>(x+h)^n=x^n+nx^{n-1}h+\binom n2x^{n-2}h^2+\cdots+h^n</x-m></div>
+        <p class="note">减去 <x-m>x^n</x-m> 再除以 <x-m>h</x-m>，得 <x-m>nx^{n-1}+\binom n2x^{n-2}h+\cdots+h^{n-1}</x-m>。后面每一项都含有 <x-m>h</x-m> 的正次幂，当 <x-m>h\to0</x-m> 时它们都趋于 0，只剩第一项 <x-m>nx^{n-1}</x-m>。所以</p>
+        <div class="fml"><x-m>(x^n)'=nx^{n-1}\qquad(n\ \text{为正整数})</x-m></div>
+        <p class="note">“把指数搬到前面作系数，指数减一”说的就是这条式子，依据是展开后除一次 <x-m>h</x-m> 剩下的第一项系数。同一模式对负整数和分数指数也成立：3.1 节用定义算出的 <x-m>\left(\frac1x\right)'=-\frac{1}{x^2}</x-m> 与 <x-m>(\sqrt x)'=\frac{1}{2\sqrt x}</x-m>，分别对应 <x-m>n=-1</x-m> 和 <x-m>n=\frac12</x-m> 时公式给出的结果；一般有理数指数的证明要等学完 2.6 节的链式法则和 2.3 节的指数对数后，由 <x-m>x^n=e^{n\ln x}</x-m> 得到。现在计算时可以统一使用</p>
+        <div class="fml"><x-m>(x^n)'=nx^{n-1}\qquad(x\ \text{的取值使}\ x^n\ \text{及其导数有定义})</x-m></div>
+        <p class="note">定义域要随指数检查：<x-m>x^3</x-m> 在全体实数上有定义；<x-m>\sqrt x=x^{1/2}</x-m> 只在 <x-m>x\ge0</x-m> 上有定义，而导函数 <x-m>\frac{1}{2\sqrt x}</x-m> 的定义域是 <x-m>x\gt0</x-m>；<x-m>x^{-1}</x-m> 的定义域是 <x-m>x\ne0</x-m>。写结果时，定义域跟着原函数走，不跟着公式的形式走。</p>
+        <div class="eg"><span class="q">例：<x-m>(x^5)'=5x^4</x-m>，<x-m>(x^7)'=7x^6</x-m>，<x-m>(x^{-2})'=-2x^{-3}=-\frac{2}{x^3}</x-m>，<x-m>(\sqrt x)'=\frac{1}{2\sqrt x}</x-m>（<x-m>x\gt0</x-m>）。对 <x-m>x^2+x^3</x-m> 这样的和，下一小节的线性法则给出 <x-m>(x^2+x^3)'=2x+3x^2</x-m>。</span></div>
+        <p class="note">指数与对数的运算法则（例如 <x-m>x^{1/2}=\sqrt x</x-m>、<x-m>x^{-1}=\frac1x</x-m>）在 <a href="ch02-s4.html">2.4 指数与对数运算</a>里复习过，分数指数和负指数的转换是解决根式、分式求导的常用准备。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">正弦与余弦的导数<span class="lbl">公式</span></div>
+        <p class="note">三角函数里，角用弧度制度量（见 <a href="ch04-s1.html">4.1 弧度制与扇形</a>），这样角的大小就是单位圆上对应弧的长度。设 <x-m>y=\sin x</x-m>，由和角公式（见 <a href="ch04-s4.html">4.4 和角公式</a>）</p>
+        <div class="fml"><x-m>\sin(x+h)-\sin x=\sin x(\cos h-1)+\cos x\sin h</x-m></div>
+        <p class="note">两边除以 <x-m>h</x-m>，得 <x-m>\frac{\sin(x+h)-\sin x}{h}=\sin x\cdot\frac{\cos h-1}{h}+\cos x\cdot\frac{\sin h}{h}</x-m>。这里需要两个极限：当 <x-m>h\to0</x-m> 时，<x-m>\frac{\sin h}{h}\to1</x-m>，<x-m>\frac{\cos h-1}{h}\to0</x-m>。第一个 lim 可以由单位圆中的面积关系 <x-m>\sin h\lt h\lt\tan h</x-m>（<x-m>0\lt h\lt\frac\pi2</x-m>）得到：除以 <x-m>h</x-m> 得 <x-m>\cos h\lt\frac{\sin h}{h}\lt1</x-m>，而 <x-m>\cos h\to1</x-m>；对 <x-m>h\lt0</x-m>，由正弦与余弦的奇偶性得到相同极限。第二个极限用半角公式：<x-m>\frac{\cos h-1}{h}=-\frac{2\sin^2(h/2)}{h}=-\sin\frac h2\cdot\frac{\sin(h/2)}{h/2}</x-m>，两个因子分别趋于 0 和 1，所以极限为 0。将这两个极限代入，</p>
+        <div class="fml"><x-m>(\sin x)'=\sin x\cdot0+\cos x\cdot1=\cos x</x-m></div>
+        <p class="note">余弦函数用和角公式 <x-m>\cos(x+h)=\cos x\cos h-\sin x\sin h</x-m> 同样计算：<x-m>\frac{\cos(x+h)-\cos x}{h}=\cos x\cdot\frac{\cos h-1}{h}-\sin x\cdot\frac{\sin h}{h}</x-m>，令 <x-m>h\to0</x-m> 得 <x-m>(\cos x)'=-\sin x</x-m>。负号来自和角公式里的减号，这是最容易丢的地方。</p>
+        <div class="fml"><x-m>(\sin x)'=\cos x,\qquad(\cos x)'=-\sin x</x-m></div>
+        <p class="note">这两个公式只在角的单位为弧度时成立。若角用度作单位，<x-m>\sin x^\circ</x-m> 的导数会多出 <x-m>\frac{\pi}{180}</x-m> 这个系数，形式不简洁，所以微积分一律用弧度。</p>
+        <p class="note">几何上可以检查一次：<x-m>\sin x</x-m> 在 <x-m>x=0</x-m> 处的导数是 <x-m>\cos0=1</x-m>，曲线在原点附近与直线 <x-m>y=x</x-m> 相切；<x-m>\cos x</x-m> 在 <x-m>x=0</x-m> 处的导数是 <x-m>-\sin0=0</x-m>，曲线在 <x-m>(0,1)</x-m> 处有水平切线，与余弦图象在该点取最大值一致。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">自然底数 e 与指数、对数的导数<span class="lbl">公式</span></div>
+        <p class="note">设 <x-m>a\gt0</x-m> 且 <x-m>a\ne1</x-m>，求 <x-m>a^x</x-m> 的导数。差商提出公共因子 <x-m>a^x</x-m> 后，剩下一个只与 <x-m>a</x-m> 有关、与 <x-m>x</x-m> 无关的极限：</p>
+        <div class="fml"><x-m>\frac{a^{x+h}-a^x}{h}=a^x\cdot\frac{a^h-1}{h},\qquad (a^x)'=a^x\lim_{h\to0}\frac{a^h-1}{h}</x-m></div>
+        <p class="note">这个极限记作 <x-m>L(a)</x-m>。取 <x-m>a=2</x-m> 时约等于 <x-m>0.693</x-m>，取 <x-m>a=3</x-m> 时约等于 <x-m>1.099</x-m>，是一个随 <x-m>a</x-m> 缓慢增大的数。满足 <x-m>L(a)=1</x-m> 的底数 <x-m>a</x-m> 记作 <x-m>e</x-m>，它是数学里的自然底数，<x-m>e\approx2.71828</x-m>；<a href="ch02-s4.html">2.4 节</a>已经把它作为自然对数的底介绍过。由定义，<x-m>(e^x)'=e^x</x-m>，指数函数 <x-m>e^x</x-m> 的导数就是它本身。满足 <x-m>y'=y</x-m> 的函数并不只有 <x-m>e^x</x-m>：对任意常数 <x-m>C</x-m>，<x-m>y=Ce^x</x-m> 的导数仍是它自己，<x-m>e^x</x-m> 只是其中 <x-m>C=1</x-m> 的一个。公式表里单列 <x-m>e^x</x-m>，是因为它底数为 <x-m>e</x-m>、系数为 1，形式最简洁。</p>
+        <p class="note">对一般的 <x-m>a</x-m>，用对数的定义把 <x-m>a^h</x-m> 写成 <x-m>e^{h\ln a}</x-m>（<x-m>\ln a</x-m> 表示“<x-m>e</x-m> 的多少次方等于 <x-m>a</x-m>”，条件是 <x-m>a\gt0</x-m>）。令 <x-m>t=h\ln a</x-m>，当 <x-m>h\to0</x-m> 时 <x-m>t\to0</x-m>，于是</p>
+        <div class="fml"><x-m>\frac{a^h-1}{h}=\frac{e^{h\ln a}-1}{h}=\ln a\cdot\frac{e^t-1}{t}\to\ln a</x-m></div>
+        <p class="note">最后一步用了 <x-m>e</x-m> 的选取使 <x-m>\frac{e^t-1}{t}\to1</x-m>。因此 <x-m>L(a)=\ln a</x-m>，指数函数的导数公式为</p>
+        <div class="fml"><x-m>(a^x)'=a^x\ln a,\qquad(a\gt0,\ a\ne1)</x-m></div>
+        <p class="note">对数函数的导数也有一个极限算法。设 <x-m>y=\ln x</x-m>（<x-m>x\gt0</x-m>），</p>
+        <div class="fml"><x-m>\frac{\ln(x+h)-\ln x}{h}=\frac1h\ln\left(1+\frac hx\right)=\frac1x\cdot\frac{\ln(1+u)}{u},\qquad u=\frac hx</x-m></div>
+        <p class="note">记 <x-m>s=\ln(1+u)</x-m>，则 <x-m>e^s=1+u</x-m>，<x-m>u=e^s-1</x-m>；当 <x-m>u\to0</x-m> 时 <x-m>s\to0</x-m>，所以 <x-m>\frac{\ln(1+u)}{u}=\frac{s}{e^s-1}\to1</x-m>，这个结论与 <x-m>\frac{e^t-1}{t}\to1</x-m> 是同一件事。代入得 <x-m>(\ln x)'=\frac1x</x-m>。以 <x-m>a</x-m> 为底的对数用换底公式 <x-m>\log_a x=\frac{\ln x}{\ln a}</x-m>（<x-m>\ln a</x-m> 是常数），除以常数不改变求导的规则，得到 <x-m>(\log_a x)'=\frac{1}{x\ln a}</x-m>。</p>
+        <div class="fml"><x-m>(\ln x)'=\frac1x\ (x\gt0),\qquad(\log_a x)'=\frac{1}{x\ln a}\ (x\gt0,\ a\gt0,\ a\ne1)</x-m></div>
+        <p class="note">这几条公式里的定义域需要留意：<x-m>a^x</x-m> 对一切实数 <x-m>x</x-m> 有定义，<x-m>\ln x</x-m> 和 <x-m>\log_a x</x-m> 只在 <x-m>x\gt0</x-m> 时有定义。指数函数、对数函数的图象与性质见 <a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">和、差、积、商的求导法则<span class="lbl">法则</span></div>
+        <p class="note">设 <x-m>u</x-m> 和 <x-m>v</x-m> 都在 <x-m>x</x-m> 处可导。两个函数相加，差商是各自差商的和：<x-m>\frac{[u(x+h)+v(x+h)]-[u(x)+v(x)]}{h}=\frac{u(x+h)-u(x)}h+\frac{v(x+h)-v(x)}h</x-m>，令 <x-m>h\to0</x-m>，得到 <x-m>(u+v)'=u'+v'</x-m>。减法同理，数乘也可以提出常数，于是</p>
+        <div class="fml"><x-m>(u\pm v)'=u'\pm v',\qquad(Cu)'=Cu'\quad(C\ \text{为常数})</x-m></div>
+        <p class="note">用这两条可以逐项求导，例如 <x-m>(x^3-3x+2)'=3x^2-3</x-m>，因为常数的导数为 0；<x-m>(2\sin x-3e^x)'=2\cos x-3e^x</x-m>。</p>
+        <p class="note">乘积的导数不能把两个导数相乘。设 <x-m>\Delta u=u(x+h)-u(x)</x-m>，<x-m>\Delta v=v(x+h)-v(x)</x-m>，在 <x-m>u(x+h)v(x+h)-u(x)v(x)</x-m> 中插入 <x-m>u(x)v(x+h)</x-m> 再减去它：</p>
+        <div class="fml"><x-m>\frac{u(x+h)v(x+h)-u(x)v(x)}{h}=\frac{\Delta u}{h}\cdot v(x+h)+u(x)\cdot\frac{\Delta v}{h}</x-m></div>
+        <p class="note">当 <x-m>h\to0</x-m> 时，第一个因子趋于 <x-m>u'(x)</x-m>，第二个因子趋于 <x-m>v'(x)</x-m>。这里还用了 <x-m>v(x+h)\to v(x)</x-m>：可导的函数在该点连续，这一结论在 3.1 节已经说明。因此</p>
+        <div class="fml"><x-m>(uv)'=u'v+uv'</x-m></div>
+        <p class="note">式子读作“前导乘后不导，加前不导乘后导”，两项分别是“只有 <x-m>u</x-m> 在变”和“只有 <x-m>v</x-m> 在变”带来的变化。三个函数相乘时，用两次乘积法则得 <x-m>(uvw)'=u'vw+uv'w+uvw'</x-m>。例如 <x-m>(x^2\sin x)'=2x\sin x+x^2\cos x</x-m>，<x-m>(xe^x)'=e^x+xe^x=(x+1)e^x</x-m>。</p>
+        <p class="note">商的导数需要把分母通分。设 <x-m>v(x)\ne0</x-m>，</p>
+        <div class="fml"><x-m>\frac{\frac{u(x+h)}{v(x+h)}-\frac{u(x)}{v(x)}}{h}=\frac{\frac{[u(x+h)-u(x)]v(x)-u(x)[v(x+h)-v(x)]}{h}}{v(x+h)v(x)}</x-m></div>
+        <p class="note">分子第一项来自 <x-m>u</x-m> 的变化，第二项来自 <x-m>v</x-m> 的变化；令 <x-m>h\to0</x-m>，分母趋于 <x-m>v(x)^2</x-m>，分子趋于 <x-m>u'(x)v(x)-u(x)v'(x)</x-m>，所以</p>
+        <div class="fml"><x-m>\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\qquad(v\ne0)</x-m></div>
+        <p class="note">分母是原来分母的平方，分子的顺序是“上导下不导，减去上不导下导”。例如 <x-m>\left(\frac{e^x}{x}\right)'=\frac{e^x\cdot x-e^x\cdot1}{x^2}=\frac{e^x(x-1)}{x^2}</x-m>（<x-m>x\ne0</x-m>）。这些运算法则与 <a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a>配合，可以处理各种初等函数的求导。</p>
+        <div class="warn"><b>易错：</b>乘积的导数是 <x-m>u'v+uv'</x-m>，不能写成 <x-m>u'v'</x-m>；商的导数是 <x-m>\frac{u'v-uv'}{v^2}</x-m>，分子两项的顺序不能反，也不能把分母写成 <x-m>v</x-m>。先用定义验证 <x-m>u=1</x-m> 的情形，可以检查商的公式：<x-m>\left(\frac1v\right)'=\frac{0\cdot v-1\cdot v'}{v^2}=-\frac{v'}{v^2}</x-m>，和 3.1 节对 <x-m>\frac1x</x-m> 的结果一致。</div>
+      </div>
+
+      <div class="item">
+        <div class="name">复合函数与链式法则<span class="lbl">法则</span></div>
+        <p class="note">实际题目里的函数经常是“函数里面套函数”。例如 <x-m>y=(2x+1)^5</x-m> 可以看成外层 <x-m>u^5</x-m> 与内层 <x-m>u=2x+1</x-m> 的组合；<x-m>y=\ln(2x+1)</x-m> 是外层 <x-m>\ln u</x-m> 与同一个内层的组合。写成 <x-m>y=f(u)</x-m>、<x-m>u=g(x)</x-m>，则 <x-m>y=f(g(x))</x-m> 称为复合函数，<x-m>u</x-m> 是中间变量。</p>
+        <p class="note">若 <x-m>u</x-m> 的变化量是 <x-m>\Delta u</x-m>，<x-m>y</x-m> 的变化量是 <x-m>\Delta y</x-m>，在 <x-m>\Delta u\ne0</x-m> 时可以把差商写成两段相乘：<x-m>\frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}</x-m>。当 <x-m>\Delta x\to0</x-m> 时，<x-m>\Delta u\to0</x-m>，前一段趋于外层在 <x-m>u</x-m> 处的导数 <x-m>f'(u)</x-m>，后一段趋于内层导数 <x-m>g'(x)</x-m>，所以</p>
+        <div class="fml"><x-m>y'=f'(g(x))\cdot g'(x)</x-m></div>
+        <p class="note">读法是“外层导数乘内层导数”。外层导数要在 <x-m>u=g(x)</x-m> 处取值，不是在外层原来的自变量处取值。严格证明要处理 <x-m>\Delta u=0</x-m> 的点，结论仍然成立，高中阶段用上面的乘法理解即可。</p>
+        <p class="note">把常见的复合拆开看：<x-m>y=(2x+1)^5</x-m> 的外层是 <x-m>u^5</x-m>，导数为 <x-m>5u^4</x-m>；内层导数为 2，所以 <x-m>y'=5(2x+1)^4\cdot2=10(2x+1)^4</x-m>，内层的 2 不能漏。<x-m>y=\ln(2x+1)</x-m> 的外层导数是 <x-m>\frac1u</x-m>，内层导数是 2，所以 <x-m>y'=\frac{2}{2x+1}</x-m>；<x-m>y=e^{3x}</x-m> 得 <x-m>y'=3e^{3x}</x-m>；<x-m>y=\sin 2x</x-m> 得 <x-m>y'=2\cos 2x</x-m>；<x-m>y=\ln(x^2+1)</x-m> 得 <x-m>y'=\frac{2x}{x^2+1}</x-m>。复合有三层时逐层相乘，例如 <x-m>y=e^{\sin 2x}</x-m>：外层 <x-m>e^u</x-m> 乘中间层 <x-m>\cos v</x-m> 再乘内层 2，得 <x-m>y'=e^{\sin 2x}\cdot\cos2x\cdot2</x-m>。</p>
+        <div class="warn"><b>易错：</b>外层导数里的字母要换成内层表达式，内层导数要乘上。还要分清 <x-m>\sin^2x</x-m> 与 <x-m>\sin(x^2)</x-m>：前者是 <x-m>(\sin x)^2</x-m>，导数为 <x-m>2\sin x\cos x</x-m>；后者先对正弦求导再乘 <x-m>x^2</x-m> 的导数，得 <x-m>2x\cos(x^2)</x-m>。题目中看到 <x-m>\ln x^2</x-m> 这类式子，先确认括号指的是什么，再动笔。</div>
+        <p class="note">三角函数的和角与倍角关系见 <a href="ch04-s4.html">4.4</a>，指数函数与对数函数的性质见 <a href="ch02-s5.html">2.5</a>。后面处理 <x-m>e^{x^2}</x-m>、<x-m>\ln(x+\sqrt{x^2+1})</x-m> 这类更长的复合式，方法都相同：从外向内分层，每层求导相乘。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">先化简再求导<span class="lbl">技巧</span></div>
+        <p class="note">求导之前，先看定义域和式子结构，能化简的化简要放在求导之前。这样既少算一层乘积或商，也不容易把定义域弄丢。例如 <x-m>y=\frac{x^2+3x}{x}</x-m> 的定义域是 <x-m>x\ne0</x-m>，在这个范围内 <x-m>y=x+3</x-m>，所以 <x-m>y'=1</x-m>；但导数 <x-m>y'=1</x-m> 的定义域仍然是 <x-m>x\ne0</x-m>，因为原来的函数在 <x-m>x=0</x-m> 处没有定义。化简会改变式子的外形，不会把原函数没定义的点补回来。</p>
+        <p class="note">对数里的平方常这样处理。函数 <x-m>y=\ln(x^2)</x-m> 的定义域是 <x-m>x\ne0</x-m>，此时 <x-m>x^2=|x|^2</x-m>，所以 <x-m>\ln(x^2)=2\ln|x|</x-m>。对 <x-m>x\ne0</x-m> 求导得 <x-m>y'=\frac{2}{x}</x-m>。当 <x-m>x\lt0</x-m> 时，<x-m>|x|=-x</x-m>，<x-m>\ln|x|=\ln(-x)</x-m>，由链式法则 <x-m>(\ln(-x))'=\frac1{-x}\cdot(-1)=\frac1x</x-m>，所以</p>
+        <div class="fml"><x-m>(\ln|x|)'=\frac1x\qquad(x\ne0)</x-m></div>
+        <p class="note">这条式子两边对 <x-m>x\ne0</x-m> 都成立，但很多题目会把它简写成 <x-m>(\ln x)'=\frac1x</x-m>，这时默认定义域已经限制在 <x-m>x\gt0</x-m>。若原题里出现 <x-m>\ln x</x-m>，就不能把 <x-m>x</x-m> 拿到负半轴上使用；出现 <x-m>\ln(x^2)</x-m> 或 <x-m>\ln|x|</x-m> 时，才可以在 <x-m>x\ne0</x-m> 上求导。绝对值的作用是把负数也装进对数的定义域，复习见 <a href="ch01-s6.html">1.6 绝对值不等式</a>。</p>
+        <p class="note">根式与分数指数的互化也是同类准备：<x-m>y=x^2\sqrt x</x-m> 的定义域是 <x-m>x\ge0</x-m>，当 <x-m>x\gt0</x-m> 时写成 <x-m>x^{5/2}</x-m>，导数为 <x-m>\frac52x^{3/2}=\frac52x\sqrt x</x-m>。在 <x-m>x=0</x-m> 处右导数为 0，但通常求导公式在开区间 <x-m>x\gt0</x-m> 上使用，不必把端点写进导函数定义域。</p>
+        <p class="note">一般指数的幂函数也可以从这条思路得到导数公式。对 <x-m>x\gt0</x-m> 和实数 <x-m>n</x-m>，有 <x-m>x^n=e^{n\ln x}</x-m>，由链式法则得 <x-m>(x^n)'=e^{n\ln x}\cdot\frac{n}{x}=nx^{n-1}</x-m>。这给 3.2 节开头公式表中一般指数的情形补上了依据；底数为负或指数为分数时，定义域要按原式单独检查。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex">
+          <div class="qt-q"><span class="tag">例</span>求 <x-m>y=x^2\ln x</x-m> 的导数。</div>
+          <div class="qt-a">
+            <p class="st">这是两个函数的乘积，定义域要求 <x-m>x\gt0</x-m>。用乘积法则，前导后不导加前不导后导。</p>
+            <div class="calc">
+              <div class="cl"><x-m>y=x^2\ln x</x-m></div>
+              <div class="ar"><i></i><span>乘积法则</span><span class="why"><x-m>(uv)'=u'v+uv'</x-m>；这里 <x-m>u=x^2</x-m>，<x-m>v=\ln x</x-m></span></div>
+              <div class="cl"><x-m>y'=(x^2)'\ln x+x^2(\ln x)'</x-m></div>
+              <div class="ar"><i></i><span>逐项求导</span><span class="why"><x-m>(x^2)'=2x</x-m>，<x-m>(\ln x)'=\frac1x</x-m></span></div>
+              <div class="cl"><x-m>=2x\ln x+x^2\cdot\frac1x</x-m></div>
+              <div class="ar"><i></i><span>化简</span><span class="why"><x-m>x^2\cdot\frac1x=x</x-m></span></div>
+              <div class="cl"><x-m>=2x\ln x+x</x-m></div>
+            </div>
+            <p class="st ans"><x-m>y'=2x\ln x+x\ (x\gt0)</x-m>。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>求 <x-m>y=\ln(2x+1)</x-m> 与 <x-m>y=e^{3x}</x-m> 的导数。</div>
+          <div class="qt-a">
+            <p class="st">两个都是复合函数，外层求导后要乘内层导数。</p>
+            <p class="st"><x-m>y=\ln(2x+1)</x-m> 的定义域是 <x-m>x\gt-\frac12</x-m>。外层是 <x-m>\ln u</x-m>，内层 <x-m>u=2x+1</x-m>，所以 <x-m>y'=\frac1{2x+1}\cdot2=\frac{2}{2x+1}</x-m>。</p>
+            <p class="st"><x-m>y=e^{3x}</x-m> 的外层是 <x-m>e^u</x-m>，内层导数 3，所以 <x-m>y'=e^{3x}\cdot3=3e^{3x}</x-m>。</p>
+            <p class="st ans"><x-m>\frac{2}{2x+1}</x-m>，<x-m>3e^{3x}</x-m>。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>求 <x-m>y=\frac{x}{\ln x}</x-m> 的导数。</div>
+          <div class="qt-a">
+            <p class="st">商的分子是 <x-m>x</x-m>，分母是 <x-m>\ln x</x-m>；定义域要求 <x-m>x\gt0</x-m> 且 <x-m>\ln x\ne0</x-m>，即 <x-m>x\gt0</x-m> 且 <x-m>x\ne1</x-m>。</p>
+            <div class="calc">
+              <div class="cl"><x-m>y'=\frac{1\cdot\ln x-x\cdot\frac1x}{(\ln x)^2}</x-m></div>
+              <div class="ar"><i></i><span>商的法则</span><span class="why">分子是 <x-m>u'v-uv'</x-m>，分母是 <x-m>v^2</x-m>：<x-m>u=x</x-m>，<x-m>v=\ln x</x-m></span></div>
+              <div class="cl"><x-m>=\frac{\ln x-1}{(\ln x)^2}</x-m></div>
+              <div class="ar"><i></i><span>约分</span><span class="why"><x-m>x\cdot\frac1x=1</x-m></span></div>
+            </div>
+            <p class="st ans"><x-m>y'=\frac{\ln x-1}{(\ln x)^2}</x-m>（<x-m>x\gt0</x-m> 且 <x-m>x\ne1</x-m>）。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>求 <x-m>y=(2x+1)^5</x-m> 的导数。</div>
+          <div class="qt-a">
+            <p class="st">外层是五次方，内层 <x-m>2x+1</x-m> 的导数是 2。</p>
+            <p class="st"><x-m>y'=5(2x+1)^4\cdot2=10(2x+1)^4</x-m>。</p>
+            <p class="st ans"><x-m>y'=10(2x+1)^4</x-m>。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>求 <x-m>y=e^x\cos 2x</x-m> 的导数。</div>
+          <div class="qt-a">
+            <p class="st">先用乘积法则，再把 <x-m>\cos2x</x-m> 当作复合函数求导。</p>
+            <div class="calc">
+              <div class="cl"><x-m>y'=(e^x)'\cos2x+e^x(\cos2x)'</x-m></div>
+              <div class="ar"><i></i><span>乘积法则</span><span class="why">前导后不导加前不导后导</span></div>
+              <div class="cl"><x-m>=e^x\cos2x+e^x\cdot(-\sin2x)\cdot2</x-m></div>
+              <div class="ar"><i></i><span>复合求导</span><span class="why"><x-m>(\cos2x)'=-\sin2x\cdot(2x)'=-2\sin2x</x-m></span></div>
+              <div class="cl"><x-m>=e^x(\cos2x-2\sin2x)</x-m></div>
+            </div>
+            <p class="st ans"><x-m>y'=e^x(\cos2x-2\sin2x)</x-m>。</p>
+          </div>
+        </div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch03-s1.html">← 3.1 定义与几何意义</a>
+<a href="ch03.html">本章目录</a>
+<a href="ch03-s3.html">3.3 切线问题 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

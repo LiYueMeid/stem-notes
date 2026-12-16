@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.3 空间向量法 · 八 立体几何 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">八 立体几何</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" class="on" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">八</span>立体几何</h1>
+  <nav class="secnav"><a href="ch08-s1.html">8.1 基本事实与线面位置关系</a><a href="ch08-s2.html">8.2 平行与垂直的判定</a><a href="ch08-s3.html" class="on" aria-current="page">8.3 空间向量法</a><a href="ch08-s4.html">8.4 表面积与体积</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">8.3 空间向量法</h3>
+      <p class="note">几何法需要找线、作辅助线，有时很难看出该连哪条线。空间向量法换了一个思路：建立坐标系，把点写成坐标，把直线方向、平面方向写成向量，再用向量运算求角、求距离、证平行垂直。它不需要很强的空间想象，只要坐标写对、算对，就能得到结果。这一节先学怎样建系写坐标，再学平面法向量的求法和几个核心公式。</p>
+
+      <div class="item">
+        <div class="name">建立空间直角坐标系<span class="lbl">方法</span></div>
+        <p class="note">在平面直角坐标系中，我们选一个原点 O、两条互相垂直的坐标轴 x 轴与 y 轴，用有序数对 <x-m>(x,y)</x-m> 表示点的位置。空间里需要三个坐标：选一个原点 O，过 O 作三条两两垂直的轴，分别叫 x 轴、y 轴、z 轴，空间中每一点 P 对应有序三元组 <x-m>(x,y,z)</x-m>。原点是 <x-m>(0,0,0)</x-m>，在 x 轴上的点坐标形如 <x-m>(x,0,0)</x-m>，在 xOy 平面内的点坐标形如 <x-m>(x,y,0)</x-m>。</p>
+        <p class="note">建系的第一原则是找“现成的三条两两垂直的线”。常见模型有：正方体或长方体以同一顶点出发的三条棱为三轴；棱锥若有一条侧棱垂直于底面，就以垂足为原点，侧棱为 z 轴，底面内过垂足的两条垂线为 x、y 轴；底面是正三角形或正方形时，常取中心、中点或一条边为轴。没有现成直角时，可以作高：从某顶点向底面作垂线，垂足为原点，再在底面内取两条互相垂直的线。</p>
+        <p class="note">写坐标时先给每个轴规定“1 个单位长度是几”。例如正方体棱长 2，令 A 为原点，AB 为 x 轴正方向，AD 为 y 轴正方向，AA₁ 为 z 轴正方向，则 <x-m>A(0,0,0)</x-m>，<x-m>B(2,0,0)</x-m>，<x-m>D(0,2,0)</x-m>，<x-m>A_1(0,0,2)</x-m>，<x-m>C(2,2,0)</x-m>，<x-m>B_1(2,0,2)</x-m>，<x-m>C_1(2,2,2)</x-m>，<x-m>D_1(0,2,2)</x-m>。若取棱长 1，所有坐标同时除以 2，结果角度、距离比例不变（距离会按比例缩放，题目若问具体长度就按原棱长）。</p>
+        <p class="note">空间中两点的距离与平面一样：<x-m>P(x_1,y_1,z_1)</x-m>、<x-m>Q(x_2,y_2,z_2)</x-m>，则 <x-m>|PQ|=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2+(z_1-z_2)^2}</x-m>，这是把三维勾股定理用了两次。中点坐标是两坐标的平均：<x-m>\left(\frac{x_1+x_2}2,\frac{y_1+y_2}2,\frac{z_1+z_2}2\right)</x-m>。向量的坐标就是终点坐标减起点坐标，运算与平面向量相同，见 <a href="ch05-s2.html">5.2 线性运算</a>。</p>
+        <p class="note">建系时还要注意：坐标系选得合适，点坐标尽量简单，最好很多坐标为 0 或相同数值；如果选错原点或轴方向，虽然也能算，但坐标复杂、计算难度大增。考试中若没有规定坐标系，只要说明“以 A 为原点，AB、AD、AA₁ 所在直线为 x、y、z 轴，建立空间直角坐标系”即可，不必画出坐标轴的单位点。</p>
+        <div class="eg"><span class="q">例：棱长为 2 的正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m>，按上面的方式建立坐标系（A 为原点，AB、AD、AA₁ 分别为 x、y、z 轴），写出对角线 <x-m>AC_1</x-m> 的中点 M 的坐标。C₁ 的坐标是 <x-m>(2,2,2)</x-m>，所以 M 是 A(0,0,0) 与 C₁(2,2,2) 的中点：<x-m>M(1,1,1)</x-m>。</span></div>
+        <p class="note">空间直角坐标系与平面直角坐标系的联系见 <a href="ch09-s1.html">9.1 直线</a>，向量的坐标运算见 <a href="ch05-s3.html">5.3 数量积</a>。</p>
+        <figure class="fig cm">
+          <svg class="figsvg" data-name="space" data-geo="36,46.5,402,348.9,-0.9,4.4,-0.7,3.9" data-w="460" data-h="440" viewBox="0 0 460 440" width="460" height="440" role="img" aria-label="空间直角坐标系"><rect x="0" y="0" width="460" height="440" fill="#ffffff"/><g class="fg"><line x1="104.3" y1="342.4" x2="271.1" y2="342.4" stroke="#33465c" stroke-width="1.40"/>
+<line x1="271.1" y1="342.4" x2="374.6" y2="275.6" stroke="#33465c" stroke-width="1.40"/>
+<line x1="374.6" y1="275.6" x2="207.7" y2="275.6" stroke="#33465c" stroke-width="1.40"/>
+<line x1="207.7" y1="275.6" x2="104.3" y2="342.4" stroke="#33465c" stroke-width="1.40"/>
+<line x1="104.3" y1="342.4" x2="104.3" y2="175.5" stroke="#33465c" stroke-width="1.40"/>
+<line x1="271.1" y1="342.4" x2="271.1" y2="175.5" stroke="#33465c" stroke-width="1.40"/>
+<line x1="374.6" y1="275.6" x2="374.6" y2="108.7" stroke="#33465c" stroke-width="1.40"/>
+<line x1="207.7" y1="275.6" x2="207.7" y2="108.7" stroke="#33465c" stroke-width="1.40"/>
+<line x1="104.3" y1="175.5" x2="271.1" y2="175.5" stroke="#33465c" stroke-width="1.40"/>
+<line x1="271.1" y1="175.5" x2="374.6" y2="108.7" stroke="#33465c" stroke-width="1.40"/>
+<line x1="374.6" y1="108.7" x2="207.7" y2="108.7" stroke="#33465c" stroke-width="1.40"/>
+<line x1="207.7" y1="108.7" x2="104.3" y2="175.5" stroke="#33465c" stroke-width="1.40"/>
+<line x1="104.3" y1="342.4" x2="374.6" y2="108.7" stroke="#b83a2e" stroke-width="1.40" stroke-dasharray="6 4"/>
+<g class="arw" stroke="#1f4e8c" stroke-width="1.40" stroke-linecap="round"><line x1="104.3" y1="342.4" x2="339.4" y2="342.4"/><path class="hd" d="M339.4,342.4 L331.4,338.8 L331.4,346 Z" fill="#1f4e8c" stroke="none"/></g>
+<g class="arw" stroke="#1f4e8c" stroke-width="1.40" stroke-linecap="round"><line x1="104.3" y1="342.4" x2="245.3" y2="251.3"/><path class="hd" d="M245.3,251.3 L236.7,252.7 L240.6,258.7 Z" fill="#1f4e8c" stroke="none"/></g>
+<g class="arw" stroke="#1f4e8c" stroke-width="1.40" stroke-linecap="round"><line x1="104.3" y1="342.4" x2="104.3" y2="92.1"/><path class="hd" d="M104.3,92.1 L100.7,100.1 L107.9,100.1 Z" fill="#1f4e8c" stroke="none"/></g>
+<text x="350.8" y="350.4" font-family="'Times New Roman',Times,serif" font-size="12" fill="#1f4e8c" text-anchor="middle" dominant-baseline="central" font-style="italic">x</text>
+<text x="250" y="242.3" font-family="'Times New Roman',Times,serif" font-size="12" fill="#1f4e8c" text-anchor="middle" dominant-baseline="central" font-style="italic">y</text>
+<text x="104.3" y="60.7" font-family="'Times New Roman',Times,serif" font-size="12" fill="#1f4e8c" text-anchor="middle" dominant-baseline="central" font-style="italic">z</text>
+<circle cx="104.3" cy="342.4" r="2.6" fill="#22303f"/>
+<text x="90.3" y="346.4" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#22303f" text-anchor="middle" dominant-baseline="central">A</text>
+<circle cx="271.1" cy="342.4" r="2.6" fill="#22303f"/>
+<text x="273.1" y="362.4" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#22303f" text-anchor="middle" dominant-baseline="central">B</text>
+<circle cx="374.6" cy="275.6" r="2.6" fill="#22303f"/>
+<text x="390.6" y="279.6" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#22303f" text-anchor="middle" dominant-baseline="central">C</text>
+<circle cx="207.7" cy="275.6" r="2.6" fill="#22303f"/>
+<text x="191.7" y="279.6" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#22303f" text-anchor="middle" dominant-baseline="central">D</text>
+<circle cx="104.3" cy="175.5" r="2.6" fill="#22303f"/>
+<text x="86.3" y="175.5" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#22303f" text-anchor="middle" dominant-baseline="central">A1</text>
+<circle cx="271.1" cy="175.5" r="2.6" fill="#22303f"/>
+<text x="287.1" y="175.5" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#22303f" text-anchor="middle" dominant-baseline="central">B1</text>
+<circle cx="374.6" cy="108.7" r="2.6" fill="#22303f"/>
+<text x="388.6" y="98.7" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#22303f" text-anchor="middle" dominant-baseline="central">C1</text>
+<circle cx="207.7" cy="108.7" r="2.6" fill="#22303f"/>
+<text x="193.7" y="98.7" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#22303f" text-anchor="middle" dominant-baseline="central">D1</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm arrow" style="--c:#1f4e8c"></i>坐标轴</span><span class="lgi"><i class="lgm dash" style="border-top-color:#b83a2e"></i>体对角线</span></div>
+          <figcaption>图 14　以正方体一个顶点为原点建系：把“线面平行、线面垂直、夹角、距离”全部转成坐标运算</figcaption>
+        </figure>
+      </div>
+
+      <div class="item">
+        <div class="name">方向向量与平面的法向量<span class="lbl">核心</span></div>
+        <p class="note">空间中一条直线的方向由它的一个方向向量确定：直线 l 上任意两点构成的向量，或与它平行的任意非零向量，都叫 l 的方向向量。一个平面没有唯一的方向，但有一个垂直于它的方向：与平面 α 内所有向量都垂直的非零向量，叫平面 α 的法向量，记作 <x-m>\vec n</x-m>。法向量是平面的“方向盘”：知道法向量，就知道平面朝哪倾斜。</p>
+        <div class="fml"><x-m>\vec n\perp\alpha\iff \vec n\cdot\vec u=0\ \text{对平面内任意向量}\ \vec u\ \text{成立}</x-m></div>
+        <p class="note">求法向量的步骤：在平面内找两个不共线的向量 <x-m>\vec u,\vec v</x-m>（通常是已知顶点的坐标差），设法向量 <x-m>\vec n=(x,y,z)</x-m>，根据 <x-m>\vec n\cdot\vec u=0</x-m>、<x-m>\vec n\cdot\vec v=0</x-m> 列出两个方程。三个未知数、两个方程，一般有一组解的自由度；可以给其中一个未知数取方便的非零值（如令 <x-m>z=1</x-m>），解出另外两个。取不同的值得到互相平行的法向量，它们都正确，因为法向量乘以任何非零实数表示同一方向。</p>
+        <p class="note d">为什么只解出两个方程就够：平面内两条不共线的方向确定一个平面的“倾斜”，垂直于这两条方向的向量方向就唯一确定了（相差一个倍数）。代数是：两个独立方程约束三个未知数，解空间是一维的，正对应“垂直于平面的一条直线”。如果计算中出现“某未知数系数为零”不能直接除，选择令另一个未被约束的变量为方便的数（例如令 <x-m>x=1</x-m>）即可，不要令所有自由变量都为零，那样得到的是零向量，不是法向量。</p>
+        <div class="eg"><span class="q">例：棱长 2 的正方体按 A 为原点建系，求平面 <x-m>A_1BD</x-m> 的一个法向量。<x-m>A_1(0,0,2),B(2,0,0),D(0,2,0)</x-m>。取平面内两个不共线向量 <x-m>\vec{A_1B}=(2,0,-2)</x-m>、<x-m>\vec{A_1D}=(0,2,-2)</x-m>。设 <x-m>\vec n=(x,y,z)</x-m>，则 <x-m>\vec n\cdot\vec{A_1B}=2x-2z=0</x-m>，<x-m>\vec n\cdot\vec{A_1D}=2y-2z=0</x-m>，所以 <x-m>x=z,y=z</x-m>。令 <x-m>z=1</x-m> 得 <x-m>\vec n=(1,1,1)</x-m>。检验：它与两个方向向量的数量积都是 0，确实垂直。</span></div>
+        <p class="note">法向量求法中容易出错的地方：一是取的 <x-m>\vec u,\vec v</x-m> 共线（解不出确定的平面），所以必须选两条相交直线对应的方向向量；二是忘记检查算出的法向量是否真的与两个向量都垂直；三是分母为零时强行令某个分量为 1，导致求不出，改令另一个变量即可。空间平面的法向量与平面向量的垂直关系相通，见 <a href="ch05-s3.html">5.3 数量积</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">空间角与距离的向量公式<span class="lbl">核心</span></div>
+        <p class="note">有了方向向量和法向量，各种角与距离都可以用向量的数量积表示。数量积 <x-m>\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta</x-m>，所以夹角余弦等于数量积除以两向量长度之积。空间中的角要注意各自的范围和用的是正弦还是余弦。</p>
+        <table class="tbl">
+          <tr><th style="width:26%">求什么</th><th>向量公式</th><th>范围与取法</th></tr>
+          <tr><td>异面直线所成角 <x-m>\theta</x-m></td><td><x-m>\cos\theta=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}</x-m></td><td><x-m>\theta\in(0^\circ,90^\circ]</x-m>，取绝对值</td></tr>
+          <tr><td>直线与平面所成角 <x-m>\theta</x-m></td><td><x-m>\sin\theta=\frac{|\vec a\cdot\vec n|}{|\vec a||\vec n|}</x-m></td><td><x-m>\theta\in[0^\circ,90^\circ]</x-m>，直线方向 <x-m>\vec a</x-m>，平面法向量 <x-m>\vec n</x-m></td></tr>
+          <tr><td>两平面的夹角 / 二面角</td><td><x-m>|\cos\theta|=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}</x-m></td><td>法向量夹角可能与二面角相等或互补，要结合图形判断锐钝</td></tr>
+          <tr><td>点 P 到平面 α 的距离</td><td><x-m>d=\frac{|\vec{PA}\cdot\vec n|}{|\vec n|}</x-m></td><td>A 为平面内任意一点，<x-m>\vec n</x-m> 为 α 的法向量</td></tr>
+        </table>
+        <p class="note d">线面角为什么用正弦：设直线方向向量为 <x-m>\vec a</x-m>，平面法向量为 <x-m>\vec n</x-m>。<x-m>\vec a</x-m> 与 <x-m>\vec n</x-m> 夹角的余弦等于“直线与法向量夹角的余弦”，而直线与平面所成的角 <x-m>\theta</x-m> 与直线—法线夹角互余：若直线与平面成角 <x-m>\theta</x-m>，它与法线的夹角就是 <x-m>90^\circ-\theta</x-m>，所以 <x-m>\cos(90^\circ-\theta)=\sin\theta=\frac{|\vec a\cdot\vec n|}{|\vec a||\vec n|}</x-m>。画图时可以想：直线越接近平面，<x-m>\theta</x-m> 越小，直线越接近法线的垂直方向，与法向量数量积的绝对值越大，二者变化一致。</p>
+        <p class="note d">点面距公式的推导：在平面 α 内取一点 A，连接 P A 得向量 <x-m>\vec{PA}</x-m>。点 P 到平面的垂线段长度等于 <x-m>\vec{PA}</x-m> 在法向量方向上的投影长度：把 <x-m>\vec{PA}</x-m> 分解成“平行于平面的部分”和“垂直于平面的部分”，平行部分对距离没贡献，垂直部分的长度就是 <x-m>|\vec{PA}|\cdot|\cos\langle\vec{PA},\vec n\rangle|=\frac{|\vec{PA}\cdot\vec n|}{|\vec n|}</x-m>。取绝对值是因为距离非负；A 在平面内怎么选都可以，结果不依赖 A。</p>
+        <p class="note">二面角要特别小心。两个平面的法向量夹角与二面角相等或互补，公式给出的是法向量夹角的余弦绝对值，也就是两平面所成的锐角。若题目要具体二面角（可能是钝角），需要根据图形或法向量在二面角内部/外部的方向判断正负：可以在二面角的棱上取一点，向两个半平面内各作垂直于棱的射线，看这两条射线夹角是锐还是钝，再决定余弦符号。只写公式不看图是常见失分点。</p>
+        <div class="eg"><span class="q">例：棱长 2 的正方体，求直线 <x-m>A_1B</x-m> 与平面 <x-m>BB_1D_1D</x-m> 所成的角。<x-m>A_1(0,0,2),B(2,0,0)</x-m>，方向向量 <x-m>\vec{A_1B}=(2,0,-2)</x-m>。平面 <x-m>BB_1D_1D</x-m> 内取 <x-m>\vec{BD}=(-2,2,0)</x-m>、<x-m>\vec{BB_1}=(0,0,2)</x-m>，求法向量 <x-m>\vec n=(x,y,z)</x-m>：<x-m>-2x+2y=0</x-m>，<x-m>2z=0</x-m>，令 <x-m>x=y=1</x-m> 得 <x-m>\vec n=(1,1,0)</x-m>。设线面角为 <x-m>\theta</x-m>，则 <x-m>\sin\theta=\frac{|(2,0,-2)\cdot(1,1,0)|}{\sqrt8\cdot\sqrt2}=\frac2{4}=\frac12</x-m>，所以 <x-m>\theta=30^\circ</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">向量法解题的固定流程<span class="lbl">方法</span></div>
+        <p class="note">用向量法解一道立体几何题，可以按下面五步走：</p>
+        <p class="note">第一步，建系并写出所需点的坐标。先在图上标出原点、x、y、z 轴方向，说明单位长度，再写出题目涉及的顶点、中点等坐标。第二步，写出需要的向量：直线的方向向量由两点坐标相减；平面的法向量用上一张卡片的待定系数法解方程。第三步，判断题型选公式：线线角用余弦绝对值，线面角用正弦，二面角用法向量并判断锐钝，点面距用投影公式。第四步，代入计算并化简，注意根号和绝对值。第五步，回到几何问题回答：角或距离是什么，是否需要写出具体度数或保留根式。</p>
+        <p class="note">如果题目含动点，例如“点 P 在线段 CD 上”“点 E 是棱上一点满足某比例”，常用参数表示坐标：设 <x-m>\vec{DP}=\lambda\vec{DC}</x-m>，<x-m>0\le\lambda\le1</x-m>，则 P 的坐标用 <x-m>\lambda</x-m> 表示，再根据平行、垂直、角的条件列方程解 <x-m>\lambda</x-m>。参数范围的来源是点在线段上，而不是直线延长线上；若点在某平面区域内，则要写成两个参数的线性组合，并注明参数范围。</p>
+        <p class="note">向量法也能证明平行与垂直：方向向量与法向量垂直（数量积为 0）说明线面平行或线在面内，线面垂直则方向向量与法向量平行；两法向量平行说明两平面平行或重合，两法向量垂直说明两平面垂直。但要注意排除“线在面内”“两平面重合”等退化情形，并写清理由，不能只算数量积就完事。</p>
+        <div class="eg"><span class="q">例：正方体棱长 2，A 为原点建系，求点 A 到平面 <x-m>A_1BD</x-m> 的距离。由上一张卡片知平面 <x-m>A_1BD</x-m> 的一个法向量 <x-m>\vec n=(1,1,1)</x-m>，A 在平面外，在平面内取 <x-m>A_1(0,0,2)</x-m>，<x-m>\vec{A_1A}=(0,0,-2)</x-m>（或取 <x-m>\vec{AA_1}</x-m> 结果相同），距离 <x-m>d=\frac{|\vec{A_1A}\cdot\vec n|}{|\vec n|}=\frac{|0+0-2|}{\sqrt3}=\frac2{\sqrt3}=\frac{2\sqrt3}{3}</x-m>。</span></div>
+        <p class="note">向量法与几何法不是非此即彼：证明平行垂直时用几何法书写更简洁，计算角度距离时用向量法更机械可靠。两种方法在 <a href="ch05-s3.html">5.3 数量积</a>处是相通的，在 <a href="ch09-s6.html">9.6 直线与圆锥曲线</a>里用坐标法处理解析几何也是同一套“建系—设点—运算”的思想。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>棱长为 2 的正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m>，以 A 为原点，AB、AD、AA₁ 为 x、y、z 轴，求异面直线 <x-m>A_1B</x-m> 与 <x-m>B_1C</x-m> 所成的角。</div><div class="qt-a">
+          <p class="st">建系后写出相关点：<x-m>A_1(0,0,2)</x-m>，<x-m>B(2,0,0)</x-m>，<x-m>B_1(2,0,2)</x-m>，<x-m>C(2,2,0)</x-m>。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\vec{A_1B}=(2,0,-2)</x-m></div>
+            <div class="ar"><i></i><span>方向向量</span><span class="why">终点坐标减起点坐标</span></div>
+            <div class="cl"><x-m>\vec{B_1C}=(0,2,-2)</x-m></div>
+            <div class="ar"><i></i><span>线线角公式</span><span class="why">取数量积绝对值，保证结果是锐角或直角</span></div>
+            <div class="cl"><x-m>\cos\theta=\frac{|(2,0,-2)\cdot(0,2,-2)|}{\sqrt{8}\cdot\sqrt{8}}=\frac4{8}=\frac12</x-m></div>
+            <div class="cl"><x-m>\theta=60^\circ</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在同一正方体中，求直线 <x-m>A_1B</x-m> 与平面 <x-m>BB_1D_1D</x-m> 所成的角。</div><div class="qt-a">
+          <p class="st">平面 <x-m>BB_1D_1D</x-m> 的一个法向量是 <x-m>\vec n=(1,1,0)</x-m>（可由 <x-m>\vec{BD}=(-2,2,0)</x-m> 与 <x-m>\vec{BB_1}=(0,0,2)</x-m> 解出）。</p>
+          <p class="st">直线方向向量 <x-m>\vec{A_1B}=(2,0,-2)</x-m>，线面角 <x-m>\theta</x-m> 满足 <x-m>\sin\theta=\frac{|\vec{A_1B}\cdot\vec n|}{|\vec{A_1B}||\vec n|}=\frac{2}{\sqrt8\sqrt2}=\frac12</x-m>，所以 <x-m>\theta=30^\circ</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求点 <x-m>A</x-m> 到平面 <x-m>A_1BD</x-m> 的距离。</div><div class="qt-a">
+          <p class="st">平面 <x-m>A_1BD</x-m> 的法向量为 <x-m>\vec n=(1,1,1)</x-m>，平面内取点 <x-m>A_1(0,0,2)</x-m>。</p>
+          <p class="st"><x-m>\vec{A_1A}=(0,0,-2)</x-m>，距离 <x-m>d=\frac{|\vec{A_1A}\cdot\vec n|}{|\vec n|}=\frac{2}{\sqrt3}=\frac{2\sqrt3}{3}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求平面 <x-m>A_1BD</x-m> 与底面 <x-m>ABCD</x-m> 夹角的余弦值。</div><div class="qt-a">
+          <p class="st">底面 <x-m>ABCD</x-m> 的法向量可取 <x-m>\vec n_2=(0,0,1)</x-m>（z 轴方向），平面 <x-m>A_1BD</x-m> 的法向量 <x-m>\vec n_1=(1,1,1)</x-m>。</p>
+          <p class="st"><x-m>\cos\theta=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}=\frac1{\sqrt3\cdot1}=\frac{\sqrt3}{3}</x-m>。</p>
+          <p class="st">两平面夹角取锐角，所以余弦值为 <x-m>\frac{\sqrt3}{3}</x-m>，夹角约为 <x-m>54.7^\circ</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch08-s2.html">← 8.2 平行与垂直的判定</a>
+<a href="ch08.html">本章目录</a>
+<a href="ch08-s4.html">8.4 表面积与体积 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

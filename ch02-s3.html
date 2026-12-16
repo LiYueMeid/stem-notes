@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.3 奇偶性与对称性 · 二 函数 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">二 函数</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" class="on" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">二</span>函数</h1>
+  <nav class="secnav"><a href="ch02-s1.html">2.1 定义域与值域</a><a href="ch02-s2.html">2.2 单调性</a><a href="ch02-s3.html" class="on" aria-current="page">2.3 奇偶性与对称性</a><a href="ch02-s4.html">2.4 指数与对数运算</a><a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a><a href="ch02-s6.html">2.6 函数图象变换</a><a href="ch02-s7.html">2.7 零点与函数模型</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">2.3 奇偶性与对称性</h3>
+      <p class="note">函数 <x-m>f(x)=x^2</x-m> 满足 <x-m>f(-1)=f(1)=1</x-m>，<x-m>f(-2)=f(2)=4</x-m>，图象关于 <x-m>y</x-m> 轴左右对称；函数 <x-m>g(x)=x^3</x-m> 满足 <x-m>g(-1)=-1=-g(1)</x-m>，图象关于原点中心对称。把这两种对称用代数式写出来，就是本节要讲的奇偶性。奇偶性讨论的是图象的整体对称，而一般的对称轴、对称中心还可以不在坐标轴上，后面会一并给出写法。它们和周期一起，是高考抽象函数题最常见的条件。</p>
+
+      <div class="item">
+        <div class="name">奇函数与偶函数<span class="lbl">定义</span></div>
+        <p class="note">设函数 <x-m>f</x-m> 的定义域为 <x-m>D</x-m>。如果 <x-m>D</x-m> 关于原点对称（也就是 <x-m>x\in D</x-m> 时一定有 <x-m>-x\in D</x-m>），并且对任一 <x-m>x\in D</x-m> 都有 <x-m>f(-x)=f(x)</x-m>，就称 <x-m>f</x-m> 为偶函数；如果都有 <x-m>f(-x)=-f(x)</x-m>，就称 <x-m>f</x-m> 为奇函数。两个定义里“定义域关于原点对称”是前提：若 <x-m>D</x-m> 里有 2 却没有 <x-m>-2</x-m>，<x-m>f(-2)</x-m> 根本没有意义，就谈不上比较 <x-m>f(-x)</x-m> 与 <x-m>f(x)</x-m>。例如 <x-m>f(x)=x^2</x-m> 只在 <x-m>[-1,2]</x-m> 上考虑时，虽然解析式看起来是偶函数的样子，定义域不对称，它既不是偶函数也不是奇函数。</p>
+        <div class="fml"><x-m>f\ \text{是偶函数}\iff \forall x\in D,\ f(-x)=f(x);\qquad f\ \text{是奇函数}\iff \forall x\in D,\ f(-x)=-f(x)</x-m></div>
+        <p class="note">几何上，偶函数的图象关于 <x-m>y</x-m> 轴对称，奇函数的图象关于原点对称。判断时先看定义域是否对称，再把 <x-m>-x</x-m> 代入算出 <x-m>f(-x)</x-m>，看它与 <x-m>f(x)</x-m> 相等、互为相反数，还是都不满足。举几个例子：<x-m>f(x)=x^2+x^4</x-m> 的定义域是 <x-m>\mathbb R</x-m>，<x-m>f(-x)=x^2+x^4=f(x)</x-m>，是偶函数；<x-m>f(x)=x^3+x</x-m> 满足 <x-m>f(-x)=-x^3-x=-f(x)</x-m>，是奇函数；<x-m>f(x)=x^2+x</x-m> 的 <x-m>f(-x)=x^2-x</x-m>，既不等于 <x-m>f(x)</x-m> 也不等于 <x-m>-f(x)</x-m>，是非奇非偶函数；<x-m>f(x)=0</x-m>（定义域为 <x-m>\mathbb R</x-m>）同时满足两个等式，既是奇函数也是偶函数。</p>
+        <p class="note">奇函数有一个常用结论：如果奇函数在 <x-m>x=0</x-m> 处有定义，那么 <x-m>f(0)=0</x-m>。理由是 <x-m>f(0)=-f(0)</x-m>，移项得 <x-m>2f(0)=0</x-m>。偶函数没有这个限制，偶函数在 0 处可以取任何值。由奇偶性还能知道单调性在对称区间上的关系：奇函数在关于原点对称的两个区间上单调性相同，偶函数在对称的两个区间上单调性相反。证明后者：设 <x-m>x_1\lt x_2\lt0</x-m>，则 <x-m>0\lt -x_2\lt -x_1</x-m>；若 <x-m>f</x-m> 在 <x-m>[0,+\infty)</x-m> 上递增，则 <x-m>f(-x_2)\lt f(-x_1)</x-m>，又由偶性 <x-m>f(x_2)=f(-x_2)\lt f(-x_1)=f(x_1)</x-m>，所以左边递减。奇函数的证明只需把偶性换成 <x-m>f(x)=-f(-x)</x-m>，不等号方向会反过来。</p>
+        <p class="note">奇偶函数做加减乘除时，可以只根据“奇”“偶”来判断结果的奇偶性。在公共定义域关于原点对称的前提下：偶函数与偶函数的和、差仍是偶函数，奇函数与奇函数的和、差是奇函数；偶函数乘偶函数得偶函数，奇函数乘奇函数得偶函数，偶函数乘奇函数得奇函数。除法只要除数不为 0，结论与乘法相同。这些规律可以直接由 <x-m>f(-x)</x-m> 的定义相乘验证。</p>
+        <p class="note">三角函数的奇偶性将在 <a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a> 与对称性一并讨论。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">一般的对称轴与对称中心<span class="lbl">对称</span></div>
+        <p class="note">奇偶性只是对称轴在 <x-m>y</x-m> 轴、对称中心在原点的特殊情形。更一般地，若对定义域中任一 <x-m>x</x-m> 都有 <x-m>f(a+x)=f(a-x)</x-m>，则图象关于直线 <x-m>x=a</x-m> 对称。因为点 <x-m>(a+x,f(a+x))</x-m> 与 <x-m>(a-x,f(a-x))</x-m> 的横坐标关于 <x-m>a</x-m> 对称、纵坐标相等，两点正好互为关于直线 <x-m>x=a</x-m> 的对称点。把 <x-m>a+x</x-m> 换成 <x-m>x</x-m>，等价写法是 <x-m>f(x)=f(2a-x)</x-m>，这个形式在解题时更方便代入。</p>
+        <div class="fml"><x-m>f(a+x)=f(a-x)\iff \text{图象关于直线 }x=a\text{ 对称}</x-m></div>
+        <div class="fml"><x-m>f(a+x)+f(a-x)=2b\iff \text{图象关于点 }(a,b)\text{ 中心对称}</x-m></div>
+        <p class="note">若对任一 <x-m>x</x-m> 都有 <x-m>f(a+x)+f(a-x)=2b</x-m>，则图象关于点 <x-m>(a,b)</x-m> 中心对称。这一对点的中点是 <x-m>\left(\frac{(a+x)+(a-x)}2,\frac{f(a+x)+f(a-x)}2\right)=(a,b)</x-m>，而每一个点都在图象上，所以图象绕 <x-m>(a,b)</x-m> 旋转 180 度后与自身重合。偶函数对应 <x-m>a=0</x-m>、纵坐标不用管的情形；奇函数对应 <x-m>a=b=0</x-m>。例如 <x-m>f(x+1)=f(1-x)</x-m> 的对称轴是 <x-m>x=1</x-m>；<x-m>f(x)+f(2-x)=2</x-m> 中把 <x-m>x</x-m> 换成 <x-m>1+t</x-m> 得 <x-m>f(1+t)+f(1-t)=2</x-m>，对照定义可知对称中心是 <x-m>(1,1)</x-m>。</p>
+        <p class="note">二次函数 <x-m>f(x)=x^2-2x+3=(x-1)^2+2</x-m> 的图象关于 <x-m>x=1</x-m> 对称，用对称式验证：<x-m>f(1+x)=x^2+2</x-m>，<x-m>f(1-x)=(-x)^2+2=x^2+2</x-m>，两者相等。三次函数 <x-m>f(x)=x^3-3x</x-m> 的图象关于原点对称，因为是奇函数；平移以后对称中心也会跟着移动。三角函数的对称轴和对称中心会在 <a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a> 系统讨论，届时可以拿本节的一般写法去核对。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">周期性及其与对称的关系<span class="lbl">周期</span></div>
+        <p class="note">若存在非零常数 <x-m>T</x-m>，使得对定义域中每个 <x-m>x</x-m> 都有 <x-m>f(x+T)=f(x)</x-m>，就称 <x-m>f</x-m> 为周期函数，<x-m>T</x-m> 是它的一个周期；如果在所有正周期中存在最小的一个，就叫最小正周期。定义要求 <x-m>x+T</x-m> 仍在定义域内，所以讨论周期时通常假定定义域向两边无限延伸。图象每向右移动 <x-m>T</x-m> 就重复一次，这就是周期性的几何意义。以后在 <a href="ch04-s5.html">4.5</a> 学的三角函数是典型的周期函数，每隔固定长度图象重复一次。</p>
+        <p class="note">很多抽象函数不直接给 <x-m>f(x+T)=f(x)</x-m>，而是给一个带符号或倒数的关系，这时连续用两次关系就能消去中间项。例如已知 <x-m>f(x+a)=-f(x)</x-m>，把 <x-m>x</x-m> 换成 <x-m>x+a</x-m> 得 <x-m>f(x+2a)=-f(x+a)=-(-f(x))=f(x)</x-m>，所以 <x-m>2a</x-m> 是周期。已知 <x-m>f(x+a)=\frac1{f(x)}</x-m>，同样代换得 <x-m>f(x+2a)=\frac1{f(x+a)}=f(x)</x-m>，周期仍是 <x-m>2a</x-m>；已知 <x-m>f(x+a)=-\frac1{f(x)}</x-m>，代换两次也得到 <x-m>f(x+2a)=f(x)</x-m>。另一种常见形式是 <x-m>f(x+a)=f(x-a)</x-m>，把 <x-m>x</x-m> 换成 <x-m>x+a</x-m> 得 <x-m>f(x+2a)=f(x)</x-m>，周期是 <x-m>2a</x-m>。这些推导没有特殊技巧，都是同一个动作做两遍。</p>
+        <table class="tbl">
+          <tr><th>已知条件</th><th>推出的周期</th><th>依据</th></tr>
+          <tr><td>两条对称轴 <x-m>x=a</x-m>、<x-m>x=b</x-m>（<x-m>a\ne b</x-m>）</td><td><x-m>T=2|a-b|</x-m></td><td>两次轴对称合成平移</td></tr>
+          <tr><td>两个对称中心 <x-m>(a,0)</x-m>、<x-m>(b,0)</x-m>（<x-m>a\ne b</x-m>）</td><td><x-m>T=2|a-b|</x-m></td><td>两次中心对称合成平移</td></tr>
+          <tr><td>一条对称轴 <x-m>x=a</x-m> 与一个对称中心 <x-m>(b,0)</x-m>（<x-m>a\ne b</x-m>）</td><td><x-m>T=4|a-b|</x-m></td><td>平移再翻转符号，做两次</td></tr>
+          <tr><td><x-m>f(x+a)=-f(x)</x-m></td><td><x-m>T=2a</x-m></td><td>代换两次</td></tr>
+          <tr><td><x-m>f(x+a)=\frac1{f(x)}</x-m> 或 <x-m>-\frac1{f(x)}</x-m></td><td><x-m>T=2a</x-m></td><td>代换两次</td></tr>
+        </table>
+        <p class="note">以“一条对称轴加一个对称中心”为例说明最后一行上面的结论。设图象关于 <x-m>x=a</x-m> 对称，关于点 <x-m>(b,0)</x-m> 中心对称，则 <x-m>f(x)=f(2a-x)</x-m>，且对任意 <x-m>u</x-m> 有 <x-m>f(u)=-f(2b-u)</x-m>。令 <x-m>u=2a-x</x-m>，得 <x-m>f(2a-x)=-f(2b-2a+x)</x-m>，于是 <x-m>f(x)=-f(x+2(b-a))</x-m>。这说明 <x-m>2(b-a)</x-m> 经过一次平移会让函数值变号，再平移同样长度就变回原值，所以 <x-m>4|a-b|</x-m> 是周期。两条对称轴的情形用同样的代换：<x-m>f(x)=f(2a-x)</x-m>，再用关于 <x-m>x=b</x-m> 的对称 <x-m>f(u)=f(2b-u)</x-m>，令 <x-m>u=2a-x</x-m> 得 <x-m>f(2a-x)=f(2b-2a+x)</x-m>，于是 <x-m>f(x)=f(x+2(b-a))</x-m>，周期为 <x-m>2|a-b|</x-m>。</p>
+        <p class="note">这些关系反过来也常考：题目给一个奇函数和一个对称轴，就等于给了一条过原点的对称中心 <x-m>(0,0)</x-m> 加一条对称轴，二者合成周期。例如 <x-m>f</x-m> 是奇函数且 <x-m>f(1+x)=f(1-x)</x-m>，则对称中心是 <x-m>(0,0)</x-m>，对称轴是 <x-m>x=1</x-m>，周期为 <x-m>4|1-0|=4</x-m>。使用周期时，把要求的大自变量通过加减周期化到已知区间里，再用其它性质。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>判断 <x-m>f(x)=\frac{x}{x^2+1}</x-m> 的奇偶性。</div><div class="qt-a">
+          <p class="st">先看定义域，再把 −x 代入。</p>
+          <p class="st">分母 <x-m>x^2+1\gt0</x-m> 恒成立，定义域是 <x-m>\mathbb R</x-m>，关于原点对称。</p>
+          <div class="calc">
+            <div class="cl"><x-m>f(-x)=\frac{-x}{(-x)^2+1}</x-m></div>
+            <div class="ar"><i></i><span>化简</span><span class="why"><x-m>(-x)^2=x^2</x-m></span></div>
+            <div class="cl"><x-m>=-\frac{x}{x^2+1}=-f(x)</x-m></div>
+          </div>
+          <p class="st ans">对任意 <x-m>x</x-m> 有 <x-m>f(-x)=-f(x)</x-m>，所以 <x-m>f</x-m> 是奇函数。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>f(x)</x-m> 是 <x-m>\mathbb R</x-m> 上的奇函数，且 <x-m>x\gt0</x-m> 时 <x-m>f(x)=x^2-2x</x-m>，求 <x-m>x\lt0</x-m> 时的解析式。</div><div class="qt-a">
+          <p class="st">要求 <x-m>x\lt0</x-m> 时的式子，就设 <x-m>x\lt0</x-m>，让 <x-m>-x</x-m> 落进已知的 <x-m>x\gt0</x-m> 范围。</p>
+          <p class="st">设 <x-m>x\lt0</x-m>，则 <x-m>-x\gt0</x-m>，代入已知式：<x-m>f(-x)=(-x)^2-2(-x)=x^2+2x</x-m>。</p>
+          <p class="st">由奇性 <x-m>f(-x)=-f(x)</x-m>，所以 <x-m>-f(x)=x^2+2x</x-m>，两边乘 −1 得 <x-m>f(x)=-x^2-2x</x-m>。</p>
+          <p class="st ans">当 <x-m>x\lt0</x-m> 时，<x-m>f(x)=-x^2-2x</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>f(x)=x^3+ax^2+bx</x-m> 是奇函数，求 <x-m>a</x-m> 与 <x-m>b</x-m>。</div><div class="qt-a">
+          <p class="st">奇函数要求对一切 <x-m>x</x-m> 有 <x-m>f(-x)=-f(x)</x-m>。</p>
+          <p class="st"><x-m>f(-x)=-x^3+ax^2-bx</x-m>，<x-m>-f(x)=-x^3-ax^2-bx</x-m>。</p>
+          <p class="st">两式恒等，比较 <x-m>x^2</x-m> 的系数得 <x-m>a=-a</x-m>，所以 <x-m>a=0</x-m>；<x-m>x</x-m> 与 <x-m>x^3</x-m> 的系数等式自动成立，<x-m>b</x-m> 可以任意。</p>
+          <p class="st ans"><x-m>a=0</x-m>，<x-m>b\in\mathbb R</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>f(x)</x-m> 是 <x-m>\mathbb R</x-m> 上的奇函数，且 <x-m>x\gt0</x-m> 时 <x-m>f(x)=x^2-2x</x-m>，解不等式 <x-m>f(x)\lt0</x-m>。</div><div class="qt-a">
+          <p class="st">分段讨论，先各自解出范围，再合并。</p>
+          <p class="st">当 <x-m>x\gt0</x-m> 时，<x-m>x^2-2x=x(x-2)\lt0</x-m>，得 <x-m>0\lt x\lt2</x-m>。</p>
+          <p class="st">当 <x-m>x\lt0</x-m> 时，由上一题 <x-m>f(x)=-x^2-2x=-x(x+2)</x-m>。要 <x-m>-x(x+2)\lt0</x-m>，即 <x-m>x(x+2)\gt0</x-m>，在 <x-m>x\lt0</x-m> 下解得 <x-m>x\lt-2</x-m>。</p>
+          <p class="st">当 <x-m>x=0</x-m> 时，奇函数在 0 处有定义，<x-m>f(0)=0</x-m>，不满足严格小于 0。</p>
+          <p class="st ans">解集为 <x-m>(-\infty,-2)\cup(0,2)</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>f(x)</x-m> 是定义在 <x-m>\mathbb R</x-m> 上的奇函数，且 <x-m>f(x+1)=f(1-x)</x-m>，求 <x-m>f(x)</x-m> 的一个周期。</div><div class="qt-a">
+          <p class="st"><x-m>f(x+1)=f(1-x)</x-m> 说明图象关于直线 <x-m>x=1</x-m> 对称，写成对称式是 <x-m>f(x)=f(2-x)</x-m>；奇函数说明图象关于点 <x-m>(0,0)</x-m> 中心对称，即 <x-m>f(-x)=-f(x)</x-m>。</p>
+          <p class="st">要推周期，把 <x-m>x</x-m> 换成 <x-m>x+2</x-m>：由对称式 <x-m>f(x+2)=f(2-(x+2))=f(-x)</x-m>，再由奇性 <x-m>f(-x)=-f(x)</x-m>，所以 <x-m>f(x+2)=-f(x)</x-m>。</p>
+          <p class="st">再用一次：<x-m>f(x+4)=-f(x+2)=-(-f(x))=f(x)</x-m>。</p>
+          <p class="st ans">4 是 <x-m>f(x)</x-m> 的一个周期。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch02-s2.html">← 2.2 单调性</a>
+<a href="ch02.html">本章目录</a>
+<a href="ch02-s4.html">2.4 指数与对数运算 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

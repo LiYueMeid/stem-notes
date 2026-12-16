@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.2 命题、量词与充要条件 · 一 集合、逻辑与不等式 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">一 集合、逻辑与不等式</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" class="on" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">一</span>集合、逻辑与不等式</h1>
+  <nav class="secnav"><a href="ch01-s1.html">1.1 集合</a><a href="ch01-s2.html" class="on" aria-current="page">1.2 命题、量词与充要条件</a><a href="ch01-s3.html">1.3 不等式的性质</a><a href="ch01-s4.html">1.4 一元二次不等式</a><a href="ch01-s5.html">1.5 基本不等式</a><a href="ch01-s6.html">1.6 绝对值不等式</a><a href="ch01-s7.html">1.7 拓展：柯西不等式</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">1.2 命题、量词与充要条件</h3>
+      <p class="note">“如果今天下雨，那么地面会湿”“如果 <x-m>x\gt2</x-m>，那么 <x-m>x\gt1</x-m>”，这类“如果 p，那么 q”的句子在数学里写成 <x-m>p\Rightarrow q</x-m>，读作“p 推出 q”。它只关心 p 成立时 q 是否必然成立，是真是假需要判断。本节先讨论这种推出关系的真假与写法，再处理“所有”“存在”这类量词，最后把它们用到含参数的不等式上。</p>
+
+      <div class="item">
+        <div class="name">命题与逆否命题<span class="lbl">逻辑</span></div>
+        <p class="note">能判断真假的陈述句叫命题。在“若 <x-m>x\gt1</x-m>，则 <x-m>x^2\gt1</x-m>”中，条件 p 是 <x-m>x\gt1</x-m>，结论 q 是 <x-m>x^2\gt1</x-m>。交换条件和结论得到逆命题“若 <x-m>x^2\gt1</x-m>，则 <x-m>x\gt1</x-m>”；条件和结论同时取反，得到否命题“若 <x-m>x\le1</x-m>，则 <x-m>x^2\le1</x-m>”；先取反再交换，得到逆否命题“若 <x-m>x^2\le1</x-m>，则 <x-m>x\le1</x-m>”。</p>
+        <div class="fml"><x-m>\text{原命题}\iff\text{逆否命题},\qquad \text{逆命题}\iff\text{否命题}</x-m></div>
+        <p class="note d">为什么原命题与逆否命题同真同假：一个命题 <x-m>p\Rightarrow q</x-m> 为假，只有一种情形，就是 p 真而 q 假。此时 <x-m>\neg q</x-m> 真、<x-m>\neg p</x-m> 假，逆否命题 <x-m>\neg q\Rightarrow\neg p</x-m> 的条件真、结论假，也恰好在同一情形为假；在其他情形两者都真。因此两者真假一致。对逆命题与否命题可以同样分析。</p>
+        <p class="note">上面的例子里，原命题为真；逆命题为假，因为取 <x-m>x=-2</x-m> 时 <x-m>x^2=4\gt1</x-m> 成立，但 <x-m>-2\gt1</x-m> 不成立。逆否命题“若 <x-m>x^2\le1</x-m>，则 <x-m>x\le1</x-m>”为真。</p>
+        <p class="note">“否命题”是条件和结论分别取反，而“命题的否定”是对整个推出关系取反。命题 <x-m>p\Rightarrow q</x-m> 的否定是“p 成立且 q 不成立”，即 <x-m>p\land\neg q</x-m>，与“若 <x-m>\neg p</x-m> 则 <x-m>\neg q</x-m>”不是同一句话。</p>
+        <p class="note">证明原命题有时不方便，可以改证它的逆否命题，这就是反证法的逻辑基础。函数单调性的定义也是一个全称推出，见 <a href="ch02-s2.html">2.2 单调性</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">充分条件与必要条件<span class="lbl">核心</span></div>
+        <p class="note">问“<x-m>x\gt2</x-m>”能否推出“<x-m>x\gt1</x-m>”？可以，大于 2 的数一定大于 1。反过来，“<x-m>x\gt1</x-m>”能否推出“<x-m>x\gt2</x-m>”？不能，<x-m>x=1.5</x-m> 就是一个反例。前一种情况下，称 <x-m>x\gt2</x-m> 是 <x-m>x\gt1</x-m> 的充分条件，<x-m>x\gt1</x-m> 是 <x-m>x\gt2</x-m> 的必要条件。充分的意思是“有这个条件就够了”，必要的意思是“少了它不行”。</p>
+        <div class="fml"><x-m>p\Rightarrow q\ \text{时：}\ p\ \text{是}\ q\ \text{的充分条件，}\ q\ \text{是}\ p\ \text{的必要条件}</x-m></div>
+        <p class="note">把条件翻译成集合，判断会变得直观。设 <x-m>P=\{x\mid p(x)\}</x-m> 是所有满足 p 的 x 组成的集合，<x-m>Q=\{x\mid q(x)\}</x-m> 同理。那么“p 推出 q”意味着 P 中的每个元素都在 Q 中，即 <x-m>P\subseteq Q</x-m>。范围越小，条件越强，越容易被满足它的前提推出；范围越大，条件越弱，越是别的条件成立时不可缺少的背景。</p>
+        <table class="tbl">
+          <tr><th>关系</th><th>集合表示</th><th>含义</th></tr>
+          <tr><td>充分不必要</td><td><x-m>P\subsetneq Q</x-m></td><td>p 成立就够；p 不成立时 q 仍可能成立</td></tr>
+          <tr><td>必要不充分</td><td><x-m>Q\subsetneq P</x-m></td><td>没有 q 不行；有 q 还不够推出 p</td></tr>
+          <tr><td>充要</td><td><x-m>P=Q</x-m></td><td>p、q 互相推出，等价</td></tr>
+          <tr><td>既不充分也不必要</td><td><x-m>P\nsubseteq Q</x-m> 且 <x-m>Q\nsubseteq P</x-m></td><td>两个方向都推不出来</td></tr>
+        </table>
+        <p class="note">读题时留意语序：“p 是 q 的充分条件”指 <x-m>p\Rightarrow q</x-m>；“p 的充分条件是 q”指 <x-m>q\Rightarrow p</x-m>，方向正好相反。要求由充要关系反求参数，先写成集合包含再比较端点。</p>
+        <div class="eg"><span class="q">例：<x-m>p:x\gt2</x-m>，<x-m>q:x\gt1</x-m>，则 <x-m>P=(2,+\infty)</x-m> 真包含于 <x-m>Q=(1,+\infty)</x-m>，p 是 q 的充分不必要条件。<br>再如 <x-m>p:x=1</x-m>，<x-m>q:x^2=1</x-m>，<x-m>P=\{1\}</x-m> 真包含于 <x-m>Q=\{-1,1\}</x-m>，所以 p 是 q 的充分不必要条件，q 是 p 的必要不充分条件。</span></div>
+        <p class="note">集合包含的写法见 <a href="ch01-s1.html">1.1 集合</a>。导数中“函数递增”与“导函数大于等于零”之间的推出关系并不等价，那里需要特别注意充分与必要，见 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">量词与命题的否定<span class="lbl">量词</span></div>
+        <p class="note">“对任意实数 x，都有 <x-m>x^2\ge0</x-m>”是全称命题，符号写作 <x-m>\forall x\in\mathbb R,\ x^2\ge0</x-m>；“存在实数 x，使 <x-m>x^2=0</x-m>”是存在命题，写作 <x-m>\exists x\in\mathbb R,\ x^2=0</x-m>。符号 <x-m>\forall</x-m> 读“对任意”，<x-m>\exists</x-m> 读“存在”。</p>
+        <div class="fml"><x-m>\neg\big(\forall x\in M,\ p(x)\big)\iff\exists x\in M,\ \neg p(x)</x-m></div>
+        <div class="fml"><x-m>\neg\big(\exists x\in M,\ p(x)\big)\iff\forall x\in M,\ \neg p(x)</x-m></div>
+        <p class="note d">全称命题的否定为什么是存在命题：全称命题说 M 中每个 x 都满足 p，要推翻它，只要能找到一个 x 不满足 p 就够了，所以否定是“存在一个 x 使 p 不成立”。反过来，存在命题说至少有一个 x 满足 p，要推翻它，必须说明每个 x 都不满足 p。写否定时量词互换、结论取反，范围 M 保持不变。</p>
+        <p class="note">判断真假时，全称命题为假只需举一个反例，为真则要对每个对象都说明；存在命题为真只需举出一个例子，为假则要证明每个对象都不行。</p>
+        <div class="eg"><span class="q">例：“所有质数都是奇数”的否定是“存在一个质数不是奇数”。2 是质数且是偶数，原命题为假。<br>“<x-m>\exists x\in\mathbb R,\ x^2+1=0</x-m>”的否定是“<x-m>\forall x\in\mathbb R,\ x^2+1\ne0</x-m>”，因为 <x-m>x^2\ge0</x-m> 所以 <x-m>x^2+1\ge1\ne0</x-m>，否定命题为真。</span></div>
+        <p class="note">常见错误是把“<x-m>\forall x\gt0,\ x^2\gt x</x-m>”的否定写成“<x-m>\forall x\gt0,\ x^2\le x</x-m>”，量词没有换。正确写法是“<x-m>\exists x\gt0,\ x^2\le x</x-m>”。结论取反时不等号要连同等号一起翻：<x-m>\gt</x-m> 的否定是 <x-m>\le</x-m>，<x-m>\lt</x-m> 的否定是 <x-m>\ge</x-m>。</p>
+        <p class="note">量词组成的命题在函数单调性、数列不等式里反复出现，见 <a href="ch02-s2.html">2.2 单调性</a>、<a href="ch07-s6.html">7.6 数学归纳法与放缩</a>。逻辑联结词“且、或、非”分别对应集合的交、并、补，否定规则就是 <a href="ch01-s1.html">1.1 集合</a> 中德摩根律的语言版本。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">恒成立与能成立<span class="lbl">核心</span></div>
+        <p class="note">已知 <x-m>x\in[1,2]</x-m>，要使 <x-m>a\ge x^2-2x</x-m> 对区间中每个 x 都成立，a 需要满足什么条件？令 <x-m>f(x)=x^2-2x</x-m>，它在 [1,2] 上单调递增，最大值是 <x-m>f(2)=0</x-m>。只要 <x-m>a\ge0</x-m>，a 就比最大值还大，当然不小于所有函数值；若 <x-m>a\lt0</x-m>，取 <x-m>x=2</x-m> 就违背要求。因此条件就是 <x-m>a\ge0</x-m>。</p>
+        <div class="fml"><x-m>\forall x\in D,\ a\ge f(x)\iff a\ge \max_{D}f(x);\qquad \exists x\in D,\ a\ge f(x)\iff a\ge \min_{D}f(x)</x-m></div>
+        <div class="fml"><x-m>\forall x\in D,\ a\le f(x)\iff a\le \min_{D}f(x);\qquad \exists x\in D,\ a\le f(x)\iff a\le \max_{D}f(x)</x-m></div>
+        <p class="note d">四个转化的道理相同：a 要不小于 D 上所有函数值，只需不小于其中最大的那个；反过来最大者也是某个函数值，a 比它小就不行，所以是等价关系。存在性的情形看最小值：只要最小的函数值不超过 a，至少有一个点满足；若 a 比最小值还小，所有函数值都大于 a，一个也找不到。a 不大于函数值的两种情况对称地看最小值和最大值。</p>
+        <p class="note">书写时要注意最值是否存在。闭区间上的连续函数一定取到最大值、最小值；开区间上未必，例如 <x-m>\frac1x</x-m> 在 <x-m>(0,1)</x-m> 上可以任意大，没有最大值，这时“a 不小于最大值”无从写起，要改成“a 不小于函数值域的上界，并检查等号能否取到”。含参数的不等式常先分离参数，把 a 放到一边、含 x 的部分放到另一边，再求最值；除法涉及到含参数式子时先判断其正负，符号不确定就分类讨论。</p>
+        <div class="eg"><span class="q">例：<x-m>\forall x\in[1,2],\ a\ge x^2-2x</x-m>，由最大值 <x-m>f(2)=0</x-m> 得 <x-m>a\ge0</x-m>。<br>改为存在性“<x-m>\exists x\in[1,2],\ a\ge x^2-2x</x-m>”，只需 a 不小于最小值 <x-m>f(1)=-1</x-m>，即 <x-m>a\ge-1</x-m>。</span></div>
+        <p class="note">值域和最值的求法在 <a href="ch02-s1.html">2.1 定义域与值域</a> 及 <a href="ch02-s5.html">2.5 三类基本函数的图象与性质</a>；用导数求区间最值见 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>；解三角形中的范围问题也会化归为求最值，见 <a href="ch04-s6.html">4.6 解三角形</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>判断命题“<x-m>\forall x\in\mathbb R</x-m>，<x-m>x^2-2x+3\gt0</x-m>”的真假，并写出它的否定。</div><div class="qt-a">
+          <p class="st">对一切实数都要成立，可以看二次式的最小值。</p>
+          <div class="calc">
+            <div class="cl"><x-m>x^2-2x+3</x-m></div>
+            <div class="ar"><i></i><span>配方</span><span class="why">加 1 再减 1，凑成完全平方</span></div>
+            <div class="cl"><x-m>(x-1)^2+2</x-m></div>
+            <div class="ar"><i></i><span>平方项不小于 0</span><span class="why">等号只在 x=1 时成立</span></div>
+            <div class="cl"><x-m>(x-1)^2+2\ge2\gt0</x-m></div>
+          </div>
+          <p class="st">不等式对一切实数成立，原命题为真。否定为：<x-m>\exists x\in\mathbb R,\ x^2-2x+3\le0</x-m>，它与原命题真假相反，本题中为假。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若“<x-m>\exists x\in\mathbb R</x-m>，<x-m>x^2-2x+m\lt0</x-m>”是真命题，求 <x-m>m</x-m> 的取值范围。</div><div class="qt-a">
+          <p class="st">存在实数使二次式小于 0，等价于它的最小值小于 0。</p>
+          <p class="st">配方得 <x-m>x^2-2x+m=(x-1)^2+m-1</x-m>，最小值为 <x-m>m-1</x-m>。令 <x-m>m-1\lt0</x-m>，得 <x-m>m\lt1</x-m>。</p>
+          <p class="st">也可以从判别式看：开口向上，存在负值等价于与 x 轴有两个交点，<x-m>\Delta=4-4m\gt0</x-m>，结果相同。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断“<x-m>\forall x\gt0</x-m>，<x-m>x+\frac1x\ge2</x-m>”的真假，并写出否定。</div><div class="qt-a">
+          <p class="st">x 为正，x 与 1/x 都正，乘积为 1。用基本不等式（1.5 节会证明）：</p>
+          <div class="calc">
+            <div class="cl"><x-m>x+\frac1x\ge2\sqrt{x\cdot\frac1x}=2</x-m></div>
+            <div class="ar"><i></i><span>取等条件</span><span class="why">x=1/x 即 x=1，在 x&gt;0 范围内，等号能取到</span></div>
+          </div>
+          <p class="st">命题为真。否定为：<x-m>\exists x\gt0,\ x+\frac1x\lt2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若“<x-m>\forall x\in[1,2]</x-m>，<x-m>x^2-2x+m\gt0</x-m>”为真，求 <x-m>m</x-m> 的取值范围。</div><div class="qt-a">
+          <p class="st">范围限定在 [1,2] 上，要看函数在这个区间上的最小值，而不是整个实数轴上的最小值。</p>
+          <p class="st"><x-m>f(x)=x^2-2x+m</x-m> 的对称轴是 <x-m>x=1</x-m>，区间 [1,2] 在对称轴右侧，f 在 [1,2] 上递增，最小值是 <x-m>f(1)=m-1</x-m>。</p>
+          <p class="st">恒成立要求最小值大于 0：<x-m>m-1\gt0</x-m>，得 <x-m>m\gt1</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch01-s1.html">← 1.1 集合</a>
+<a href="ch01.html">本章目录</a>
+<a href="ch01-s3.html">1.3 不等式的性质 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

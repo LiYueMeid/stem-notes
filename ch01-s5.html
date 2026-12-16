@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.5 基本不等式 · 一 集合、逻辑与不等式 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">一 集合、逻辑与不等式</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" class="on" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">一</span>集合、逻辑与不等式</h1>
+  <nav class="secnav"><a href="ch01-s1.html">1.1 集合</a><a href="ch01-s2.html">1.2 命题、量词与充要条件</a><a href="ch01-s3.html">1.3 不等式的性质</a><a href="ch01-s4.html">1.4 一元二次不等式</a><a href="ch01-s5.html" class="on" aria-current="page">1.5 基本不等式</a><a href="ch01-s6.html">1.6 绝对值不等式</a><a href="ch01-s7.html">1.7 拓展：柯西不等式</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s5">1.5 基本不等式</h3>
+      <p class="note">用一根长 20 厘米的绳子围一个长方形，长与宽之和为 10 厘米。试几组数：长 9 宽 1，面积 9；长 8 宽 2，面积 16；长 6 宽 4，面积 24；长 5 宽 5，面积 25。面积随着长宽接近而增大，最大出现在正方形。这个观察里的规律是：两个正数的和固定时，它们的积不超过和的一半的平方。要证明它，只需一个平方不等式。</p>
+
+      <div class="item">
+        <div class="name">基本不等式<span class="lbl">核心</span></div>
+        <p class="note">设 <x-m>a,b\gt0</x-m>。把上面猜测的结论写成一般形式：</p>
+        <div class="fml"><x-m>a+b\ge2\sqrt{ab},\qquad \text{当且仅当}\ a=b\ \text{时取等号}</x-m></div>
+        <p class="note">左边的一半是算术平均数 <x-m>\frac{a+b}{2}</x-m>，右边的一半是几何平均数 <x-m>\sqrt{ab}</x-m>，所以这句话读作“两个正数的算术平均数不小于几何平均数”。</p>
+        <details class="deriv">
+          <summary>推导与依据</summary>
+          <p class="note">整个不等式来自实数平方非负这一事实。下面的每一步都注明用了什么。</p>
+          <div class="calc">
+            <div class="cl">目标：<x-m>a+b\ge2\sqrt{ab}</x-m></div>
+            <div class="ar"><i></i><span>起点</span><span class="why">任何实数的平方都不小于 0</span></div>
+            <div class="cl"><x-m>(\sqrt a-\sqrt b)^2\ge0</x-m></div>
+            <div class="ar"><i></i><span>完全平方展开</span><span class="why"><x-m>(u-v)^2=u^2-2uv+v^2</x-m>；又 <x-m>(\sqrt a)^2=a</x-m>、<x-m>(\sqrt b)^2=b</x-m></span></div>
+            <div class="cl"><x-m>a-2\sqrt{ab}+b\ge0</x-m></div>
+            <div class="ar"><i></i><span>移项</span><span class="why">两边同加 2√ab，不等号方向不变</span></div>
+            <div class="cl"><x-m>a+b\ge2\sqrt{ab}</x-m></div>
+            <div class="ar"><i></i><span>等号条件</span><span class="why">平方为 0 当且仅当底数为 0：√a=√b，即 a=b</span></div>
+          </div>
+        </details>
+        <p class="note">使用条件是 <x-m>a,b\gt0</x-m>。若一正一负，<x-m>\sqrt{ab}</x-m> 在实数范围内没有意义；若两个都是负数，a+b 为负而右边为正，不等式不成立。所以“正数”是结论成立的前提，不能省略。</p>
+        <p class="note">它也有几何解释。画一个直径为 <x-m>a+b</x-m> 的半圆，把直径分成 a 和 b 两段，在分点处竖直向上作垂线交半圆于一点。由相似三角形可得垂线长为 <x-m>\sqrt{ab}</x-m>，而圆的半径是 <x-m>\frac{a+b}{2}</x-m>。圆内任意半弦不超过半径，所以 <x-m>\sqrt{ab}\le\frac{a+b}{2}</x-m>；等号当且仅当垂线经过圆心，此时分点在圆心，a=b。</p>
+        <p class="note">用之前检查三件事：两项都要为正；两项的和或积中有一个是定值；取等条件能落在题目允许的范围内。三件事有一个不满足，结论就不能直接当最值用。</p>
+        <div class="eg"><span class="q">例：<x-m>x\gt0</x-m> 时，<x-m>x+\frac1x\ge2\sqrt{x\cdot\frac1x}=2</x-m>，等号在 <x-m>x=\frac1x</x-m> 即 x=1 时取到，最小值为 2。<br>反例：x&lt;0 时取 x=−2，<x-m>x+\frac1x=-\frac52</x-m>，并不大于等于 2，原因是两项为负，不满足“正”。</span></div>
+        <p class="note">“和一定，积最大；积一定，和最小”是最常见的两类问法。和 <x-m>a+b=s</x-m> 固定时，由 <x-m>\sqrt{ab}\le\frac s2</x-m> 得 <x-m>ab\le\frac{s^2}4</x-m>，等号在 <x-m>a=b=\frac s2</x-m>；积 <x-m>ab=p</x-m> 固定时，<x-m>a+b\ge2\sqrt p</x-m>，等号在 <x-m>a=b=\sqrt p</x-m>。函数最值的一般方法见 <a href="ch02-s1.html">2.1 定义域与值域</a>，用导数验证最值见 <a href="ch03-s4.html">3.4 单调性、极值与最值</a>，解三角形中的面积、周长最值见 <a href="ch04-s6.html">4.6 解三角形</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">四个平均数<span class="lbl">比较</span></div>
+        <p class="note">算术平均与几何平均之外还有两个量：调和平均 <x-m>\frac{2}{\frac1a+\frac1b}</x-m>（先取倒数求平均，再取倒数）和平方平均 <x-m>\sqrt{\frac{a^2+b^2}{2}}</x-m>（先平方求平均，再开方）。对正数 a、b 它们有如下顺序。</p>
+        <div class="fml"><x-m>\frac{2}{\frac1a+\frac1b}\le\sqrt{ab}\le\frac{a+b}{2}\le\sqrt{\frac{a^2+b^2}{2}}\qquad(a,b\gt0)</x-m></div>
+        <p class="note d">逐段验证：调和平均不超过几何平均，两边同乘正数 <x-m>\frac{a+b}{\sqrt{ab}}</x-m> 后等价于 <x-m>2\sqrt{ab}\le a+b</x-m>，就是基本不等式。几何平均不超过算术平均也是基本不等式。算术平均不超过平方平均，两边平方后等价于 <x-m>\frac{(a+b)^2}4\le\frac{a^2+b^2}2</x-m>，展开移项得 <x-m>(a-b)^2\ge0</x-m>。三段取等的条件都是 a=b，所以整条链同时取等也当且仅当 a=b。</p>
+        <div class="eg"><span class="q">例：a=2，b=8。调和平均 <x-m>\frac2{\frac12+\frac18}=\frac{16}5=3.2</x-m>，几何平均 4，算术平均 5，平方平均 <x-m>\sqrt{\frac{4+64}2}=\sqrt{34}\approx5.83</x-m>，确实按顺序递增。a=b 时四个数都等于 a。</span></div>
+        <p class="note">比较平均数大小的题可以直接对照这条链。统计中方差非负也依赖于平方平均不小于算术平均，见 <a href="ch11-s3.html">11.3 统计</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">三元形式<span class="lbl">拓展</span></div>
+        <p class="note">三个正数也有对应的不等式，此时用的是立方根。</p>
+        <div class="fml"><x-m>a,b,c\gt0:\quad a+b+c\ge3\sqrt[3]{abc},\qquad \text{当且仅当}\ a=b=c\ \text{时取等}</x-m></div>
+        <p class="note d">证明用恒等式 <x-m>x^3+y^3+z^3-3xyz=(x+y+z)\cdot\frac{(x-y)^2+(y-z)^2+(z-x)^2}2</x-m>。右边括号内由平方组成，不小于 0；<x-m>x+y+z\gt0</x-m> 时，右边不小于 0，所以左边不小于 0，即 <x-m>x^3+y^3+z^3\ge3xyz</x-m>。令 <x-m>x=\sqrt[3]{a}</x-m>、<x-m>y=\sqrt[3]{b}</x-m>、<x-m>z=\sqrt[3]{c}</x-m>，就得到 <x-m>a+b+c\ge3\sqrt[3]{abc}</x-m>。等号要求三个平方都为零，即 x=y=z，也就是 a=b=c。</p>
+        <div class="eg"><span class="q">例：a、b、c 为正数且 a+b+c=3，则 <x-m>3\ge3\sqrt[3]{abc}</x-m>，所以 <x-m>abc\le1</x-m>，等号在 a=b=c=1 时取到。立体几何中求体积、表面积最值时常用这一类结论，见 <a href="ch08-s4.html">8.4 表面积与体积</a>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">凑出定值<span class="lbl">方法</span></div>
+        <p class="note">基本不等式要求两项的积（或和）为定值，实际题目里的式子往往不直接满足，需要先做恒等变形。常见的有两种变形：把一项拆成两个和、差，使乘积中的变量抵消；或者乘上一个等于 1 的式子，把待求式展开。</p>
+        <p class="note"><b>拆项。</b>求 <x-m>x+\frac4{x+1}</x-m>（x&gt;0）的最小值。x 与 <x-m>\frac4{x+1}</x-m> 的积不是定值。把 x 改写成 <x-m>(x+1)-1</x-m>，原式变为 <x-m>(x+1)+\frac4{x+1}-1</x-m>。前两项的积为 4，由基本不等式它们之和不小于 4，所以原式不小于 3。等号在 <x-m>(x+1)^2=4</x-m>、取正根 x=1 时成立，x=1 满足 x&gt;0，最小值是 3。</p>
+        <p class="note"><b>乘 1。</b>已知 x、y 为正数且 x+y=1，求 <x-m>\frac1x+\frac4y</x-m> 的最小值。把待求式乘上 x+y（它等于 1）：<x-m>\left(\frac1x+\frac4y\right)(x+y)=1+\frac yx+\frac{4x}y+4=5+\frac yx+\frac{4x}y</x-m>。后两项的积是 4，所以后两项之和不小于 4，原式不小于 9。等号在 <x-m>\frac yx=\frac{4x}y</x-m> 即 y=2x 时成立，结合 x+y=1 得 <x-m>x=\frac13,y=\frac23</x-m>，确实在正数范围内。</p>
+        <div class="warn"><b>注意：</b>取等条件必须满足题目给出的全部限制。例如求 <x-m>x+\frac4x</x-m> 在 <x-m>x\ge3</x-m> 上的最小值，基本不等式给出 <x-m>\ge4</x-m>，等号要在 <x-m>x=2</x-m> 取到，但 <x-m>x=2</x-m> 不在 <x-m>[3,+\infty)</x-m> 内。此时要回到函数单调性：<x-m>f(x)=x+\frac4x</x-m> 的导数 <x-m>f'(x)=1-\frac4{x^2}</x-m> 在 x≥3 时为正，函数递增，最小值在 x=3 处取得，等于 <x-m>\frac{13}3</x-m>。题目条件一变，最值往往不在原来的取等点。</div>
+        <p class="note">取不到等号时改用单调性，依据是 <a href="ch02-s2.html">2.2 单调性</a>和 <a href="ch03-s4.html">3.4 导数与最值</a>；同样的“拆项凑定值”在解析几何求最值时也会出现，见 <a href="ch09-s3.html">9.3 椭圆</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求 <x-m>x+\frac{4}{x+1}</x-m>（<x-m>x\gt0</x-m>）的最小值。</div><div class="qt-a">
+          <p class="st">直接看两项的积不是定值，先凑出分母 x+1。</p>
+          <div class="calc">
+            <div class="cl"><x-m>x+\frac4{x+1}</x-m></div>
+            <div class="ar"><i></i><span>恒等变形</span><span class="why">把 x 写成 (x+1)−1，数值不变</span></div>
+            <div class="cl"><x-m>(x+1)+\frac4{x+1}-1</x-m></div>
+            <div class="ar"><i></i><span>用基本不等式</span><span class="why">两项都为正，积为定值 4</span></div>
+            <div class="cl"><x-m>\ge2\sqrt{(x+1)\cdot\frac4{x+1}}-1=4-1=3</x-m></div>
+          </div>
+          <p class="st">等号条件：<x-m>x+1=\frac4{x+1}</x-m>，即 <x-m>(x+1)^2=4</x-m>，取正根 x=1，在 x&gt;0 范围内。</p>
+          <p class="st ans">最小值为 3。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>x+\frac4{x+1}</x-m>（<x-m>x\ge3</x-m>）的最小值。</div><div class="qt-a">
+          <p class="st">上一题的等号在 x=1 取到，现在 x≥3，先检查这个点能不能取。</p>
+          <p class="st">x=1 不在范围内，基本不等式的等号取不到。设 t=x+1≥4，<x-m>f(t)=t+\frac4t</x-m>，其导数 <x-m>1-\frac4{t^2}</x-m> 在 t≥4 时为正，f 递增，在 t=4（x=3）取最小值 <x-m>4+1-1=4</x-m>。</p>
+          <p class="st ans">最小值为 4。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>2x+\frac{8}{x-1}</x-m>（<x-m>x\gt1</x-m>）的最小值。</div><div class="qt-a">
+          <p class="st">分母含 x−1，把前面也配成 x−1。</p>
+          <p class="st"><x-m>2x+\frac8{x-1}=2(x-1)+\frac8{x-1}+2</x-m>。前两项的积为 16，由基本不等式不小于 <x-m>2\sqrt{16}=8</x-m>，所以原式不小于 10。</p>
+          <p class="st">等号条件 <x-m>2(x-1)=\frac8{x-1}</x-m>，即 <x-m>(x-1)^2=4</x-m>，取 x&gt;1 得 x=3。最小值为 10。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>x,y\gt0</x-m>，<x-m>x+y=1</x-m>，求 <x-m>\frac1x+\frac4y</x-m> 的最小值。</div><div class="qt-a">
+          <p class="st">条件给的是和，待求式是倒数之和，把待求式乘上 x+y，展开后出现互为倒数的两项。</p>
+          <p class="st"><x-m>\left(\frac1x+\frac4y\right)(x+y)=\frac xx+\frac yx+\frac{4x}y+\frac{4y}y=1+4+\frac yx+\frac{4x}y=5+\frac yx+\frac{4x}y</x-m>。</p>
+          <p class="st">由基本不等式，<x-m>\frac yx+\frac{4x}y\ge2\sqrt4=4</x-m>，所以原式不小于 9。等号在 <x-m>\frac yx=\frac{4x}y</x-m>，即 y=2x 时成立，结合 x+y=1 得 <x-m>x=\frac13,y=\frac23</x-m>。</p>
+          <p class="st ans">最小值为 9。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch01-s4.html">← 1.4 一元二次不等式</a>
+<a href="ch01.html">本章目录</a>
+<a href="ch01-s6.html">1.6 绝对值不等式 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

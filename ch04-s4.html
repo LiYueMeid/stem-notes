@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4 和差倍半与辅助角 · 四 三角函数与解三角形 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">四 三角函数与解三角形</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" class="on" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">四</span>三角函数与解三角形</h1>
+  <nav class="secnav"><a href="ch04-s1.html">4.1 弧度制与扇形</a><a href="ch04-s2.html">4.2 定义、符号与同角关系</a><a href="ch04-s3.html">4.3 诱导公式</a><a href="ch04-s4.html" class="on" aria-current="page">4.4 和差倍半与辅助角</a><a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a><a href="ch04-s6.html">4.6 解三角形</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s4">4.4 和差倍半与辅助角</h3>
+      <p class="note"><x-m>\sin75^\circ</x-m> 不能写成 <x-m>\sin45^\circ+\sin30^\circ</x-m>：前者约等于 0.966，后者约等于 1.207，已经超过 1，不可能是一个正弦值。把两个角的正弦、余弦组合起来需要新的公式，它来自旋转的合成：先把终边转 <x-m>\alpha</x-m>、再转 <x-m>\beta</x-m>，得到的点既可以用和角表示，也可以从单位圆上两个点的坐标算出来。下面先推余弦的差角公式，其余公式都由它和上一节的诱导公式推出。</p>
+
+      <div class="item">
+        <div class="name">两角和与差<span class="lbl">核心公式</span></div>
+        <p class="note">在单位圆上取两点 <x-m>P(\cos\alpha,\sin\alpha)</x-m> 与 <x-m>Q(\cos\beta,\sin\beta)</x-m>。先用坐标算距离的平方：<x-m>|PQ|^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)</x-m>。再把整个图形绕原点旋转 <x-m>-\beta</x-m>，点 <x-m>Q</x-m> 落到 <x-m>(1,0)</x-m>，点 <x-m>P</x-m> 落到 <x-m>(\cos(\alpha-\beta),\sin(\alpha-\beta))</x-m>。旋转不改变两点间的距离，所以旋转后距离的平方又是 <x-m>(\cos(\alpha-\beta)-1)^2+\sin^2(\alpha-\beta)=2-2\cos(\alpha-\beta)</x-m>。两个结果相等，约去 2 后得到 <x-m>\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta</x-m>。</p>
+        <p class="note">把 <x-m>\beta</x-m> 换成 <x-m>-\beta</x-m>，用 <x-m>\cos(-\beta)=\cos\beta</x-m>、<x-m>\sin(-\beta)=-\sin\beta</x-m>，得 <x-m>\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta</x-m>。正弦公式可由诱导公式和余弦公式推出：<x-m>\sin(\alpha+\beta)=\cos\left(\frac{\pi}{2}-(\alpha+\beta)\right)=\cos\left(\left(\frac{\pi}{2}-\alpha\right)-\beta\right)=\cos\left(\frac{\pi}{2}-\alpha\right)\cos\beta+\sin\left(\frac{\pi}{2}-\alpha\right)\sin\beta=\sin\alpha\cos\beta+\cos\alpha\sin\beta</x-m>；把 <x-m>\beta</x-m> 换成 <x-m>-\beta</x-m> 得 <x-m>\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta</x-m>。</p>
+        <p class="note">正切由正弦除以余弦得到。把 <x-m>\tan(\alpha+\beta)=\frac{\sin(\alpha+\beta)}{\cos(\alpha+\beta)}</x-m> 的分子分母同除以 <x-m>\cos\alpha\cos\beta</x-m>（要求 <x-m>\cos\alpha\ne0</x-m>、<x-m>\cos\beta\ne0</x-m>），得到 <x-m>\tan(\alpha+\beta)=\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}</x-m>；差角只需把 <x-m>\beta</x-m> 换成 <x-m>-\beta</x-m>，得 <x-m>\tan(\alpha-\beta)=\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}</x-m>。使用正切公式时还要要求分母不为零，否则正切不存在。学了向量后也可以这样看余弦公式：<x-m>(\cos\alpha,\sin\alpha)\cdot(\cos\beta,\sin\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta</x-m>，它等于 <x-m>\cos(\alpha-\beta)</x-m>，见 <a href="ch05-s3.html">5.3 数量积</a>。</p>
+        <div class="fml"><x-m>\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta</x-m></div>
+        <div class="fml"><x-m>\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta</x-m></div>
+        <div class="fml"><x-m>\tan(\alpha\pm\beta)=\frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}</x-m></div>
+        <div class="eg"><span class="q"><x-m>\sin75^\circ=\sin(45^\circ+30^\circ)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac12=\frac{\sqrt6+\sqrt2}{4}</x-m>；<x-m>\cos15^\circ=\cos(45^\circ-30^\circ)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac12=\frac{\sqrt6+\sqrt2}{4}</x-m>；<x-m>\tan15^\circ=\tan(45^\circ-30^\circ)=\frac{1-\frac{\sqrt3}{3}}{1+\frac{\sqrt3}{3}}=\frac{3-\sqrt3}{3+\sqrt3}=2-\sqrt3</x-m>。这三道计算都先把非特殊角拆成两个特殊角之和或差。</span></div>
+        <p class="note">余弦公式右边是“余余减正正”，正弦公式右边是“正余加余正”，正负号正好相反，记混了可以取 <x-m>\alpha=\beta=30^\circ</x-m> 代进去检验：<x-m>\cos60^\circ=\frac12</x-m>，而 <x-m>\cos30^\circ\cos30^\circ-\sin30^\circ\sin30^\circ=\frac34-\frac14=\frac12</x-m>，代入数值比背符号可靠。物理中两个同频率的振动叠加时用的也是这些和角关系，结果还会是同一个频率。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">二倍角与降幂<span class="lbl">公式</span></div>
+        <p class="note">在和角公式中令 <x-m>\beta=\alpha</x-m>，就得到二倍角公式：<x-m>\sin2\alpha=2\sin\alpha\cos\alpha</x-m>；<x-m>\cos2\alpha=\cos^2\alpha-\sin^2\alpha</x-m>。利用平方关系 <x-m>\sin^2\alpha+\cos^2\alpha=1</x-m>，把后一式中的 <x-m>\sin^2\alpha</x-m> 换成 <x-m>1-\cos^2\alpha</x-m> 得 <x-m>\cos2\alpha=2\cos^2\alpha-1</x-m>，换成 <x-m>\cos^2\alpha</x-m> 得 <x-m>\cos2\alpha=1-2\sin^2\alpha</x-m>。正切二倍角令和角公式中 <x-m>\beta=\alpha</x-m>，得 <x-m>\tan2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}</x-m>，条件与前面相同。</p>
+        <div class="fml"><x-m>\sin2\alpha=2\sin\alpha\cos\alpha,\qquad \cos2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha</x-m></div>
+        <div class="fml"><x-m>\tan2\alpha=\frac{2\tan\alpha}{1-\tan^2\alpha}</x-m></div>
+        <p class="note">余弦二倍角的三种写法里，选哪一种由已知量决定。已知 <x-m>\sin\alpha</x-m> 时用 <x-m>1-2\sin^2\alpha</x-m>，不必先求 <x-m>\cos\alpha</x-m> 的符号；已知 <x-m>\cos\alpha</x-m> 时用 <x-m>2\cos^2\alpha-1</x-m>；只含 <x-m>\sin\alpha</x-m> 与 <x-m>\cos\alpha</x-m> 的对称式时用 <x-m>\cos^2\alpha-\sin^2\alpha</x-m>。公式里的“倍”是相对的：<x-m>2\alpha</x-m> 是 <x-m>\alpha</x-m> 的两倍，<x-m>4\alpha</x-m> 是 <x-m>2\alpha</x-m> 的两倍，所以 <x-m>\sin4\alpha=2\sin2\alpha\cos2\alpha</x-m>，把 <x-m>\alpha</x-m> 换成 <x-m>2\alpha</x-m> 即可。</p>
+        <p class="note">把两个“平方”式子反过来解，得到降幂公式：<x-m>\sin^2\alpha=\frac{1-\cos2\alpha}{2}</x-m>，<x-m>\cos^2\alpha=\frac{1+\cos2\alpha}{2}</x-m>。它们把二次的三角函数化成一次，是下一节把一般三角函数化成 <x-m>A\sin(\omega x+\varphi)</x-m> 的必经一步。推导过程反过来写就是上面对 <x-m>\cos2\alpha</x-m> 的变形，每一步只是移项和除以 2，没有新依据。</p>
+        <p class="note">举个例子：已知 <x-m>\sin\alpha=\frac35</x-m>，<x-m>\alpha\in\left(\frac{\pi}{2},\pi\right)</x-m>，求 <x-m>\sin2\alpha</x-m> 与 <x-m>\cos2\alpha</x-m>。由平方关系，第二象限余弦为负，<x-m>\cos\alpha=-\frac45</x-m>；于是 <x-m>\sin2\alpha=2\cdot\frac35\cdot\left(-\frac45\right)=-\frac{24}{25}</x-m>；<x-m>\cos2\alpha=1-2\cdot\frac9{25}=\frac7{25}</x-m>。若用 <x-m>\cos2\alpha=2\cos^2\alpha-1</x-m> 也能得到 <x-m>\frac{32}{25}-1=\frac7{25}</x-m>，两种写法互相验证。见 <a href="ch04-s5.html">4.5</a> 的用途。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">半角与万能公式<span class="lbl">拓展</span></div>
+        <p class="note">把二倍角的余弦公式里的角换成 <x-m>\frac{\alpha}{2}</x-m>，得到 <x-m>\cos\alpha=1-2\sin^2\frac{\alpha}{2}=2\cos^2\frac{\alpha}{2}-1</x-m>，移项得 <x-m>\sin^2\frac{\alpha}{2}=\frac{1-\cos\alpha}{2}</x-m>，<x-m>\cos^2\frac{\alpha}{2}=\frac{1+\cos\alpha}{2}</x-m>。开方时 <x-m>\sin\frac{\alpha}{2}=\pm\sqrt{\frac{1-\cos\alpha}{2}}</x-m>、<x-m>\cos\frac{\alpha}{2}=\pm\sqrt{\frac{1+\cos\alpha}{2}}</x-m>，正负号由 <x-m>\frac{\alpha}{2}</x-m> 所在象限决定。只给 <x-m>\alpha</x-m> 的象限往往不能唯一确定 <x-m>\frac{\alpha}{2}</x-m> 的象限，例如 <x-m>\alpha</x-m> 在第二象限时，<x-m>\frac{\alpha}{2}</x-m> 可能在第一象限也可能在第二象限，需要再看题目的具体范围。</p>
+        <p class="note">半角的正切有更省开方的写法：<x-m>\tan\frac{\alpha}{2}=\frac{\sin\alpha}{1+\cos\alpha}=\frac{1-\cos\alpha}{\sin\alpha}</x-m>。第一个等式把 <x-m>\sin\alpha=2\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}</x-m>、<x-m>1+\cos\alpha=2\cos^2\frac{\alpha}{2}</x-m> 代入后约分，得 <x-m>\frac{\sin\frac{\alpha}{2}}{\cos\frac{\alpha}{2}}</x-m>；第二个等式同理。使用时要避开分母为零的角，<x-m>\sin\alpha\ne0</x-m> 且 <x-m>1+\cos\alpha\ne0</x-m>。</p>
+        <p class="note">令 <x-m>t=\tan\frac{\alpha}{2}</x-m>，就能把 <x-m>\sin\alpha</x-m>、<x-m>\cos\alpha</x-m>、<x-m>\tan\alpha</x-m> 都写成 <x-m>t</x-m> 的式子：<x-m>\sin\alpha=\frac{2t}{1+t^2}</x-m>，<x-m>\cos\alpha=\frac{1-t^2}{1+t^2}</x-m>，<x-m>\tan\alpha=\frac{2t}{1-t^2}</x-m>。推导是把 <x-m>\sin\alpha=2\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}</x-m> 的右边除以 1，再把 1 写成 <x-m>\sin^2\frac{\alpha}{2}+\cos^2\frac{\alpha}{2}</x-m>，同除以 <x-m>\cos^2\frac{\alpha}{2}</x-m>；余弦同理。这组式子叫万能公式，高考不作要求，但在含 <x-m>\tan\frac{\alpha}{2}</x-m> 的题里能把问题化成有理分式，用不用可以按题目决定。</p>
+        <p class="note">半角公式和平方关系一样，都来自 <x-m>\sin^2+\cos^2=1</x-m> 与二倍角公式，见 <a href="ch04-s2.html">4.2</a>。做题时先判断需要的是平方值还是带符号的值，再决定要不要开方。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">辅助角公式<span class="lbl">合成</span></div>
+        <p class="note">形如 <x-m>a\sin x+b\cos x</x-m>（<x-m>a,b</x-m> 不同时为零）的式子含有同一角的正弦和余弦，把系数提出来后可以合并成一个正弦。设 <x-m>R=\sqrt{a^2+b^2}</x-m>，则 <x-m>a\sin x+b\cos x=R\left(\frac aR\sin x+\frac bR\cos x\right)</x-m>。因为 <x-m>\left(\frac aR\right)^2+\left(\frac bR\right)^2=1</x-m>，可以在单位圆上找到角 <x-m>\varphi</x-m>，使 <x-m>\cos\varphi=\frac aR</x-m>、<x-m>\sin\varphi=\frac bR</x-m>，于是括号里就是 <x-m>\sin x\cos\varphi+\cos x\sin\varphi=\sin(x+\varphi)</x-m>，从而 <x-m>a\sin x+b\cos x=R\sin(x+\varphi)</x-m>。</p>
+        <div class="fml"><x-m>a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi),\qquad \cos\varphi=\frac{a}{\sqrt{a^2+b^2}},\quad \sin\varphi=\frac{b}{\sqrt{a^2+b^2}}</x-m></div>
+        <p class="note"><x-m>(a,b)</x-m> 不同时为零是公式成立的前提：两系数都为零时式子恒等于零，谈振幅和初相没有意义。角 <x-m>\varphi</x-m> 的终边经过点 <x-m>(a,b)</x-m>，所以 <x-m>\varphi</x-m> 的象限由 <x-m>a</x-m>、<x-m>b</x-m> 的符号共同决定。关系式 <x-m>\tan\varphi=\frac ba</x-m> 只在 <x-m>a\ne0</x-m> 时能写，而且只确定正切值，不能单独确定象限；<x-m>a=0</x-m> 时，<x-m>b\cos x</x-m> 可直接写成 <x-m>b\sin\left(x+\frac{\pi}{2}\right)</x-m>。从几何上看，<x-m>\sqrt{a^2+b^2}</x-m> 是向量 <x-m>(a,b)</x-m> 的长度，<x-m>\varphi</x-m> 是它的方向角，合并两个同频正弦就像把两个分量合成一个向量。</p>
+        <figure class="fig">
+          <svg class="figsvg auxangle" data-name="auxangle" data-geo="36,26,462,270,-6.8,6.8,-2.6,2.6" data-w="520" data-h="320" data-anim="auxangle" viewBox="0 0 520 320" width="520" height="320" role="img" aria-label="辅助角公式"><rect x="0" y="0" width="520" height="320" fill="#ffffff"/><g class="fg"><line x1="52.1" y1="296" x2="52.1" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="105.8" y1="296" x2="105.8" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="159.6" y1="296" x2="159.6" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="213.3" y1="296" x2="213.3" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="320.7" y1="296" x2="320.7" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="374.4" y1="296" x2="374.4" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="428.2" y1="296" x2="428.2" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="481.9" y1="296" x2="481.9" y2="26" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="242.6" x2="498" y2="242.6" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="79.4" x2="498" y2="79.4" stroke="#dfe6ef" stroke-width="1"/>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="36" y1="161" x2="498" y2="161"/><path class="hd" d="M498,161 L490,157.4 L490,164.6 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="267" y1="296" x2="267" y2="26"/><path class="hd" d="M267,26 L263.4,34 L270.6,34 Z" fill="#33465c" stroke="none"/></g>
+<text x="258" y="174" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="516" y="174" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="279" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<path d="M41.4,177 L43.1,174.5 L44.9,171.9 L46.6,169.3 L48.3,166.7 L50.1,164.1 L51.8,161.4 L53.6,158.8 L55.3,156.2 L57.1,153.5 L58.8,150.9 L60.5,148.3 L62.3,145.8 L64,143.3 L65.8,140.8 L67.5,138.4 L69.2,136.1 L71,133.8 L72.7,131.6 L74.5,129.4 L76.2,127.4 L78,125.4 L79.7,123.5 L81.4,121.7 L83.2,120.1 L84.9,118.5 L86.7,117 L88.4,115.7 L90.2,114.4 L91.9,113.3 L93.6,112.3 L95.4,111.5 L97.1,110.8 L98.9,110.2 L100.6,109.7 L102.4,109.3 L104.1,109.1 L105.8,109.1 L107.6,109.1 L109.3,109.3 L111.1,109.7 L112.8,110.2 L114.5,110.8 L116.3,111.5 L118,112.3 L119.8,113.3 L121.5,114.4 L123.3,115.7 L125,117 L126.7,118.5 L128.5,120.1 L130.2,121.7 L132,123.5 L133.7,125.4 L135.5,127.4 L137.2,129.4 L138.9,131.6 L140.7,133.8 L142.4,136.1 L144.2,138.4 L145.9,140.8 L147.7,143.3 L149.4,145.8 L151.1,148.3 L152.9,150.9 L154.6,153.5 L156.4,156.2 L158.1,158.8 L159.8,161.4 L161.6,164.1 L163.3,166.7 L165.1,169.3 L166.8,171.9 L168.6,174.5 L170.3,177 L172,179.5 L173.8,182 L175.5,184.4 L177.3,186.7 L179,189 L180.8,191.2 L182.5,193.3 L184.2,195.3 L186,197.2 L187.7,199.1 L189.5,200.8 L191.2,202.5 L193,204 L194.7,205.4 L196.4,206.8 L198.2,207.9 L199.9,209 L201.7,210 L203.4,210.8 L205.1,211.5 L206.9,212 L208.6,212.4 L210.4,212.7 L212.1,212.9 L213.9,212.9 L215.6,212.8 L217.3,212.6 L219.1,212.2 L220.8,211.7 L222.6,211 L224.3,210.2 L226.1,209.3 L227.8,208.3 L229.5,207.2 L231.3,205.9 L233,204.5 L234.8,203 L236.5,201.4 L238.3,199.7 L240,197.9 L241.7,196 L243.5,194 L245.2,191.9 L247,189.7 L248.7,187.5 L250.4,185.2 L252.2,182.8 L253.9,180.4 L255.7,177.9 L257.4,175.4 L259.2,172.8 L260.9,170.2 L262.6,167.6 L264.4,165 L266.1,162.3 L267.9,159.7 L269.6,157 L271.4,154.4 L273.1,151.8 L274.8,149.2 L276.6,146.6 L278.3,144.1 L280.1,141.6 L281.8,139.2 L283.6,136.8 L285.3,134.5 L287,132.3 L288.8,130.1 L290.5,128 L292.3,126 L294,124.1 L295.7,122.3 L297.5,120.6 L299.2,119 L301,117.5 L302.7,116.1 L304.5,114.8 L306.2,113.7 L307.9,112.7 L309.7,111.8 L311.4,111 L313.2,110.3 L314.9,109.8 L316.7,109.4 L318.4,109.2 L320.1,109.1 L321.9,109.1 L323.6,109.3 L325.4,109.6 L327.1,110 L328.9,110.5 L330.6,111.2 L332.3,112 L334.1,113 L335.8,114.1 L337.6,115.2 L339.3,116.6 L341,118 L342.8,119.5 L344.5,121.2 L346.3,122.9 L348,124.8 L349.8,126.7 L351.5,128.7 L353.2,130.8 L355,133 L356.7,135.3 L358.5,137.6 L360.2,140 L362,142.5 L363.7,145 L365.4,147.5 L367.2,150.1 L368.9,152.7 L370.7,155.3 L372.4,157.9 L374.2,160.6 L375.9,163.2 L377.6,165.8 L379.4,168.5 L381.1,171.1 L382.9,173.7 L384.6,176.2 L386.3,178.7 L388.1,181.2 L389.8,183.6 L391.6,185.9 L393.3,188.2 L395.1,190.4 L396.8,192.6 L398.5,194.6 L400.3,196.6 L402,198.5 L403.8,200.3 L405.5,201.9 L407.3,203.5 L409,205 L410.7,206.3 L412.5,207.6 L414.2,208.7 L416,209.7 L417.7,210.5 L419.5,211.2 L421.2,211.8 L422.9,212.3 L424.7,212.7 L426.4,212.9 L428.2,212.9 L429.9,212.9 L431.6,212.7 L433.4,212.3 L435.1,211.8 L436.9,211.2 L438.6,210.5 L440.4,209.7 L442.1,208.7 L443.8,207.6 L445.6,206.3 L447.3,205 L449.1,203.5 L450.8,201.9 L452.6,200.3 L454.3,198.5 L456,196.6 L457.8,194.6 L459.5,192.6 L461.3,190.4 L463,188.2 L464.8,185.9 L466.5,183.6 L468.2,181.2 L470,178.7 L471.7,176.2 L473.5,173.7 L475.2,171.1 L476.9,168.5 L478.7,165.8 L480.4,163.2 L482.2,160.6 L483.9,157.9 L485.7,155.3 L487.4,152.7 L489.1,150.1 L490.9,147.5 L492.6,145" fill="none" stroke="#8a97a8" stroke-width="1.50" stroke-linejoin="round" stroke-linecap="round" class="dv" id="ax-sin"/>
+<path d="M41.4,111.6 L43.1,110.9 L44.9,110.2 L46.6,109.8 L48.3,109.4 L50.1,109.2 L51.8,109.1 L53.6,109.1 L55.3,109.3 L57.1,109.6 L58.8,110.1 L60.5,110.6 L62.3,111.4 L64,112.2 L65.8,113.2 L67.5,114.2 L69.2,115.5 L71,116.8 L72.7,118.2 L74.5,119.8 L76.2,121.4 L78,123.2 L79.7,125.1 L81.4,127 L83.2,129.1 L84.9,131.2 L86.7,133.4 L88.4,135.7 L90.2,138 L91.9,140.4 L93.6,142.9 L95.4,145.4 L97.1,147.9 L98.9,150.5 L100.6,153.1 L102.4,155.7 L104.1,158.4 L105.8,161 L107.6,163.6 L109.3,166.3 L111.1,168.9 L112.8,171.5 L114.5,174.1 L116.3,176.6 L118,179.1 L119.8,181.6 L121.5,184 L123.3,186.3 L125,188.6 L126.7,190.8 L128.5,192.9 L130.2,195 L132,196.9 L133.7,198.8 L135.5,200.6 L137.2,202.2 L138.9,203.8 L140.7,205.2 L142.4,206.5 L144.2,207.8 L145.9,208.8 L147.7,209.8 L149.4,210.6 L151.1,211.4 L152.9,211.9 L154.6,212.4 L156.4,212.7 L158.1,212.9 L159.8,212.9 L161.6,212.8 L163.3,212.6 L165.1,212.2 L166.8,211.8 L168.6,211.1 L170.3,210.4 L172,209.5 L173.8,208.5 L175.5,207.4 L177.3,206.1 L179,204.7 L180.8,203.3 L182.5,201.7 L184.2,200 L186,198.2 L187.7,196.3 L189.5,194.3 L191.2,192.2 L193,190.1 L194.7,187.8 L196.4,185.5 L198.2,183.2 L199.9,180.8 L201.7,178.3 L203.4,175.8 L205.1,173.2 L206.9,170.6 L208.6,168 L210.4,165.4 L212.1,162.8 L213.9,160.1 L215.6,157.5 L217.3,154.8 L219.1,152.2 L220.8,149.6 L222.6,147.1 L224.3,144.5 L226.1,142 L227.8,139.6 L229.5,137.2 L231.3,134.9 L233,132.7 L234.8,130.5 L236.5,128.4 L238.3,126.4 L240,124.4 L241.7,122.6 L243.5,120.9 L245.2,119.3 L247,117.7 L248.7,116.3 L250.4,115 L252.2,113.9 L253.9,112.8 L255.7,111.9 L257.4,111.1 L259.2,110.4 L260.9,109.9 L262.6,109.5 L264.4,109.2 L266.1,109.1 L267.9,109.1 L269.6,109.2 L271.4,109.5 L273.1,109.9 L274.8,110.4 L276.6,111.1 L278.3,111.9 L280.1,112.8 L281.8,113.9 L283.6,115 L285.3,116.3 L287,117.7 L288.8,119.3 L290.5,120.9 L292.3,122.6 L294,124.4 L295.7,126.4 L297.5,128.4 L299.2,130.5 L301,132.7 L302.7,134.9 L304.5,137.2 L306.2,139.6 L307.9,142 L309.7,144.5 L311.4,147.1 L313.2,149.6 L314.9,152.2 L316.7,154.8 L318.4,157.5 L320.1,160.1 L321.9,162.8 L323.6,165.4 L325.4,168 L327.1,170.6 L328.9,173.2 L330.6,175.8 L332.3,178.3 L334.1,180.8 L335.8,183.2 L337.6,185.5 L339.3,187.8 L341,190.1 L342.8,192.2 L344.5,194.3 L346.3,196.3 L348,198.2 L349.8,200 L351.5,201.7 L353.2,203.3 L355,204.7 L356.7,206.1 L358.5,207.4 L360.2,208.5 L362,209.5 L363.7,210.4 L365.4,211.1 L367.2,211.8 L368.9,212.2 L370.7,212.6 L372.4,212.8 L374.2,212.9 L375.9,212.9 L377.6,212.7 L379.4,212.4 L381.1,211.9 L382.9,211.4 L384.6,210.6 L386.3,209.8 L388.1,208.8 L389.8,207.8 L391.6,206.5 L393.3,205.2 L395.1,203.8 L396.8,202.2 L398.5,200.6 L400.3,198.8 L402,196.9 L403.8,195 L405.5,192.9 L407.3,190.8 L409,188.6 L410.7,186.3 L412.5,184 L414.2,181.6 L416,179.1 L417.7,176.6 L419.5,174.1 L421.2,171.5 L422.9,168.9 L424.7,166.3 L426.4,163.6 L428.2,161 L429.9,158.4 L431.6,155.7 L433.4,153.1 L435.1,150.5 L436.9,147.9 L438.6,145.4 L440.4,142.9 L442.1,140.4 L443.8,138 L445.6,135.7 L447.3,133.4 L449.1,131.2 L450.8,129.1 L452.6,127 L454.3,125.1 L456,123.2 L457.8,121.4 L459.5,119.8 L461.3,118.2 L463,116.8 L464.8,115.5 L466.5,114.2 L468.2,113.2 L470,112.2 L471.7,111.4 L473.5,110.6 L475.2,110.1 L476.9,109.6 L478.7,109.3 L480.4,109.1 L482.2,109.1 L483.9,109.2 L485.7,109.4 L487.4,109.8 L489.1,110.2 L490.9,110.9 L492.6,111.6" fill="none" stroke="#c1761a" stroke-width="1.50" stroke-linejoin="round" stroke-linecap="round" class="dv" id="ax-cos"/>
+<path d="M41.4,139.4 L43.1,134.3 L44.9,129.2 L46.6,124.2 L48.3,119.3 L50.1,114.5 L51.8,109.8 L53.6,105.3 L55.3,100.9 L57.1,96.7 L58.8,92.6 L60.5,88.7 L62.3,85 L64,81.5 L65.8,78.2 L67.5,75.1 L69.2,72.3 L71,69.6 L72.7,67.2 L74.5,65.1 L76.2,63.2 L78,61.5 L79.7,60.1 L81.4,59 L83.2,58.2 L84.9,57.6 L86.7,57.2 L88.4,57.2 L90.2,57.4 L91.9,57.9 L93.6,58.6 L95.4,59.6 L97.1,60.9 L98.9,62.4 L100.6,64.2 L102.4,66.3 L104.1,68.5 L105.8,71.1 L107.6,73.8 L109.3,76.8 L111.1,80 L112.8,83.4 L114.5,87.1 L116.3,90.9 L118,94.9 L119.8,99 L121.5,103.3 L123.3,107.8 L125,112.4 L126.7,117.2 L128.5,122 L130.2,127 L132,132 L133.7,137.1 L135.5,142.3 L137.2,147.5 L138.9,152.8 L140.7,158.1 L142.4,163.4 L144.2,168.6 L145.9,173.9 L147.7,179.1 L149.4,184.3 L151.1,189.4 L152.9,194.5 L154.6,199.4 L156.4,204.3 L158.1,209.1 L159.8,213.7 L161.6,218.2 L163.3,222.5 L165.1,226.7 L166.8,230.7 L168.6,234.5 L170.3,238.2 L172,241.6 L173.8,244.8 L175.5,247.9 L177.3,250.6 L179,253.2 L180.8,255.5 L182.5,257.6 L184.2,259.4 L186,261 L187.7,262.3 L189.5,263.3 L191.2,264.1 L193,264.6 L194.7,264.8 L196.4,264.8 L198.2,264.5 L199.9,263.9 L201.7,263.1 L203.4,262 L205.1,260.6 L206.9,259 L208.6,257.1 L210.4,255 L212.1,252.6 L213.9,250 L215.6,247.2 L217.3,244.1 L219.1,240.9 L220.8,237.4 L222.6,233.7 L224.3,229.8 L226.1,225.8 L227.8,221.6 L229.5,217.2 L231.3,212.7 L233,208 L234.8,203.2 L236.5,198.4 L238.3,193.4 L240,188.3 L241.7,183.2 L243.5,178 L245.2,172.7 L247,167.5 L248.7,162.2 L250.4,156.9 L252.2,151.6 L253.9,146.4 L255.7,141.1 L257.4,136 L259.2,130.9 L260.9,125.9 L262.6,120.9 L264.4,116.1 L266.1,111.4 L267.9,106.8 L269.6,102.4 L271.4,98.1 L273.1,93.9 L274.8,90 L276.6,86.2 L278.3,82.7 L280.1,79.3 L281.8,76.1 L283.6,73.2 L285.3,70.5 L287,68 L288.8,65.8 L290.5,63.8 L292.3,62.1 L294,60.6 L295.7,59.4 L297.5,58.4 L299.2,57.7 L301,57.3 L302.7,57.2 L304.5,57.3 L306.2,57.7 L307.9,58.3 L309.7,59.2 L311.4,60.4 L313.2,61.9 L314.9,63.6 L316.7,65.5 L318.4,67.7 L320.1,70.2 L321.9,72.9 L323.6,75.8 L325.4,78.9 L327.1,82.3 L328.9,85.8 L330.6,89.6 L332.3,93.5 L334.1,97.6 L335.8,101.9 L337.6,106.3 L339.3,110.9 L341,115.6 L342.8,120.4 L344.5,125.3 L346.3,130.3 L348,135.4 L349.8,140.6 L351.5,145.8 L353.2,151 L355,156.3 L356.7,161.6 L358.5,166.9 L360.2,172.1 L362,177.4 L363.7,182.6 L365.4,187.7 L367.2,192.8 L368.9,197.8 L370.7,202.7 L372.4,207.5 L374.2,212.2 L375.9,216.7 L377.6,221.1 L379.4,225.3 L381.1,229.4 L382.9,233.3 L384.6,237 L386.3,240.5 L388.1,243.8 L389.8,246.9 L391.6,249.7 L393.3,252.4 L395.1,254.8 L396.8,256.9 L398.5,258.8 L400.3,260.5 L402,261.9 L403.8,263 L405.5,263.8 L407.3,264.4 L409,264.8 L410.7,264.8 L412.5,264.6 L414.2,264.1 L416,263.4 L417.7,262.4 L419.5,261.1 L421.2,259.6 L422.9,257.8 L424.7,255.7 L426.4,253.5 L428.2,250.9 L429.9,248.2 L431.6,245.2 L433.4,242 L435.1,238.6 L436.9,234.9 L438.6,231.1 L440.4,227.1 L442.1,223 L443.8,218.7 L445.6,214.2 L447.3,209.6 L449.1,204.8 L450.8,200 L452.6,195 L454.3,190 L456,184.9 L457.8,179.7 L459.5,174.5 L461.3,169.2 L463,163.9 L464.8,158.6 L466.5,153.4 L468.2,148.1 L470,142.9 L471.7,137.7 L473.5,132.6 L475.2,127.5 L476.9,122.6 L478.7,117.7 L480.4,112.9 L482.2,108.3 L483.9,103.8 L485.7,99.5 L487.4,95.3 L489.1,91.3 L490.9,87.5 L492.6,83.8" fill="none" stroke="#b83a2e" stroke-width="2.20" stroke-linejoin="round" stroke-linecap="round" class="dv" id="ax-sum"/>
+<text x="52.1" y="178" font-family="'Times New Roman',Times,serif" font-size="10" fill="#8a97a8" text-anchor="middle" dominant-baseline="central" font-style="italic">-2π</text>
+<text x="481.9" y="178" font-family="'Times New Roman',Times,serif" font-size="10" fill="#8a97a8" text-anchor="middle" dominant-baseline="central" font-style="italic">2π</text>
+<text x="159.6" y="178" font-family="'Times New Roman',Times,serif" font-size="10" fill="#8a97a8" text-anchor="middle" dominant-baseline="central" font-style="italic">-π</text>
+<text x="374.4" y="178" font-family="'Times New Roman',Times,serif" font-size="10" fill="#8a97a8" text-anchor="middle" dominant-baseline="central" font-style="italic">π</text>
+<text x="349.1" y="88.3" font-family="'Times New Roman',Times,serif" font-size="11" fill="#b83a2e" text-anchor="start" dominant-baseline="central" font-style="italic">y = √3 sin x + cos x</text>
+<text x="190.1" y="101.3" font-family="'Times New Roman',Times,serif" font-size="11" fill="#c1761a" text-anchor="start" dominant-baseline="central" font-style="italic">y = cos x</text>
+<text x="191.8" y="128.8" font-family="'Times New Roman',Times,serif" font-size="11" fill="#788496" text-anchor="start" dominant-baseline="central" font-style="italic">y = sin x</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#8a97a8"></i>y = sin x</span><span class="lgi"><i class="lgm seg" style="background:#c1761a"></i>y = cos x</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>y = √3 sin x + cos x</span></div>
+          <figcaption>图 9　两条同频的波叠加后仍是同频正弦波，振幅变为 <x-m>\sqrt{a^2+b^2}</x-m>，初相由 <x-m>\tan\varphi=\frac{b}{a}</x-m> 决定</figcaption>
+        </figure>
+        <p class="note">图 9 画出 <x-m>y=\sin x</x-m>、<x-m>y=\cos x</x-m> 与 <x-m>y=\sqrt3\sin x+\cos x</x-m> 三条曲线。后者按公式为 <x-m>R=\sqrt{3+1}=2</x-m>，<x-m>\cos\varphi=\frac{\sqrt3}{2}</x-m>、<x-m>\sin\varphi=\frac12</x-m>，取 <x-m>\varphi=\frac{\pi}{6}</x-m>，于是 <x-m>\sqrt3\sin x+\cos x=2\sin\left(x+\frac{\pi}{6}\right)</x-m>，振幅比任何一条原曲线都大，周期不变，因为三个函数的角频率都是 1。</p>
+        <div class="eg"><span class="q"><x-m>\sqrt3\sin x+\cos x=2\sin\left(x+\frac{\pi}{6}\right)</x-m>；<x-m>\sin x-\sqrt3\cos x=2\sin\left(x-\frac{\pi}{3}\right)</x-m>（<x-m>\cos\varphi=\frac12,\sin\varphi=-\frac{\sqrt3}{2}</x-m>，取 <x-m>\varphi=-\frac{\pi}{3}</x-m>）；<x-m>-\sin x-\cos x=\sqrt2\sin\left(x-\frac{3\pi}{4}\right)</x-m>（两系数都负，<x-m>\varphi</x-m> 在第三象限，取 <x-m>-\frac{3\pi}{4}</x-m>）。</span></div>
+        <div class="warn"><b>易错：</b>不能只看 <x-m>\tan\varphi=-1</x-m> 就写 <x-m>\varphi=\frac{3\pi}{4}</x-m> 或 <x-m>-\frac{\pi}{4}</x-m>，还要看正弦、余弦的符号。对于 <x-m>-\sin x-\cos x</x-m>，<x-m>\cos\varphi=-\frac{\sqrt2}{2}</x-m>、<x-m>\sin\varphi=-\frac{\sqrt2}{2}</x-m>，<x-m>\varphi</x-m> 必须同时满足这两个条件；写成 <x-m>\sqrt2\sin\left(x+\frac{\pi}{4}\right)</x-m> 会得到相反数。</div>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>\sin\alpha=\frac35</x-m>，<x-m>\alpha\in\left(\frac{\pi}{2},\pi\right)</x-m>，求 <x-m>\sin2\alpha</x-m>、<x-m>\cos2\alpha</x-m> 与 <x-m>\tan2\alpha</x-m>。</div><div class="qt-a">
+          <p class="st">先求余弦，符号由所在象限定；再分别用正弦、余弦的二倍角公式，最后用商数关系或正切二倍角公式并交叉检验。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\cos\alpha=-\sqrt{1-\frac{9}{25}}=-\frac45</x-m></div>
+            <div class="ar"><i></i><span>求余弦</span><span class="why">平方关系开方，第二象限取负</span></div>
+            <div class="cl"><x-m>\sin2\alpha=2\cdot\frac35\cdot\left(-\frac45\right)=-\frac{24}{25}</x-m></div>
+            <div class="ar"><i></i><span>用正弦二倍角</span><span class="why">二倍角公式</span></div>
+            <div class="cl"><x-m>\cos2\alpha=1-2\cdot\frac9{25}=\frac7{25}</x-m></div>
+            <div class="ar"><i></i><span>用余弦二倍角</span><span class="why">已知正弦，选只含正弦平方的余弦二倍角形式</span></div>
+            <div class="cl"><x-m>\tan2\alpha=\frac{-24/25}{7/25}=-\frac{24}{7}</x-m></div>
+            <div class="ar"><i></i><span>求正切</span><span class="why">正切等于正弦除以余弦，也可用正切二倍角公式</span></div>
+          </div>
+          <p class="st ans"><x-m>\sin2\alpha=-\frac{24}{25}</x-m>，<x-m>\cos2\alpha=\frac7{25}</x-m>，<x-m>\tan2\alpha=-\frac{24}{7}</x-m>。</p>
+          <p class="st">交叉检验：由 <x-m>\tan\alpha=-\frac34</x-m>，<x-m>\tan2\alpha=\frac{2(-\frac34)}{1-\frac9{16}}=-\frac{24}{7}</x-m>，与用商数关系的结果一致。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求 <x-m>\sin75^\circ</x-m> 与 <x-m>\tan15^\circ</x-m> 的值。</div><div class="qt-a">
+          <p class="st">75 度与 15 度都不是特殊角，但 75 等于 45 加 30，15 等于 45 减 30，可以拆成两个特殊角。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\sin75^\circ=\sin(45^\circ+30^\circ)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac12</x-m></div>
+            <div class="ar"><i></i><span>用正弦和角公式</span><span class="why">正弦和角公式展开</span></div>
+            <div class="cl"><x-m>=\frac{\sqrt6+\sqrt2}{4}</x-m></div>
+            <div class="ar"><i></i><span>合并</span><span class="why">分母都是 4，分子相加</span></div>
+            <div class="cl"><x-m>\tan15^\circ=\tan(45^\circ-30^\circ)=\frac{1-\frac{\sqrt3}{3}}{1+\frac{\sqrt3}{3}}</x-m></div>
+            <div class="ar"><i></i><span>用正切差角公式</span><span class="why">正切差角公式的分子是减、分母是加</span></div>
+            <div class="cl"><x-m>=\frac{3-\sqrt3}{3+\sqrt3}=\frac{(3-\sqrt3)^2}{6}=2-\sqrt3</x-m></div>
+            <div class="ar"><i></i><span>分母有理化</span><span class="why">分子分母同乘 3 减根号 3</span></div>
+          </div>
+          <p class="st ans"><x-m>\sin75^\circ=\frac{\sqrt6+\sqrt2}{4}</x-m>，<x-m>\tan15^\circ=2-\sqrt3</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\tan\alpha=\frac12</x-m>，求 <x-m>\tan\left(\alpha+\frac{\pi}{4}\right)</x-m> 与 <x-m>\tan2\alpha</x-m>。</div><div class="qt-a">
+          <p class="st">两个问题都只涉及正切，直接代正切的和角公式与二倍角公式，注意分母不能为零。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\tan\left(\alpha+\frac{\pi}{4}\right)=\frac{\frac12+1}{1-\frac12\cdot1}=3</x-m></div>
+            <div class="ar"><i></i><span>用正切和角公式</span><span class="why">已知正切为 1/2，45 度的正切为 1</span></div>
+            <div class="cl"><x-m>\tan2\alpha=\frac{2\cdot\frac12}{1-\frac14}=\frac43</x-m></div>
+            <div class="ar"><i></i><span>用正切二倍角</span><span class="why">代入正切二倍角公式的分母</span></div>
+          </div>
+          <p class="st ans"><x-m>\tan\left(\alpha+\frac{\pi}{4}\right)=3</x-m>，<x-m>\tan2\alpha=\frac43</x-m>。</p>
+          <p class="st">检验：由 <x-m>\tan\alpha=\frac12</x-m> 可取 <x-m>\sin\alpha</x-m>、<x-m>\cos\alpha</x-m> 成比例，但正切公式只依赖这个比值，不必真的求角。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>化简 <x-m>\cos(\alpha+\beta)\cos(\alpha-\beta)</x-m>。</div><div class="qt-a">
+          <p class="st">两个因式都是余弦的和差角，展开后是 <x-m>(A-B)(A+B)</x-m> 的平方差形式。</p>
+          <div class="calc">
+            <div class="cl"><x-m>=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)(\cos\alpha\cos\beta+\sin\alpha\sin\beta)</x-m></div>
+            <div class="ar"><i></i><span>展开两个余弦</span><span class="why">余弦和角取负号，差角取正号</span></div>
+            <div class="cl"><x-m>=\cos^2\alpha\cos^2\beta-\sin^2\alpha\sin^2\beta</x-m></div>
+            <div class="ar"><i></i><span>平方差</span><span class="why">(A − B)(A + B) = A² − B²</span></div>
+            <div class="cl"><x-m>=\cos^2\alpha(1-\sin^2\beta)-(1-\cos^2\alpha)\sin^2\beta</x-m></div>
+            <div class="ar"><i></i><span>统一成余弦</span><span class="why">用 sin² = 1 − cos² 消去正弦</span></div>
+            <div class="cl"><x-m>=\cos^2\alpha-\sin^2\beta</x-m></div>
+            <div class="ar"><i></i><span>化简</span><span class="why">展开后中间两项抵消</span></div>
+          </div>
+          <p class="st ans">原式等于 <x-m>\cos^2\alpha-\sin^2\beta</x-m>，也可写成 <x-m>\cos^2\alpha+\cos^2\beta-1</x-m>。</p>
+          <p class="st">检验：取 <x-m>\alpha=\beta</x-m>，原式是 <x-m>\cos2\alpha\cdot1=\cos2\alpha</x-m>，而 <x-m>\cos^2\alpha-\sin^2\alpha=\cos2\alpha</x-m>，一致。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>把 <x-m>y=\sin x-\sqrt3\cos x</x-m> 化成 <x-m>R\sin(x+\varphi)</x-m> 的形式（<x-m>R\gt0</x-m>，<x-m>|\varphi|\lt\pi</x-m>），并指出最大值。</div><div class="qt-a">
+          <p class="st">系数 <x-m>a=1</x-m>、<x-m>b=-\sqrt3</x-m>，振幅是平方和开方；初相由 <x-m>\cos\varphi=\frac aR</x-m> 与 <x-m>\sin\varphi=\frac bR</x-m> 共同确定。</p>
+          <div class="calc">
+            <div class="cl"><x-m>R=\sqrt{1^2+(-\sqrt3)^2}=2</x-m></div>
+            <div class="ar"><i></i><span>求振幅</span><span class="why">振幅等于两系数平方和开方</span></div>
+            <div class="cl"><x-m>\cos\varphi=\frac12,\quad \sin\varphi=-\frac{\sqrt3}{2}</x-m></div>
+            <div class="ar"><i></i><span>定初相</span><span class="why">由两个等式同时确定初相的象限，系数一正一负落在第四象限</span></div>
+            <div class="cl"><x-m>\varphi=-\frac{\pi}{3}</x-m></div>
+            <div class="ar"><i></i><span>取锐角</span><span class="why">满足初相范围且余弦、正弦都相符</span></div>
+            <div class="cl"><x-m>y=2\sin\left(x-\frac{\pi}{3}\right)</x-m></div>
+            <div class="ar"><i></i><span>写出结果</span><span class="why">代回辅助角公式</span></div>
+          </div>
+          <p class="st ans">最大值为 2；在 <x-m>x-\frac{\pi}{3}=\frac{\pi}{2}+2k\pi</x-m>，即 <x-m>x=\frac{5\pi}{6}+2k\pi</x-m> 时取到。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch04-s3.html">← 4.3 诱导公式</a>
+<a href="ch04.html">本章目录</a>
+<a href="ch04-s5.html">4.5 正弦型函数的图象与性质 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

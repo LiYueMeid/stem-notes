@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.4 光电效应与原子结构 · 热学与光学 · 物理</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-phy has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高中理科</a>
+  <span class="crumb">物理 · 热学与光学</span>
+  <span class="spacer"></span>
+  <div class="search"><input id="q" type="search" placeholder="本页内搜索…" autocomplete="off"></div>
+  <div class="chips"><a href="ph01.html">P1</a><a href="ph02.html">P2</a><a href="ph03.html">P3</a><a href="ph04.html">P4</a><a href="ph05.html">P5</a><a href="ph06.html" class="on">P6</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap"><main>
+<div class="page-head">
+  <h1><span class="n">六</span>热学与光学</h1>
+  <nav class="secnav"><a href="ph06-s1.html">气体实验定律</a><a href="ph06-s2.html">热力学第一定律</a><a href="ph06-s3.html">光的折射与全反射</a><a href="ph06-s4.html" class="on" aria-current="page">光电效应与原子结构</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s4">6.4 光电效应与原子结构</h3>
+  <div class="item">
+    <div class="name">光电效应<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>E_k=h\nu-W_0\qquad \nu_0=\frac{W_0}{h}</x-m></div>
+    <p class="note d">光照射金属表面，电子吸收光子后逸出。</p>
+    <p class="note">能否发生只取决于频率，与光强无关；光强只影响电子数目。</p>
+    <p class="use"><span class="k">用在</span>截止频率是恰好能发生光电效应的最低频率。</p>
+    <div class="warn"><b>易错：</b>增大光强不能改变最大初动能，只会增加光电流。</div>
+<details class="deriv"><summary>推导与依据</summary><p class="note">光电方程本质是一句话：光子给的能量，扣掉“出门要交的费”，剩下多少就是动能。这条“一人一份”的图像解释了所有光电效应的反常现象。</p><div class="calc"><div class="cl">起点：一个电子吸收<b>一个</b>光子，光子能量 <x-m>h\nu</x-m></div><div class="ar"><i></i><span>扣掉逸出功</span><span class="why">电子离开金属表面至少要克服束缚，这份固定开销叫 W₀</span></div><div class="cl"><x-m>E_k=h\nu-W_0</x-m></div><div class="ar"><i></i><span>看临界情况</span><span class="why">初动能为零时，光子能量恰好等于逸出功</span></div><div class="cl"><x-m>h\nu_0=W_0</x-m></div><div class="ar"><i></i><span>解出截止频率</span><span class="why">低于这个频率，单个光子的能量根本不够交“出门费”</span></div><div class="cl"><x-m>\nu_0=\frac{W_0}{h}</x-m></div><div class="ar"><i></i><span>解释为什么看频率</span><span class="why">每个光子能量是 hν，光强只改变光子个数，不改变单个光子能量</span></div><div class="cl">频率决定能否，光强决定多少</div><div class="ar"><i></i><span>解释为什么瞬时发生</span><span class="why">吸收是一个光子对一个电子的过程，不需要累积能量</span></div><div class="cl">无延迟</div></div><p class="note">这三条都与经典波动理论矛盾：按波动说，光强够大、照射够久总能攒够能量，不该有截止频率。光电效应正是光的粒子性的直接证据，也是爱因斯坦拿诺贝尔奖的工作，不是普朗克。</p></details>
+  </div>
+  <div class="item">
+    <div class="name">原子能级<span class="lbl">公式</span></div>
+    <div class="fml"><x-m>h\nu=E_m-E_n</x-m></div>
+    <p class="note d">原子能量取分立的能级，跃迁时吸收或放出光子。</p>
+    <p class="note">从高能级向低能级跃迁放出光子，反之吸收。</p>
+    <p class="use"><span class="k">用在</span>一群氢原子可能发出的谱线条数为 C(n,2)。</p>
+    <div class="warn"><b>易错：</b>单个原子跃迁只发一种光子，一群原子才有多条谱线。</div>
+  </div>
+  <details class="qbox">
+    <summary>典型题与变式 · 4 道</summary>
+    <div class="qt ex"><div class="qt-q"><span class="tag">例</span>某金属逸出功 2 eV，用 3 eV 的光子照射，求最大初动能。</div><div class="qt-a"><div class="calc"><div class="cl">解：W₀ = 2 eV，hν = 3 eV</div><div class="ar"><i></i><span>先判能否发生</span><span class="why">光子能量必须大于逸出功，3 > 2 才能打出电子</span></div><div class="cl">可以发生光电效应</div><div class="ar"><i></i><span>用光电方程</span><span class="why">Ek = hν − W₀，多余的能量变成初动能</span></div><div class="cl">Ek = 3 − 2 = 1 eV</div><div class="ar"><i></i><span>换单位</span><span class="why">乘以 1.6×10⁻¹⁹ 换成焦耳</span></div><div class="cl">Ek = 1.6×10⁻¹⁹ J</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该金属的截止频率（h=6.63×10⁻³⁴ J·s）。</div><div class="qt-a"><div class="calc"><div class="cl">解：W₀ = 2 eV，求截止频率</div><div class="ar"><i></i><span>先换单位</span><span class="why">公式里能量必须用焦耳</span></div><div class="cl">W₀ = 3.2×10⁻¹⁹ J</div><div class="ar"><i></i><span>用截止频率公式</span><span class="why">ν₀ = W₀/h，对应初动能为零的临界情况</span></div><div class="cl">ν₀ = 3.2×10⁻¹⁹ / 6.63×10⁻³⁴</div><div class="ar"><i></i><span>算数值</span><span class="why">指数相减得 10¹⁴ 量级</span></div><div class="cl">ν₀ ≈ 4.8×10¹⁴ Hz</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>增大光强，最大初动能如何变化？</div><div class="qt-a"><div class="calc"><div class="cl">解：增大光强，判断最大初动能</div><div class="ar"><i></i><span>看公式</span><span class="why">Ek = hν − W₀ 中只有频率和逸出功，没有光强</span></div><div class="cl">不变</div><div class="ar"><i></i><span>讲清光强的作用</span><span class="why">光强增大只增加单位时间的光子数</span></div><div class="cl">光电流增大</div><div class="ar"><i></i><span>对比记忆</span><span class="why">频率决定能否发生、决定初动能；光强只决定电流大小</span></div><div class="cl">两个量分工明确</div></div></div></div>
+    <div class="qt"><div class="qt-q"><span class="tag">变式</span>氢原子从 n=3 跃迁到 n=1 放出光子的能量是多少（E₁=−13.6 eV，E₃=−1.51 eV）？</div><div class="qt-a"><div class="calc"><div class="cl">解：从 n=3 跃迁到 n=1</div><div class="ar"><i></i><span>判方向</span><span class="why">从高能级到低能级，能量以光子形式放出</span></div><div class="cl">放光</div><div class="ar"><i></i><span>算能量差</span><span class="why">hν = E₃ − E₁，两个负数相减</span></div><div class="cl">hν = −1.51 − (−13.6) = 12.09 eV</div><div class="ar"><i></i><span>理解</span><span class="why">能量差为 12.09 eV，所以光子能量也是 12.09 eV</span></div><div class="cl">光子能量 12.09 eV</div></div></div></div>
+  </details>
+</section>
+
+<nav class="pager">
+<a href="ph06-s3.html">← 6.3 光的折射与全反射</a>
+<a href="ph06.html">本章目录</a>
+<a href="ph06.html">回本章目录</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

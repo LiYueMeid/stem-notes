@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.7 拓展：柯西不等式 · 一 集合、逻辑与不等式 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">一 集合、逻辑与不等式</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" class="on" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">一</span>集合、逻辑与不等式</h1>
+  <nav class="secnav"><a href="ch01-s1.html">1.1 集合</a><a href="ch01-s2.html">1.2 命题、量词与充要条件</a><a href="ch01-s3.html">1.3 不等式的性质</a><a href="ch01-s4.html">1.4 一元二次不等式</a><a href="ch01-s5.html">1.5 基本不等式</a><a href="ch01-s6.html">1.6 绝对值不等式</a><a href="ch01-s7.html" class="on" aria-current="page">1.7 拓展：柯西不等式</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s7">1.7 拓展：柯西不等式</h3>
+      <p class="note">已知 <x-m>x^2+y^2=1</x-m>，求 <x-m>3x+4y</x-m> 的最大值。点 (x,y) 在以原点为圆心、半径为 1 的圆上，3x+4y 随点的位置变化。凭直觉，当 (x,y) 与 (3,4) 方向相同时这个值最大，此时 <x-m>x=\frac35,y=\frac45</x-m>，值为 5。要证明它不会超过 5，需要下面这个不等式。</p>
+
+      <div class="item">
+        <div class="name">二维柯西不等式<span class="lbl">拓展</span></div>
+        <div class="fml"><x-m>(a^2+b^2)(c^2+d^2)\ge(ac+bd)^2,\qquad \text{当且仅当}\ ad=bc\ \text{时取等号}</x-m></div>
+        <p class="note d">证明只需展开作差：<x-m>(a^2+b^2)(c^2+d^2)-(ac+bd)^2</x-m><x-m>=a^2c^2+a^2d^2+b^2c^2+b^2d^2-(a^2c^2+2abcd+b^2d^2)</x-m><x-m>=a^2d^2-2abcd+b^2c^2=(ad-bc)^2\ge0</x-m>。平方非负，所以左边不小于右边；等号当且仅当 <x-m>ad-bc=0</x-m>，即 <x-m>ad=bc</x-m>。</p>
+        <p class="note">这里没有要求 a、b、c、d 为正，因为它们只被平方或相乘，结论对任意实数都成立。取等条件 <x-m>ad=bc</x-m> 的几何意义是两组数成比例：把 (a,b) 和 (c,d) 看作平面上的两个向量，这句话就是两向量同向或反向。数量积与夹角的内容在 <a href="ch05-s3.html">5.3 数量积</a>，届时可以把这个证明理解为“数量积的绝对值不超过两长度之积”。现在只用展开式证明就够了。</p>
+        <div class="eg"><span class="q">例：取 a=1、b=2、c=3、d=4，左边 <x-m>(1+4)(9+16)=125</x-m>，右边 <x-m>(3+8)^2=121</x-m>，差为 4，正是 <x-m>(1\cdot4-2\cdot3)^2=(−2)^2=4</x-m>。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">求线性组合的最值<span class="lbl">方法</span></div>
+        <p class="note">已知 <x-m>x^2+y^2=r^2</x-m>，求 <x-m>px+qy</x-m> 的最值。把 <x-m>(x,y)</x-m> 作为第一组数，<x-m>(p,q)</x-m> 作为第二组，套用柯西不等式：<x-m>(p^2+q^2)(x^2+y^2)\ge(px+qy)^2</x-m>，即 <x-m>|px+qy|\le r\sqrt{p^2+q^2}</x-m>。所以最大值为 <x-m>r\sqrt{p^2+q^2}</x-m>，最小值为它的相反数。</p>
+        <p class="note">等号条件 <x-m>p\cdot y=q\cdot x</x-m>，也就是 <x-m>(x,y)</x-m> 与 <x-m>(p,q)</x-m> 成比例。最大值取在方向相同的一侧：<x-m>x=\frac{pr}{\sqrt{p^2+q^2}},y=\frac{qr}{\sqrt{p^2+q^2}}</x-m>；最小值取在反方向。</p>
+        <p class="note">以 <x-m>x^2+y^2=1</x-m>、<x-m>3x+4y</x-m> 为例：<x-m>(3x+4y)^2\le(3^2+4^2)\cdot1=25</x-m>，所以 <x-m>-5\le3x+4y\le5</x-m>。最大值 5 在 <x-m>3y=4x</x-m> 且同号处，联立 <x-m>x^2+y^2=1</x-m> 得 <x-m>x=\frac35,y=\frac45</x-m>；最小值 −5 在 <x-m>x=-\frac35,y=-\frac45</x-m>。</p>
+        <p class="note">形如 <x-m>a\sin\theta+b\cos\theta</x-m> 的式子也可以看作 <x-m>(\sin\theta,\cos\theta)</x-m> 与 <x-m>(a,b)</x-m> 的组合，因为 <x-m>\sin^2\theta+\cos^2\theta=1</x-m>，最大值同样由柯西不等式给出 <x-m>\sqrt{a^2+b^2}</x-m>。这个结论在 <a href="ch04-s4.html">4.4 和差倍半与辅助角</a>里会从三角恒等变换的角度再证一次。</p>
+        <div class="eg"><span class="q">例：已知 <x-m>a^2+b^2=4</x-m>，求 <x-m>2a+3b</x-m> 的最大值。<x-m>(2a+3b)^2\le(4+9)(a^2+b^2)=13\cdot4=52</x-m>，最大值为 <x-m>2\sqrt{13}</x-m>。取等要求 <x-m>2b=3a</x-m> 且同号，联立 <x-m>a^2+b^2=4</x-m> 得 <x-m>a=\frac{4}{\sqrt{13}},b=\frac6{\sqrt{13}}</x-m>，等号确实能达到。</span></div>
+      </div>
+
+      <div class="item">
+        <div class="name">适用范围与使用注意<span class="lbl">边界</span></div>
+        <p class="note">柯西不等式给出的是在平方和约束下最宽松的界，等号能否取到还要看变量是否允许取到对应比例的点。例如已知 <x-m>x^2+y^2=1</x-m> 且限定 <x-m>x\in[-\frac35,-\frac15]</x-m>，3x+4y 的最大值就不能取到 5，因为对应的点 x=3/5 不在允许范围内，必须在这个区间限制下重新求。</p>
+        <p class="note">连续使用两次柯西不等式时，两次的取等条件可能互相矛盾，最后的等号不一定成立，这时得到的只是上界，不能直接当成最大值。写解答时要回到取等点验证是否满足全部条件，步骤是：写出不等式得到上界，解取等条件，检查取等点是否在定义域内、是否满足题目限制。</p>
+        <p class="note">高中数学的考试说明没有把柯西不等式列为必考内容，解答题中直接引用需要谨慎，更适合用于填空、选择题或验算；由它导出的向量不等式与辅助角公式属于课内内容，可以放心使用，见 <a href="ch05-s3.html">5.3 数量积</a>和 <a href="ch04-s4.html">4.4 和差倍半与辅助角</a>。它与基本不等式都源于平方非负，比较两处证明可以看出这一点，见 <a href="ch01-s5.html">1.5 基本不等式</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>x^2+y^2=1</x-m>，求 <x-m>3x+4y</x-m> 的最大值。</div><div class="qt-a">
+          <p class="st">平方和已知，求一次组合，用柯西不等式。</p>
+          <p class="st"><x-m>(3x+4y)^2\le(3^2+4^2)(x^2+y^2)=25</x-m>，所以 <x-m>-5\le3x+4y\le5</x-m>。</p>
+          <p class="st">等号条件 <x-m>3y=4x</x-m> 且同号，联立 <x-m>x^2+y^2=1</x-m> 得 <x-m>x=\frac35,y=\frac45</x-m>，最大值 5 可取到。</p>
+          <p class="st ans">最大值为 5。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>x^2+y^2=1</x-m>，求 <x-m>3x+4y</x-m> 的取值范围，以及 <x-m>x+2y</x-m> 的最大值。</div><div class="qt-a">
+          <p class="st">柯西不等式先给平方的界，再开方得原式的界。</p>
+          <p class="st"><x-m>|3x+4y|\le\sqrt{25\cdot1}=5</x-m>。最大值 5 在 (3/5,4/5)，最小值 −5 在 (−3/5,−4/5)，范围是 [−5,5]。</p>
+          <p class="st"><x-m>(x+2y)^2\le(1^2+2^2)(x^2+y^2)=5</x-m>，最大值 <x-m>\sqrt5</x-m>，取等在 <x-m>y=2x</x-m> 且同号处，即 <x-m>x=\frac1{\sqrt5},y=\frac2{\sqrt5}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a^2+b^2=4</x-m>，求 <x-m>2a+3b</x-m> 的最大值。</div><div class="qt-a">
+          <p class="st"><x-m>(2a+3b)^2\le(2^2+3^2)(a^2+b^2)=13\cdot4=52</x-m>，所以 <x-m>2a+3b\le2\sqrt{13}</x-m>。</p>
+          <p class="st">取等条件 <x-m>2b=3a</x-m> 且同号，联立 <x-m>a^2+b^2=4</x-m> 得 <x-m>a=\frac4{\sqrt{13}},b=\frac6{\sqrt{13}}</x-m>，等号能取到，最大值为 <x-m>2\sqrt{13}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>(a^2+b^2)(c^2+d^2)\ge(ac+bd)^2</x-m>。</div><div class="qt-a">
+          <p class="st">作差，把差整理成平方。</p>
+          <p class="st">左边减右边 <x-m>=a^2c^2+a^2d^2+b^2c^2+b^2d^2-a^2c^2-2abcd-b^2d^2=a^2d^2-2abcd+b^2c^2=(ad-bc)^2\ge0</x-m>，所以不等式成立，等号当且仅当 <x-m>ad=bc</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch01-s6.html">← 1.6 绝对值不等式</a>
+<a href="ch01.html">本章目录</a>
+<a href="ch02.html">二 函数 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

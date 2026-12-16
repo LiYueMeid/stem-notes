@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3 切线问题 · 三 导数 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">三 导数</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" class="on" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">三</span>导数</h1>
+  <nav class="secnav"><a href="ch03-s1.html">3.1 定义与几何意义</a><a href="ch03-s2.html">3.2 基本导数公式</a><a href="ch03-s3.html" class="on" aria-current="page">3.3 切线问题</a><a href="ch03-s4.html">3.4 单调性、极值与最值</a><a href="ch03-s5.html">3.5 导数不等式（放缩）</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">3.3 切线问题</h3>
+      <p class="note">3.1 节已经把切线看成割线的极限位置，切线斜率就是切点处的导数。考试里的切线题，难点不在求导，而在读清问法：“在点 <x-m>P</x-m> 处”说明 <x-m>P</x-m> 是切点，“过点 <x-m>P</x-m>”只说明直线经过 <x-m>P</x-m>，<x-m>P</x-m> 未必是切点。这一节把几种常见问法分别处理，并把切线条数问题化归为方程根的个数问题。</p>
+
+      <div class="item">
+        <div class="name">在点处的切线<span class="lbl">基本</span></div>
+        <p class="note">题目说“曲线 <x-m>y=f(x)</x-m> 在点 <x-m>P(x_0,y_0)</x-m> 处的切线”，含义是先确认 <x-m>P</x-m> 在曲线上（即 <x-m>y_0=f(x_0)</x-m>），再过 <x-m>P</x-m> 作切线。切点就是 <x-m>P</x-m>，斜率就是 <x-m>f'(x_0)</x-m>，由点斜式直接写出</p>
+        <div class="fml"><x-m>y-f(x_0)=f'(x_0)(x-x_0)</x-m></div>
+        <p class="note">斜率公式与直线方程的形式见 <a href="ch09-s1.html">9.1 直线</a>。若题目给出的点在曲线上，两步就能完成：先对函数求导，再代入切点横坐标。例如曲线 <x-m>y=e^x</x-m> 在点 <x-m>(0,1)</x-m> 处的切线，先由 <x-m>(e^x)'=e^x</x-m> 得 <x-m>f'(0)=1</x-m>，再写 <x-m>y-1=1\cdot(x-0)</x-m>，即 <x-m>y=x+1</x-m>。这条直线在 3.5 节会以“切线放缩”的身份再次出现。</p>
+        <p class="note">如果验算发现题目给的点不在曲线上，“在点处”的问法就没有意义，应检查是否抄错，或者题目本意是“过点”。若函数在该点不可导（尖角、竖直切线或不在定义域内），也不存在通常意义上的切线斜率，需要单独说明。做题时先看定义域，再看点是否在曲线上。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">过一点的切线：切点未知时要设切点<span class="lbl">核心</span></div>
+        <p class="note">题目说“过点 <x-m>P(a,b)</x-m> 作曲线 <x-m>y=f(x)</x-m> 的切线”，<x-m>P</x-m> 可能不在曲线上，也可能虽然曲线上但并不是切点。这时不能把 <x-m>P</x-m> 的横坐标直接代入导数当斜率。做法是先设切点为 <x-m>(t,f(t))</x-m>，写出过该切点的切线 <x-m>y-f(t)=f'(t)(x-t)</x-m>，再把 <x-m>P(a,b)</x-m> 代入，得到关于 <x-m>t</x-m> 的方程</p>
+        <div class="fml"><x-m>b-f(t)=f'(t)(a-t)</x-m></div>
+        <p class="note">解出 <x-m>t</x-m> 后，每一个符合条件的 <x-m>t</x-m> 都给出一个切点，再回代得到切线方程。所以“过点”的题目最后往往有几条切线，要看方程有几个解。</p>
+        <p class="note">看一个具体的例子：求曲线 <x-m>y=x^3</x-m> 过点 <x-m>(1,0)</x-m> 的切线。点 <x-m>(1,0)</x-m> 不在曲线 <x-m>y=x^3</x-m> 上，设切点 <x-m>(t,t^3)</x-m>，由 <x-m>y'=3x^2</x-m> 得切线斜率 <x-m>3t^2</x-m>，切线方程</p>
+        <div class="fml"><x-m>y-t^3=3t^2(x-t)</x-m></div>
+        <p class="note">代入 <x-m>(1,0)</x-m>：<x-m>0-t^3=3t^2(1-t)</x-m>，整理得 <x-m>2t^3-3t^2=0</x-m>，即 <x-m>t^2(2t-3)=0</x-m>，所以 <x-m>t=0</x-m> 或 <x-m>t=\frac32</x-m>。<x-m>t=0</x-m> 时切点为原点，切线是 <x-m>y=0</x-m>；<x-m>t=\frac32</x-m> 时切点为 <x-m>\left(\frac32,\frac{27}{8}\right)</x-m>，代入点斜式化简得 <x-m>y=\frac{27}{4}x-\frac{27}{4}</x-m>。两条切线都经过 <x-m>(1,0)</x-m>，且在原曲线上的切点不同。设切点、列方程、解方程这套流程与解析几何中先设直线再代入条件的做法相同，直线方程的各种形式见 <a href="ch09-s1.html">9.1 直线</a>。</p>
+        <p class="note">即使点本身在曲线上，也可能有别的切点。曲线 <x-m>y=x^3</x-m> 过点 <x-m>(1,1)</x-m> 的切线，设切点 <x-m>(t,t^3)</x-m>，代入 <x-m>(1,1)</x-m> 得 <x-m>1-t^3=3t^2(1-t)</x-m>，整理成 <x-m>2t^3-3t^2+1=0</x-m>，因式分解为 <x-m>(t-1)^2(2t+1)=0</x-m>，所以 <x-m>t=1</x-m> 或 <x-m>t=-\frac12</x-m>。前者给出 <x-m>y=3x-2</x-m>，后者给出 <x-m>y=\frac34x+\frac14</x-m>。“在点 <x-m>(1,1)</x-m> 处”只指第一条；“过点 <x-m>(1,1)</x-m>”两条都算。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">已知斜率、平行与垂直<span class="lbl">题型</span></div>
+        <p class="note">若题目给出切线斜率 <x-m>k</x-m>，则切点横坐标 <x-m>t</x-m> 满足 <x-m>f'(t)=k</x-m>。这个方程可能有多个解，每一个解对应一条切线，不能只取正根或只取一个。例如求曲线 <x-m>y=x^3-3x</x-m> 的斜率为 9 的切线：由 <x-m>y'=3x^2-3</x-m> 得 <x-m>3x^2-3=9</x-m>，即 <x-m>x^2=4</x-m>，<x-m>x=2</x-m> 或 <x-m>x=-2</x-m>。切点分别为 <x-m>(2,2)</x-m> 与 <x-m>(-2,-2)</x-m>，对应切线为 <x-m>y=9x-16</x-m> 和 <x-m>y=9x+16</x-m>。</p>
+        <p class="note">与已知直线平行，只要求斜率相等；与已知直线垂直，要求两个斜率之积为 <x-m>-1</x-m>（水平线与竖直线的垂直需单独判断，见 <a href="ch09-s1.html">9.1</a>）。例如曲线 <x-m>y=x^2</x-m> 上哪一点的切线与直线 <x-m>y=4x-1</x-m> 平行？由 <x-m>y'=2x</x-m>，令 <x-m>2x=4</x-m> 得 <x-m>x=2</x-m>，切点为 <x-m>(2,4)</x-m>，切线为 <x-m>y-4=4(x-2)</x-m>，即 <x-m>y=4x-4</x-m>。它与已知直线平行（截距不同）。若题目把直线换成 <x-m>x+4y-1=0</x-m>，其斜率为 <x-m>-\frac14</x-m>，则令 <x-m>2x=-\frac14</x-m>，得 <x-m>x=-\frac18</x-m>。</p>
+        <p class="note">斜率为 0 时切线是水平线，此时 <x-m>f'(t)=0</x-m>。这种点就是 3.4 节要讨论的驻点候选：曲线在这些点有水平切线，但水平切线不一定对应极值，例如 <x-m>y=x^3</x-m> 在原点有水平切线 <x-m>y=0</x-m>，函数却在原点两侧都上升。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">两条曲线的公切线<span class="lbl">拓展</span></div>
+        <p class="note">一条直线同时与两条曲线相切，称为这两条曲线的公切线。设它与曲线 <x-m>y=f(x)</x-m> 相切于横坐标 <x-m>s</x-m> 的点，与曲线 <x-m>y=g(x)</x-m> 相切于横坐标 <x-m>t</x-m> 的点。两条切线分别是</p>
+        <div class="fml"><x-m>y=f'(s)x+\big(f(s)-sf'(s)\big),\qquad y=g'(t)x+\big(g(t)-tg'(t)\big)</x-m></div>
+        <p class="note">它们表示同一条直线，当且仅当斜率相等、截距相等：<x-m>f'(s)=g'(t)</x-m> 且 <x-m>f(s)-sf'(s)=g(t)-tg'(t)</x-m>。这是两个方程解两个未知数 <x-m>s,t</x-m>，解出后回代即得公切线。相切的两个点可以不同，也可以恰好是同一个点。</p>
+        <p class="note">求曲线 <x-m>y=x^2</x-m> 与 <x-m>y=x^2-2x+2</x-m> 的公切线。第一条曲线在 <x-m>s</x-m> 处的切线为 <x-m>y=2sx-s^2</x-m>；第二条曲线在 <x-m>t</x-m> 处的切线为 <x-m>y=(2t-2)x+(2-t^2)</x-m>。令斜率和截距分别相等：<x-m>2s=2t-2</x-m>，<x-m>-s^2=2-t^2</x-m>。由第一式得 <x-m>s=t-1</x-m>，代入第二式：<x-m>-(t-1)^2=2-t^2</x-m>，展开整理得 <x-m>2t=3</x-m>，所以 <x-m>t=\frac32</x-m>，<x-m>s=\frac12</x-m>。公切线为 <x-m>y=2\cdot\frac12x-\left(\frac12\right)^2</x-m>，即 <x-m>y=x-\frac14</x-m>。</p>
+        <p class="note">公切线也可能在两个图象的同一点相切。曲线 <x-m>y=x^2</x-m> 与 <x-m>y=x^3</x-m> 都经过原点，且在原点的切线都是 <x-m>y=0</x-m>，所以 <x-m>y=0</x-m> 是一条公切线。是否还有别的公切线，要把方程组的解找全：设第一条曲线的切点横坐标为 <x-m>s</x-m>，第二条为 <x-m>t</x-m>，方程为 <x-m>2s=3t^2</x-m> 与 <x-m>-s^2=-2t^3</x-m>，消元后得到 <x-m>t=0</x-m> 或 <x-m>t=\frac89</x-m>，后者给出另一条公切线。解方程组时先化成因式乘积的形式，才不会漏解。两条直线重合的判断用斜率与截距，直线方程的写法见 <a href="ch09-s1.html">9.1 直线</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">切线条数与参数讨论<span class="lbl">方法</span></div>
+        <p class="note">“过点 <x-m>P</x-m> 能作几条切线”取决于关于切点横坐标 <x-m>t</x-m> 的方程 <x-m>b-f(t)=f'(t)(a-t)</x-m> 有几个不同的实根。把方程整理成因式乘积、二次方程或三次方程，按参数分类讨论根的存在与个数，就能回答。看一个完整的例子：过点 <x-m>(a,0)</x-m> 作曲线 <x-m>y=x^3</x-m> 的切线，讨论切线条数。</p>
+        <p class="note">设切点 <x-m>(t,t^3)</x-m>，切线为 <x-m>y-t^3=3t^2(x-t)</x-m>。代入 <x-m>(a,0)</x-m> 得 <x-m>-t^3=3t^2(a-t)</x-m>，移项整理为</p>
+        <div class="fml"><x-m>t^2(2t-3a)=0</x-m></div>
+        <p class="note">当 <x-m>a=0</x-m> 时，方程只有 <x-m>t=0</x-m>，直线是 <x-m>y=0</x-m>，只有一条切线。当 <x-m>a\ne0</x-m> 时，方程有两个不同的实根 <x-m>t=0</x-m> 和 <x-m>t=\frac{3a}{2}</x-m>：<x-m>t=0</x-m> 给出 <x-m>y=0</x-m>；<x-m>t=\frac{3a}{2}</x-m> 给出 <x-m>y=\frac{27a^2}{4}x-\frac{27a^3}{4}</x-m>。因为 <x-m>a\ne0</x-m>，第二条直线的斜率 <x-m>\frac{27a^2}{4}\gt0</x-m>，不是 <x-m>y=0</x-m>，所以有两条不同的切线。结论是：<x-m>a=0</x-m> 时一条，<x-m>a\ne0</x-m> 时两条。</p>
+        <p class="note">这个方程是三次方程，但常数项为 0，可以提出 <x-m>t^2</x-m>；重根 <x-m>t=0</x-m> 只对应一条直线，不能把“两个根”直接说成“两条切线”。如果得到的方程是 <x-m>t</x-m> 的三次方程又不容易因式分解，就要把切线问题转成 3.4 节的函数零点问题：构造关于 <x-m>t</x-m> 的函数，用单调性和极值判断根的个数。切线条数与方程根的个数，是同一件事的两种说法。</p>
+        <p class="note">切线的几个问法放在一起比较：在点处，先验证点在曲线上，然后一步求导；过一点，设切点解方程；已知斜率，解 <x-m>f'(t)=k</x-m>；公切线，列斜率和截距两个方程；问条数，回到方程根的个数。切点处的函数值、导数值与切线方程之间的换算都在 <a href="ch03-s1.html">3.1</a> 节建立，方程根的讨论依托 <a href="ch03-s4.html">3.4</a> 节的单调性与极值。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex">
+          <div class="qt-q"><span class="tag">例</span>求曲线 <x-m>y=x^3-2x</x-m> 在点 <x-m>(1,-1)</x-m> 处的切线方程。</div>
+          <div class="qt-a">
+            <p class="st">点 <x-m>(1,-1)</x-m> 在曲线上：<x-m>1^3-2\cdot1=-1</x-m>。所以它就是要找的切点，斜率等于 <x-m>x=1</x-m> 处的导数。</p>
+            <div class="calc">
+              <div class="cl"><x-m>y'=3x^2-2</x-m></div>
+              <div class="ar"><i></i><span>逐项求导</span><span class="why"><x-m>(x^3)'=3x^2</x-m>，<x-m>(-2x)'=-2</x-m></span></div>
+              <div class="cl"><x-m>k=y'(1)=3-2=1</x-m></div>
+              <div class="ar"><i></i><span>代入切点横坐标</span><span class="why">导数值就是该点切线斜率</span></div>
+              <div class="cl"><x-m>y-(-1)=1\cdot(x-1)</x-m></div>
+              <div class="ar"><i></i><span>点斜式</span><span class="why">过切点 <x-m>(1,-1)</x-m>，斜率 1</span></div>
+              <div class="cl"><x-m>y=x-2</x-m></div>
+            </div>
+            <p class="st ans"><x-m>y=x-2</x-m>。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>求曲线 <x-m>y=e^x</x-m> 过原点的切线方程。</div>
+          <div class="qt-a">
+            <p class="st"><x-m>(0,0)</x-m> 不在曲线 <x-m>y=e^x</x-m> 上，切点未知，设切点为 <x-m>(t,e^t)</x-m>。</p>
+            <p class="st">由 <x-m>(e^x)'=e^x</x-m>，切线为 <x-m>y-e^t=e^t(x-t)</x-m>。代入原点：<x-m>-e^t=e^t(0-t)=-te^t</x-m>。因为 <x-m>e^t\gt0</x-m>，两边同除以 <x-m>e^t</x-m> 得 <x-m>-1=-t</x-m>，即 <x-m>t=1</x-m>。</p>
+            <p class="st">切点为 <x-m>(1,e)</x-m>，切线为 <x-m>y-e=e(x-1)</x-m>，即 <x-m>y=ex</x-m>。</p>
+            <p class="st ans"><x-m>y=ex</x-m>。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>求曲线 <x-m>y=x^3-3x</x-m> 的斜率为 9 的切线方程。</div>
+          <div class="qt-a">
+            <p class="st">斜率给定时，先令导数等于 9 找切点。</p>
+            <p class="st">由 <x-m>y'=3x^2-3</x-m>，令 <x-m>3x^2-3=9</x-m>，得 <x-m>x^2=4</x-m>，所以 <x-m>x=2</x-m> 或 <x-m>x=-2</x-m>。两个切点都在曲线上，分别为 <x-m>(2,2)</x-m> 和 <x-m>(-2,-2)</x-m>。</p>
+            <p class="st">在 <x-m>(2,2)</x-m> 处：<x-m>y-2=9(x-2)</x-m>，即 <x-m>y=9x-16</x-m>。在 <x-m>(-2,-2)</x-m> 处：<x-m>y+2=9(x+2)</x-m>，即 <x-m>y=9x+16</x-m>。两条都要写。</p>
+            <p class="st ans"><x-m>y=9x-16</x-m> 和 <x-m>y=9x+16</x-m>。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>求曲线 <x-m>y=x^2</x-m> 与 <x-m>y=x^2-2x+2</x-m> 的公切线方程。</div>
+          <div class="qt-a">
+            <p class="st">设公切线分别与两条曲线切于横坐标 <x-m>s</x-m>、<x-m>t</x-m> 的点，两条切线表示同一条直线。</p>
+            <div class="calc">
+              <div class="cl"><x-m>y=2sx-s^2,\qquad y=(2t-2)x+(2-t^2)</x-m></div>
+              <div class="ar"><i></i><span>分别写切线</span><span class="why"><x-m>x^2</x-m> 在 <x-m>s</x-m> 处切线为 <x-m>y=2sx-s^2</x-m>；<x-m>(x-1)^2+1</x-m> 在 <x-m>t</x-m> 处切线为 <x-m>y=(2t-2)x+(2-t^2)</x-m></span></div>
+              <div class="cl"><x-m>2s=2t-2,\qquad -s^2=2-t^2</x-m></div>
+              <div class="ar"><i></i><span>斜率、截距分别相等</span><span class="why">两条直线重合的条件</span></div>
+              <div class="cl"><x-m>s=t-1,\quad -(t-1)^2=2-t^2</x-m></div>
+              <div class="ar"><i></i><span>代入消元</span><span class="why">由第一式把 s 用 t 表示</span></div>
+              <div class="cl"><x-m>2t=3\ \Rightarrow\ t=\frac32,\ s=\frac12</x-m></div>
+            </div>
+            <p class="st">回代得公切线 <x-m>y=2\cdot\frac12x-\left(\frac12\right)^2=x-\frac14</x-m>。</p>
+            <p class="st ans"><x-m>y=x-\frac14</x-m>。</p>
+          </div>
+        </div>
+        <div class="qt">
+          <div class="qt-q"><span class="tag">变式</span>求曲线 <x-m>y=x^3</x-m> 过点 <x-m>(1,1)</x-m> 的切线方程。</div>
+          <div class="qt-a">
+            <p class="st">点 <x-m>(1,1)</x-m> 在曲线上，但“过点”不限定它必须是切点，仍要设切点。</p>
+            <p class="st">设切点 <x-m>(t,t^3)</x-m>，切线为 <x-m>y-t^3=3t^2(x-t)</x-m>。代入 <x-m>(1,1)</x-m>：<x-m>1-t^3=3t^2(1-t)</x-m>，整理得 <x-m>2t^3-3t^2+1=0</x-m>，分解为 <x-m>(t-1)^2(2t+1)=0</x-m>，所以 <x-m>t=1</x-m> 或 <x-m>t=-\frac12</x-m>。</p>
+            <p class="st"><x-m>t=1</x-m> 时切线为 <x-m>y-1=3(x-1)</x-m>，即 <x-m>y=3x-2</x-m>；<x-m>t=-\frac12</x-m> 时切点为 <x-m>\left(-\frac12,-\frac18\right)</x-m>，斜率为 <x-m>\frac34</x-m>，切线为 <x-m>y+\frac18=\frac34\left(x+\frac12\right)</x-m>，即 <x-m>y=\frac34x+\frac14</x-m>。两条都经过 <x-m>(1,1)</x-m>，但只有第一条在 <x-m>(1,1)</x-m> 处相切。</p>
+            <p class="st ans"><x-m>y=3x-2</x-m> 和 <x-m>y=\frac34x+\frac14</x-m>。</p>
+          </div>
+        </div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch03-s2.html">← 3.2 基本导数公式</a>
+<a href="ch03.html">本章目录</a>
+<a href="ch03-s4.html">3.4 单调性、极值与最值 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

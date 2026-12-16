@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 定义、符号与同角关系 · 四 三角函数与解三角形 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">四 三角函数与解三角形</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" class="on" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">四</span>三角函数与解三角形</h1>
+  <nav class="secnav"><a href="ch04-s1.html">4.1 弧度制与扇形</a><a href="ch04-s2.html" class="on" aria-current="page">4.2 定义、符号与同角关系</a><a href="ch04-s3.html">4.3 诱导公式</a><a href="ch04-s4.html">4.4 和差倍半与辅助角</a><a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a><a href="ch04-s6.html">4.6 解三角形</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s2">4.2 定义、符号与同角关系</h3>
+      <p class="note">一棵树的影子上午长、中午短，量出影长和树高，两者之比确定了太阳的仰角；可是仰角一旦超过 90 度，这样的直角三角形就不存在了。角在圆周运动、转动和交流电里还会转满一圈甚至反向转，直角三角形装不下这些角。把角放到平面直角坐标系里，用半径为 1 的圆去截终边，正弦与余弦就有了对任意角都能用的定义，原来的边比只是它在锐角上的特例。</p>
+
+      <div class="item">
+        <div class="name">直角三角形里的边比<span class="lbl">回顾</span></div>
+        <p class="note">在直角三角形中，设锐角 <x-m>A</x-m> 的对边（与 <x-m>A</x-m> 不相邻的直角边）长 <x-m>a</x-m>、邻边长 <x-m>b</x-m>、斜边长 <x-m>c</x-m>，定义 <x-m>\sin A=\frac ac</x-m>、<x-m>\cos A=\frac bc</x-m>、<x-m>\tan A=\frac ab</x-m>。这里的比值只与角的大小有关：两个直角三角形只要有一个锐角相等，它们就相似，对应边成比例，所以对边与斜边之比相同。给一个锐角就得到一个确定的比值，这正是函数的含义。</p>
+        <p class="note">两个特殊三角形给出最常用的值。等腰直角三角形中两个锐角都是 45 度，设直角边为 1，由勾股定理斜边为 <x-m>\sqrt2</x-m>，于是 <x-m>\sin45^\circ=\cos45^\circ=\frac{\sqrt2}{2}</x-m>，<x-m>\tan45^\circ=1</x-m>。边长为 2 的等边三角形作一条高，把它分成两个含 30 度的直角三角形，短直角边为 1、长直角边为 <x-m>\sqrt3</x-m>、斜边为 2，于是 <x-m>\sin30^\circ=\frac12</x-m>，<x-m>\cos30^\circ=\frac{\sqrt3}{2}</x-m>，<x-m>\tan30^\circ=\frac{\sqrt3}{3}</x-m>；60 度角的正弦与余弦正好对调，<x-m>\sin60^\circ=\frac{\sqrt3}{2}</x-m>，<x-m>\cos60^\circ=\frac12</x-m>，<x-m>\tan60^\circ=\sqrt3</x-m>。</p>
+        <p class="note">这里能处理的角只在 0 度到 90 度之间，超过 90 度就没有这样的直角三角形；也没有办法表示转了整圈或反向转的角。物理中的平抛运动已经用到了正切：落地速度与水平方向夹角的正切等于竖直分速度与水平分速度之比（<a href="ph02-s1.html">2.1 平抛运动</a>）。要把这套比值推广到任意角，需要新的定义。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">单位圆与任意角<span class="lbl">定义</span></div>
+        <p class="note">在平面直角坐标系中，把角的顶点放在原点，始边与 <x-m>x</x-m> 轴正半轴重合，让终边绕原点旋转：逆时针方向为正，顺时针方向为负。角的度数或弧度数就表示转过的量。以原点为圆心、半径为 1 的圆叫单位圆，方程是 <x-m>x^2+y^2=1</x-m>。任意角 <x-m>\alpha</x-m> 的终边与单位圆交于唯一一点 <x-m>P(x,y)</x-m>，规定 <x-m>\sin\alpha=y</x-m>、<x-m>\cos\alpha=x</x-m>、<x-m>\tan\alpha=\frac yx</x-m>（<x-m>x\ne0</x-m>）。</p>
+        <div class="fml"><x-m>\sin\alpha=y,\qquad \cos\alpha=x,\qquad \tan\alpha=\frac{y}{x}\quad(x\ne0)</x-m></div>
+        <p class="note">这样定义与直角三角形的定义在锐角上完全一致。若 <x-m>\alpha</x-m> 是锐角，交点在单位圆第一象限，从 <x-m>P</x-m> 向 <x-m>x</x-m> 轴作垂线，垂足为 <x-m>Q</x-m>，则直角三角形 <x-m>OQP</x-m> 的斜边 <x-m>OP=1</x-m>，角 <x-m>\alpha</x-m> 的对边长为 <x-m>y</x-m>、邻边长为 <x-m>x</x-m>，所以 <x-m>\sin\alpha=\frac y1=y</x-m>、<x-m>\cos\alpha=\frac x1=x</x-m>，正切是纵坐标比横坐标。锐角情形只是单位圆上第一象限的那一段。</p>
+        <p class="note">定义只用到终边与圆的交点，因此终边相同的角（相差 <x-m>2\pi</x-m> 的整数倍）函数值相同。正弦与余弦对一切实数角都有定义，因为每个角都有终边、终边都与单位圆相交；交点的坐标总在 <x-m>-1</x-m> 与 1 之间，所以两者的值域是 <x-m>[-1,1]</x-m>。正切在横坐标为零时无定义，即 <x-m>\alpha=\frac{\pi}{2}+k\pi</x-m> 时没有定义，定义域为 <x-m>\alpha\ne\frac{\pi}{2}+k\pi</x-m>（<x-m>k\in\mathbb Z</x-m>）；在其余角上，纵坐标与横坐标之比可取到任意实数。定义域与值域的完整说法见 <a href="ch02-s1.html">2.1 定义域与值域</a>。</p>
+        <figure class="fig cm">
+          <svg class="figsvg unitcircle" data-name="unitcircle" data-geo="36,41.4,342,299.2,-1.5,1.7,-1.3,1.5" data-w="400" data-h="380" data-anim="unitcircle" viewBox="0 0 400 380" width="400" height="380" role="img" aria-label="单位圆与三角函数线"><rect x="0" y="0" width="400" height="380" fill="#ffffff"/><g class="fg"><g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="36" y1="201.7" x2="378" y2="201.7"/><path class="hd" d="M378,201.7 L370,198.1 L370,205.3 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="196.3" y1="340.6" x2="196.3" y2="41.4"/><path class="hd" d="M196.3,41.4 L192.7,49.4 L199.9,49.4 Z" fill="#33465c" stroke="none"/></g>
+<text x="187.3" y="214.7" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="396" y="214.7" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="208.3" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<path d="M303.2,201.7 L303.2,200 L303.1,198.3 L303.1,196.6 L303,195 L302.9,193.3 L302.7,191.6 L302.5,189.9 L302.3,188.3 L302.1,186.6 L301.9,184.9 L301.6,183.3 L301.3,181.6 L301,180 L300.6,178.3 L300.2,176.7 L299.8,175 L299.4,173.4 L298.9,171.8 L298.4,170.2 L297.9,168.6 L297.4,167 L296.8,165.4 L296.3,163.8 L295.6,162.3 L295,160.7 L294.4,159.1 L293.7,157.6 L293,156.1 L292.2,154.6 L291.5,153.1 L290.7,151.6 L289.9,150.1 L289.1,148.6 L288.2,147.2 L287.4,145.7 L286.5,144.3 L285.6,142.9 L284.6,141.5 L283.7,140.1 L282.7,138.7 L281.7,137.4 L280.7,136 L279.6,134.7 L278.5,133.4 L277.5,132.1 L276.4,130.9 L275.2,129.6 L274.1,128.4 L272.9,127.2 L271.7,126 L270.5,124.8 L269.3,123.6 L268.1,122.5 L266.8,121.4 L265.5,120.3 L264.3,119.2 L262.9,118.1 L261.6,117.1 L260.3,116.1 L258.9,115.1 L257.6,114.1 L256.2,113.1 L254.8,112.2 L253.4,111.3 L251.9,110.4 L250.5,109.6 L249,108.7 L247.5,107.9 L246.1,107.1 L244.6,106.3 L243.1,105.6 L241.5,104.9 L240,104.2 L238.5,103.5 L236.9,102.8 L235.4,102.2 L233.8,101.6 L232.2,101 L230.6,100.5 L229,99.9 L227.4,99.4 L225.8,99 L224.2,98.5 L222.5,98.1 L220.9,97.7 L219.3,97.3 L217.6,97 L216,96.6 L214.3,96.3 L212.7,96.1 L211,95.8 L209.3,95.6 L207.7,95.4 L206,95.3 L204.3,95.1 L202.6,95 L200.9,94.9 L199.3,94.9 L197.6,94.8 L195.9,94.8 L194.2,94.8 L192.5,94.9 L190.8,95 L189.2,95.1 L187.5,95.2 L185.8,95.3 L184.1,95.5 L182.5,95.7 L180.8,95.9 L179.1,96.2 L177.5,96.5 L175.8,96.8 L174.2,97.1 L172.5,97.5 L170.9,97.9 L169.3,98.3 L167.6,98.7 L166,99.2 L164.4,99.7 L162.8,100.2 L161.2,100.7 L159.6,101.3 L158.1,101.9 L156.5,102.5 L154.9,103.2 L153.4,103.8 L151.8,104.5 L150.3,105.2 L148.8,106 L147.3,106.7 L145.8,107.5 L144.3,108.3 L142.9,109.1 L141.4,110 L140,110.9 L138.6,111.8 L137.2,112.7 L135.8,113.6 L134.4,114.6 L133,115.6 L131.7,116.6 L130.3,117.6 L129,118.7 L127.7,119.7 L126.4,120.8 L125.2,121.9 L123.9,123.1 L122.7,124.2 L121.5,125.4 L120.3,126.6 L119.1,127.8 L118,129 L116.8,130.2 L115.7,131.5 L114.6,132.8 L113.5,134.1 L112.5,135.4 L111.5,136.7 L110.4,138.1 L109.5,139.4 L108.5,140.8 L107.5,142.2 L106.6,143.6 L105.7,145 L104.8,146.4 L104,147.9 L103.1,149.3 L102.3,150.8 L101.5,152.3 L100.8,153.8 L100,155.3 L99.3,156.8 L98.6,158.4 L97.9,159.9 L97.3,161.5 L96.7,163 L96.1,164.6 L95.5,166.2 L95,167.8 L94.4,169.4 L93.9,171 L93.5,172.6 L93,174.2 L92.6,175.9 L92.2,177.5 L91.8,179.1 L91.5,180.8 L91.2,182.4 L90.9,184.1 L90.6,185.8 L90.4,187.4 L90.2,189.1 L90,190.8 L89.8,192.4 L89.7,194.1 L89.6,195.8 L89.5,197.5 L89.5,199.2 L89.4,200.8 L89.4,202.5 L89.5,204.2 L89.5,205.9 L89.6,207.6 L89.7,209.3 L89.8,210.9 L90,212.6 L90.2,214.3 L90.4,216 L90.6,217.6 L90.9,219.3 L91.2,220.9 L91.5,222.6 L91.8,224.2 L92.2,225.9 L92.6,227.5 L93,229.1 L93.5,230.8 L93.9,232.4 L94.4,234 L95,235.6 L95.5,237.2 L96.1,238.8 L96.7,240.3 L97.3,241.9 L97.9,243.5 L98.6,245 L99.3,246.5 L100,248.1 L100.8,249.6 L101.5,251.1 L102.3,252.6 L103.1,254 L104,255.5 L104.8,256.9 L105.7,258.4 L106.6,259.8 L107.5,261.2 L108.5,262.6 L109.5,264 L110.4,265.3 L111.5,266.7 L112.5,268 L113.5,269.3 L114.6,270.6 L115.7,271.9 L116.8,273.1 L118,274.4 L119.1,275.6 L120.3,276.8 L121.5,278 L122.7,279.2 L123.9,280.3 L125.2,281.4 L126.4,282.6 L127.7,283.6 L129,284.7 L130.3,285.8 L131.7,286.8 L133,287.8 L134.4,288.8 L135.8,289.8 L137.2,290.7 L138.6,291.6 L140,292.5 L141.4,293.4 L142.9,294.2 L144.3,295.1 L145.8,295.9 L147.3,296.7 L148.8,297.4 L150.3,298.2 L151.8,298.9 L153.4,299.6 L154.9,300.2 L156.5,300.9 L158.1,301.5 L159.6,302.1 L161.2,302.6 L162.8,303.2 L164.4,303.7 L166,304.2 L167.6,304.6 L169.3,305.1 L170.9,305.5 L172.5,305.9 L174.2,306.2 L175.8,306.6 L177.5,306.9 L179.1,307.2 L180.8,307.4 L182.5,307.7 L184.1,307.9 L185.8,308 L187.5,308.2 L189.2,308.3 L190.8,308.4 L192.5,308.5 L194.2,308.5 L195.9,308.6 L197.6,308.6 L199.3,308.5 L200.9,308.5 L202.6,308.4 L204.3,308.3 L206,308.1 L207.7,308 L209.3,307.8 L211,307.5 L212.7,307.3 L214.3,307 L216,306.7 L217.6,306.4 L219.3,306.1 L220.9,305.7 L222.5,305.3 L224.2,304.9 L225.8,304.4 L227.4,303.9 L229,303.4 L230.6,302.9 L232.2,302.4 L233.8,301.8 L235.4,301.2 L236.9,300.5 L238.5,299.9 L240,299.2 L241.5,298.5 L243.1,297.8 L244.6,297 L246.1,296.3 L247.5,295.5 L249,294.7 L250.5,293.8 L251.9,293 L253.4,292.1 L254.8,291.2 L256.2,290.2 L257.6,289.3 L258.9,288.3 L260.3,287.3 L261.6,286.3 L262.9,285.2 L264.3,284.2 L265.5,283.1 L266.8,282 L268.1,280.9 L269.3,279.7 L270.5,278.6 L271.7,277.4 L272.9,276.2 L274.1,275 L275.2,273.8 L276.4,272.5 L277.5,271.2 L278.5,270 L279.6,268.7 L280.7,267.3 L281.7,266 L282.7,264.6 L283.7,263.3 L284.6,261.9 L285.6,260.5 L286.5,259.1 L287.4,257.7 L288.2,256.2 L289.1,254.8 L289.9,253.3 L290.7,251.8 L291.5,250.3 L292.2,248.8 L293,247.3 L293.7,245.8 L294.4,244.2 L295,242.7 L295.6,241.1 L296.3,239.6 L296.8,238 L297.4,236.4 L297.9,234.8 L298.4,233.2 L298.9,231.6 L299.4,230 L299.8,228.3 L300.2,226.7 L300.6,225.1 L301,223.4 L301.3,221.8 L301.6,220.1 L301.9,218.4 L302.1,216.8 L302.3,215.1 L302.5,213.4 L302.7,211.8 L302.9,210.1 L303,208.4 L303.1,206.7 L303.1,205.1 L303.2,203.4 L303.2,201.7" fill="none" stroke="#33465c" stroke-width="1.60" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<line x1="303.2" y1="329.9" x2="303.2" y2="46.7" stroke="#8a97a8" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="303.2" y="212.7" font-family="'Times New Roman',Times,serif" font-size="10" fill="#8a97a8" text-anchor="middle" dominant-baseline="central" font-style="italic">1</text>
+<text x="309.6" y="133.3" font-family="'Times New Roman',Times,serif" font-size="11" fill="#c1761a" text-anchor="start" dominant-baseline="central" font-style="italic" id="uc-lab-tan">tan θ</text>
+<text x="229.2" y="219.9" font-family="'Times New Roman',Times,serif" font-size="11" fill="#b83a2e" text-anchor="middle" dominant-baseline="central" font-style="italic" id="uc-lab-cos">cos θ</text>
+<text x="249.3" y="159.6" font-family="'Times New Roman',Times,serif" font-size="11" fill="#1d7a56" text-anchor="end" dominant-baseline="central" font-style="italic" id="uc-lab-sin">sin θ</text>
+<text x="264.2" y="103.6" font-family="'Times New Roman',Times,serif" font-size="11" fill="#22303f" text-anchor="start" dominant-baseline="central" id="uc-lab-xy">(cos θ, sin θ)</text>
+<text x="241.2" y="184.6" font-family="'Times New Roman',Times,serif" font-size="12" fill="#6a3d8f" text-anchor="start" dominant-baseline="central" font-style="italic" id="uc-lab-th">θ</text>
+<path d="M230.5,201.7 L230.5,200.9 L230.5,200.1 L230.4,199.3 L230.4,198.5 L230.3,197.7 L230.2,196.9 L230.1,196.1 L229.9,195.4 L229.8,194.6 L229.6,193.8 L229.4,193 L229.2,192.3 L229,191.5 L228.7,190.7 L228.4,190 L228.2,189.2 L227.9,188.5 L227.6,187.8 L227.2,187.1 L226.9,186.3 L226.5,185.6 L226.1,184.9 L225.7,184.2 L225.3,183.6 L224.9,182.9 L224.4,182.2 L224,181.6 L223.5,180.9 L223,180.3 L222.5,179.7 L222,179.1 L221.5,178.5 L220.9,177.9 L220.4,177.4 L219.8,176.8 L219.2,176.3 L218.6,175.7 L218,175.2 L217.4,174.7" fill="none" stroke="#6a3d8f" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round" class="dv" id="uc-arc"/>
+<g id="uc-cosleg" class="arw" stroke="#b83a2e" stroke-width="1.60" stroke-linecap="round"><line x1="196.3" y1="201.7" x2="262.1" y2="201.7"/><path class="hd" d="M262.1,201.7 L254.1,198.1 L254.1,205.3 Z" fill="#b83a2e" stroke="none"/></g>
+<g id="uc-sinleg" class="arw" stroke="#1d7a56" stroke-width="1.60" stroke-linecap="round"><line x1="262.1" y1="201.7" x2="262.1" y2="117.5"/><path class="hd" d="M262.1,117.5 L258.5,125.5 L265.7,125.5 Z" fill="#1d7a56" stroke="none"/></g>
+<g id="uc-arm" class="arw" stroke="#1f4e8c" stroke-width="1.80" stroke-linecap="round"><line x1="196.3" y1="201.7" x2="262.1" y2="117.5"/><path class="hd" d="M262.1,117.5 L254.3,121.6 L260,126 Z" fill="#1f4e8c" stroke="none"/></g>
+<g id="uc-tan" class="arw" stroke="#c1761a" stroke-width="1.60" stroke-linecap="round"><line x1="303.2" y1="201.7" x2="303.2" y2="64.9"/><path class="hd" d="M303.2,64.9 L299.6,72.9 L306.8,72.9 Z" fill="#c1761a" stroke="none"/></g>
+<circle cx="262.1" cy="117.5" r="3.4" fill="#ffffff" stroke="#22303f" stroke-width="1.6" class="dv" id="uc-dot"/></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>半径</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>cos θ</span><span class="lgi"><i class="lgm seg" style="background:#1d7a56"></i>sin θ</span><span class="lgi"><i class="lgm seg" style="background:#c1761a"></i>tan θ</span><span class="lgi"><i class="lgm seg" style="background:#6a3d8f"></i>角 θ</span><span class="lgi"><i class="lgm ring" style="border-color:#22303f"></i>圆上的点</span></div>
+          <figcaption>图 8　三角函数线：<x-m>\sin\theta</x-m> 是纵坐标，<x-m>\cos\theta</x-m> 是横坐标，<x-m>\tan\theta</x-m> 是过 <x-m>(1,0)</x-m> 的切线段</figcaption>
+        </figure>
+        <p class="note">图 8 中绿色线段是交点 <x-m>P</x-m> 的纵坐标，等于 <x-m>\sin\theta</x-m>；红色线段是横坐标，等于 <x-m>\cos\theta</x-m>；橙色竖线是从 <x-m>(1,0)</x-m> 竖直向上到终边所在直线的切线段，它的长度等于 <x-m>\tan\theta</x-m>。理由来自相似三角形：终边所在直线上横坐标为 1 的点，纵坐标与横坐标之比仍是 <x-m>\frac yx</x-m>，所以纵坐标就是 <x-m>\tan\theta</x-m>。<x-m>\theta</x-m> 在第二、三象限时切线段落在 <x-m>x</x-m> 轴下方，正负号与 <x-m>\tan\theta</x-m> 一致；<x-m>\theta</x-m> 为 90 度或 270 度时终边与 <x-m>y</x-m> 轴重合，切线段与终边平行，<x-m>\tan\theta</x-m> 不存在。</p>
+        <p class="note">交点坐标的符号决定函数值的符号：第一象限 <x-m>x\gt0,y\gt0</x-m>，三个函数都为正；第二象限 <x-m>x\lt0,y\gt0</x-m>，只有正弦为正；第三象限 <x-m>x\lt0,y\lt0</x-m>，纵坐标与横坐标之比为正，只有正切为正；第四象限 <x-m>x\gt0,y\lt0</x-m>，只有余弦为正。可以记成“一全正，二正弦，三正切，四余弦”，但真正可靠的是看坐标符号。例如 <x-m>120^\circ</x-m> 的终边在第二象限，与单位圆的交点坐标是 <x-m>\left(-\frac12,\frac{\sqrt3}{2}\right)</x-m>，所以 <x-m>\sin120^\circ=\frac{\sqrt3}{2}</x-m>，<x-m>\cos120^\circ=-\frac12</x-m>，<x-m>\tan120^\circ=-\sqrt3</x-m>。光的折射定律 <x-m>\frac{\sin i}{\sin r}=n</x-m> 用的就是这里的正弦，见 <a href="ph06-s3.html">6.3 光的折射与全反射</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">特殊角的值与象限符号<span class="lbl">数表</span></div>
+        <p class="note">把常用角在单位圆上的交点坐标列出来，正弦就是纵坐标，余弦就是横坐标，正切是两者之比。0 度、90 度、180 度、270 度的点分别是 <x-m>(1,0)</x-m>、<x-m>(0,1)</x-m>、<x-m>(-1,0)</x-m>、<x-m>(0,-1)</x-m>，这些值不需要背；30、45、60 度的值来自上一节的两个特殊直角三角形，其余象限的角由坐标的对称性读出来。90 度和 270 度的交点横坐标为零，所以正切不存在。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th class="c">角度</th><th class="c"><x-m>0^\circ</x-m></th><th class="c"><x-m>30^\circ</x-m></th><th class="c"><x-m>45^\circ</x-m></th><th class="c"><x-m>60^\circ</x-m></th><th class="c"><x-m>90^\circ</x-m></th><th class="c"><x-m>120^\circ</x-m></th><th class="c"><x-m>135^\circ</x-m></th><th class="c"><x-m>150^\circ</x-m></th><th class="c"><x-m>180^\circ</x-m></th><th class="c"><x-m>270^\circ</x-m></th><th class="c"><x-m>360^\circ</x-m></th></tr>
+          <tr><td class="c">弧度</td><td class="c">0</td><td class="c"><x-m>\frac{\pi}{6}</x-m></td><td class="c"><x-m>\frac{\pi}{4}</x-m></td><td class="c"><x-m>\frac{\pi}{3}</x-m></td><td class="c"><x-m>\frac{\pi}{2}</x-m></td><td class="c"><x-m>\frac{2\pi}{3}</x-m></td><td class="c"><x-m>\frac{3\pi}{4}</x-m></td><td class="c"><x-m>\frac{5\pi}{6}</x-m></td><td class="c"><x-m>\pi</x-m></td><td class="c"><x-m>\frac{3\pi}{2}</x-m></td><td class="c"><x-m>2\pi</x-m></td></tr>
+          <tr><td class="c"><x-m>\sin\alpha</x-m></td><td class="c">0</td><td class="c"><x-m>\frac12</x-m></td><td class="c"><x-m>\frac{\sqrt2}{2}</x-m></td><td class="c"><x-m>\frac{\sqrt3}{2}</x-m></td><td class="c">1</td><td class="c"><x-m>\frac{\sqrt3}{2}</x-m></td><td class="c"><x-m>\frac{\sqrt2}{2}</x-m></td><td class="c"><x-m>\frac12</x-m></td><td class="c">0</td><td class="c">−1</td><td class="c">0</td></tr>
+          <tr><td class="c"><x-m>\cos\alpha</x-m></td><td class="c">1</td><td class="c"><x-m>\frac{\sqrt3}{2}</x-m></td><td class="c"><x-m>\frac{\sqrt2}{2}</x-m></td><td class="c"><x-m>\frac12</x-m></td><td class="c">0</td><td class="c"><x-m>-\frac12</x-m></td><td class="c"><x-m>-\frac{\sqrt2}{2}</x-m></td><td class="c"><x-m>-\frac{\sqrt3}{2}</x-m></td><td class="c">−1</td><td class="c">0</td><td class="c">1</td></tr>
+          <tr><td class="c"><x-m>\tan\alpha</x-m></td><td class="c">0</td><td class="c"><x-m>\frac{\sqrt3}{3}</x-m></td><td class="c">1</td><td class="c"><x-m>\sqrt3</x-m></td><td class="c">不存在</td><td class="c"><x-m>-\sqrt3</x-m></td><td class="c">−1</td><td class="c"><x-m>-\frac{\sqrt3}{3}</x-m></td><td class="c">0</td><td class="c">不存在</td><td class="c">0</td></tr>
+        </table></div>
+        <p class="note">记忆时抓住两件事：30 度对应 <x-m>\frac12</x-m> 与 <x-m>\frac{\sqrt3}{2}</x-m> 中的小者，60 度对应大者；符号由象限决定。例如 <x-m>\sin150^\circ=\sin30^\circ=\frac12</x-m>，<x-m>\cos150^\circ=-\cos30^\circ=-\frac{\sqrt3}{2}</x-m>，<x-m>\tan150^\circ=-\frac{\sqrt3}{3}</x-m>，这些关系在下一节的诱导公式里会系统化。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">同角三角函数的基本关系<span class="lbl">恒等式</span></div>
+        <p class="note">同一个角 <x-m>\alpha</x-m> 的正弦、余弦、正切之间有两个恒等关系。设终边与单位圆的交点为 <x-m>P(x,y)</x-m>，由 <x-m>x=\cos\alpha</x-m>、<x-m>y=\sin\alpha</x-m> 和单位圆方程 <x-m>x^2+y^2=1</x-m>，直接得到平方关系 <x-m>\sin^2\alpha+\cos^2\alpha=1</x-m>；由正切定义 <x-m>\tan\alpha=\frac yx</x-m>，得到商数关系 <x-m>\tan\alpha=\frac{\sin\alpha}{\cos\alpha}</x-m>，前提是 <x-m>\cos\alpha\ne0</x-m>，即 <x-m>\alpha\ne\frac{\pi}{2}+k\pi</x-m>。平方关系对任意角成立，商数关系只在正切有定义时成立。</p>
+        <div class="fml"><x-m>\sin^2\alpha+\cos^2\alpha=1,\qquad \tan\alpha=\frac{\sin\alpha}{\cos\alpha}\quad(\cos\alpha\ne0)</x-m></div>
+        <p class="note">记号 <x-m>\sin^2\alpha</x-m> 表示 <x-m>(\sin\alpha)^2</x-m>，不是 <x-m>\sin(\alpha^2)</x-m>；<x-m>\sin2\alpha</x-m> 表示角 <x-m>2\alpha</x-m> 的正弦，与 <x-m>2\sin\alpha</x-m> 也不相同。这些写法容易混，算之前先看清平方写在哪里、角写在哪里。</p>
+        <div class="eg"><span class="q">已知 <x-m>\sin\alpha=\frac35</x-m>，<x-m>\alpha</x-m> 在第二象限，求 <x-m>\cos\alpha</x-m> 与 <x-m>\tan\alpha</x-m>。由平方关系 <x-m>\cos^2\alpha=1-\frac{9}{25}=\frac{16}{25}</x-m>，开方得 <x-m>\cos\alpha=\pm\frac45</x-m>；第二象限横坐标为负，取 <x-m>-\frac45</x-m>；再由商数关系 <x-m>\tan\alpha=\frac{3/5}{-4/5}=-\frac34</x-m>。若题目没有给象限，<x-m>\cos\alpha</x-m> 的符号就无法确定，必须把两种情况都保留。</span></div>
+        <p class="note">利用这两条关系，可以把含有 <x-m>\sin\alpha</x-m>、<x-m>\cos\alpha</x-m> 的齐次式化成只含 <x-m>\tan\alpha</x-m> 的式子。所谓齐次，是分子分母每一项中 <x-m>\sin\alpha</x-m> 与 <x-m>\cos\alpha</x-m> 的次数之和相同。例如 <x-m>\frac{\sin\alpha+\cos\alpha}{\sin\alpha-\cos\alpha}</x-m> 的分子分母都是一次齐次式，分子分母同除以 <x-m>\cos\alpha</x-m>（要求 <x-m>\cos\alpha\ne0</x-m>）得 <x-m>\frac{\tan\alpha+1}{\tan\alpha-1}</x-m>。二次齐次式 <x-m>\sin\alpha\cos\alpha</x-m> 可以写成 <x-m>\frac{\sin\alpha\cos\alpha}{\sin^2\alpha+\cos^2\alpha}</x-m>，因为分母等于 1，再同除以 <x-m>\cos^2\alpha</x-m>，得到 <x-m>\frac{\tan\alpha}{1+\tan^2\alpha}</x-m>。这里把 1 换成 <x-m>\sin^2\alpha+\cos^2\alpha</x-m> 是关键的一步。</p>
+        <p class="note">平方关系与商数关系也是后面化简与证明的基础：和差角、二倍角公式最终都要化回这两条关系（见 <a href="ch04-s4.html">4.4</a>），而象限与符号的判断在诱导公式里还会反复使用（见 <a href="ch04-s3.html">4.3</a>）。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知 <x-m>\sin\alpha=\frac35</x-m>，<x-m>\alpha</x-m> 是第二象限角，求 <x-m>\cos\alpha</x-m> 与 <x-m>\tan\alpha</x-m>。</div><div class="qt-a">
+          <p class="st">已知正弦求余弦，平方关系先给出余弦的平方；开方有两个符号，用象限选出正确的一个，再用商数关系求正切。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\cos^2\alpha=1-\sin^2\alpha=1-\frac{9}{25}=\frac{16}{25}</x-m></div>
+            <div class="ar"><i></i><span>用平方关系</span><span class="why">正弦的平方与余弦的平方之和为 1，把已知的正弦代入</span></div>
+            <div class="cl"><x-m>\cos\alpha=-\frac45</x-m></div>
+            <div class="ar"><i></i><span>开方并定符号</span><span class="why">第二象限横坐标为负，取负根</span></div>
+            <div class="cl"><x-m>\tan\alpha=\frac{\sin\alpha}{\cos\alpha}=\frac{3/5}{-4/5}=-\frac34</x-m></div>
+            <div class="ar"><i></i><span>用商数关系</span><span class="why">余弦不为零，正切等于正弦除以余弦</span></div>
+          </div>
+          <p class="st ans"><x-m>\cos\alpha=-\frac45</x-m>，<x-m>\tan\alpha=-\frac34</x-m>。</p>
+          <p class="st">回看：如果只写 <x-m>\cos\alpha=\pm\frac45</x-m> 就漏掉了象限的作用；第二象限的余弦一定是负的。开方后马上用象限定号，是这类题不能省的一步。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\sin\alpha+\cos\alpha=\frac15</x-m>，<x-m>0\lt\alpha\lt\pi</x-m>，求 <x-m>\tan\alpha</x-m>。</div><div class="qt-a">
+          <p class="st">条件给的是和，要求的是正切。把条件平方会出现 <x-m>2\sin\alpha\cos\alpha</x-m>，与平方和 1 联系起来就能求出乘积；和与积都知道以后，正弦、余弦是某个一元二次方程的两个根。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\sin^2\alpha+2\sin\alpha\cos\alpha+\cos^2\alpha=\frac1{25}</x-m></div>
+            <div class="ar"><i></i><span>平方</span><span class="why">把已知等式两边平方，出现平方和与乘积</span></div>
+            <div class="cl"><x-m>\sin\alpha\cos\alpha=\frac{\frac1{25}-1}{2}=-\frac{12}{25}</x-m></div>
+            <div class="ar"><i></i><span>用平方关系</span><span class="why">正弦的平方与余弦的平方之和为 1，移项解出乘积</span></div>
+            <div class="cl"><x-m>t^2-\frac15t-\frac{12}{25}=0\Rightarrow25t^2-5t-12=0</x-m></div>
+            <div class="ar"><i></i><span>构造方程</span><span class="why">两根之和为 1/5、两根之积为 −12/25，写出方程</span></div>
+            <div class="cl"><x-m>t=\frac45\ \text{或}\ t=-\frac35</x-m></div>
+            <div class="ar"><i></i><span>解方程</span><span class="why">求根公式或因式分解 (5t−4)(5t+3)=0</span></div>
+            <div class="cl"><x-m>\sin\alpha=\frac45,\quad\cos\alpha=-\frac35,\quad\tan\alpha=-\frac43</x-m></div>
+            <div class="ar"><i></i><span>定取舍</span><span class="why">角在 0 到 180 度之间，正弦为正；乘积为负，所以余弦为负</span></div>
+          </div>
+          <p class="st ans"><x-m>\tan\alpha=-\frac43</x-m>。</p>
+          <p class="st">回看：由 <x-m>0\lt\alpha\lt\pi</x-m> 得正弦为正，这是确定 <x-m>\sin\alpha=\frac45</x-m> 而不是 <x-m>-\frac35</x-m> 的依据；乘积为负再推出余弦为负，于是角在第二象限。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>化简 <x-m>\frac{1-\cos^2\alpha}{\sin\alpha}</x-m>（其中 <x-m>\sin\alpha\ne0</x-m>）。</div><div class="qt-a">
+          <p class="st">分子出现 <x-m>1-\cos^2\alpha</x-m>，平方关系移项就是 <x-m>\sin^2\alpha</x-m>，约分即可。题目给出的条件 <x-m>\sin\alpha\ne0</x-m> 保证分母不为零。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\frac{1-\cos^2\alpha}{\sin\alpha}=\frac{\sin^2\alpha}{\sin\alpha}</x-m></div>
+            <div class="ar"><i></i><span>用平方关系</span><span class="why">平方关系移项：1 减余弦的平方等于正弦的平方</span></div>
+            <div class="cl"><x-m>=\sin\alpha</x-m></div>
+            <div class="ar"><i></i><span>约分</span><span class="why">分子分母同除以正弦，前提正弦不为零</span></div>
+          </div>
+          <p class="st ans">原式等于 <x-m>\sin\alpha</x-m>（<x-m>\sin\alpha\ne0</x-m>）。</p>
+          <p class="st">回看：化简结果只说明在条件成立时相等。若 <x-m>\sin\alpha=0</x-m>，原式的分母为零，式子本身没有意义，不能把条件丢掉。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>\tan\alpha=2</x-m>，求 <x-m>\frac{\sin\alpha+\cos\alpha}{\sin\alpha-\cos\alpha}</x-m>。</div><div class="qt-a">
+          <p class="st">所求的分子、分母都是一次齐次式。分子分母同除以余弦，就能把正弦与余弦的比全部换成正切。因为正切等于 2，余弦不为零，可以做这一步。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\frac{\sin\alpha+\cos\alpha}{\sin\alpha-\cos\alpha}</x-m></div>
+            <div class="ar"><i></i><span>同除以余弦</span><span class="why">分子分母同除以余弦，每一项都变正切或常数</span></div>
+            <div class="cl"><x-m>=\frac{\tan\alpha+1}{\tan\alpha-1}</x-m></div>
+            <div class="ar"><i></i><span>代入</span><span class="why">已知正切为 2</span></div>
+            <div class="cl"><x-m>=\frac{2+1}{2-1}=3</x-m></div>
+            <div class="ar"><i></i><span>计算</span><span class="why">分子 3，分母 1</span></div>
+          </div>
+          <p class="st ans">原式等于 3。</p>
+          <p class="st">回看：齐次式的好处是不必求出 <x-m>\sin\alpha</x-m>、<x-m>\cos\alpha</x-m> 的具体值。若式子里出现常数项，例如 <x-m>\frac{\sin\alpha+\cos\alpha}{1}</x-m>，要先在第 1 节那种意义下补齐次数，把 1 写成 <x-m>\sin^2\alpha+\cos^2\alpha</x-m> 才能同除。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch04-s1.html">← 4.1 弧度制与扇形</a>
+<a href="ch04.html">本章目录</a>
+<a href="ch04-s3.html">4.3 诱导公式 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

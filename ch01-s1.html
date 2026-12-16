@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 集合 · 一 集合、逻辑与不等式 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">一 集合、逻辑与不等式</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" class="on" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">一</span>集合、逻辑与不等式</h1>
+  <nav class="secnav"><a href="ch01-s1.html" class="on" aria-current="page">1.1 集合</a><a href="ch01-s2.html">1.2 命题、量词与充要条件</a><a href="ch01-s3.html">1.3 不等式的性质</a><a href="ch01-s4.html">1.4 一元二次不等式</a><a href="ch01-s5.html">1.5 基本不等式</a><a href="ch01-s6.html">1.6 绝对值不等式</a><a href="ch01-s7.html">1.7 拓展：柯西不等式</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s1">1.1 集合</h3>
+      <p class="note">一次考试结束后，老师想把成绩不低于 60 分的同学名单整理出来。设 <x-m>x</x-m> 表示一个分数，“不低于 60”写成 <x-m>x\ge60</x-m>。把所有满足这个条件的 <x-m>x</x-m> 放在一起，写作 <x-m>\{x\mid x\ge60\}</x-m>，读作“由所有满足 <x-m>x\ge60</x-m> 的 <x-m>x</x-m> 组成的集合”。竖线左边写明集合里的对象是什么，右边写出它必须满足的条件。这样把确定的对象归成一组的做法，就是集合。</p>
+
+      <div class="item">
+        <div class="name">集合与元素<span class="lbl">概念</span></div>
+        <p class="note">看几个具体的集合。<x-m>\{1,2,3\}</x-m> 含有三个数；<x-m>\{x\mid x^2=4,\ x\in\mathbb R\}</x-m> 表示所有平方等于 4 的实数，解方程得 <x-m>\{-2,2\}</x-m>；<x-m>\{(x,y)\mid y=x\}</x-m> 是平面上直线 <x-m>y=x</x-m> 上所有点组成的集合，元素是有序数对 <x-m>(x,y)</x-m>，不是单个的数。描述法竖线前写的对象决定了集合里的元素是什么。</p>
+        <div class="fml"><x-m>x\in A</x-m> 读作“<x-m>x</x-m> 属于 <x-m>A</x-m>”，例如 <x-m>2\in\{1,2,3\}</x-m>；<x-m>4\notin\{1,2,3\}</x-m>，读作“4 不属于 <x-m>\{1,2,3\}</x-m>”。</div>
+        <p class="note">集合中的元素必须满足三条要求。确定性：一个对象在不在集合里要能判断，所以“高个子的人”不能组成集合；互异性：同一元素只算一个，<x-m>\{1,1,2\}</x-m> 与 <x-m>\{1,2\}</x-m> 是同一个集合；无序性：元素的先后顺序无关，<x-m>\{1,2\}=\{2,1\}</x-m>。</p>
+        <p class="note">常用数集有固定记号：自然数集 <x-m>\mathbb N=\{0,1,2,\cdots\}</x-m>，正整数集 <x-m>\mathbb N^*=\{1,2,3,\cdots\}</x-m>，整数集 <x-m>\mathbb Z</x-m>，有理数集 <x-m>\mathbb Q</x-m>，实数集 <x-m>\mathbb R</x-m>。不含任何元素的集合叫空集，记作 <x-m>\varnothing</x-m>。</p>
+        <p class="note">元素与集合之间用“属于”，集合与集合之间用“包含于”，两种关系不能混写。<x-m>1\in\{1,2\}</x-m> 正确，<x-m>\{1\}\subseteq\{1,2\}</x-m> 也正确，但 <x-m>1\subseteq\{1,2\}</x-m> 不成立，因为左边不是集合。</p>
+        <div class="eg"><span class="q">例：解方程 <x-m>(x-1)^2=0</x-m> 得 <x-m>x=1</x-m>，所以集合 <x-m>\{x\mid(x-1)^2=0\}</x-m> 是 <x-m>\{1\}</x-m>，只写一个 1。方程 <x-m>x^2+x+1=0</x-m> 没有实数解（判别式小于零），相应的集合是 <x-m>\varnothing</x-m>。</span></div>
+        <p class="note">函数的定义域是使解析式有意义的全体 <x-m>x</x-m> 组成的集合，值域是全体函数值组成的集合，在 <a href="ch02-s1.html">2.1 定义域与值域</a>里会系统地求。概率中的事件也是样本点组成的集合，见 <a href="ch11-s1.html">11.1 基本概率公式</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">包含关系<span class="lbl">关系</span></div>
+        <p class="note">设 <x-m>A=\{1,2\}</x-m>，<x-m>B=\{1,2,3\}</x-m>。A 中每个元素都在 B 中，称 A 是 B 的子集，记作 <x-m>A\subseteq B</x-m>，读作“A 包含于 B”。B 中还有 A 没有的元素 3，所以 A 是 B 的真子集，记作 <x-m>A\subsetneq B</x-m>。</p>
+        <div class="fml"><x-m>A\subseteq B\iff \forall x\in A,\ x\in B,\qquad A=B\iff A\subseteq B\ \text{且}\ B\subseteq A</x-m></div>
+        <p class="note">其中 <x-m>\forall x\in A,\ x\in B</x-m> 读作“对 A 中的任意一个 <x-m>x</x-m>，都有 <x-m>x\in B</x-m>”。所以证明 <x-m>A\subseteq B</x-m> 的标准写法是：任取 <x-m>x\in A</x-m>，根据 A 的条件推出 <x-m>x\in B</x-m>。证明 A 等于 B 则要证两个方向：A 包含于 B，且 B 包含于 A。集合没有顺序，不能靠逐个位置对照来证相等。</p>
+        <p class="note">空集是任何集合的子集。<x-m>\varnothing\subseteq A</x-m> 的含义是“空集中的每个元素都在 A 中”，而空集中没有元素，找不到反例，所以这句话为真。由此也能看出，讨论含参数的包含关系时，<x-m>A=\varnothing</x-m> 是一种合法情形，常常独立给出一个参数值。</p>
+        <p class="note">以下写法说的是同一件事：<x-m>A\subseteq B</x-m>，<x-m>A\cap B=A</x-m>，<x-m>A\cup B=B</x-m>。判断时可以互换，选择计算方便的一种。</p>
+        <div class="eg"><span class="q">例：<x-m>A=\{1,2\}</x-m>，<x-m>B=\{x\mid x^2-3x+2=0\}</x-m>。由 <x-m>(x-1)(x-2)=0</x-m> 得 <x-m>B=\{1,2\}</x-m>，所以 <x-m>A=B</x-m>。<br>另一方面，<x-m>\{1,2\}\subseteq\{1,2,3\}</x-m> 成立，而 <x-m>\{1,2,3\}\subseteq\{1,2\}</x-m> 不成立，因为 3 不在右边，因此前者是后者的真子集。</span></div>
+        <p class="note">集合的包含关系和逻辑中的推出关系是同一件事：设 P 是满足条件 p 的全体 x 的集合，Q 是满足条件 q 的全体 x 的集合，那么“p 成立时 q 一定成立”恰好就是 <x-m>P\subseteq Q</x-m>。这一点在 <a href="ch01-s2.html">1.2 命题、量词与充要条件</a> 判断充要条件时会反复用到。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">子集的个数<span class="lbl">计数</span></div>
+        <p class="note">先数一数。<x-m>\{1\}</x-m> 的子集有 <x-m>\varnothing,\{1\}</x-m>，共 2 个；<x-m>\{1,2\}</x-m> 的子集有 <x-m>\varnothing,\{1\},\{2\},\{1,2\}</x-m>，共 4 个；<x-m>\{1,2,3\}</x-m> 有 8 个子集。2、4、8 依次是 <x-m>2^1,2^2,2^3</x-m>。</p>
+        <div class="fml"><x-m>n\ \text{元集合：子集数}=2^n,\quad \text{真子集数}=2^n-1,\quad \text{非空真子集数}=2^n-2</x-m></div>
+        <p class="note d">为什么会翻倍：构造一个子集时，对集合里的每个元素都做一个决定——放进去，还是不放进去。一个元素有 2 种选择，两个元素各有 2 种选择，列举所有搭配共有 <x-m>2\times2=4</x-m> 种；一般地，<x-m>n</x-m> 个元素共 <x-m>\underbrace{2\times2\times\cdots\times2}_{n\text{ 个}}=2^n</x-m> 种选法。这里用到的是分类分步计数中的分步乘法，完整叙述见 <a href="ch10-s1.html">10.1 两个基本原理</a>。</p>
+        <p class="note">空集对应“全部不放”，只有这一种选法；全集对应“全部放进去”，也只有一种。因此非空子集去掉空集，共 <x-m>2^n-1</x-m> 个；真子集去掉全集，共 <x-m>2^n-1</x-m> 个；同时去掉空集和全集，非空真子集共 <x-m>2^n-2</x-m> 个。</p>
+        <div class="warn"><b>注意：</b>当 <x-m>n=0</x-m> 时只有 <x-m>\varnothing</x-m> 一个子集，<x-m>2^0=1</x-m> 成立；但空集没有真子集，此时不能把 <x-m>2^n-2</x-m> 当成答案。题目问“真子集”还是“非空真子集”，需要分清是否去掉了空集。</div>
+        <div class="eg"><span class="q">例：<x-m>A=\{1,2,3\}</x-m> 的子集共 <x-m>2^3=8</x-m> 个，其中真子集 7 个，非空真子集 6 个。若题目要求“至少含一个元素且不等于 A”，对应的就是非空真子集。</span></div>
+        <p class="note">同一个计数也出现在二项式定理里：<x-m>(1+1)^n=\sum_{k=0}^n\binom nk=2^n</x-m>，意思是从 <x-m>n</x-m> 个元素中选 0 个、1 个……<x-m>n</x-m> 个的方案数加起来，正好是全部子集的个数，见 <a href="ch10-s3.html">10.3 二项式定理</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">交、并、补<span class="lbl">运算</span></div>
+        <p class="note">取 <x-m>A=\{1,2,3\}</x-m>，<x-m>B=\{2,3,4\}</x-m>。同时属于 A、B 的元素是 2、3；把 A、B 的元素合在一起得到 1、2、3、4；若限定只在 <x-m>U=\{1,2,3,4\}</x-m> 中讨论，不属于 A 的元素是 4。这三种操作分别叫交、并、补。</p>
+        <div class="fml"><x-m>A\cap B=\{x\mid x\in A\ \text{且}\ x\in B\},\qquad A\cup B=\{x\mid x\in A\ \text{或}\ x\in B\}</x-m></div>
+        <div class="fml"><x-m>\complement_U A=\{x\mid x\in U\ \text{且}\ x\notin A\},\qquad \complement_U(A\cup B)=(\complement_U A)\cap(\complement_U B)</x-m></div>
+        <p class="note">记号 <x-m>A\cap B</x-m> 读作“A 交 B”，<x-m>A\cup B</x-m> 读作“A 并 B”，<x-m>\complement_U A</x-m> 读作“A 在全集 U 中的补集”。这里的“或”允许两种情况同时发生：<x-m>x</x-m> 在 A 或 B 中，并不排除它同时在两个集合里。</p>
+        <p class="note d">分配律 <x-m>A\cap(B\cup C)=(A\cap B)\cup(A\cap C)</x-m> 可以回到元素来验证。任取 <x-m>x</x-m>，它属于左边，当且仅当 <x-m>x\in A</x-m> 且（<x-m>x\in B</x-m> 或 <x-m>x\in C</x-m>）。把“且”分配进括号，即得（<x-m>x\in A</x-m> 且 <x-m>x\in B</x-m>）或（<x-m>x\in A</x-m> 且 <x-m>x\in C</x-m>），这正是右边。推理每一步都是等价的，所以两边依靠元素构成定义相等。集合的运算律和命题中“且、或、非”的规则一一对应。</p>
+        <p class="note">德摩根律“并的补是补的交，交的补是补的并”同样可以直接读出来：<x-m>x</x-m> 不在 <x-m>A\cup B</x-m> 中，等价于它既不在 A 中也不在 B 中，也就是同时属于 <x-m>\complement_U A</x-m> 和 <x-m>\complement_U B</x-m>。以上面的数字为例，<x-m>\complement_U(A\cup B)=\{4\}</x-m>，而 <x-m>(\complement_U A)\cap(\complement_U B)=\{4\}\cap\{1\}=\{4\}</x-m>。</p>
+        <p class="note">补集依赖全集 U，谈补集之前必须明确 U。A={1} 在 U={1,2} 中的补集是 {2}，在 U={1,2,3} 中则是 {2,3}。解不等式组时，各不等式的解集通常取交集；要求“至少满足其中一个条件”则取并集。</p>
+        <div class="eg"><span class="q">例：<x-m>U=\{1,2,3,4,5,6\}</x-m>，<x-m>A=\{1,2,4\}</x-m>，<x-m>B=\{2,3,6\}</x-m>。则 <x-m>A\cap B=\{2\}</x-m>，<x-m>A\cup B=\{1,2,3,4,6\}</x-m>，<x-m>\complement_U(A\cup B)=\{5\}</x-m>。直接求补集再交：<x-m>(\complement_U A)\cap(\complement_U B)=\{3,5,6\}\cap\{1,4,5\}=\{5\}</x-m>，与德摩根律一致。</span></div>
+        <p class="note">函数定义域常由多个条件同时满足，因而求交，见 <a href="ch02-s1.html">2.1 定义域与值域</a>。概率中互斥事件对应不交的集合，对立事件对应补集，见 <a href="ch11-s1.html">11.1 基本概率公式</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">容斥原理<span class="lbl">计数</span></div>
+        <p class="note">一个班共 40 人，参加数学竞赛的 22 人，参加物理竞赛的 18 人，两科都参加的 9 人。把 22 与 18 相加时，两科都参加的 9 人被算了两遍，所以要减去一次：至少参加一科的有 <x-m>22+18-9=31</x-m> 人，两科都没参加的有 <x-m>40-31=9</x-m> 人。</p>
+        <div class="fml"><x-m>|A\cup B|=|A|+|B|-|A\cap B|</x-m></div>
+        <div class="fml"><x-m>|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|B\cap C|-|C\cap A|+|A\cap B\cap C|</x-m></div>
+        <p class="note">这里 <x-m>|A|</x-m> 表示集合 A 中元素的个数。两集合公式的含义就是刚才的“重复计数再修正”。三集合时，只属于一个集合的元素被加一次；恰属于两个集合的元素被加两次又减一次，也只剩一次；同时属于三个集合的元素被加三次、减三次，总计为零，必须再加一次，这就是最后一项的来历。</p>
+        <p class="note">概率加法公式 <x-m>P(A\cup B)=P(A)+P(B)-P(A\cap B)</x-m> 是同一个计数关系除以样本点总数，见 <a href="ch11-s1.html">11.1 基本概率公式</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">含参数的集合题<span class="lbl">方法</span></div>
+        <p class="note">这类题通常给出两个含不等式的集合，其中一个含参数，要求子集、交集或并集关系。解答按以下顺序进行，可以避免大部分漏解。</p>
+        <p class="note">第一步，把每个集合化成最简区间。比如 <x-m>\{x\mid x^2-3x+2\le0\}</x-m> 解出来是 <x-m>[1,2]</x-m>。第二步，检查含参数的集合有没有可能为空集。形如 <x-m>[a,a+1]</x-m> 的区间一定非空，形如 <x-m>[a+1,2a-1]</x-m> 的区间当左端大于右端时为空集，需要单独讨论。第三步，画数轴，标清端点的开闭。第四步，按位置关系列端点不等式：包含关系是“外面的端点更靠外”，不交是“两个区间完全分开”。第五步，把可能取等的端点逐个代回原题检验，最后把所有情形的结果合并。</p>
+        <div class="eg"><span class="q">例：<x-m>A=[1,2]</x-m>，<x-m>B=[a,a+2]</x-m>，<x-m>A\cap B=\varnothing</x-m>。B 在 A 左侧时 <x-m>a+2\lt1</x-m>，得 <x-m>a\lt-1</x-m>；B 在 A 右侧时 <x-m>a\gt2</x-m>。端点情形：<x-m>a=-1</x-m> 时 <x-m>B=[-1,1]</x-m> 与 A 有公共点 1，<x-m>a=2</x-m> 时 <x-m>B=[2,4]</x-m> 与 A 有公共点 2，均不合要求。所以 <x-m>a\lt-1</x-m> 或 <x-m>a\gt2</x-m>。</span></div>
+        <p class="note">解二次不等式见 <a href="ch01-s4.html">1.4 一元二次不等式</a>；定义域中多个限制取交集见 <a href="ch02-s1.html">2.1 定义域与值域</a>；解析几何中联立后求参数范围，最后也用这套端点检验，见 <a href="ch09-s6.html">9.6 直线与圆锥曲线</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>设 <x-m>A=\{x\mid x^2-3x+2\le0\}</x-m>，<x-m>B=\{x\mid a+1\le x\le2a-1\}</x-m>。若 <x-m>B\subseteq A</x-m>，求 <x-m>a</x-m> 的取值范围。</div><div class="qt-a">
+          <p class="st">先把 A 解出来。</p>
+          <div class="calc">
+            <div class="cl"><x-m>x^2-3x+2\le0</x-m></div>
+            <div class="ar"><i></i><span>因式分解</span><span class="why">找两数积为 2、和为 −3，即 −1 与 −2</span></div>
+            <div class="cl"><x-m>(x-1)(x-2)\le0</x-m></div>
+            <div class="ar"><i></i><span>开口向上，小于等于 0 取两根之间</span></div>
+            <div class="cl"><x-m>A=[1,2]</x-m></div>
+          </div>
+          <p class="st">B 的左端和右端大小取决于 a，先判断 B 是否可能为空集。</p>
+          <p class="st">若 <x-m>a+1\gt2a-1</x-m>，移项得 <x-m>a\lt2</x-m>，此时 <x-m>B=\varnothing</x-m>，空集是 A 的子集，成立。</p>
+          <p class="st">若 <x-m>a+1\le2a-1</x-m>，即 <x-m>a\ge2</x-m>，B 是非空区间，<x-m>B\subseteq A</x-m> 要求 <x-m>a+1\ge1</x-m> 且 <x-m>2a-1\le2</x-m>，解得 <x-m>0\le a\le\frac32</x-m>，与 <x-m>a\ge2</x-m> 没有交集，这一情形无解。</p>
+          <p class="st ans">综上，<x-m>a\lt2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>A=[1,2]</x-m>，<x-m>B=[a,a+1]</x-m>，若 <x-m>B\subseteq A</x-m>，求 <x-m>a</x-m> 的取值范围。</div><div class="qt-a">
+          <p class="st">因为 <x-m>a+1\gt a</x-m> 恒成立，B 总是非空区间，不必讨论空集。</p>
+          <p class="st"><x-m>B\subseteq A</x-m> 要求 <x-m>a\ge1</x-m> 且 <x-m>a+1\le2</x-m>，两式合起来只有 <x-m>a=1</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>A=[1,2]</x-m>，<x-m>B=[a,a+2]</x-m>，若 <x-m>A\cap B=\varnothing</x-m>，求 <x-m>a</x-m> 的取值范围。</div><div class="qt-a">
+          <p class="st">两个闭区间不相交，只有 B 完全在 A 左侧或完全在 A 右侧两种可能。</p>
+          <p class="st">在左侧：<x-m>a+2\lt1</x-m>，得 <x-m>a\lt-1</x-m>。在右侧：<x-m>a\gt2</x-m>。</p>
+          <p class="st">端点 <x-m>a=-1</x-m> 时两区间在 1 处相交，<x-m>a=2</x-m> 时在 2 处相交，所以不能取等。</p>
+          <p class="st ans">a&lt;−1 或 a&gt;2。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>A=[1,2]</x-m>，<x-m>B=[m,m+3]</x-m>，若 <x-m>A\subseteq B</x-m>，求 <x-m>m</x-m> 的取值范围。</div><div class="qt-a">
+          <p class="st">这次是 A 落在 B 里，A 的左端不小于 B 的左端，右端不大于 B 的右端：<x-m>m\le1</x-m> 且 <x-m>m+3\ge2</x-m>。</p>
+          <p class="st">由第二式得 <x-m>m\ge-1</x-m>，所以 <x-m>-1\le m\le1</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a class="dis" aria-disabled="true" href="#">已是第一节</a>
+<a href="ch01.html">本章目录</a>
+<a href="ch01-s2.html">1.2 命题、量词与充要条件 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

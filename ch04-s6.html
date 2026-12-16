@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.6 解三角形 · 四 三角函数与解三角形 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">四 三角函数与解三角形</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" class="on" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">四</span>三角函数与解三角形</h1>
+  <nav class="secnav"><a href="ch04-s1.html">4.1 弧度制与扇形</a><a href="ch04-s2.html">4.2 定义、符号与同角关系</a><a href="ch04-s3.html">4.3 诱导公式</a><a href="ch04-s4.html">4.4 和差倍半与辅助角</a><a href="ch04-s5.html">4.5 正弦型函数的图象与性质</a><a href="ch04-s6.html" class="on" aria-current="page">4.6 解三角形</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s6">4.6 解三角形</h3>
+      <p class="note">要测河对岸两点间的距离，能直接量的只有同侧的一段基线和两个角；要由三条边求出一个角，画图只能得到近似值，准确结果必须来自边与角之间的定量关系。正弦定理和余弦定理就是这两件事的工具。以下讨论都在一个三角形里进行，记角 A、B、C 所对的边分别为 a、b、c，内角和为 <x-m>A+B+C=\pi</x-m>。</p>
+
+      <div class="item">
+        <div class="name">正弦定理<span class="lbl">核心</span></div>
+        <p class="note">设 <x-m>\triangle ABC</x-m> 的外接圆半径为 R。边 a 是一条弦，它所对的圆周角是 A。连接圆心与弦的两端，圆心角是 <x-m>2A</x-m>（A 为锐角时是 <x-m>2A</x-m>；A 为钝角时取劣弧所对的角 <x-m>2\pi-2A</x-m>）。从圆心向弦 a 作垂线，垂足平分弦；直角三角形中斜边为半径 R，半弦长为 <x-m>R\sin A</x-m>（钝角情形中是 <x-m>R\sin(\pi-A)=R\sin A</x-m>），所以 <x-m>a=2R\sin A</x-m>。对 b、c 同样作外接圆，得 <x-m>b=2R\sin B</x-m>、<x-m>c=2R\sin C</x-m>，即 <x-m>\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R</x-m>。</p>
+        <div class="fml"><x-m>\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R,\qquad a=2R\sin A,\quad b=2R\sin B,\quad c=2R\sin C</x-m></div>
+        <p class="note">这个比值等于外接圆直径，不是随便一个常数，所以它可以作为边与角互相翻译的桥梁。由 <x-m>a=2R\sin A</x-m> 得 <x-m>a:b:c=\sin A:\\sin B:\\sin C</x-m>：三角形中边长之比等于对应角的正弦之比，因此大角对大边、小角对小边。已知两角与一边（AAS 或 ASA）时，先用内角和求第三角，再用正弦定理求其余两边；已知两边及其中一边的对角（SSA）时也能列式，但可能有两解，第 4 个卡片会专门讨论。</p>
+        <div class="eg"><span class="q">在 <x-m>\triangle ABC</x-m> 中，<x-m>b=\sqrt2</x-m>，<x-m>B=45^\circ</x-m>，<x-m>C=60^\circ</x-m>，求 c。由 <x-m>\frac{c}{\sin C}=\frac{b}{\sin B}</x-m> 得 <x-m>c=\frac{\sqrt2\sin60^\circ}{\sin45^\circ}=\frac{\sqrt2\cdot\frac{\sqrt3}{2}}{\frac{\sqrt2}{2}}=\sqrt3</x-m>。</span></div>
+        <p class="note">正弦定理常与后面的余弦定理配合。它擅长处理“边与角的正弦成比例”的关系，若出现边的平方、两边夹角，就要换余弦定理，见 <a href="ch04-s2.html">4.2</a> 的三角函数定义在边比上的来源和 <a href="ch05-s3.html">5.3 数量积</a> 的向量推导。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">余弦定理<span class="lbl">核心</span></div>
+        <p class="note">已知两边 b、c 及其夹角 A，求第三边 a，正弦定理里找不到直接对应的“对边与对角”组合，这时用余弦定理。把 A 放在原点，AB 沿 <x-m>x</x-m> 轴正方向，B 的坐标是 <x-m>(c,0)</x-m>，C 的坐标是 <x-m>(b\cos A,b\sin A)</x-m>，两点距离的平方为 <x-m>a^2=|BC|^2=(b\cos A-c)^2+(b\sin A)^2=b^2(\cos^2A+\sin^2A)+c^2-2bc\cos A=b^2+c^2-2bc\cos A</x-m>。这里只用了两点的距离公式和平方关系，对锐角、直角、钝角都成立；A 为钝角时 <x-m>\cos A\lt0</x-m>，最后一项变为加上 <x-m>2bc|\cos A|</x-m>，a 也随之变大。</p>
+        <div class="fml"><x-m>a^2=b^2+c^2-2bc\cos A,\qquad \cos A=\frac{b^2+c^2-a^2}{2bc}</x-m></div>
+        <p class="note">另外两条边对应的公式是 <x-m>b^2=a^2+c^2-2ac\cos B</x-m>、<x-m>c^2=a^2+b^2-2ab\cos C</x-m>。若学过向量，也可以用 <x-m>\vec{BC}=\vec{AC}-\vec{AB}</x-m> 两边平方：<x-m>|\vec{BC}|^2=|\vec{AC}-\vec{AB}|^2=|\vec{AC}|^2+|\vec{AB}|^2-2\vec{AC}\cdot\vec{AB}=b^2+c^2-2bc\cos A</x-m>，见 <a href="ch05-s3.html">5.3 数量积</a>。关键是向量 <x-m>\vec{AC}</x-m> 与 <x-m>\vec{AB}</x-m> 都是从 A 出发的，它们的夹角正是 A，所以交叉项前面是减号；若写成加法，涉及的是另一个角，不是这里的 A。</p>
+        <p class="note">当 <x-m>A=90^\circ</x-m> 时 <x-m>\cos A=0</x-m>，公式退化为 <x-m>a^2=b^2+c^2</x-m>，即勾股定理，余弦定理是它的推广。反过来，已知三边求角时用第二个形式；已知两边夹角求第三边、判断三角形形状时都用它。当三边已知且满足三角形不等式时，由余弦定理算出的角在 0 到 180 度之间唯一，因为余弦在这一段上由 1 单调减到 −1。</p>
+        <div class="eg"><span class="q">三边 <x-m>a=3</x-m>、<x-m>b=5</x-m>、<x-m>c=7</x-m>，求最大角。最大边 7 所对的是最大角 C，<x-m>\cos C=\frac{a^2+b^2-c^2}{2ab}=\frac{9+25-49}{2\cdot3\cdot5}=-\frac12</x-m>，所以 <x-m>C=120^\circ</x-m>。</span></div>
+        <p class="note">判断形状时以最长边为准：设 c 是最长边，比较 <x-m>c^2</x-m> 与 <x-m>a^2+b^2</x-m>。<x-m>c^2=a^2+b^2</x-m> 时 <x-m>\cos C=0</x-m>，C 为直角；<x-m>c^2\lt a^2+b^2</x-m> 时 <x-m>\cos C\gt0</x-m>，C 为锐角，而 C 是最大角，所以三个角都是锐角；<x-m>c^2\gt a^2+b^2</x-m> 时 <x-m>\cos C\lt0</x-m>，C 为钝角。若比较的不是最长边，结论不成立，例如等边三角形任取两边都比第三边长。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">面积公式<span class="lbl">公式</span></div>
+        <p class="note">三角形的面积来自“底乘高的一半”。取边 a 为底，从 A 向直线 BC 作垂线，垂足为 D。在直角三角形 ACD 中，<x-m>AC=b</x-m>，角 C 是 AC 与 BC 的夹角，高 <x-m>AD=b\sin C</x-m>（C 为钝角时垂足在 BC 的延长线上，高仍是 <x-m>b\sin C</x-m>），所以 <x-m>S=\frac12a\cdot b\sin C=\frac12ab\sin C</x-m>。轮换字母得 <x-m>S=\frac12bc\sin A=\frac12ca\sin B</x-m>。这三个式子最常用，条件是“两边及其夹角”。</p>
+        <div class="fml"><x-m>S=\frac12ab\sin C=\frac12bc\sin A=\frac12ca\sin B</x-m></div>
+        <p class="note">把正弦定理 <x-m>\sin C=\frac{c}{2R}</x-m> 代入 <x-m>S=\frac12ab\sin C</x-m>，得到 <x-m>S=\frac{abc}{4R}</x-m>，已知三边与外接圆半径时用它。把内切圆圆心（内心）与三个顶点相连，三角形被分成三个小三角形，底分别是 a、b、c，高都是内切圆半径 r，于是 <x-m>S=\frac12ar+\frac12br+\frac12cr=pr</x-m>，其中 <x-m>p=\frac{a+b+c}{2}</x-m> 是半周长。</p>
+        <div class="fml"><x-m>S=\frac{abc}{4R}=pr=\sqrt{p(p-a)(p-b)(p-c)},\qquad p=\frac{a+b+c}{2}</x-m></div>
+        <details class="deriv">
+          <summary>海伦公式的代数来源</summary>
+          <p class="note">最后一个式子叫海伦公式，已知三边直接求面积时不用先求角。它的推导是把余弦定理代入“两边夹一角”的面积公式，再作因式分解。</p>
+          <div class="calc">
+            <div class="cl"><x-m>S=\frac12ab\sin C</x-m></div>
+            <div class="ar"><i></i><span>起点</span><span class="why">两边夹角面积公式</span></div>
+            <div class="cl"><x-m>\sin^2C=1-\cos^2C=1-\left(\frac{a^2+b^2-c^2}{2ab}\right)^2</x-m></div>
+            <div class="ar"><i></i><span>用余弦定理</span><span class="why">cosC 用三边表示，代入平方关系</span></div>
+            <div class="cl"><x-m>4a^2b^2\sin^2C=4a^2b^2-(a^2+b^2-c^2)^2</x-m></div>
+            <div class="ar"><i></i><span>两边乘 4a²b²</span><span class="why">消去分母</span></div>
+            <div class="cl"><x-m>=(a+b+c)(a+b-c)(c+a-b)(c-a+b)</x-m></div>
+            <div class="ar"><i></i><span>平方差分解</span><span class="why">(2ab)² − (a²+b²−c²)² 分解为 (2ab+a²+b²−c²)(2ab−a²−b²+c²)</span></div>
+            <div class="cl"><x-m>=16p(p-a)(p-b)(p-c)</x-m></div>
+            <div class="ar"><i></i><span>代入半周长</span><span class="why">a+b+c=2p，a+b−c=2(p−c)，c+a−b=2(p−b)，c−a+b=2(p−a)</span></div>
+            <div class="cl"><x-m>S^2=p(p-a)(p-b)(p-c)</x-m></div>
+            <div class="ar"><i></i><span>开方</span><span class="why">4a²b²sin²C=(2ab sinC)²=(4S)²=16S²，两边同除 16</span></div>
+          </div>
+          <p class="note">开方时取正号，因为边长和面积都是正数。海伦公式要求三边能构成三角形，否则根号内会出现负数或零，不能使用。</p>
+        </details>
+        <div class="eg"><span class="q"><x-m>a=2</x-m>、<x-m>b=3</x-m>、<x-m>C=60^\circ</x-m>，<x-m>S=\frac12\cdot2\cdot3\cdot\sin60^\circ=\frac{3\sqrt3}{2}</x-m>。若改为已知三边 3、4、5，半周长 <x-m>p=6</x-m>，海伦公式给 <x-m>S=\sqrt{6\cdot3\cdot2\cdot1}=6</x-m>，与“直角三角形两条直角边 3、4 的乘积的一半”一致。</span></div>
+        <p class="note">三角形面积公式在立体几何中求锥体体积时也会用到，见 <a href="ch08-s4.html">8.4 表面积与体积</a>；已知两边夹角求面积的最大值或最小值时，常与 <a href="ch01-s5.html">1.5 基本不等式</a> 配合。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">两边及其中一边的对角：解的个数<span class="lbl">讨论</span></div>
+        <p class="note">已知 a、b 与角 A（a 是 A 的对边，b 是 B 的对边），由正弦定理 <x-m>\sin B=\frac{b\sin A}{a}</x-m>。反解 B 时，<x-m>\arcsin</x-m> 只给一个锐角或直角，而 <x-m>\sin B</x-m> 相同的角还可能是 <x-m>\pi-B</x-m>。满足 <x-m>\sin B</x-m> 的候选角有两个时，要逐个检查 <x-m>A+B\lt\pi</x-m>（三角形内角和小于 180 度）和边长关系，才能确定解的个数。</p>
+        <p class="note">设 <x-m>A</x-m> 为锐角，作高 <x-m>h=b\sin A</x-m>。以 C 为圆心、半径 a 画圆，与角的一边所在直线相交；交点的个数就是可作三角形的个数：<x-m>a\lt h</x-m> 时圆够不到直线，无解；<x-m>a=h</x-m> 时相切，一个解（B 为直角）；<x-m>h\lt a\lt b</x-m> 时圆与直线有两个交点，但两个交点都在 A 的同一侧射线上，各给出一个三角形，所以两个解；<x-m>a\ge b</x-m> 时只有一个交点能落在射线上，一个解。若 <x-m>A</x-m> 为直角或钝角，A 已是最大角，必须有 <x-m>a\gt b</x-m> 才有解，此时只有一个解；<x-m>a\le b</x-m> 无解。</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th>已知角 A 的范围</th><th>条件</th><th>解的个数</th></tr>
+          <tr><td rowspan="4">A 为锐角</td><td><x-m>a\lt b\sin A</x-m></td><td>0</td></tr>
+          <tr><td><x-m>a=b\sin A</x-m></td><td>1（B 为 90 度）</td></tr>
+          <tr><td><x-m>b\sin A\lt a\lt b</x-m></td><td>2</td></tr>
+          <tr><td><x-m>a\ge b</x-m></td><td>1</td></tr>
+          <tr><td rowspan="2">A 为直角或钝角</td><td><x-m>a\gt b</x-m></td><td>1</td></tr>
+          <tr><td><x-m>a\le b</x-m></td><td>0</td></tr>
+        </table></div>
+        <p class="note">已知 a、b、A 判断解的个数，也可以用余弦定理 <x-m>a^2=b^2+c^2-2bc\cos A</x-m> 列关于 c 的二次方程 <x-m>c^2-2b\cos A\cdot c+(b^2-a^2)=0</x-m>，数正根个数：一个正根一个解，两个不同正根两个解。两种方法本质相同，正弦定理直接，余弦定理适合含参数的讨论。</p>
+        <div class="eg"><span class="q">已知 <x-m>a=\sqrt3</x-m>、<x-m>b=\sqrt2</x-m>、<x-m>B=45^\circ</x-m>，求 A。这里已知的是 B 与 b、a，<x-m>\sin A=\frac{a\sin B}{b}=\frac{\sqrt3\cdot\frac{\sqrt2}{2}}{\sqrt2}=\frac{\sqrt3}{2}</x-m>，候选 A 为 <x-m>60^\circ</x-m> 或 <x-m>120^\circ</x-m>。代回检验：<x-m>60^\circ+45^\circ=105^\circ\lt180^\circ</x-m>，<x-m>120^\circ+45^\circ=165^\circ\lt180^\circ</x-m>，两解都成立；由于 <x-m>a\gt b</x-m>，A 可以取锐角也可以取钝角，不能凭“大边对大角”只留一个。</span></div>
+        <p class="note">候选角能否保留，判断依据是 <a href="ch04-s3.html">4.3</a> 中 <x-m>\sin(\pi-B)=\sin B</x-m> 的诱导公式，以及正弦函数在一个周期内取同一个值的两个角。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">边角互化与形状判断<span class="lbl">方法</span></div>
+        <p class="note">正弦定理与余弦定理提供两套互相转换的语言：<x-m>a=2R\sin A</x-m> 把边换成角的正弦，<x-m>a^2=b^2+c^2-2bc\cos A</x-m> 把边的平方关系换成角。遇到边与角混合的等式，先看能否全部换成边或全部换成角，再因式分解或化简。等式两边次数不同时，不能直接用 <x-m>a=2R\sin A</x-m> 替换后约去相同的量，要先统一成一个量。</p>
+        <p class="note">三角形内还有一组专用关系：<x-m>A+B=\pi-C</x-m>，于是 <x-m>\sin(A+B)=\sin C</x-m>、<x-m>\cos(A+B)=-\cos C</x-m>、<x-m>\tan(A+B)=-\tan C</x-m>（三角存在时）。它们由诱导公式得到，把三个角化成两个角。例如已知 <x-m>\sin2A=2\cos B\sin C</x-m>，可以先用 <x-m>\sin2A=2\sin A\cos A</x-m> 与 <x-m>\sin A=\sin(B+C)</x-m> 展开，再整理成边的平方关系。</p>
+        <div class="eg"><span class="q">在 <x-m>\triangle ABC</x-m> 中，若 <x-m>a\cos A=b\cos B</x-m>，判断形状。由正弦定理 <x-m>a=2R\sin A</x-m>、<x-m>b=2R\sin B</x-m>，代入得 <x-m>\sin A\cos A=\sin B\cos B</x-m>，即 <x-m>\sin2A=\sin2B</x-m>。因为 <x-m>2A,2B\in(0,2\pi)</x-m>，且 <x-m>2A+2B=2(\pi-C)\lt2\pi</x-m>，所以 <x-m>2A=2B</x-m> 或 <x-m>2A+2B=\pi</x-m>，即 <x-m>A=B</x-m> 或 <x-m>A+B=\frac{\pi}{2}</x-m>。前者为等腰三角形（a=b），后者为直角三角形（C 为 90 度），两种情况可能同时出现，所以答案是等腰三角形或直角三角形。</span></div>
+        <p class="note">判断形状时不要两边同时除以可能为零的式子。例如把 <x-m>\sin2A=\sin2B</x-m> 写成“<x-m>2A=2B</x-m>”就漏掉了直角的情形；把 <x-m>a^2+b^2=c^2</x-m> 写成“<x-m>a^2+b^2</x-m> 除以什么”也可能引入增根。分情况讨论并回代检验，是这类题完整性的保证。</p>
+        <p class="note">边角互化的依据分别来自 <a href="ch04-s1.html">正弦定理</a> 与 <a href="ch04-s2.html">余弦定理</a>；全章结论的速查见 <a href="ch12-s2.html">12.2 三角函数与解三角形</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">射影定理<span class="lbl">拓展</span></div>
+        <p class="note">把边 <x-m>a</x-m> 分成两段，可以各用一条边与一个角的余弦表示。从 A 向边 BC 所在直线作垂线，垂足为 D。若三角形是锐角三角形，D 在 BC 内部，在直角三角形 ABD 中 <x-m>BD=c\cos B</x-m>，在直角三角形 ACD 中 <x-m>DC=b\cos C</x-m>，两段相加得 <x-m>a=b\cos C+c\cos B</x-m>。若 B 或 C 为钝角，垂足会落到 BC 的延长线上，对应的余弦为负，两段要按有向长度相加，公式仍然成立。</p>
+        <div class="fml"><x-m>a=b\cos C+c\cos B,\qquad b=c\cos A+a\cos C,\qquad c=a\cos B+b\cos A</x-m></div>
+        <p class="note">用正弦定理也能得到同一个式子：<x-m>a=2R\sin A=2R\sin(B+C)=2R(\sin B\cos C+\cos B\sin C)=b\cos C+c\cos B</x-m>。中间的等号用了 <x-m>A=\pi-(B+C)</x-m> 的诱导关系与 <a href="ch04-s4.html">4.4</a> 的正弦和角公式，最后的等号把 <x-m>2R\sin B</x-m>、<x-m>2R\sin C</x-m> 换回 b、c。这个推法说明射影定理与正弦定理、和角公式是同一组关系的不同写法，在化简含边与角余弦的混合式时可以代替余弦定理。</p>
+        <p class="note">例如判断 <x-m>a=b\cos C+c\cos B</x-m> 这类恒等式时，不需要先假设三角形为锐角；用正弦定理一行就能验证它对任意三角形成立。它与 <a href="ch04-s2.html">余弦定理</a> 的关系是余弦定理的推论：把余弦定理中的 <x-m>\cos B</x-m>、<x-m>\cos C</x-m> 用边表示后代入右端，也化简得 a。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 5 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>在 <x-m>\triangle ABC</x-m> 中，<x-m>a=2</x-m>，<x-m>A=30^\circ</x-m>，<x-m>B=45^\circ</x-m>，求 b、c 与面积。</div><div class="qt-a">
+          <p class="st">已知两角与一边，先用正弦定理求 b，再由内角和求 C，用正弦定理求 c，最后用两边夹角公式求面积。</p>
+          <div class="calc">
+            <div class="cl"><x-m>b=\frac{a\sin B}{\sin A}=\frac{2\sin45^\circ}{\sin30^\circ}=\frac{2\cdot\frac{\sqrt2}{2}}{\frac12}=2\sqrt2</x-m></div>
+            <div class="ar"><i></i><span>用正弦定理</span><span class="why">a 与 A、b 与 B 成比例</span></div>
+            <div class="cl"><x-m>C=180^\circ-30^\circ-45^\circ=105^\circ</x-m></div>
+            <div class="ar"><i></i><span>内角和</span><span class="why">三角形内角和为 180 度</span></div>
+            <div class="cl"><x-m>c=\frac{a\sin C}{\sin A}=\frac{2\sin105^\circ}{\sin30^\circ}=4\sin105^\circ</x-m></div>
+            <div class="ar"><i></i><span>再用正弦定理</span><span class="why">换成 C 与 c 这一对</span></div>
+            <div class="cl"><x-m>\sin105^\circ=\sin(60^\circ+45^\circ)=\frac{\sqrt6+\sqrt2}{4}</x-m></div>
+            <div class="ar"><i></i><span>拆角求值</span><span class="why">把 105 度拆成 60 度加 45 度，用正弦和角公式</span></div>
+            <div class="cl"><x-m>c=\sqrt6+\sqrt2</x-m></div>
+            <div class="ar"><i></i><span>代入</span><span class="why">4 乘（根号 6 加根号 2）除以 4</span></div>
+            <div class="cl"><x-m>S=\frac12bc\sin A=\frac12\cdot2\sqrt2\cdot(\sqrt6+\sqrt2)\cdot\frac12=\sqrt3+1</x-m></div>
+            <div class="ar"><i></i><span>求面积</span><span class="why">两边 b、c 与夹角 A，用 S = ½bc sinA</span></div>
+          </div>
+          <p class="st ans"><x-m>b=2\sqrt2</x-m>，<x-m>c=\sqrt6+\sqrt2</x-m>，<x-m>S=\sqrt3+1</x-m>。</p>
+          <p class="st">回看：求 c 时用 <x-m>\frac{c}{\sin C}=\frac{a}{\sin A}</x-m>，<x-m>\sin A=\frac12</x-m>；不要把 <x-m>\sin105^\circ</x-m> 写成 <x-m>\sin60^\circ+\sin45^\circ</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>b=2</x-m>，<x-m>c=3</x-m>，<x-m>A=60^\circ</x-m>，求 a 与面积。</div><div class="qt-a">
+          <p class="st">已知两边及夹角，求第三边用余弦定理；面积用两边夹角公式，不必先求角。</p>
+          <div class="calc">
+            <div class="cl"><x-m>a^2=b^2+c^2-2bc\cos A=4+9-2\cdot2\cdot3\cdot\frac12=7</x-m></div>
+            <div class="ar"><i></i><span>用余弦定理</span><span class="why">两边夹角求第三边，交叉项前是减号</span></div>
+            <div class="cl"><x-m>a=\sqrt7</x-m></div>
+            <div class="ar"><i></i><span>开方</span><span class="why">边长为正</span></div>
+            <div class="cl"><x-m>S=\frac12bc\sin A=\frac12\cdot2\cdot3\cdot\frac{\sqrt3}{2}=\frac{3\sqrt3}{2}</x-m></div>
+            <div class="ar"><i></i><span>求面积</span><span class="why">b、c 与其夹角 A 已知</span></div>
+          </div>
+          <p class="st ans"><x-m>a=\sqrt7</x-m>，<x-m>S=\frac{3\sqrt3}{2}</x-m>。</p>
+          <p class="st">回看：若误用正弦定理 <x-m>\frac{a}{\sin A}=\frac{b}{\sin B}</x-m>，会因为没有 B 而卡住；看到“两边夹一角”就应立刻想到余弦定理。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a=\sqrt3</x-m>，<x-m>b=\sqrt2</x-m>，<x-m>B=45^\circ</x-m>，求 A、C 与 c（两解都要写出）。</div><div class="qt-a">
+          <p class="st">已知两边及其中一边的对角，先由正弦定理求 A 的正弦，再由候选角逐一检验并求 c。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\sin A=\frac{a\sin B}{b}=\frac{\sqrt3\cdot\frac{\sqrt2}{2}}{\sqrt2}=\frac{\sqrt3}{2}</x-m></div>
+            <div class="ar"><i></i><span>用正弦定理</span><span class="why">a 与 A、b 与 B 成比例</span></div>
+            <div class="cl"><x-m>A=60^\circ\ \text{或}\ 120^\circ</x-m></div>
+            <div class="ar"><i></i><span>求候选角</span><span class="why">正弦值为根号 3 的一半，在第一、二象限各有一个角</span></div>
+            <div class="cl"><x-m>A=60^\circ\Rightarrow C=75^\circ,\quad c=\frac{b\sin C}{\sin B}=2\sin75^\circ=\frac{\sqrt6+\sqrt2}{2}</x-m></div>
+            <div class="ar"><i></i><span>第一种</span><span class="why">检验两角之和 105 度小于 180 度；C 为 75 度</span></div>
+            <div class="cl"><x-m>A=120^\circ\Rightarrow C=15^\circ,\quad c=2\sin15^\circ=\frac{\sqrt6-\sqrt2}{2}</x-m></div>
+            <div class="ar"><i></i><span>第二种</span><span class="why">检验两角之和 165 度小于 180 度；C 为 15 度</span></div>
+          </div>
+          <p class="st ans">两解：<x-m>A=60^\circ,C=75^\circ,c=\frac{\sqrt6+\sqrt2}{2}</x-m>；或 <x-m>A=120^\circ,C=15^\circ,c=\frac{\sqrt6-\sqrt2}{2}</x-m>。</p>
+          <p class="st">回看：<x-m>a\gt b</x-m> 时 A 可以是锐角也可以是钝角，两个候选都要保留并检验；<x-m>a\lt b</x-m> 时 A 只能取锐角，因为大边对大角。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a=x</x-m>，<x-m>b=2</x-m>，<x-m>A=30^\circ</x-m>，若满足条件的三角形有两个，求 <x-m>x</x-m> 的取值范围。</div><div class="qt-a">
+          <p class="st">A 为锐角，且 b、A 给定，用“两解”的判断条件 <x-m>b\sin A\lt a\lt b</x-m>。也可以从正弦定理反解 B，看候选角的个数。</p>
+          <div class="calc">
+            <div class="cl"><x-m>b\sin A=2\cdot\frac12=1</x-m></div>
+            <div class="ar"><i></i><span>算高</span><span class="why">高 h = b sinA 是圆与 A 的另一边相切时的 a 值</span></div>
+            <div class="cl"><x-m>1\lt x\lt2</x-m></div>
+            <div class="ar"><i></i><span>套两解条件</span><span class="why">h &lt; a &lt; b 时有两个交点，对应两个三角形</span></div>
+          </div>
+          <p class="st">完整检验：<x-m>0\lt x\lt1</x-m> 时 <x-m>\sin B=\frac{1}{x}\gt1</x-m>，无解；<x-m>x=1</x-m> 时 <x-m>\sin B=1</x-m>，B 为 90 度，一个解；<x-m>1\lt x\lt2</x-m> 时 <x-m>\sin B=\frac1x\in\left(\frac12,1\right)</x-m>，B 有锐角、钝角两个候选且都不使两角之和超过 180 度，两个解；<x-m>x\ge2</x-m> 时 <x-m>\sin B\le\frac12</x-m>，钝角候选会使两角之和超过 180 度，只剩一个锐角 B，一个解。</p>
+          <p class="st ans"><x-m>1\lt x\lt2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>a=3</x-m>，<x-m>b=4</x-m>，<x-m>c=5</x-m>，判断三角形形状，并求外接圆半径 R 与内切圆半径 r。</div><div class="qt-a">
+          <p class="st">三边已知，先用最大边的平方与另两边平方和比较判断形状，再分别用外接圆、内切圆面积公式求半径。</p>
+          <div class="calc">
+            <div class="cl"><x-m>3^2+4^2=25=5^2</x-m></div>
+            <div class="ar"><i></i><span>比较平方和</span><span class="why">最大边 5 的平方等于 3² + 4²</span></div>
+            <div class="cl">C=90^\circ,\quad S=\frac12\cdot3\cdot4=6</div>
+            <div class="ar"><i></i><span>判断形状并求面积</span><span class="why">勾股定理的逆定理；直角边 3、4 夹直角</span></div>
+            <div class="cl"><x-m>R=\frac c2=\frac52</x-m></div>
+            <div class="ar"><i></i><span>求外接圆半径</span><span class="why">直角三角形斜边是外接圆直径</span></div>
+            <div class="cl"><x-m>p=\frac{3+4+5}{2}=6,\quad r=\frac Sp=1</x-m></div>
+            <div class="ar"><i></i><span>求内切圆半径</span><span class="why">S = pr，代入 S = 6、p = 6</span></div>
+          </div>
+          <p class="st ans">直角三角形，<x-m>R=\frac52</x-m>，<x-m>r=1</x-m>。</p>
+          <p class="st">回看：如果只用 <x-m>R=\frac{abc}{4S}</x-m>，也能得到 <x-m>\frac{3\cdot4\cdot5}{4\cdot6}=\frac52</x-m>；两种算法一致说明公式记对了。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch04-s5.html">← 4.5 正弦型函数的图象与性质</a>
+<a href="ch04.html">本章目录</a>
+<a href="ch05.html">五 平面向量 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>

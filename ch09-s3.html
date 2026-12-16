@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.3 椭圆 · 九 解析几何 · 数理公式</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body class="subj-math has-rail">
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">数理公式<span>·</span>高考数学</a>
+  <span class="crumb">九 解析几何</span>
+  <span class="spacer"></span>
+  <div class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="position:absolute;left:11px;top:9px;opacity:.45">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="q" type="search" placeholder="本页内搜索…" autocomplete="off">
+  </div>
+  <div class="chips"><a href="ch01.html" title="一 集合、逻辑与不等式">1</a><a href="ch02.html" title="二 函数">2</a><a href="ch03.html" title="三 导数">3</a><a href="ch04.html" title="四 三角函数与解三角形">4</a><a href="ch05.html" title="五 平面向量">5</a><a href="ch06.html" title="六 复数">6</a><a href="ch07.html" title="七 数列">7</a><a href="ch08.html" title="八 立体几何">8</a><a href="ch09.html" class="on" title="九 解析几何">9</a><a href="ch10.html" title="十 计数原理与二项式定理">10</a><a href="ch11.html" title="十一 概率与统计">11</a><a href="ch12.html" title="十二 二级结论与易错速查">12</a></div>
+<a href="search.html" style="font-size:13px;color:var(--ink3);white-space:nowrap">全站搜索</a></div></header>
+<div class="wrap">
+<main>
+<div class="page-head">
+  <h1><span class="n">九</span>解析几何</h1>
+  <nav class="secnav"><a href="ch09-s1.html">9.1 直线</a><a href="ch09-s2.html">9.2 圆</a><a href="ch09-s3.html" class="on" aria-current="page">9.3 椭圆</a><a href="ch09-s4.html">9.4 双曲线</a><a href="ch09-s5.html">9.5 抛物线</a><a href="ch09-s6.html">9.6 直线与圆锥曲线</a></nav>
+</div>
+<section class="ch">
+<h3 class="sec" id="s3">9.3 椭圆</h3>
+      <p class="note">用一把图钉固定在两点，套上一根绳子，用笔拉紧绳子画一圈，笔尖的轨迹就是一个椭圆：到两个固定点（焦点）的距离之和保持不变。行星绕太阳运行的轨道、鸡蛋的轮廓都可以近似看成椭圆。这一节从这个几何定义出发，在坐标系中推出它的标准方程，再讲清 a、b、c、e 各表示什么以及它们之间的关系。</p>
+
+      <div class="item">
+        <div class="name">椭圆的定义与标准方程<span class="lbl">核心</span></div>
+        <p class="note">平面内与两个定点 <x-m>F_1,F_2</x-m> 的距离之和等于常数（大于 <x-m>|F_1F_2|</x-m>）的点的轨迹叫椭圆，两个定点叫焦点，两焦点间的距离叫焦距。</p>
+        <div class="fml"><x-m>|PF_1|+|PF_2|=2a\qquad(2a\gt|F_1F_2|=2c\gt0)</x-m></div>
+        <p class="note">由 <x-m>2a\gt2c</x-m> 得 <x-m>a\gt c\gt0</x-m>。如果 <x-m>2a=2c</x-m>，点到两焦点的距离之和刚好等于两点间距离，这样的点只能在线段 <x-m>F_1F_2</x-m> 上，轨迹退化为线段，不是椭圆；如果 <x-m>2a\lt2c</x-m>，由三角形两边之和大于第三边，找不到这样的点，轨迹不存在。</p>
+        <p class="note d">标准方程怎么推出来：取两个焦点在 x 轴上、关于原点对称：<x-m>F_1(-c,0)</x-m>，<x-m>F_2(c,0)</x-m>，椭圆上任意点 <x-m>P(x,y)</x-m>。由定义 <x-m>\sqrt{(x+c)^2+y^2}+\sqrt{(x-c)^2+y^2}=2a</x-m>。先把一个根式移到右边，再两边平方，整理后再平方一次，并用 <x-m>a^2-c^2=b^2</x-m> 换元，得到 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m>。反过来，从这个方程就能验证椭圆上任意点满足 <x-m>|PF_1|+|PF_2|=2a</x-m>，所以方程与定义等价。推导过程较长，但核心是两次平方消去根号和 <x-m>a^2-c^2</x-m> 换元。</p>
+        <div class="fml"><x-m>\text{焦点在 x 轴：}\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\quad(a\gt b\gt0,\ c^2=a^2-b^2)</x-m></div>
+        <div class="fml"><x-m>\text{焦点在 y 轴：}\frac{y^2}{a^2}+\frac{x^2}{b^2}=1\quad(a\gt b\gt0,\ c^2=a^2-b^2)</x-m></div>
+        <p class="note">判断焦点在哪条轴上，看方程中哪个分母大：分母大的对应坐标轴就是长轴所在轴，也就是焦点所在的轴。例如 <x-m>\frac{x^2}{25}+\frac{y^2}{16}=1</x-m> 中 <x-m>25\gt16</x-m>，a=5，b=4，c=3，焦点在 x 轴 <x-m>(\pm3,0)</x-m>；<x-m>\frac{y^2}{25}+\frac{x^2}{16}=1</x-m> 中焦点在 y 轴 <x-m>(0,\pm3)</x-m>。不要只看 x 或 y 写在前面。</p>
+        <div class="eg"><span class="q">例：椭圆的焦点为 <x-m>(0,\pm3)</x-m>，且椭圆经过点 <x-m>(0,5)</x-m>，求标准方程。焦点在 y 轴，设 <x-m>\frac{y^2}{a^2}+\frac{x^2}{b^2}=1</x-m>。顶点 <x-m>(0,5)</x-m> 给出 <x-m>a=5</x-m>，又 <x-m>c=3</x-m>，所以 <x-m>b^2=a^2-c^2=25-9=16</x-m>，方程为 <x-m>\frac{y^2}{25}+\frac{x^2}{16}=1</x-m>。</span></div>
+        <p class="note">椭圆的定义和标准方程是后面性质的源头：所有“焦点”“距离和”“a,b,c”之间的关系都从这里出。焦点三角形问题见本节的下一节内容，它把定义、余弦定理和面积公式连在一起。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">椭圆的几何性质<span class="lbl">性质</span></div>
+        <p class="note">以焦点在 x 轴的标准方程 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\ (a\gt b\gt0)</x-m> 为例，直接从方程和图形读出性质。</p>
+        <figure class="fig cm">
+          <svg class="figsvg ellipse" data-name="ellipse" data-geo="36,40.5,412,280.9,-4.4,4.4,-3,3" data-w="470" data-h="360" data-anim="ellipse" viewBox="0 0 470 360" width="470" height="360" role="img" aria-label="椭圆与焦半径"><rect x="0" y="0" width="470" height="360" fill="#ffffff"/><g class="fg"><line x1="54.7" y1="321.5" x2="54.7" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="101.5" y1="321.5" x2="101.5" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="148.4" y1="321.5" x2="148.4" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="195.2" y1="321.5" x2="195.2" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="288.8" y1="321.5" x2="288.8" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="335.6" y1="321.5" x2="335.6" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="382.5" y1="321.5" x2="382.5" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="429.3" y1="321.5" x2="429.3" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="321.5" x2="448" y2="321.5" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="274.6" x2="448" y2="274.6" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="227.8" x2="448" y2="227.8" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="134.2" x2="448" y2="134.2" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="87.4" x2="448" y2="87.4" stroke="#dfe6ef" stroke-width="1"/>
+<line x1="36" y1="40.5" x2="448" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="36" y1="181" x2="448" y2="181"/><path class="hd" d="M448,181 L440,177.4 L440,184.6 Z" fill="#33465c" stroke="none"/></g>
+<g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="242" y1="321.5" x2="242" y2="40.5"/><path class="hd" d="M242,40.5 L238.4,48.5 L245.6,48.5 Z" fill="#33465c" stroke="none"/></g>
+<line x1="54.7" y1="185.7" x2="54.7" y2="176.3" stroke="#33465c" stroke-width="1"/>
+<text x="54.7" y="195" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">-4</text>
+<line x1="101.5" y1="185.7" x2="101.5" y2="176.3" stroke="#33465c" stroke-width="1"/>
+<text x="101.5" y="195" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">-3</text>
+<line x1="148.4" y1="185.7" x2="148.4" y2="176.3" stroke="#33465c" stroke-width="1"/>
+<text x="148.4" y="195" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">-2</text>
+<line x1="195.2" y1="185.7" x2="195.2" y2="176.3" stroke="#33465c" stroke-width="1"/>
+<text x="195.2" y="195" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">-1</text>
+<line x1="288.8" y1="185.7" x2="288.8" y2="176.3" stroke="#33465c" stroke-width="1"/>
+<text x="288.8" y="195" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="335.6" y1="185.7" x2="335.6" y2="176.3" stroke="#33465c" stroke-width="1"/>
+<text x="335.6" y="195" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="382.5" y1="185.7" x2="382.5" y2="176.3" stroke="#33465c" stroke-width="1"/>
+<text x="382.5" y="195" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">3</text>
+<line x1="429.3" y1="185.7" x2="429.3" y2="176.3" stroke="#33465c" stroke-width="1"/>
+<text x="429.3" y="195" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="middle" dominant-baseline="central">4</text>
+<line x1="237.3" y1="321.5" x2="246.7" y2="321.5" stroke="#33465c" stroke-width="1"/>
+<text x="233" y="321.5" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">-3</text>
+<line x1="237.3" y1="274.6" x2="246.7" y2="274.6" stroke="#33465c" stroke-width="1"/>
+<text x="233" y="274.6" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">-2</text>
+<line x1="237.3" y1="227.8" x2="246.7" y2="227.8" stroke="#33465c" stroke-width="1"/>
+<text x="233" y="227.8" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">-1</text>
+<line x1="237.3" y1="134.2" x2="246.7" y2="134.2" stroke="#33465c" stroke-width="1"/>
+<text x="233" y="134.2" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">1</text>
+<line x1="237.3" y1="87.4" x2="246.7" y2="87.4" stroke="#33465c" stroke-width="1"/>
+<text x="233" y="87.4" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">2</text>
+<line x1="237.3" y1="40.5" x2="246.7" y2="40.5" stroke="#33465c" stroke-width="1"/>
+<text x="233" y="40.5" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">3</text>
+<text x="233" y="194" font-family="'Times New Roman',Times,serif" font-size="9.5" fill="#8a97a8" text-anchor="end" dominant-baseline="central">O</text>
+<text x="466" y="194" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="end" dominant-baseline="central" font-style="italic">x</text>
+<text x="254" y="8" font-family="'Times New Roman',Times,serif" font-size="13" fill="#33465c" text-anchor="start" dominant-baseline="central" font-style="italic">y</text>
+<path d="M382.5,181 L382.4,179.5 L382.4,178.1 L382.3,176.6 L382.2,175.1 L382,173.6 L381.8,172.2 L381.6,170.7 L381.3,169.2 L381,167.8 L380.7,166.3 L380.4,164.9 L380,163.4 L379.5,162 L379.1,160.5 L378.6,159.1 L378,157.7 L377.5,156.2 L376.8,154.8 L376.2,153.4 L375.5,152 L374.8,150.6 L374.1,149.2 L373.3,147.8 L372.5,146.4 L371.7,145.1 L370.8,143.7 L369.9,142.4 L369,141 L368.1,139.7 L367.1,138.4 L366,137.1 L365,135.8 L363.9,134.5 L362.8,133.2 L361.7,132 L360.5,130.7 L359.3,129.5 L358,128.3 L356.8,127 L355.5,125.8 L354.2,124.7 L352.8,123.5 L351.5,122.3 L350.1,121.2 L348.6,120.1 L347.2,119 L345.7,117.9 L344.2,116.8 L342.7,115.7 L341.1,114.7 L339.5,113.6 L337.9,112.6 L336.3,111.6 L334.7,110.6 L333,109.7 L331.3,108.7 L329.6,107.8 L327.8,106.9 L326.1,106 L324.3,105.1 L322.5,104.3 L320.7,103.4 L318.8,102.6 L317,101.8 L315.1,101 L313.2,100.3 L311.3,99.5 L309.3,98.8 L307.4,98.1 L305.4,97.5 L303.4,96.8 L301.4,96.2 L299.4,95.5 L297.4,95 L295.4,94.4 L293.3,93.8 L291.2,93.3 L289.2,92.8 L287.1,92.3 L285,91.9 L282.9,91.4 L280.7,91 L278.6,90.6 L276.5,90.2 L274.3,89.9 L272.2,89.6 L270,89.2 L267.8,89 L265.7,88.7 L263.5,88.5 L261.3,88.3 L259.1,88.1 L256.9,87.9 L254.7,87.7 L252.5,87.6 L250.3,87.5 L248.1,87.5 L245.9,87.4 L243.7,87.4 L241.4,87.4 L239.2,87.4 L237,87.4 L234.8,87.5 L232.6,87.6 L230.4,87.7 L228.2,87.8 L226,88 L223.8,88.2 L221.6,88.4 L219.4,88.6 L217.2,88.8 L215.1,89.1 L212.9,89.4 L210.7,89.7 L208.6,90.1 L206.4,90.4 L204.3,90.8 L202.2,91.2 L200.1,91.6 L198,92.1 L195.9,92.6 L193.8,93.1 L191.7,93.6 L189.7,94.1 L187.6,94.7 L185.6,95.3 L183.6,95.9 L181.6,96.5 L179.6,97.1 L177.6,97.8 L175.6,98.5 L173.7,99.2 L171.8,99.9 L169.9,100.7 L168,101.4 L166.1,102.2 L164.3,103 L162.4,103.8 L160.6,104.7 L158.8,105.6 L157,106.4 L155.3,107.3 L153.6,108.3 L151.9,109.2 L150.2,110.1 L148.5,111.1 L146.9,112.1 L145.3,113.1 L143.7,114.1 L142.1,115.2 L140.6,116.2 L139,117.3 L137.5,118.4 L136.1,119.5 L134.6,120.6 L133.2,121.8 L131.8,122.9 L130.5,124.1 L129.2,125.2 L127.9,126.4 L126.6,127.6 L125.3,128.9 L124.1,130.1 L122.9,131.3 L121.8,132.6 L120.6,133.9 L119.5,135.1 L118.5,136.4 L117.4,137.7 L116.4,139 L115.5,140.4 L114.5,141.7 L113.6,143 L112.7,144.4 L111.9,145.8 L111.1,147.1 L110.3,148.5 L109.5,149.9 L108.8,151.3 L108.1,152.7 L107.5,154.1 L106.8,155.5 L106.3,156.9 L105.7,158.4 L105.2,159.8 L104.7,161.2 L104.3,162.7 L103.8,164.1 L103.5,165.6 L103.1,167 L102.8,168.5 L102.5,170 L102.3,171.4 L102.1,172.9 L101.9,174.4 L101.8,175.8 L101.7,177.3 L101.6,178.8 L101.5,180.3 L101.5,181.7 L101.6,183.2 L101.7,184.7 L101.8,186.2 L101.9,187.6 L102.1,189.1 L102.3,190.6 L102.5,192 L102.8,193.5 L103.1,195 L103.5,196.4 L103.8,197.9 L104.3,199.3 L104.7,200.8 L105.2,202.2 L105.7,203.6 L106.3,205.1 L106.8,206.5 L107.5,207.9 L108.1,209.3 L108.8,210.7 L109.5,212.1 L110.3,213.5 L111.1,214.9 L111.9,216.2 L112.7,217.6 L113.6,219 L114.5,220.3 L115.5,221.6 L116.4,223 L117.4,224.3 L118.5,225.6 L119.5,226.9 L120.6,228.1 L121.8,229.4 L122.9,230.7 L124.1,231.9 L125.3,233.1 L126.6,234.4 L127.9,235.6 L129.2,236.8 L130.5,237.9 L131.8,239.1 L133.2,240.2 L134.6,241.4 L136.1,242.5 L137.5,243.6 L139,244.7 L140.6,245.8 L142.1,246.8 L143.7,247.9 L145.3,248.9 L146.9,249.9 L148.5,250.9 L150.2,251.9 L151.9,252.8 L153.6,253.7 L155.3,254.7 L157,255.6 L158.8,256.4 L160.6,257.3 L162.4,258.2 L164.3,259 L166.1,259.8 L168,260.6 L169.9,261.3 L171.8,262.1 L173.7,262.8 L175.6,263.5 L177.6,264.2 L179.6,264.9 L181.6,265.5 L183.6,266.1 L185.6,266.7 L187.6,267.3 L189.7,267.9 L191.7,268.4 L193.8,268.9 L195.9,269.4 L198,269.9 L200.1,270.4 L202.2,270.8 L204.3,271.2 L206.4,271.6 L208.6,271.9 L210.7,272.3 L212.9,272.6 L215.1,272.9 L217.2,273.2 L219.4,273.4 L221.6,273.6 L223.8,273.8 L226,274 L228.2,274.2 L230.4,274.3 L232.6,274.4 L234.8,274.5 L237,274.6 L239.2,274.6 L241.4,274.6 L243.7,274.6 L245.9,274.6 L248.1,274.5 L250.3,274.5 L252.5,274.4 L254.7,274.3 L256.9,274.1 L259.1,273.9 L261.3,273.7 L263.5,273.5 L265.7,273.3 L267.8,273 L270,272.8 L272.2,272.4 L274.3,272.1 L276.5,271.8 L278.6,271.4 L280.7,271 L282.9,270.6 L285,270.1 L287.1,269.7 L289.2,269.2 L291.2,268.7 L293.3,268.2 L295.4,267.6 L297.4,267 L299.4,266.5 L301.4,265.8 L303.4,265.2 L305.4,264.5 L307.4,263.9 L309.3,263.2 L311.3,262.5 L313.2,261.7 L315.1,261 L317,260.2 L318.8,259.4 L320.7,258.6 L322.5,257.7 L324.3,256.9 L326.1,256 L327.8,255.1 L329.6,254.2 L331.3,253.3 L333,252.3 L334.7,251.4 L336.3,250.4 L337.9,249.4 L339.5,248.4 L341.1,247.3 L342.7,246.3 L344.2,245.2 L345.7,244.1 L347.2,243 L348.6,241.9 L350.1,240.8 L351.5,239.7 L352.8,238.5 L354.2,237.3 L355.5,236.2 L356.8,235 L358,233.7 L359.3,232.5 L360.5,231.3 L361.7,230 L362.8,228.8 L363.9,227.5 L365,226.2 L366,224.9 L367.1,223.6 L368.1,222.3 L369,221 L369.9,219.6 L370.8,218.3 L371.7,216.9 L372.5,215.6 L373.3,214.2 L374.1,212.8 L374.8,211.4 L375.5,210 L376.2,208.6 L376.8,207.2 L377.5,205.8 L378,204.3 L378.6,202.9 L379.1,201.5 L379.5,200 L380,198.6 L380.4,197.1 L380.7,195.7 L381,194.2 L381.3,192.8 L381.6,191.3 L381.8,189.8 L382,188.4 L382.2,186.9 L382.3,185.4 L382.4,183.9 L382.4,182.5 L382.5,181" fill="none" stroke="#1f4e8c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="cv"/>
+<circle cx="137.3" cy="181" r="3.4" fill="#b83a2e"/>
+<circle cx="346.7" cy="181" r="3.4" fill="#b83a2e"/>
+<text x="137.3" y="196" font-family="'Times New Roman',Times,serif" font-size="12" fill="#b83a2e" text-anchor="middle" dominant-baseline="central" font-style="italic">F₁</text>
+<text x="346.7" y="196" font-family="'Times New Roman',Times,serif" font-size="12" fill="#b83a2e" text-anchor="middle" dominant-baseline="central" font-style="italic">F₂</text>
+<text x="130.3" y="170.7" font-family="'Times New Roman',Times,serif" font-size="11" fill="#8a97a8" text-anchor="end" dominant-baseline="central" font-style="italic">c</text>
+<text x="382.5" y="169.8" font-family="'Times New Roman',Times,serif" font-size="11" fill="#8a97a8" text-anchor="middle" dominant-baseline="central" font-style="italic">a</text>
+<text x="247.6" y="91.1" font-family="'Times New Roman',Times,serif" font-size="11" fill="#8a97a8" text-anchor="start" dominant-baseline="central" font-style="italic">b</text>
+<text x="345" y="99.1" font-family="'Times New Roman',Times,serif" font-size="11" fill="#b83a2e" text-anchor="start" dominant-baseline="central">|PF₁| + |PF₂| = 2a</text>
+<text x="45.4" y="307.4" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#8a97a8" text-anchor="start" dominant-baseline="central">x²/a² + y²/b² = 1（a &gt; b &gt; 0, c² = a² − b²）</text>
+<line x1="137.3" y1="181" x2="294.6" y2="94.2" stroke="#b83a2e" stroke-width="1.60" class="dv" id="el-r1"/>
+<line x1="346.7" y1="181" x2="294.6" y2="94.2" stroke="#b83a2e" stroke-width="1.60" class="dv" id="el-r2"/>
+<circle cx="294.6" cy="94.2" r="3.4" fill="#ffffff" stroke="#22303f" stroke-width="1.6" class="dv" id="el-p"/>
+<text x="300.2" y="83.9" font-family="'Times New Roman',Times,serif" font-size="12" fill="#22303f" text-anchor="start" dominant-baseline="central" font-style="italic" id="el-lab-p">P</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>椭圆</span><span class="lgi"><i class="lgm dot" style="background:#b83a2e"></i>焦点 F₁ / F₂</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>焦半径</span><span class="lgi"><i class="lgm ring" style="border-color:#22303f"></i>动点 P</span></div>
+          <figcaption>图 17　椭圆：到两焦点距离之和恒为 <x-m>2a</x-m>，<x-m>c^2=a^2-b^2</x-m></figcaption>
+        </figure>
+        <table class="tbl">
+          <tr><th style="width:22%">性质</th><th>结论</th><th>由来</th></tr>
+          <tr><td>范围</td><td><x-m>-a\le x\le a</x-m>，<x-m>-b\le y\le b</x-m></td><td>由 <x-m>\frac{x^2}{a^2}\le1</x-m>、<x-m>\frac{y^2}{b^2}\le1</x-m></td></tr>
+          <tr><td>对称性</td><td>关于 x 轴、y 轴、原点对称</td><td>把 <x-m>x\to-x</x-m> 或 <x-m>y\to-y</x-m> 代入方程不变</td></tr>
+          <tr><td>顶点</td><td><x-m>(\pm a,0)</x-m>、<x-m>(0,\pm b)</x-m></td><td>令 <x-m>y=0</x-m> 或 <x-m>x=0</x-m> 解出</td></tr>
+          <tr><td>长轴、短轴</td><td>长轴长 <x-m>2a</x-m>，短轴长 <x-m>2b</x-m></td><td>横向、纵向最大宽度</td></tr>
+          <tr><td>焦点</td><td><x-m>(\pm c,0)</x-m>，<x-m>c^2=a^2-b^2</x-m></td><td>由定义推导时的换元关系</td></tr>
+          <tr><td>离心率</td><td><x-m>e=\frac ca\in(0,1)</x-m></td><td>c 与 a 的比，a 不变时 e 越大，c 越大、b 越小</td></tr>
+        </table>
+        <p class="note">离心率 <x-m>e=\frac ca</x-m> 描述椭圆的“扁”的程度：由 <x-m>c^2=a^2-b^2</x-m> 得 <x-m>b^2=a^2(1-e^2)</x-m>。当 e 接近 0 时 <x-m>c</x-m> 接近 0，两焦点几乎重合，椭圆接近圆；当 e 接近 1 时 <x-m>b</x-m> 相对 <x-m>a</x-m> 很小，椭圆很扁。e=0 时两焦点重合，a=b，方程变成圆，但通常不把圆叫椭圆。</p>
+        <p class="note">如果焦点在 y 轴，性质表把 x、y 对换：焦点 <x-m>(0,\pm c)</x-m>，顶点 <x-m>(0,\pm a)</x-m>、<x-m>(\pm b,0)</x-m>，范围 <x-m>-b\le x\le b</x-m>、<x-m>-a\le y\le a</x-m>。</p>
+        <div class="eg"><span class="q">例：椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{9}=1</x-m> 中 <x-m>a=5,b=3</x-m>，<x-m>c=\sqrt{25-9}=4</x-m>。焦点 <x-m>(\pm4,0)</x-m>，长轴长 10，短轴长 6，离心率 <x-m>e=\frac45</x-m>。<br>若方程改成 <x-m>25x^2+16y^2=400</x-m>，先除以 400 化为标准式 <x-m>\frac{x^2}{16}+\frac{y^2}{25}=1</x-m>，此时 <x-m>a=5</x-m> 对应 y，焦点在 y 轴 <x-m>(0,\pm3)</x-m>，<x-m>e=\frac35</x-m>。先化标准式再读数。</span></div>
+        <p class="note">椭圆的几何性质与圆的性质（<a href="ch09-s2.html">9.2 圆</a>）相对照：圆是特殊椭圆（a=b, c=0），所以圆多了“半径处处相等、切线垂直半径”等性质，椭圆则用两个焦点和离心率刻画。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">焦点三角形与焦半径<span class="lbl">拓展</span></div>
+        <p class="note">设 P 是椭圆 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m> 上一点，<x-m>F_1,F_2</x-m> 为左右焦点。由定义立刻有 <x-m>|PF_1|+|PF_2|=2a</x-m>。如果设 P 的横坐标为 <x-m>x_0</x-m>，离心率 <x-m>e=\frac ca</x-m>，还可以得到焦半径公式：<x-m>|PF_1|=a+ex_0</x-m>，<x-m>|PF_2|=a-ex_0</x-m>（焦点在 x 轴时；焦点在 y 轴时把 <x-m>x_0</x-m> 换成 <x-m>y_0</x-m>）。</p>
+        <p class="note d">焦半径公式的由来：由距离公式平方后利用椭圆方程消去 <x-m>y_0^2</x-m>，得到 <x-m>(a+ex_0)^2</x-m> 的完全平方形式，再由 <x-m>|x_0|\le a</x-m> 知 <x-m>a+ex_0\ge0</x-m>，开方取正。推导的关键是 <x-m>\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}=1</x-m> 和 <x-m>c^2=a^2-b^2</x-m>。做题时若记不清公式，可以直接用定义 <x-m>|PF_1|+|PF_2|=2a</x-m> 结合其中一个距离求另一个。</p>
+        <p class="note">焦点三角形面积有一个常用结论：若 <x-m>\angle F_1PF_2=\theta</x-m>，则 <x-m>S_{\triangle PF_1F_2}=b^2\tan\frac\theta2</x-m>。</p>
+        <p class="note d">推导：设 <x-m>m=|PF_1|</x-m>，<x-m>n=|PF_2|</x-m>，则 <x-m>m+n=2a</x-m>。在三角形 <x-m>PF_1F_2</x-m> 中，由余弦定理 <x-m>4c^2=m^2+n^2-2mn\cos\theta=(m+n)^2-2mn(1+\cos\theta)=4a^2-2mn(1+\cos\theta)</x-m>。移项得 <x-m>mn(1+\cos\theta)=2(a^2-c^2)=2b^2</x-m>，所以 <x-m>mn=\frac{2b^2}{1+\cos\theta}</x-m>。三角形面积 <x-m>S=\frac12 mn\sin\theta=\frac{b^2\sin\theta}{1+\cos\theta}=b^2\tan\frac\theta2</x-m>，最后一个等号用了半角公式 <x-m>\frac{\sin\theta}{1+\cos\theta}=\tan\frac\theta2</x-m>（见 <a href="ch04-s4.html">4.4 和差倍半与辅助角</a>）。</p>
+        <div class="eg"><span class="q">例：椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{16}=1</x-m> 中 <x-m>a=5,b=4,c=3</x-m>。若 P 在椭圆上且 <x-m>\angle F_1PF_2=60^\circ</x-m>，则 <x-m>S=b^2\tan30^\circ=16\cdot\frac{\sqrt3}3=\frac{16\sqrt3}{3}</x-m>。<br>若 P 的横坐标 <x-m>x_0=3</x-m>，则 <x-m>e=\frac35</x-m>，<x-m>|PF_1|=a+ex_0=5+\frac35\cdot3=\frac{34}{5}</x-m>，<x-m>|PF_2|=a-ex_0=\frac{16}{5}</x-m>，和为 10，符合定义。</span></div>
+        <p class="note">焦点三角形是椭圆定义与余弦定理、面积公式的综合，考试中常以选择、填空出现；如果题目只问焦半径之和，直接用定义最快，不必套公式。椭圆与余弦定理的结合见 <a href="ch04-s6.html">4.6 解三角形</a>。</p>
+      </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求椭圆 <x-m>25x^2+16y^2=400</x-m> 的长轴长、短轴长、焦点坐标和离心率。</div><div class="qt-a">
+          <p class="st">先把方程化为标准式，再读数。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\frac{x^2}{16}+\frac{y^2}{25}=1</x-m></div>
+            <div class="ar"><i></i><span>两边除以 400</span><span class="why">化成标准形式</span></div>
+            <div class="cl"><x-m>a=5,\ b=4,\ c=\sqrt{25-16}=3</x-m></div>
+            <div class="ar"><i></i><span>分母大的 25 在 y² 下</span><span class="why">焦点在 y 轴</span></div>
+            <div class="cl">长轴长 <x-m>10</x-m>，短轴长 <x-m>8</x-m>，焦点 <x-m>(0,\pm3)</x-m>，<x-m>e=\frac35</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{9}=1</x-m> 上一点 P 到一个焦点的距离为 4，求 P 到另一个焦点的距离。</div><div class="qt-a">
+          <p class="st">由椭圆定义，P 到两焦点距离之和等于 <x-m>2a=10</x-m>。</p>
+          <p class="st">所以另一个距离为 <x-m>10-4=6</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{16}=1</x-m> 上一点 P 满足 <x-m>\angle F_1PF_2=60^\circ</x-m>，求三角形 <x-m>PF_1F_2</x-m> 的面积。</div><div class="qt-a">
+          <p class="st">这里 <x-m>a=5,b=4</x-m>。由焦点三角形面积公式 <x-m>S=b^2\tan\frac\theta2</x-m>，θ=60°：</p>
+          <p class="st"><x-m>S=16\tan30^\circ=\frac{16\sqrt3}{3}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知椭圆的一个焦点为 <x-m>(2,0)</x-m>，离心率为 <x-m>\frac23</x-m>，求它的标准方程。</div><div class="qt-a">
+          <p class="st">焦点在 x 轴，设标准方程为 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m>。由 <x-m>c=2</x-m>，<x-m>e=\frac ca=\frac23</x-m> 得 <x-m>a=3</x-m>。</p>
+          <p class="st">于是 <x-m>b^2=a^2-c^2=9-4=5</x-m>，椭圆方程 <x-m>\frac{x^2}{9}+\frac{y^2}{5}=1</x-m>。</p>
+        </div></div>
+      </details>
+</section>
+<p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
+<nav class="pager">
+<a href="ch09-s2.html">← 9.2 圆</a>
+<a href="ch09.html">本章目录</a>
+<a href="ch09-s4.html">9.4 双曲线 →</a>
+</nav>
+<p style="margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.9">本站为个人整理的学习笔记，公式与例题经人工筛查，仍可能有疏漏；若与教材冲突，以教材为准。不作为权威资料使用。</p>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/math.js"></script>
+<script src="assets/figs.js"></script>
+<script src="assets/notation-index.js"></script>
+<script src="assets/symbols.js"></script>
+<script src="assets/qa.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/mobile.js"></script>
+<script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
+</body>
+</html>
