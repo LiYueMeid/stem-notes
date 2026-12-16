@@ -28,110 +28,176 @@
   <nav class="secnav"><a href="#s1">6.1 概念与运算</a><a href="#s2">6.2 几何意义</a></nav>
 </div>
 <section class="ch" id="c6">
-      
-      <p class="lead">复数这一章在高考里只考小题，但有两个必须拿稳的点：四则运算的准确率，以及“实部虚部”“共轭”“模”的几何意义。前者靠算，后者靠画。</p>
-      <p class="note flow">复数在高考里只考小题，但它的运算规则与平面向量完全同构：加法是平行四边形法则，乘法是“模相乘、角相加”。理解了这一点，复数的几何意义就不用单独记。</p>
+      <p class="lead">实数范围里，方程 <x-m>x^2=-1</x-m> 没有解，因为任何实数的平方都不小于 0。为了让它有解，数学里引入一个新数 <x-m>i</x-m>，规定 <x-m>i^2=-1</x-m>，再把它和实数组合成 <x-m>a+bi</x-m> 的形式，这就是复数。这一章先把复数的概念和运算讲清楚，再看它在平面上的几何意义。复数在高考中多以小题出现，但它是后面向量、三角旋转、解析几何中很多结论的统一语言。</p>
+      <p class="note flow">阅读时只需要会实数的四则运算、解一元二次方程（<a href="ch01.html#s4">1.4 一元二次不等式</a>里有求根公式的推导）和平面直角坐标系。每个新记号第一次出现时都会说明读法。</p>
 
-      
-
-      <div class="item">
-        <div class="name">本章题型总览<span class="lbl">题型</span></div>
-        <table class="tbl typetbl"><tr><th style="width:20%">题型</th><th style="width:24%">识别特征</th><th style="width:26%">第一步</th><th>常见变式</th></tr><tr><td>四则运算</td><td>分式型</td><td>分母乘共轭实数化</td><td>i 的幂周期、复数除法</td></tr><tr><td>模与共轭</td><td>求 |z| 或 z·z̄</td><td>用 z z̄=|z|²</td><td>模的最值、模的几何意义</td></tr><tr><td>几何意义</td><td>|z−z₀|=r 型</td><td>翻译成圆或中垂线</td><td>轨迹、区域、最值</td></tr><tr><td>实系数方程</td><td>有虚根</td><td>虚根成对 + 韦达定理</td><td>求参数、求另一根</td></tr></table>
-        <p class="note">这一张是全章的鸟瞰，先判断属于哪一类。每个小节开头还有一张可展开的题型面板，写的是该类题更细的识别特征与变式。</p>
-      </div>
+      <details class="deriv">
+        <summary>本章记号与读法（点击展开）</summary>
+        <table class="tbl">
+          <tr><th style="width:20%">记号</th><th style="width:28%">读法</th><th>含义</th></tr>
+          <tr><td><x-m>i</x-m></td><td>虚数单位</td><td>规定 <x-m>i^2=-1</x-m> 的数</td></tr>
+          <tr><td><x-m>z=a+bi</x-m></td><td>复数 z 等于 a 加 b 乘 i</td><td><x-m>a,b</x-m> 为实数；a 是实部，b 是虚部</td></tr>
+          <tr><td><x-m>\operatorname{Re}(z)</x-m></td><td>z 的实部</td><td>等于 a</td></tr>
+          <tr><td><x-m>\operatorname{Im}(z)</x-m></td><td>z 的虚部</td><td>等于 b（不是 <x-m>bi</x-m>）</td></tr>
+          <tr><td><x-m>\overline z</x-m></td><td>z 的共轭复数</td><td>把虚部换成相反数：<x-m>a-bi</x-m></td></tr>
+          <tr><td><x-m>|z|</x-m></td><td>z 的模</td><td><x-m>\sqrt{a^2+b^2}</x-m>，即复平面上点 <x-m>(a,b)</x-m> 到原点的距离</td></tr>
+          <tr><td><x-m>\theta</x-m></td><td>辐角</td><td>向量 <x-m>(a,b)</x-m> 与 x 轴正方向的夹角</td></tr>
+          <tr><td><x-m>\mathbb C</x-m></td><td>复数集</td><td>全体复数组成的集合</td></tr>
+        </table>
+        <p class="note">数集从大到小：自然数集、整数集、有理数集、实数集、复数集，写成 <x-m>\mathbb N\subseteq\mathbb Z\subseteq\mathbb Q\subseteq\mathbb R\subseteq\mathbb C</x-m>。意思是每个实数都可以看成虚部为 0 的复数，例如 <x-m>3=3+0i</x-m>。</p>
+      </details>
 
       <h3 class="sec" id="s1">6.1 概念与运算</h3>
+      <p class="note">解方程 <x-m>x^2+1=0</x-m> 时，移项得 <x-m>x^2=-1</x-m>。在实数范围内，任何数的平方都大于等于 0，所以这个方程无解。数学上的处理不是绕开它，而是引入一个新数 <x-m>i</x-m>，规定 <x-m>i</x-m> 的平方等于 <x-m>-1</x-m>，然后允许把实数与 <x-m>i</x-m> 相加、相乘，得到形如 <x-m>a+bi</x-m> 的数。这样 <x-m>x^2+1=0</x-m> 就有两个根 <x-m>x=i</x-m> 与 <x-m>x=-i</x-m>，后面还会看到，每个一元二次方程在复数范围内都有根。</p>
+
+      <div class="item">
+        <div class="name">复数的概念<span class="lbl">定义</span></div>
+        <p class="note">形如 <x-m>a+bi</x-m>（<x-m>a,b\in\mathbb R</x-m>）的数叫复数，其中 <x-m>i</x-m> 叫虚数单位，满足 <x-m>i^2=-1</x-m>。这里 <x-m>a</x-m> 叫复数的实部，<x-m>b</x-m> 叫复数的虚部。注意虚部是 <x-m>b</x-m>，不是 <x-m>bi</x-m>：例如 <x-m>z=3-4i</x-m> 的实部是 3，虚部是 <x-m>-4</x-m>。</p>
+        <div class="fml"><x-m>z=a+bi\ (a,b\in\mathbb R),\qquad i^2=-1</x-m></div>
+        <p class="note">按虚部是否为零，复数分成两类：<x-m>b=0</x-m> 时 <x-m>z=a</x-m> 是实数；<x-m>b\ne0</x-m> 时 <x-m>z</x-m> 叫虚数，其中特别地，<x-m>a=0</x-m> 且 <x-m>b\ne0</x-m> 时叫纯虚数，例如 <x-m>2i</x-m>、<x-m>-i</x-m>。所以复数把实数也包含在内，但复数不一定都是实数。</p>
+        <p class="note">两个复数什么时候相等？<x-m>a+bi=c+di</x-m> 当且仅当 <x-m>a=c</x-m> 且 <x-m>b=d</x-m>，也就是实部和实部相等、虚部和虚部相等。这一条很重要：以前解方程是所有项移到一边看是否为零，现在要把实部、虚部分开列成两个实数方程。比如 <x-m>(x+y)+(x-y)i=3+i</x-m>，就是 <x-m>x+y=3</x-m> 且 <x-m>x-y=1</x-m>，解得 <x-m>x=2,y=1</x-m>。</p>
+        <p class="note">复数可以画在平面上：把实数 <x-m>a</x-m> 放在横轴上，把虚部 <x-m>b</x-m> 对应的 <x-m>bi</x-m> 放在纵轴上，复数 <x-m>a+bi</x-m> 就对应点 <x-m>(a,b)</x-m> 或从原点指向该点的向量。横轴叫实轴，纵轴叫虚轴，这个平面叫复平面。这样，“复数”就变成了“平面上的点或向量”，几何问题可以翻译成复数问题，反过来也一样。</p>
+        <div class="eg"><span class="q">例：判断 <x-m>z=(m+1)+(m-1)i</x-m>（<x-m>m\in\mathbb R</x-m>）什么时候是实数、纯虚数。实数要求虚部为 0：<x-m>m-1=0</x-m>，即 <x-m>m=1</x-m>；纯虚数要求实部为 0 且虚部不为 0：<x-m>m+1=0</x-m> 且 <x-m>m-1\ne0</x-m>，即 <x-m>m=-1</x-m>。</span></div>
+        <p class="note">复平面上的距离概念与后面解析几何里的坐标平面一致，见 <a href="ch09.html#s1">9.1 直线</a>；复数的向量表示与 <a href="ch05.html#s1">5.1 基本概念</a>里的平面向量相通。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">复数的四则运算<span class="lbl">运算</span></div>
+        <p class="note">复数加减就像合并同类项：实部与实部相加减，虚部与虚部相加减，<x-m>i</x-m> 当成字母带着走。例如 <x-m>(1+2i)+(3-i)=4+i</x-m>，<x-m>(1+2i)-(3-i)=-2+3i</x-m>。</p>
+        <div class="fml"><x-m>(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)i</x-m></div>
+        <p class="note">乘法像多项式展开，只是每次出现 <x-m>i^2</x-m> 都要换成 <x-m>-1</x-m>：</p>
+        <div class="fml"><x-m>(a+bi)(c+di)=ac+adi+bci+bdi^2=(ac-bd)+(ad+bc)i</x-m></div>
+        <p class="note d">这个公式不需要背，展开就能得到。例如 <x-m>(2+i)(3-2i)=6-4i+3i-2i^2=6-i+2=8-i</x-m>。运算满足加法交换律、结合律、乘法交换律、结合律和分配律，因为它们只是把 <x-m>i</x-m> 当作符号，并在必要时把 <x-m>i^2</x-m> 换成 <x-m>-1</x-m>。</p>
+        <p class="note">除法不能直接把分母乘过去，需要先把分母变成实数。关键是用共轭：对 <x-m>c+di</x-m>，它的共轭是 <x-m>c-di</x-m>，两者相乘等于 <x-m>c^2+d^2</x-m>（下一张卡片会解释共轭）。分子分母同乘 <x-m>c-di</x-m>：</p>
+        <div class="fml"><x-m>\frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{(c+di)(c-di)}=\frac{(ac+bd)+(bc-ad)i}{c^2+d^2}\qquad(c^2+d^2\ne0)</x-m></div>
+        <p class="note d">分母实数化的道理和“分母有理化”一样：<x-m>c+di</x-m> 乘 <x-m>c-di</x-m>，由平方差公式得 <x-m>c^2-(di)^2=c^2-d^2i^2=c^2+d^2</x-m>，因为 <x-m>i^2=-1</x-m>，减号变成了加号，分母成了实数。分子照常展开即可。</p>
+        <p class="note">虚数单位 <x-m>i</x-m> 的幂有周期 4：<x-m>i^1=i</x-m>，<x-m>i^2=-1</x-m>，<x-m>i^3=i^2\cdot i=-i</x-m>，<x-m>i^4=(i^2)^2=1</x-m>，接着又重复。因此对任意正整数 <x-m>n</x-m>，看 <x-m>n</x-m> 除以 4 的余数：余 1 得 <x-m>i</x-m>，余 2 得 <x-m>-1</x-m>，余 3 得 <x-m>-i</x-m>，余 0 得 1。</p>
+        <div class="eg"><span class="q">例：计算 <x-m>\frac{1+i}{1-i}</x-m>。分子分母同乘 <x-m>1+i</x-m>：<x-m>\frac{(1+i)^2}{(1-i)(1+i)}=\frac{1+2i+i^2}{1^2+1^2}=\frac{2i}{2}=i</x-m>。<br>再算 <x-m>(1+i)^6</x-m>：先算 <x-m>(1+i)^2=2i</x-m>，于是 <x-m>(1+i)^6=((1+i)^2)^3=(2i)^3=8i^3=-8i</x-m>。先算容易的平方，比六次连乘快。</span></div>
+        <p class="note">除法要求分母不为零，也就是 <x-m>c,d</x-m> 不能同时为 0；乘法与加法没有再额外的限制。实数的运算律在复数中仍然成立，这一点让后面解方程、因式分解可以照常使用。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">共轭复数与模<span class="lbl">核心</span></div>
+        <p class="note">对复数 <x-m>z=a+bi</x-m>，把虚部变号得到的 <x-m>a-bi</x-m> 叫 <x-m>z</x-m> 的共轭复数，记作 <x-m>\overline z</x-m>，读作“z 的共轭”。在复平面上，<x-m>\overline z</x-m> 是 <x-m>z</x-m> 关于实轴的对称点：实部不变，纵坐标反号。</p>
+        <div class="fml"><x-m>\overline{a+bi}=a-bi,\qquad |z|=\sqrt{a^2+b^2},\qquad z\cdot\overline z=|z|^2</x-m></div>
+        <p class="note">模 <x-m>|z|=\sqrt{a^2+b^2}</x-m> 是复数在复平面上对应的点到原点的距离，所以它是非负实数。因为点 <x-m>(a,b)</x-m> 到原点距离用勾股定理算：横边 <x-m>|a|</x-m>，纵边 <x-m>|b|</x-m>，斜边就是 <x-m>\sqrt{a^2+b^2}</x-m>。</p>
+        <p class="note d">为什么 <x-m>z\overline z=|z|^2</x-m>：<x-m>(a+bi)(a-bi)=a^2-(bi)^2=a^2-b^2i^2=a^2+b^2</x-m>，而 <x-m>|z|^2=a^2+b^2</x-m>，所以相等。这个式子把带根号的模变成不含根号的乘积，是处理模的问题最常用的工具。由它还能推出 <x-m>\frac1z=\frac{\overline z}{|z|^2}</x-m>（<x-m>z\ne0</x-m>）。</p>
+        <p class="note">共轭还有几条常用性质，都可以设 <x-m>z_1=a+bi,z_2=c+di</x-m> 直接验证：<x-m>\overline{z_1+z_2}=\overline{z_1}+\overline{z_2}</x-m>，<x-m>\overline{z_1z_2}=\overline{z_1}\cdot\overline{z_2}</x-m>，<x-m>|z_1z_2|=|z_1||z_2|</x-m>，以及当 <x-m>z_2\ne0</x-m> 时 <x-m>\left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}</x-m>。第一条和第二条说明取共轭与加减乘可以交换顺序，第三条说明模对乘法可以分别算。</p>
+        <div class="eg"><span class="q">例：已知 <x-m>z=a+2i</x-m> 且 <x-m>|z|=\sqrt5</x-m>，求实数 <x-m>a</x-m>。由模的定义 <x-m>\sqrt{a^2+2^2}=\sqrt5</x-m>，两边平方得 <x-m>a^2+4=5</x-m>，所以 <x-m>a^2=1</x-m>，<x-m>a=\pm1</x-m>。模本身必须非负，但被求的实部 a 可正可负，不能只留正值。</span></div>
+        <p class="note">模的几何意义是距离，下一节会把这一点展开，并与 <a href="ch09.html#s2">9.2 圆</a>的方程对照。共轭的乘法性质与向量数量积的形式有联系，见 <a href="ch05.html#s3">5.3 数量积</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">实系数一元二次方程的虚根<span class="lbl">结论</span></div>
+        <p class="note">在实数范围内，判别式小于零的二次方程没有解，例如 <x-m>x^2+2x+5=0</x-m>，<x-m>\Delta=4-20=-16\lt0</x-m>。引入复数后，把求根公式里的根号写成 <x-m>\sqrt{16}\cdot i=4i</x-m>，方程就有两个根：<x-m>x=\frac{-2\pm4i}{2}=-1\pm2i</x-m>。</p>
+        <div class="fml"><x-m>az^2+bz+c=0\ (a,b,c\in\mathbb R,\ a\ne0),\ \Delta\lt0\ \Rightarrow\ z=\frac{-b\pm\sqrt{-\Delta}\,i}{2a}</x-m></div>
+        <p class="note d">实系数方程有一个很有用的性质：如果虚数 <x-m>z_0</x-m> 是根，那么它的共轭 <x-m>\overline{z_0}</x-m> 也是根。为什么？把 <x-m>z_0</x-m> 代入方程得 <x-m>az_0^2+bz_0+c=0</x-m>，两边同时取共轭，利用 <x-m>\overline{z^2}=(\overline z)^2</x-m> 和 <x-m>a,b,c</x-m> 是实数（共轭不变），得到 <x-m>a(\overline{z_0})^2+b\overline{z_0}+c=0</x-m>，这正是 <x-m>\overline{z_0}</x-m> 也满足方程。所以虚根总是成对出现，而且两根互为共轭。</p>
+        <p class="note">虚根成对以后，韦达定理仍然成立：<x-m>z_1+z_2=-\frac ba</x-m>，<x-m>z_1z_2=\frac ca</x-m>。例如 <x-m>x^2+2x+5=0</x-m> 的两根 <x-m>-1+2i</x-m> 与 <x-m>-1-2i</x-m>，和为 <x-m>-2</x-m>，积为 <x-m>(-1)^2-(2i)^2=1+4=5</x-m>，与 <x-m>-\frac21=-2</x-m>、<x-m>\frac51=5</x-m> 一致。</p>
+        <div class="eg"><span class="q">例：已知实系数方程 <x-m>x^2+px+q=0</x-m> 的一个根是 <x-m>2-i</x-m>，求 <x-m>p,q</x-m>。另一个根必为共轭 <x-m>2+i</x-m>，于是两根和为 <x-m>4=-p</x-m>，得 <x-m>p=-4</x-m>；两根积为 <x-m>(2-i)(2+i)=4+1=5=q</x-m>。检验：<x-m>x^2-4x+5=0</x-m> 的判别式 <x-m>16-20=-4\lt0</x-m>，根为 <x-m>2\pm i</x-m>，符合。</span></div>
+        <p class="note">实系数方程根与系数的关系在 <a href="ch09.html#s6">9.6 直线与圆锥曲线</a>里用于联立后的二次方程；复数范围内每个二次方程都有两个根（重根算两个相同根），这一点和实数范围内不同，详见本节末尾例题。</p>
+      </div>
 
       <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>计算 <x-m>\frac{1+i}{1-i}+i^{2024}</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>\frac{1+i}{1-i}+i^{2024}</x-m>，先算分式</div><div class="ar"><i></i><span>分母实数化</span><span class="why">分母有 i 不能直接算，同乘共轭 1+i 化成实数</span></div><div class="cl"><x-m>\frac{(1+i)^2}{(1-i)(1+i)}=\frac{2i}{2}=i</x-m></div><div class="ar"><i></i><span>算幂</span><span class="why">i 的幂以 4 为周期，用指数除以 4 看余数</span></div><div class="cl"><x-m>2024=4\times 506\Rightarrow i^{2024}=1</x-m></div><div class="ar"><i></i><span>相加</span><span class="why">两部分都是最简形式，直接加</span></div><div class="cl"><x-m>=i+1</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>z(1+i)=2i</x-m>，求 <x-m>z</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>z(1+i)=2i</x-m></div><div class="ar"><i></i><span>解出 z</span><span class="why">两边同除以 1+i</span></div><div class="cl"><x-m>z=\frac{2i}{1+i}</x-m></div><div class="ar"><i></i><span>分母实数化</span><span class="why">同乘共轭 1−i，分母变成 (1+i)(1−i)=2</span></div><div class="cl"><x-m>z=\frac{2i(1-i)}{2}=i(1-i)</x-m></div><div class="ar"><i></i><span>展开</span><span class="why">i 乘进去，注意 i² = −1</span></div><div class="cl"><x-m>=i-i^2=1+i</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>z=a+2i</x-m> 且 <x-m>|z|=\sqrt5</x-m>，求 <x-m>a</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>z=a+2i</x-m>，<x-m>|z|=\sqrt5</x-m></div><div class="ar"><i></i><span>套模的公式</span><span class="why">|z|² = 实部平方 + 虚部平方</span></div><div class="cl"><x-m>a^2+4=5</x-m></div><div class="ar"><i></i><span>解方程</span><span class="why">得到 a² = 1</span></div><div class="cl"><x-m>a^2=1</x-m></div><div class="ar"><i></i><span>开方</span><span class="why">这里是 a 的平方等于 1，不是模，正负都取</span></div><div class="cl"><x-m>a=\pm 1</x-m></div></div><p class="st">容易混的一点：模必为正，但被求的实部 a 可正可负，别只留正值。</p></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>计算 <x-m>(1+i)^6</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>(1+i)^6</x-m></div><div class="ar"><i></i><span>先算平方</span><span class="why">(1+i)² 是常用结果 2i，比直接展开快</span></div><div class="cl"><x-m>(1+i)^2=2i</x-m></div><div class="ar"><i></i><span>用幂的性质</span><span class="why">六次方等于平方的三次方</span></div><div class="cl"><x-m>(1+i)^6=(2i)^3=8i^3</x-m></div><div class="ar"><i></i><span>用 i 的周期</span><span class="why">i³ = −i</span></div><div class="cl"><x-m>=-8i</x-m></div></div></div></div>
-</details>
-
-      
-
-      
-
-      <div class="item">
-        <div class="name">定义<span class="lbl">定义</span></div>
-        <div class="fml"><x-m>z=a+bi\ (a,b\in R),\qquad i^2=-1</x-m></div>
-        <p class="note"><x-m>a</x-m> 是实部，<x-m>b</x-m> 是虚部（注意虚部是 <x-m>b</x-m>，不是 <x-m>bi</x-m>）。<x-m>b=0</x-m> 时为实数，<x-m>a=0</x-m> 且 <x-m>b\ne 0</x-m> 时为纯虚数。</p>
-        <p class="note">两个复数相等当且仅当实部与虚部分别相等，这是“复数方程”转化为实数方程组的依据。</p>
-      </div>
-
-      <div class="item">
-        <div class="name">四则运算<span class="lbl">运算</span></div>
-        <div class="fml"><x-m>(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)i</x-m></div>
-        <div class="fml"><x-m>(a+bi)(c+di)=(ac-bd)+(ad+bc)i</x-m></div>
-        <div class="fml"><x-m>\frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{c^2+d^2}</x-m></div>
-        <p class="note">乘法按多项式展开，遇到 <x-m>i^2</x-m> 换成 <x-m>-1</x-m>。除法的关键是“分母实数化”：分子分母同乘分母的共轭 <x-m>c-di</x-m>，分母变成 <x-m>c^2+d^2</x-m>。</p>
-        <details class="deriv">
-          <summary>推导与依据</summary>
-          <p class="note">四条运算都不需要背：加法是合并同类项，乘法是多项式展开，除法是想办法把分母变成实数。复数乘法与平面向量的旋转是同一件事。</p>
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>计算 <x-m>\frac{1+i}{1-i}+i^{2024}</x-m>。</div><div class="qt-a">
+          <p class="st">先分别算分式和 <x-m>i</x-m> 的幂，再相加。</p>
           <div class="calc">
-            <div class="cl">起点：<x-m>z=a+bi</x-m>，<x-m>i^2=-1</x-m></div>
-            <div class="ar"><i></i><span>加法合并</span><span class="why">实部与实部、虚部与虚部各自相加，i 当作字母看待</span></div>
-            <div class="cl"><x-m>(a+bi)+(c+di)=(a+c)+(b+d)i</x-m></div>
-            <div class="ar"><i></i><span>乘法展开</span><span class="why">像多项式一样逐项相乘，出现 i² 的地方换成 −1</span></div>
-            <div class="cl"><x-m>ac+adi+bci+bdi^2=(ac-bd)+(ad+bc)i</x-m></div>
-            <div class="ar"><i></i><span>找除法的障碍</span><span class="why">分母是复数，无法直接写成 a+bi 的标准形</span></div>
-            <div class="cl">需要把分母变成实数</div>
-            <div class="ar"><i></i><span>用共轭</span><span class="why">(c+di)(c−di)=c²+d²，交叉项相消、i² 变 −1，正好是实数</span></div>
-            <div class="cl"><x-m>\frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{c^2+d^2}</x-m></div>
-            <div class="ar"><i></i><span>看几何意义</span><span class="why">复数写成模与辐角后，乘法就是“模相乘、角相加”</span></div>
-            <div class="cl"><x-m>|z_1z_2|=|z_1||z_2|</x-m>，辐角相加</div>
-            <div class="ar"><i></i><span>验证特例</span><span class="why">乘 i 相当于模不变、辐角加 90°，所以是绕原点逆时针转 90°</span></div>
-            <div class="cl"><x-m>i\cdot 1=i</x-m>，即旋转 90°</div>
+            <div class="cl"><x-m>\frac{1+i}{1-i}</x-m></div>
+            <div class="ar"><i></i><span>分母实数化</span><span class="why">分子分母同乘分母的共轭 1+i</span></div>
+            <div class="cl"><x-m>\frac{(1+i)^2}{(1-i)(1+i)}=\frac{2i}{2}=i</x-m></div>
+            <div class="ar"><i></i><span>i 的幂按 4 循环</span><span class="why">2024 除以 4 余 0，所以 i 的 2024 次方等于 1</span></div>
+            <div class="cl"><x-m>2024=4\times506,\quad i^{2024}=1</x-m></div>
+            <div class="ar"><i></i><span>相加</span><span class="why">实部与实部、虚部与虚部分别相加</span></div>
+            <div class="cl"><x-m>=i+1=1+i</x-m></div>
           </div>
-          <p class="note">为什么共轭能消掉虚部：c+di 与 c−di 的乘积是 c²−(di)² = c²+d²，因为 i² = −1 把减号翻成了加号。这一步与“分母有理化”用的是同一个套路，只是把 √ 换成了 i。</p>
-        </details>
-        <p class="note">乘法公式不要背，直接展开：<x-m>(a+bi)(c+di)=ac+adi+bci+bdi^2</x-m>，把 <x-m>i^2</x-m> 换成 <x-m>-1</x-m>，实部就是 <x-m>ac-bd</x-m>。几何上，乘法相当于“把向量按 <x-m>c+di</x-m> 的辐角转一下，再乘上它的模”，<x-m>i</x-m> 乘一个数就是绕原点逆时针转 <x-m>90^\circ</x-m>。</p>
-        <div class="eg"><span class="q">例：<x-m>\frac{1+i}{1-i}=\frac{(1+i)^2}{(1-i)(1+i)}=\frac{2i}{2}=i</x-m>。</span></div>
-      </div>
-
-      <div class="item">
-        <div class="name">共轭与模<span class="lbl">核心</span></div>
-        <div class="fml"><x-m>\overline{z}=a-bi,\qquad |z|=\sqrt{a^2+b^2},\qquad z\cdot\overline{z}=|z|^2</x-m></div>
-        <p class="note"><x-m>z\overline z=|z|^2</x-m> 是处理模的万能式：把模的平方换成乘积，就能用代数式参与运算。常用推论：<x-m>\frac1z=\frac{\overline z}{|z|^2}</x-m>，<x-m>|\frac{z_1}{z_2}|=\frac{|z_1|}{|z_2|}</x-m>，<x-m>|z_1z_2|=|z_1||z_2|</x-m>。</p>
-        <p class="note d">这一条是算出来的：<x-m>(a+bi)(a-bi)=a^2-(bi)^2=a^2+b^2</x-m>，而 <x-m>|z|^2</x-m> 正好也是 <x-m>a^2+b^2</x-m>。所以“乘共轭等于模的平方”本质就是平方差公式，虚部被消掉了。它的用处是把一个带根号的模变成不含根号的实数式。</p>
-        <p class="use"><span class="k">用在</span>求 <x-m>|z|</x-m> 的最值，通常先设 <x-m>z=x+yi</x-m>，把条件写成 <x-m>x,y</x-m> 的方程，再看几何意义。</p>
-      </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>z(1+i)=2i</x-m>，求 <x-m>z</x-m>。</div><div class="qt-a">
+          <p class="st">两边同除以 <x-m>1+i</x-m>（它不为 0，可以做除法），得到 <x-m>z=\frac{2i}{1+i}</x-m>。</p>
+          <div class="calc">
+            <div class="cl"><x-m>z=\frac{2i}{1+i}</x-m></div>
+            <div class="ar"><i></i><span>分母实数化</span><span class="why">分子分母同乘 <x-m>1-i</x-m>，分母变成 <x-m>1^2+1^2=2</x-m></span></div>
+            <div class="cl"><x-m>z=\frac{2i(1-i)}{2}=i(1-i)</x-m></div>
+            <div class="ar"><i></i><span>展开</span><span class="why"><x-m>i(1-i)=i-i^2=i+1</x-m></span></div>
+            <div class="cl"><x-m>z=1+i</x-m></div>
+          </div>
+          <p class="st">检验：<x-m>(1+i)(1+i)=1+2i+i^2=2i</x-m>，符合。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>z=a+2i</x-m>（<x-m>a\in\mathbb R</x-m>）且 <x-m>|z|=\sqrt5</x-m>，求 <x-m>a</x-m>。</div><div class="qt-a">
+          <p class="st">模的平方等于实部平方加虚部平方：<x-m>a^2+2^2=5</x-m>，所以 <x-m>a^2=1</x-m>，<x-m>a=\pm1</x-m>。</p>
+          <p class="st">模是非负数，但实部 a 本身可以为负，两个答案都要保留。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>计算 <x-m>(1+i)^6</x-m>。</div><div class="qt-a">
+          <p class="st">先把 <x-m>(1+i)^2</x-m> 算出来，能大幅简化运算。</p>
+          <div class="calc">
+            <div class="cl"><x-m>(1+i)^2=1+2i+i^2=2i</x-m></div>
+            <div class="ar"><i></i><span>用幂的乘法</span><span class="why">六次方是平方的三次方</span></div>
+            <div class="cl"><x-m>(1+i)^6=(2i)^3=8i^3</x-m></div>
+            <div class="ar"><i></i><span>用 <x-m>i^3=-i</x-m></span></div>
+            <div class="cl"><x-m>=-8i</x-m></div>
+          </div>
+        </div></div>
+      </details>
 
       <h3 class="sec" id="s2">6.2 几何意义</h3>
-
-      <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>在复平面内，说明 <x-m>|z-1|=|z+i|</x-m> 表示什么图形。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>|z-1|=|z+i|</x-m></div><div class="ar"><i></i><span>翻译成距离</span><span class="why">|z − z₀| 就是点 Z 到 z₀ 的距离，虚部前的正负要看清</span></div><div class="cl"><x-m>|z-1|</x-m> 是到 <x-m>(1,0)</x-m> 的距离，<x-m>|z+i|=|z-(-i)|</x-m> 是到 <x-m>(0,-1)</x-m> 的距离</div><div class="ar"><i></i><span>识别图形</span><span class="why">到两定点距离相等，轨迹是中垂线</span></div><div class="cl">点 <x-m>Z</x-m> 在两点连线的中垂线上，图形是一条直线</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>说明 <x-m>|z-2i|=1</x-m> 表示什么图形。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>|z-2i|=1</x-m></div><div class="ar"><i></i><span>翻译成距离</span><span class="why">|z − 2i| 是到点 (0,2) 的距离</span></div><div class="cl">点 <x-m>Z</x-m> 到 <x-m>(0,2)</x-m> 的距离恒为 1</div><div class="ar"><i></i><span>识别图形</span><span class="why">到定点距离恒定，就是圆</span></div><div class="cl">以 <x-m>(0,2)</x-m> 为圆心、半径 1 的圆</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>|z|=1</x-m>，求 <x-m>|z-3+4i|</x-m> 的最大值与最小值。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>|z|=1</x-m>，求 <x-m>|z-3+4i|</x-m> 的最值</div><div class="ar"><i></i><span>翻译几何意义</span><span class="why">前者是以原点为心、半径 1 的圆，后者是圆上点到定点 (3,−4) 的距离</span></div><div class="cl">定点 <x-m>(3,-4)</x-m>，圆心到它的距离 <x-m>\sqrt{9+16}=5</x-m></div><div class="ar"><i></i><span>取最值</span><span class="why">圆上点到定点的最值等于“圆心距 ± 半径”</span></div><div class="cl">最大值 <x-m>5+1=6</x-m>，最小值 <x-m>5-1=4</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>|z-1|=2</x-m>，求 <x-m>|z|</x-m> 的最大值。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>|z-1|=2</x-m>，求 <x-m>|z|</x-m> 的最大值</div><div class="ar"><i></i><span>翻译几何意义</span><span class="why">前者是以 (1,0) 为心、半径 2 的圆，后者是圆上点到原点的距离</span></div><div class="cl">圆心 <x-m>(1,0)</x-m>，半径为 2，圆心到原点距离为 1</div><div class="ar"><i></i><span>取最大值</span><span class="why">圆上点到定点的最大距离 = 圆心距 + 半径</span></div><div class="cl"><x-m>1+2=3</x-m></div></div></div></div>
-</details>
-
-      
-
-      
+      <p class="note">复数 <x-m>z=a+bi</x-m> 与复平面上的点 <x-m>(a,b)</x-m> 一一对应，也就与从原点指向该点的向量 <x-m>\overrightarrow{OZ}</x-m> 一一对应。于是复数的加减、模和乘除都能翻译成平面几何里的图形或变换。这一节的目标是：看见一个复数条件，先能画出它表示什么图形；看见一个几何问题，也能选择合适的复数表示。</p>
 
       <div class="item">
         <div class="name">复平面上的点与向量<span class="lbl">几何</span></div>
-        <p class="note"><x-m>z=a+bi</x-m> 对应点 <x-m>(a,b)</x-m>，也对应向量 <x-m>\vec{OZ}</x-m>。于是：<x-m>|z|</x-m> 是到原点的距离；<x-m>|z-z_0|</x-m> 是点 <x-m>Z</x-m> 到点 <x-m>Z_0</x-m> 的距离；<x-m>|z-z_0|=r</x-m> 表示以 <x-m>Z_0</x-m> 为圆心、<x-m>r</x-m> 为半径的圆。</p>
-        <p class="note">加减法对应向量加减，乘法对应“模相乘、辐角相加”，除法对应“模相除、辐角相减”。</p>
-        <div class="eg"><span class="q">例：<x-m>|z-1|=|z+i|</x-m> 表示点 <x-m>Z</x-m> 到 <x-m>(1,0)</x-m> 与 <x-m>(0,-1)</x-m> 距离相等，即线段的中垂线。</span></div>
+        <p class="note">把复数 <x-m>z=a+bi</x-m> 看成点 <x-m>Z(a,b)</x-m> 或向量 <x-m>\vec{OZ}=(a,b)</x-m>。于是两个复数相加仍按向量加法：首尾相接，等价于平行四边形法则。这与 <a href="ch05.html#s2">5.2 线性运算</a>中的向量加减完全一致。</p>
+        <p class="note">复数的模 <x-m>|z|</x-m> 是点 <x-m>Z</x-m> 到原点的距离。更一般地，<x-m>|z-z_0|</x-m> 表示点 <x-m>Z</x-m> 到点 <x-m>Z_0</x-m> 的距离：两个复数的差 <x-m>z-z_0</x-m> 的模长，就是两个点之间的线段长度。比如 <x-m>z=3+4i</x-m>，<x-m>|z|=\sqrt{3^2+4^2}=5</x-m>，是以原点为圆心、半径 5 的圆上一点；<x-m>|z-(1+2i)|</x-m> 是点 <x-m>Z</x-m> 到点 <x-m>(1,2)</x-m> 的距离。</p>
+        <div class="fml"><x-m>|z-z_0|=r\ (r\gt0)\iff Z\ \text{在以}\ Z_0\ \text{为圆心、}r\ \text{为半径的圆上}</x-m></div>
+        <div class="fml"><x-m>|z-z_0|\le r\iff Z\ \text{在圆内或圆上（闭圆盘）}</x-m></div>
+        <p class="note">常用图形还有两类。第一类，<x-m>|z-z_1|=|z-z_2|</x-m> 表示到两个定点 <x-m>Z_1,Z_2</x-m> 距离相等，点 <x-m>Z</x-m> 的轨迹是线段 <x-m>Z_1Z_2</x-m> 的垂直平分线（当 <x-m>Z_1\ne Z_2</x-m> 时）。第二类，形如 <x-m>|z-z_1|+|z-z_2|=2a</x-m> 的等式表示到两定点距离之和为定值，是椭圆；关于椭圆的完整定义和方程见 <a href="ch09.html#s3">9.3 椭圆</a>，现在只要认出这个几何意义即可。</p>
+        <div class="eg"><span class="q">例：说明 <x-m>|z-1|=|z+i|</x-m> 表示什么图形。注意 <x-m>z+i=z-(-i)</x-m>，所以左边是点 <x-m>Z</x-m> 到 <x-m>(1,0)</x-m> 的距离，右边是到 <x-m>(0,-1)</x-m> 的距离。到 <x-m>(1,0)</x-m> 与 <x-m>(0,-1)</x-m> 距离相等的点，在这两点连线的垂直平分线上。这条线还可以用代数方法算：设 <x-m>z=x+yi</x-m>，两边平方得 <x-m>(x-1)^2+y^2=x^2+(y+1)^2</x-m>，化简得 <x-m>x+y=0</x-m>，是一条过原点、斜率为 <x-m>-1</x-m> 的直线。</span></div>
+        <p class="note">轨迹题的一般步骤是：先设 <x-m>z=x+yi</x-m>（<x-m>x,y\in\mathbb R</x-m>），把复数条件写成关于 <x-m>x,y</x-m> 的方程或不等式，再判断它是直线、圆、线段还是区域。这与 <a href="ch09.html#s6">9.6 直线与圆锥曲线</a>中“设点、列式、化简”的思路一致。</p>
       </div>
 
       <div class="item">
-        <div class="name">三角形式（拓展）<span class="lbl">拓展</span></div>
-        <div class="fml"><x-m>z=r(\cos\theta+i\sin\theta),\qquad z^n=r^n(\cos n\theta+i\sin n\theta)</x-m></div>
-        <p class="note">这是棣莫弗定理：乘方时模取 <x-m>n</x-m> 次方、辐角乘 <x-m>n</x-m>。它解释了为什么 <x-m>i</x-m> 的幂以 4 为周期：<x-m>i</x-m> 的辐角是 <x-m>90^\circ</x-m>，每乘一次转 <x-m>90^\circ</x-m>，转四次回到原处。</p>
-        <div class="fml"><x-m>i^{4k}=1,\quad i^{4k+1}=i,\quad i^{4k+2}=-1,\quad i^{4k+3}=-i</x-m></div>
+        <div class="name">乘法的旋转意义与三角形式<span class="lbl">拓展</span></div>
+        <p class="note">先看一个具体乘法：<x-m>(a+bi)\cdot i=-b+ai</x-m>，对应点从 <x-m>(a,b)</x-m> 变成 <x-m>(-b,a)</x-m>。这正是把向量 <x-m>(a,b)</x-m> 绕原点逆时针旋转 <x-m>90^\circ</x-m> 后的坐标（可以用 <a href="ch04.html#s2">4.2 三角函数的定义</a>中坐标旋转理解：旋转 90° 后横坐标变为 <x-m>-b</x-m>，纵坐标变为 <x-m>a</x-m>）。所以“乘以 <x-m>i</x-m>”几何上就是逆时针旋转 <x-m>90^\circ</x-m>，模不变。</p>
+        <p class="note">更一般地，把复数写成“到原点的距离 × 方向”。设 <x-m>z=a+bi</x-m> 的模是 <x-m>r</x-m>，它与 x 轴正方向的夹角是 <x-m>\theta</x-m>，那么由三角函数的定义 <x-m>a=r\cos\theta</x-m>，<x-m>b=r\sin\theta</x-m>，所以 <x-m>z=r(\cos\theta+i\sin\theta)</x-m>，这叫复数的三角形式。<x-m>\theta</x-m> 叫辐角，通常取 <x-m>0\le\theta\lt2\pi</x-m>（或 <x-m>-\pi\lt\theta\le\pi</x-m>），同一复数的辐角可以相差 <x-m>2\pi</x-m> 的整数倍。</p>
+        <div class="fml"><x-m>z=r(\cos\theta+i\sin\theta)\ \Rightarrow\ |z|=r,\quad z^n=r^n(\cos n\theta+i\sin n\theta)</x-m></div>
+        <p class="note d">为什么乘法是“模相乘、幅角相加”：设 <x-m>z_1=r_1(\cos\alpha+i\sin\alpha)</x-m>，<x-m>z_2=r_2(\cos\beta+i\sin\beta)</x-m>。先按乘法展开，再用两角和公式（<a href="ch04.html#s4">4.4 和差倍半与辅助角</a>）：
+<x-m>z_1z_2=r_1r_2[(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)]</x-m>
+<x-m>=r_1r_2[\cos(\alpha+\beta)+i\sin(\alpha+\beta)]</x-m>。括号里出现的 <x-m>\cos(\alpha+\beta)</x-m> 与 <x-m>\sin(\alpha+\beta)</x-m> 正是两角和的展开，所以乘积的模是 <x-m>r_1r_2</x-m>，辐角是 <x-m>\alpha+\beta</x-m>。反复使用就得到 <x-m>z^n=r^n(\cos n\theta+i\sin n\theta)</x-m>，这叫棣莫弗定理（在现行高中课程中常作为拓展了解）。</p>
+        <p class="note">用三角形式看 <x-m>i</x-m> 的幂：<x-m>i=\cos\frac\pi2+i\sin\frac\pi2</x-m>，模为 1、辐角为 <x-m>90^\circ</x-m>。乘一次 <x-m>i</x-m> 就转 <x-m>90^\circ</x-m>，转四次回到原方向，所以 <x-m>i^{4k}=1</x-m>，<x-m>i^{4k+1}=i</x-m>，<x-m>i^{4k+2}=-1</x-m>，<x-m>i^{4k+3}=-i</x-m>。</p>
+        <div class="eg"><span class="q">例：计算 <x-m>(1+i)^8</x-m>。方法一：<x-m>(1+i)^2=2i</x-m>，所以 <x-m>(1+i)^8=((1+i)^2)^4=(2i)^4=16i^4=16</x-m>。方法二：<x-m>1+i=\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)</x-m>，八次方模为 <x-m>(\sqrt2)^8=16</x-m>，辐角为 <x-m>8\cdot\frac\pi4=2\pi</x-m>，同样得 16。两种方法结果一致。</span></div>
+        <p class="note">复数乘法与平面向量的关系，在 <a href="ch05.html#s3">5.3 数量积</a>中是从坐标运算看的；三角函数的和角公式在 <a href="ch04.html#s4">4.4</a>。这里用复数重新解释同一个旋转，以后遇到“旋转 <x-m>60^\circ</x-m>”“按某向量方向伸缩”的问题，就可以考虑用复数乘法。</p>
       </div>
 
       <div class="item">
-        <div class="name">实系数方程的虚根成对<span class="lbl">结论</span></div>
-        <div class="fml"><x-m>az^2+bz+c=0\ (a,b,c\in R)\ \text{有虚根}\ z_0\ \Rightarrow\ \overline{z_0}\ \text{也是根}</x-m></div>
-        <p class="note d">依据：对等式两边取共轭，<x-m>a,b,c</x-m> 是实数不变，<x-m>\overline{z}</x-m> 的平方项仍成立。所以实系数一元二次方程的虚根一定共轭出现，且满足韦达定理 <x-m>z_1+z_2=-\frac{b}{a}</x-m>，<x-m>z_1z_2=\frac{c}{a}</x-m>。</p>
+        <div class="name">轨迹与最值问题<span class="lbl">方法</span></div>
+        <p class="note">复数的模最值题，几乎都可以翻译成“平面上的点到某点或某圆/线段的最值”，然后用几何或代数方法解。常见的是圆上的点到定点距离的范围。</p>
+        <p class="note d">圆上点到定点的距离怎么求：圆 <x-m>|z-z_0|=r</x-m> 上的点 <x-m>Z</x-m> 到定点 <x-m>P</x-m> 的距离，最大值为“圆心到 <x-m>P</x-m> 的距离 <x-m>+r</x-m>”，最小值为“圆心到 <x-m>P</x-m> 的距离 <x-m>-r</x-m>”（如果圆心到 <x-m>P</x-m> 的距离小于 <x-m>r</x-m>，最小值是 0，因为点在圆内）。原因是三角形两边之和大于第三边：<x-m>Z</x-m>、<x-m>P</x-m>、圆心 <x-m>Z_0</x-m> 构成三角形（或共线时取等号）。</p>
+        <div class="eg"><span class="q">例：若 <x-m>|z|=1</x-m>，求 <x-m>|z-3+4i|</x-m> 的最大值与最小值。把 <x-m>z-3+4i</x-m> 写成 <x-m>z-(3-4i)</x-m>，所以 <x-m>|z-3+4i|</x-m> 是单位圆上的点到定点 <x-m>(3,-4)</x-m> 的距离。圆心到该点距离为 <x-m>\sqrt{3^2+(-4)^2}=5</x-m>，半径为 1，所以最大值 <x-m>5+1=6</x-m>，最小值 <x-m>5-1=4</x-m>，取到最大、最小的点分别在该定点与圆心的连线方向上。</span></div>
+        <p class="note">若是 <x-m>|z-1|=2</x-m> 求 <x-m>|z|</x-m> 的最大值，就是圆 <x-m>(x-1)^2+y^2=4</x-m> 上的点到原点的距离：圆心 <x-m>(1,0)</x-m> 到原点距离为 1，最大值 <x-m>1+2=3</x-m>，最小值 <x-m>|1-2|=1</x-m>（此时原点在圆的内部，所以最小值不是 <x-m>1-2=-1</x-m>）。</p>
+        <p class="note">更一般的轨迹和最值在 <a href="ch09.html#s2">9.2 圆</a>、<a href="ch09.html#s6">9.6 直线与圆锥曲线</a>中继续，常用的代数办法是设 <x-m>z=x+yi</x-m> 化为 <x-m>x,y</x-m> 的方程。</p>
       </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>在复平面内，说明 <x-m>|z-1|=|z+i|</x-m> 表示什么图形。</div><div class="qt-a">
+          <p class="st">把 <x-m>|z-z_0|</x-m> 读成点 <x-m>Z</x-m> 到点 <x-m>Z_0</x-m> 的距离。</p>
+          <div class="calc">
+            <div class="cl"><x-m>|z-1|</x-m> 是到 <x-m>(1,0)</x-m> 的距离</div>
+            <div class="ar"><i></i><span>注意 <x-m>z+i=z-(-i)</x-m></span><span class="why">所以第二个定点是 <x-m>(0,-1)</x-m></span></div>
+            <div class="cl"><x-m>|z+i|</x-m> 是到 <x-m>(0,-1)</x-m> 的距离</div>
+            <div class="ar"><i></i><span>距离相等</span><span class="why">到两定点距离相等的点在两定点连线的垂直平分线上</span></div>
+            <div class="cl">图形是直线 <x-m>x+y=0</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>说明 <x-m>|z-2i|=1</x-m> 表示什么图形。</div><div class="qt-a">
+          <p class="st"><x-m>|z-2i|</x-m> 是点 <x-m>Z</x-m> 到点 <x-m>(0,2)</x-m> 的距离。距离恒等于 1，所以在以 <x-m>(0,2)</x-m> 为圆心、1 为半径的圆上，轨迹是这个圆。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>|z|=1</x-m>，求 <x-m>|z-3+4i|</x-m> 的最大值与最小值。</div><div class="qt-a">
+          <p class="st"><x-m>|z|=1</x-m> 是以原点为圆心、1 为半径的圆；<x-m>|z-3+4i|=|z-(3-4i)|</x-m> 是圆上点到定点 <x-m>(3,-4)</x-m> 的距离。</p>
+          <p class="st">圆心到定点的距离为 <x-m>\sqrt{9+16}=5</x-m>，半径 1，所以最大值 <x-m>5+1=6</x-m>，最小值 <x-m>5-1=4</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>若 <x-m>|z-1|=2</x-m>，求 <x-m>|z|</x-m> 的最大值。</div><div class="qt-a">
+          <p class="st">这是以 <x-m>(1,0)</x-m> 为圆心、2 为半径的圆上的点到原点的距离。圆心到原点距离为 1，半径 2，最大值为 <x-m>1+2=3</x-m>。</p>
+          <p class="st">最小值为 <x-m>|2-1|=1</x-m>：因为原点 <x-m>(0,0)</x-m> 到圆心的距离 1 小于半径 2，原点在圆内，圆上的点到原点距离最小为正的 <x-m>2-1=1</x-m>。</p>
+        </div></div>
+      </details>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
 <section class="ch caselist">
@@ -185,5 +251,7 @@
 <script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 <script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
 </body>
 </html>

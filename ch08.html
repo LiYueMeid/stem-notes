@@ -28,105 +28,160 @@
   <nav class="secnav"><a href="#s1">8.1 基本事实与线面位置关系</a><a href="#s2">8.2 平行与垂直的判定</a><a href="#s3">8.3 空间向量法</a><a href="#s4">8.4 表面积与体积</a></nav>
 </div>
 <section class="ch" id="c8">
-      
-      <p class="lead">立体几何有两套语言：几何法（找线、找面、添辅助线）和向量法（建系、算坐标、求法向量）。新高考解答题几乎都能用向量法硬算，但第一问的“证明平行/垂直”用几何法往往更快。先把判定定理背牢，再练建系。</p>
-      <p class="note flow">立体几何有两条路：几何法靠判定定理与辅助线，向量法靠建系与解方程。两条路不是对立的——第一问用几何法证明平行垂直往往更快，第二问求角求距交给向量。把两套语言都练熟，才不会在考场上卡在“建不出系”。</p>
+      <p class="lead">立体几何研究空间中的点、直线、平面和几何体。初学时最困难的地方有两个：把空间图形画在平面上，以及判断两条直线、直线与平面之间究竟平行、垂直还是相交。这一章先建立直线与平面的基本位置关系，再学习平行与垂直的判定定理，接着用空间向量把角度和距离转化为坐标运算，最后计算表面积与体积。所有定理都尽量从图形和已有结论出发说明理由，不要求死记硬背。</p>
+      <p class="note flow">需要的前置知识有：平面的基本性质、平面几何中三角形与平行四边形的结论、勾股定理、<a href="ch05.html#s1">5.1 基本概念</a>中的平面向量与 <a href="ch05.html#s3">5.3 数量积</a>、<a href="ch01.html#s3">1.3 不等式的性质</a>中关于乘方开方的基本规则。如果还没学向量，也可以先学 8.1、8.2、8.4 的几何部分，8.3 的向量法可以等学完向量再回来看。空间中的角用“<x-m>\perp</x-m>”表示垂直（读作“垂直于”），用“<x-m>\parallel</x-m>”表示平行（读作“平行于”），用“<x-m>\subset</x-m>”表示直线或平面包含在另一个平面内（读作“包含于”）。</p>
 
-      
-
-      <div class="item">
-        <div class="name">本章题型总览<span class="lbl">题型</span></div>
-        <table class="tbl typetbl"><tr><th style="width:20%">题型</th><th style="width:24%">识别特征</th><th style="width:26%">第一步</th><th>常见变式</th></tr><tr><td>平行垂直证明</td><td>第一问常见</td><td>在面内找线，套判定定理</td><td>建系用向量验证</td></tr><tr><td>线面角</td><td>求直线与平面所成角</td><td>求直线方向向量与法向量</td><td>动点、含参</td></tr><tr><td>二面角</td><td>求两个半平面的夹角</td><td>分别求两个面的法向量</td><td>锐钝判断、翻折问题</td></tr><tr><td>体积与距离</td><td>求锥体体积或点面距</td><td>等体积法或向量投影</td><td>外接球、内切球</td></tr><tr><td>外接球</td><td>几何体有外接球</td><td>找球心或补成长方体</td><td>三棱锥、正四面体</td></tr></table>
-        <p class="note">这一张是全章的鸟瞰，先判断属于哪一类。每个小节开头还有一张可展开的题型面板，写的是该类题更细的识别特征与变式。</p>
-      </div>
+      <details class="deriv">
+        <summary>本章记号与读法（点击展开）</summary>
+        <table class="tbl">
+          <tr><th style="width:22%">记号</th><th style="width:28%">读法</th><th>含义</th></tr>
+          <tr><td><x-m>\alpha,\beta,\gamma</x-m></td><td>阿尔法、贝塔、伽马</td><td>用来给平面起名字的希腊字母</td></tr>
+          <tr><td><x-m>a\subset\alpha</x-m></td><td>直线 a 包含于平面 α</td><td>直线 a 上所有点都在平面 α 内</td></tr>
+          <tr><td><x-m>a\cap\alpha=P</x-m></td><td>直线 a 与平面 α 相交于点 P</td><td>直线与平面只有一个公共点</td></tr>
+          <tr><td><x-m>\alpha\cap\beta=a</x-m></td><td>平面 α 与平面 β 相交于直线 a</td><td>两个平面的公共部分是一条直线</td></tr>
+          <tr><td><x-m>a\parallel\alpha</x-m></td><td>直线 a 平行于平面 α</td><td>直线与平面没有公共点</td></tr>
+          <tr><td><x-m>l\perp\alpha</x-m></td><td>直线 l 垂直于平面 α</td><td>l 垂直于 α 内的每一条直线</td></tr>
+          <tr><td><x-m>\angle ABC</x-m></td><td>角 ABC</td><td>顶点在 B、两边过 A 和 C 的角</td></tr>
+          <tr><td><x-m>V,\ S</x-m></td><td>体积、表面积</td><td>几何体所占空间的大小、所有面的面积之和</td></tr>
+        </table>
+      </details>
 
       <h3 class="sec" id="s1">8.1 基本事实与线面位置关系</h3>
+      <p class="note">在平面上，两条直线只有相交和平行两种关系；到了空间里，情况多了一种：两条直线可能既不相交也不平行，例如房间里的一面墙上的一条横线和与它异面的天花板上的一条线。要准确描述空间里的位置关系，需要先约定几个关于平面的基本事实。数学中的“平面”是没有厚度的、向四周无限延展的，画在纸上时通常画成一个平行四边形，这只是示意图。</p>
+
+      <div class="item">
+        <div class="name">平面与四条基本事实<span class="lbl">公理</span></div>
+        <p class="note">想象一张桌面的四个角，或者用三个不共线的点能否确定一个平面。下面四条事实是空间几何的起点，不需要证明，但每一条都对应一种确定位置或作辅助线的方法。</p>
+        <table class="tbl">
+          <tr><th style="width:18%">基本事实</th><th>内容</th><th>作用</th></tr>
+          <tr><td>事实 1</td><td>过不在一条直线上的三点，有且只有一个平面</td><td>确定一个平面的依据（“三点定面”）</td></tr>
+          <tr><td>事实 2</td><td>如果一条直线上的两点在一个平面内，那么这条直线上所有点都在这个平面内</td><td>判断一条直线是否在某个平面内</td></tr>
+          <tr><td>事实 3</td><td>如果两个不重合的平面有一个公共点，那么它们有且只有一条过该点的公共直线</td><td>两个平面相交时找交线</td></tr>
+          <tr><td>事实 4</td><td>平行于同一条直线的两条直线平行</td><td>证明两条直线平行的传递工具</td></tr>
+        </table>
+        <p class="note d">由事实 1 能推出三个常用推论：一条直线和这条直线外一点确定一个平面；两条相交直线确定一个平面；两条平行直线确定一个平面。每个推论的道理相同：在给定的条件下总能找到三个不共线的点，再用“三点定面”。</p>
+        <p class="note">用事实 2 时要注意反过来不成立：直线在平面内不能说“只有两点在面内”；反过来，如果一条直线上只有一点在平面内，不能说明整条线在面内。用事实 3 时，两个平面如果平行就没有公共点，更谈不上交线；只要有一个公共点，它们必交于一条过该点的直线。</p>
+        <div class="eg"><span class="q">例：判断“三点确定一个平面”这句话对不对。缺少“不在一条直线上”这个条件时不对：如果三点共线，过这条直线的平面有无数个，不能确定唯一平面。</span></div>
+        <p class="note">平面基本事实与 <a href="ch09.html#s1">9.1 直线</a>中“两点确定一条直线”对比：平面比直线多需要“不共线的三点”来确定。空间中的位置关系马上在下一张卡片展开。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">空间中点、线、面的位置关系<span class="lbl">分类</span></div>
+        <p class="note">点与直线、点与平面的关系只有“在”与“不在”两种。直线与直线、直线与平面、平面与平面的关系按公共点的个数分类。</p>
+        <table class="tbl">
+          <tr><th style="width:22%">关系</th><th>情形</th><th>公共点个数</th></tr>
+          <tr><td>两直线</td><td>相交 / 平行 / 异面</td><td>1 个 / 0 个 / 0 个</td></tr>
+          <tr><td>直线与平面</td><td>在平面内 / 相交 / 平行</td><td>无数个 / 1 个 / 0 个</td></tr>
+          <tr><td>两平面</td><td>平行 / 相交</td><td>0 个公共点 / 一条公共直线</td></tr>
+        </table>
+        <p class="note">两条直线“相交”和“平行”都在同一个平面内，合称共面直线。不同在任何一个平面内的两条直线叫异面直线，例如正方体中 <x-m>AB</x-m> 与 <x-m>CC_1</x-m>：AB 在底面内，CC<sub>1</sub> 与底面相交于 C 且不经过 AB，二者既不相交也不平行。判断异面直线可用反证法：假设它们共面，推出矛盾。</p>
+        <p class="note">空间中两条直线平行，也可以用“平行于同一条直线的两条直线平行”传递。这条性质在平面内也成立，到了空间仍然成立，是后面把异面直线平移到一个点相交的依据。</p>
+        <div class="eg"><span class="q">例：在正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中判断各组直线的位置关系：<br><x-m>AB</x-m> 与 <x-m>A_1B_1</x-m> 分别在底面与顶面，对应边平行，所以 <x-m>AB\parallel A_1B_1</x-m>；<br><x-m>AB</x-m> 与 <x-m>CC_1</x-m> 不平行（若平行，则 <x-m>CC_1</x-m> 应平行于底面，但它与底面相交），也不相交，所以异面；<br><x-m>A_1B</x-m> 与 <x-m>D_1C</x-m>：四边形 <x-m>A_1D_1CB</x-m> 的两组对边 <x-m>A_1D_1</x-m> 与 <x-m>BC</x-m> 平行且相等，它是平行四边形，所以 <x-m>A_1B\parallel D_1C</x-m>。</span></div>
+        <p class="note">要判断一条直线与一个平面的关系，可以看它是否在平面内、是否与平面相交于一点、是否与平面没有公共点。如果已知线面平行，则这条线与平面内任何直线要么平行、要么异面；如果已知线面垂直，则它垂直于平面内每一条直线，见 <a href="#s2">8.2</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">异面直线所成的角<span class="lbl">角</span></div>
+        <p class="note">异面直线不平行，不能直接谈夹角。处理方法是找一条与其中一条平行、又与另一条相交的直线，把它平移到同一点，转化为相交直线所成的角。具体做法：在空间中任取一点 <x-m>O</x-m>，过 <x-m>O</x-m> 分别作两条异面直线的平行线，这两条相交直线所成的锐角或直角就定义为异面直线所成的角。</p>
+        <div class="fml"><x-m>0^\circ\lt\theta\le90^\circ;\qquad \text{若两异面直线方向向量为}\ \vec a,\vec b,\ \text{则}\ \cos\theta=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}</x-m></div>
+        <p class="note">平移时常用的平行线来自正方体、长方体、棱柱里的对边、面对角线或中点连线。比如在正方体中求 <x-m>AB</x-m> 与 <x-m>B_1C</x-m> 所成的角，因为 <x-m>AB\perp</x-m> 平面 <x-m>BCC_1B_1</x-m>，而 <x-m>B_1C</x-m> 在这个平面内，所以 <x-m>AB\perp B_1C</x-m>，所成角为 <x-m>90^\circ</x-m>。也可以平移 <x-m>AB</x-m> 到 <x-m>A_1B_1</x-m>，再看 <x-m>A_1B_1</x-m> 与 <x-m>B_1C</x-m>，它们分别在两个互相垂直的方向上，同样得 <x-m>90^\circ</x-m>。</p>
+        <p class="note">求角时先确定角的范围是 <x-m>(0^\circ,90^\circ]</x-m>，所以如果算出的向量夹角余弦是负的，要取绝对值；如果 <x-m>0^\circ</x-m> 说明两直线平行，不是异面。用向量法计算的具体步骤见 <a href="#s3">8.3</a>。</p>
+        <div class="eg"><span class="q">例：正方体中求异面直线 <x-m>A_1B</x-m> 与 <x-m>B_1C</x-m> 所成的角。平移 <x-m>A_1B</x-m> 到 <x-m>D_1C</x-m>，只需看 <x-m>D_1C</x-m> 与 <x-m>B_1C</x-m> 的夹角。三角形 <x-m>B_1CD_1</x-m> 中三条边都是正方体的面对角线，长度相等，是等边三角形，所以 <x-m>\angle B_1CD_1=60^\circ</x-m>。因此 <x-m>A_1B</x-m> 与 <x-m>B_1C</x-m> 所成角为 <x-m>60^\circ</x-m>。</span></div>
+        <p class="note">这个例子用到了等边三角形，也可以换用向量法计算，见 <a href="#s3">8.3 空间向量法</a>。异面直线所成角与空间向量夹角的关系，在 <a href="ch05.html#s3">5.3 数量积</a>中有向量角的基础。</p>
+      </div>
 
       <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中，判断直线 <x-m>AB</x-m> 与 <x-m>CC_1</x-m> 的位置关系。</div><div class="qt-a"><div class="calc"><div class="cl">解：判断 AB 与 CC₁ 的位置关系</div><div class="ar"><i></i><span>看是否相交</span><span class="why">AB 在底面内，CC₁ 是竖直棱，两者没有公共点</span></div><div class="cl">不相交</div><div class="ar"><i></i><span>反设平行</span><span class="why">若 CC₁ ∥ AB，而 AB 在底面内，则 CC₁ 平行于底面</span></div><div class="cl">与 CC₁ ⊥ 底面矛盾</div><div class="ar"><i></i><span>下结论</span><span class="why">既不相交也不平行，只能是异面</span></div><div class="cl">两直线异面</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 <x-m>AB</x-m> 与 <x-m>A_1B_1</x-m> 的位置关系。</div><div class="qt-a"><div class="calc"><div class="cl">解：判断 AB 与 A₁B₁</div><div class="ar"><i></i><span>用平行性质</span><span class="why">上下底面是平行的正方形，对应边方向相同</span></div><div class="cl"><x-m>AB\parallel A_1B_1</x-m></div><div class="ar"><i></i><span>确认共面</span><span class="why">两条平行线必共面，这里是侧面 ABB₁A₁</span></div><div class="cl">两线平行，共面于侧面</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 <x-m>A_1B</x-m> 与 <x-m>D_1C</x-m> 的位置关系。</div><div class="qt-a"><div class="calc"><div class="cl">解：判断 A₁B 与 D₁C</div><div class="ar"><i></i><span>找平行来源</span><span class="why">需要一组对边平行且相等才能构成平行四边形</span></div><div class="cl"><x-m>A_1D_1\parallel BC</x-m> 且相等</div><div class="ar"><i></i><span>认平行四边形</span><span class="why">一组对边平行且相等的四边形是平行四边形</span></div><div class="cl">四边形 A₁BCD₁ 是平行四边形</div><div class="ar"><i></i><span>得结论</span><span class="why">平行四边形的对边平行</span></div><div class="cl"><x-m>A_1B\parallel D_1C</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求异面直线 <x-m>AB</x-m> 与 <x-m>B_1C</x-m> 所成角。</div><div class="qt-a"><div class="calc"><div class="cl">解：求异面直线 AB 与 B₁C 所成角</div><div class="ar"><i></i><span>平移找角</span><span class="why">异面直线所成角要平移到相交，AB ∥ A₁B₁ 是好用的平移</span></div><div class="cl">所求角等于 A₁B₁ 与 B₁C 的夹角</div><div class="ar"><i></i><span>在正方形里看</span><span class="why">B₁C 是侧面正方形的对角线</span></div><div class="cl">B₁C 与边 B₁C₁ 成 45°</div><div class="ar"><i></i><span>得角</span><span class="why">异面直线所成角取锐角或直角</span></div><div class="cl">所成角为 <x-m>45^\circ</x-m></div></div></div></div>
-</details>
-
-      
-
-      
-
-      <div class="item">
-        <div class="name">四条基本事实<span class="lbl">公理</span></div>
-        <table class="tbl">
-          <tr><th style="width:24%">基本事实</th><th>内容</th><th>作用</th></tr>
-          <tr><td>事实 1</td><td>过不在一条直线上的三点，有且只有一个平面</td><td>确定平面的依据</td></tr>
-          <tr><td>事实 2</td><td>如果一条直线上的两点在一个平面内，那么这条直线在此平面内</td><td>判断线在面内</td></tr>
-          <tr><td>事实 3</td><td>如果两个不重合的平面有一个公共点，那么它们有且只有一条过该点的公共直线</td><td>确定交线</td></tr>
-          <tr><td>事实 4</td><td>平行于同一条直线的两条直线平行</td><td>平行的传递性</td></tr>
-        </table>
-        <p class="note d">由基本事实还能推出三个推论：经过一条直线和直线外一点、经过两条相交直线、经过两条平行直线，都确定唯一平面。这些是“作辅助平面”的合法性依据。</p>
-      </div>
-
-      <div class="item">
-        <div class="name">线线、线面、面面的位置关系<span class="lbl">分类</span></div>
-        <table class="tbl">
-          <tr><th style="width:20%">关系</th><th>情形</th><th>公共点个数</th></tr>
-          <tr><td>两直线</td><td>相交 / 平行 / 异面</td><td>1 / 0 / 0</td></tr>
-          <tr><td>直线与平面</td><td>在面内 / 相交 / 平行</td><td>无数 / 1 / 0</td></tr>
-          <tr><td>两平面</td><td>平行 / 相交</td><td>0 / 一条公共直线</td></tr>
-        </table>
-        <p class="note">异面直线是“不同在任何一个平面内”的两条直线，判定常用反证法或“过平面内一点作平行线”的思路。</p>
-      </div>
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中，判断直线 <x-m>AB</x-m> 与 <x-m>CC_1</x-m> 的位置关系。</div><div class="qt-a">
+          <p class="st">判断两条直线的关系，依次看是否相交、是否平行，都不是就是异面。</p>
+          <p class="st">AB 在底面 <x-m>ABCD</x-m> 内，<x-m>CC_1</x-m> 与底面相交于点 <x-m>C</x-m>，但点 C 不在直线 AB 上，所以两直线不相交。</p>
+          <p class="st">若 <x-m>AB\parallel CC_1</x-m>，则 <x-m>CC_1</x-m> 也平行于底面内的一条直线，从而 <x-m>CC_1</x-m> 与底面没有公共点，这与 <x-m>CC_1</x-m> 经过点 C（在底面内）矛盾。所以它们不平行。</p>
+          <p class="st ans">两直线异面。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 <x-m>AB</x-m> 与 <x-m>A_1B_1</x-m> 的位置关系。</div><div class="qt-a">
+          <p class="st">上底面与下底面是平行的正方形，对应边平行且相等，所以 <x-m>AB\parallel A_1B_1</x-m>。它们共面于侧面 <x-m>ABB_1A_1</x-m>，关系是平行。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断 <x-m>A_1B</x-m> 与 <x-m>D_1C</x-m> 的位置关系。</div><div class="qt-a">
+          <p class="st">在正方体中，<x-m>A_1D_1</x-m> 与 <x-m>BC</x-m> 平行且相等，所以四边形 <x-m>A_1D_1CB</x-m> 是平行四边形。</p>
+          <p class="st">平行四边形的一组对边 <x-m>A_1B</x-m> 与 <x-m>D_1C</x-m> 平行，所以两直线平行，且都在平面 <x-m>A_1BCD_1</x-m> 内。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求异面直线 <x-m>AB</x-m> 与 <x-m>B_1C</x-m> 所成的角。</div><div class="qt-a">
+          <p class="st">在正方体中，棱 <x-m>AB</x-m> 垂直于侧面 <x-m>BCC_1B_1</x-m>（因为 AB 垂直于 BC 和 BB₁），而 <x-m>B_1C\subset</x-m> 平面 <x-m>BCC_1B_1</x-m>，所以 <x-m>AB\perp B_1C</x-m>。</p>
+          <p class="st">因此异面直线 AB 与 B₁C 所成的角为 <x-m>90^\circ</x-m>。注意这里不能用“B₁C 与 B₁C₁ 成 45°”来判断，因为 B₁C₁ 与 AB 不平行。</p>
+        </div></div>
+      </details>
 
       <h3 class="sec" id="s2">8.2 平行与垂直的判定</h3>
+      <p class="note">空间中证明“平行”或“垂直”，基本思路是把未知关系转化为已知关系。例如要证一条直线与一个平面平行，就找平面内一条与它平行的直线；要证一条直线与一个平面垂直，就找平面内两条相交直线都与它垂直。这一节把常用的判定定理和性质定理整理成几条“判定链”，并说明每个条件为什么不能少。</p>
+
+      <div class="item">
+        <div class="name">平行的判定与性质<span class="lbl">定理</span></div>
+        <p class="note">平行关系有三层：线线平行、线面平行、面面平行，相邻两层之间可以互相转化。</p>
+        <div class="fml"><x-m>\text{线面平行判定：}\ a\not\subset\alpha,\ b\subset\alpha,\ a\parallel b\ \Rightarrow\ a\parallel\alpha</x-m></div>
+        <div class="fml"><x-m>\text{面面平行判定：}\ a,b\subset\beta,\ a\cap b=P,\ a\parallel\alpha,\ b\parallel\alpha\ \Rightarrow\ \beta\parallel\alpha</x-m></div>
+        <div class="fml"><x-m>\text{线面平行性质：}\ a\parallel\alpha,\ a\subset\beta,\ \alpha\cap\beta=b\ \Rightarrow\ a\parallel b</x-m></div>
+        <div class="fml"><x-m>\text{面面平行性质：}\ \alpha\parallel\beta,\ \gamma\cap\alpha=a,\ \gamma\cap\beta=b\ \Rightarrow\ a\parallel b</x-m></div>
+        <p class="note d">线面平行判定为什么要有“<x-m>a\not\subset\alpha</x-m>”：如果 <x-m>a\subset\alpha</x-m>，那么 a 已经在平面内，不是“平行于平面”。为什么要有“<x-m>b\subset\alpha</x-m>”：没有平面内的直线，就找不到平行的对象。为什么要求 <x-m>a\parallel b</x-m>：这是把线面平行化归为线线平行的桥梁。证明时，先说明这三个条件都满足，再下结论。</p>
+        <p class="note">面面平行的判定需要平面 β 内有两条相交直线都平行于 α；只有一条平行线不够（想象一本打开的书，一页上的一条线平行于另一页，两个面仍相交）。线面平行的性质定理提供了“由线面平行推出线线平行”的路径：作一个过已知直线的平面与 α 相交，交线与已知直线平行。这些定理的用处就是找不到平行线时，先构造一个辅助平面。</p>
+        <div class="eg"><span class="q">例：正方体中证明 <x-m>AB_1\parallel</x-m> 平面 <x-m>C_1BD</x-m>。在正方体中，<x-m>AD</x-m> 与 <x-m>B_1C_1</x-m> 平行且相等，所以四边形 <x-m>ADC_1B_1</x-m> 是平行四边形，对边 <x-m>AB_1\parallel DC_1</x-m>。又 <x-m>DC_1\subset</x-m> 平面 <x-m>C_1BD</x-m>，且 <x-m>AB_1\not\subset</x-m> 平面 <x-m>C_1BD</x-m>。由线面平行判定定理得 <x-m>AB_1\parallel</x-m> 平面 <x-m>C_1BD</x-m>。</span></div>
+        <p class="note">把上面的证明写规范时，三个条件缺一不可：找面内平行线、说明线在面外、说明线在面内。只写“因为 <x-m>AB_1\parallel DC_1</x-m>，所以线面平行”会被扣分。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">垂直的判定与性质<span class="lbl">定理</span></div>
+        <p class="note">垂直关系以“线面垂直”为核心。线垂直于面，就垂直于面内所有直线；反过来，一条直线垂直于平面内两条相交直线，它就垂直于这个平面。</p>
+        <div class="fml"><x-m>\text{线面垂直判定：}\ m,n\subset\alpha,\ m\cap n=P,\ l\perp m,\ l\perp n\ \Rightarrow\ l\perp\alpha</x-m></div>
+        <div class="fml"><x-m>\text{面面垂直判定：}\ l\perp\alpha,\ l\subset\beta\ \Rightarrow\ \alpha\perp\beta</x-m></div>
+        <div class="fml"><x-m>\text{线面垂直性质：}\ a\perp\alpha,\ b\subset\alpha\Rightarrow a\perp b;\qquad a\perp\alpha,\ b\perp\alpha\Rightarrow a\parallel b</x-m></div>
+        <div class="fml"><x-m>\text{面面垂直性质：}\ \alpha\perp\beta,\ \alpha\cap\beta=l,\ a\subset\alpha,\ a\perp l\Rightarrow a\perp\beta</x-m></div>
+        <p class="note d">线面垂直判定为什么要求“两条相交直线”：只垂直于一条直线不能确定它垂直于整个平面（例如把一支铅笔斜放在桌面上，可以垂直于桌面上一条直线，但不垂直于桌面）；两条直线相交于平面内一点，才能“卡住”这个平面的方向。面面垂直的性质定理中，<x-m>a\subset\alpha</x-m> 与 <x-m>a\perp l</x-m> 这两个条件也必须同时有，否则 a 可能只是面内一条任意线。</p>
+        <p class="note">证明线面垂直的常见途径：找到平面内两条相交直线分别与已知直线垂直。其中一条常常来自“线面垂直的性质”（如一条棱垂直于底面，从而垂直于底面内所有直线），另一条来自平面图形中的直角（正方形的对角线互相垂直、勾股定理的逆定理等）。证明面面垂直则先证线面垂直，再找这条线所在的平面。</p>
+        <div class="eg"><span class="q">例：正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中证明 <x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。底面是正方形，对角线互相垂直，所以 <x-m>AC\perp BD</x-m>；又 <x-m>BB_1\perp</x-m> 底面 <x-m>ABCD</x-m>，而 <x-m>AC\subset</x-m> 底面，所以 <x-m>BB_1\perp AC</x-m>。在平面 <x-m>BB_1D_1D</x-m> 内，<x-m>BD</x-m> 与 <x-m>BB_1</x-m> 相交于点 B，所以由线面垂直判定定理，<x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。由此还能推出 <x-m>AC\perp BD_1</x-m>，因为 <x-m>BD_1</x-m> 在这个平面内。</span></div>
+        <p class="note">线与线的垂直判定可以借助线面垂直传递：若 <x-m>l\perp\alpha</x-m>，则 l 垂直于 α 内的任何直线。这与向量法中“平面法向量垂直于面内所有方向向量”是一回事，见 <a href="#s3">8.3</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">证明题的书写策略<span class="lbl">方法</span></div>
+        <p class="note">立体几何证明题的花样多，但落笔的步骤可以固定为四步。第一步，把题目要证的结论翻译成“需要哪条判定定理”：证线面平行就找面内平行线，证线面垂直就找两条相交垂线，证面面平行/垂直就化为线面关系。第二步，在图中找或作出需要的辅助线（辅助面）：常连对角线、取中点、过一点作平行线，必要时说明辅助线的作法合乎基本事实。第三步，把判定定理的每个条件逐条写出来，尤其是“线在面外”“两条直线相交”这类容易漏的条件。第四步，下结论并检查是否有循环论证（不能用待证结论推出的结论来证明它）。</p>
+        <p class="note">找平行线的常见手段：中位线、平行四边形对边、棱柱/正方体中的对应棱、线面平行性质定理。找垂直的常见手段：正方形/菱形对角线、勾股定理逆定理、等腰三角形三线合一、线面垂直的性质、面面垂直的性质。</p>
+        <p class="note">书写时可以用“因为……所以……”“由……定理得”把理由挂在每一步后面；如果使用反证法，先写“假设结论不成立”，再推出矛盾。以上证法贯穿在 <a href="ch09.html#s6">9.6 直线与圆锥曲线</a>“设而不求”之前，几何证明的严谨要求是一样的，每一步都要有依据。</p>
+      </div>
 
       <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中，证明 <x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：证 AC ⊥ 平面 BB₁D₁D</div><div class="ar"><i></i><span>找面内两线之一</span><span class="why">线面垂直判定要求面内两条相交直线都垂直于它</span></div><div class="cl">底面是正方形，对角线互相垂直：<x-m>AC\perp BD</x-m></div><div class="ar"><i></i><span>找第二条</span><span class="why">BB₁ 垂直于底面，自然垂直于底面内任何直线</span></div><div class="cl"><x-m>BB_1\perp</x-m> 底面，而 <x-m>AC\subset</x-m> 底面，故 <x-m>BB_1\perp AC</x-m></div><div class="ar"><i></i><span>验证相交</span><span class="why">两条直线必须相交，否则判定定理不成立</span></div><div class="cl">BD 与 BB₁ 交于 B，都在平面 BB₁D₁D 内</div><div class="ar"><i></i><span>下结论</span><span class="why">垂直于面内两条相交直线，即垂直于该平面</span></div><div class="cl"><x-m>AC\perp</x-m> 平面 BB₁D₁D</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>AB_1\parallel</x-m> 平面 <x-m>C_1BD</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：证 AB₁ ∥ 平面 C₁BD</div><div class="ar"><i></i><span>找面内平行线</span><span class="why">线面平行判定要求线外有一条面内的平行线</span></div><div class="cl">由 <x-m>AD\parallel B_1C_1</x-m> 且相等，四边形 ABC₁D₁ 是平行四边形</div><div class="ar"><i></i><span>得平行</span><span class="why">平行四边形的对边平行</span></div><div class="cl"><x-m>AB_1\parallel DC_1</x-m></div><div class="ar"><i></i><span>验证三条件</span><span class="why">① 线在面外 ② 面内有平行线 ③ 两者缺一不可</span></div><div class="cl"><x-m>DC_1\subset</x-m> 平面 C₁BD，而 <x-m>AB_1\not\subset</x-m> 该平面</div><div class="ar"><i></i><span>下结论</span><span class="why">判定定理成立</span></div><div class="cl"><x-m>AB_1\parallel</x-m> 平面 C₁BD</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>BD_1\perp AC</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：证 BD₁ ⊥ AC</div><div class="ar"><i></i><span>借线面垂直</span><span class="why">若一条线垂直于某个平面，它垂直于面内所有线</span></div><div class="cl">由上一题知 <x-m>AC\perp</x-m> 平面 BB₁D₁D</div><div class="ar"><i></i><span>认面内线</span><span class="why">BD₁ 是平面 BB₁D₁D 内的对角线</span></div><div class="cl"><x-m>BD_1\subset</x-m> 平面 BB₁D₁D</div><div class="ar"><i></i><span>下结论</span><span class="why">线面垂直的性质</span></div><div class="cl"><x-m>AC\perp BD_1</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>B_1D_1\parallel</x-m> 平面 <x-m>BC_1D</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：证 B₁D₁ ∥ 平面 BC₁D</div><div class="ar"><i></i><span>找平行线</span><span class="why">上底面与下底面平行，对应对角线也平行</span></div><div class="cl"><x-m>B_1D_1\parallel BD</x-m></div><div class="ar"><i></i><span>验证条件</span><span class="why">BD 在面内，而 B₁D₁ 在面外</span></div><div class="cl"><x-m>BD\subset</x-m> 平面 BC₁D，<x-m>B_1D_1\not\subset</x-m> 该平面</div><div class="ar"><i></i><span>下结论</span><span class="why">由线面平行判定定理</span></div><div class="cl"><x-m>B_1D_1\parallel</x-m> 平面 BC₁D</div></div></div></div>
-</details>
-
-      
-
-      
-
-      <div class="item">
-        <div class="name">平行的判定链<span class="lbl">定理</span></div>
-        <div class="fml"><x-m>a\parallel b,\ a\not\subset\alpha,\ b\subset\alpha\ \Rightarrow\ a\parallel\alpha</x-m></div>
-        <div class="fml"><x-m>a\parallel\alpha,\ a\subset\beta,\ \alpha\cap\beta=b\ \Rightarrow\ a\parallel b</x-m></div>
-        <div class="fml"><x-m>a\subset\alpha,\ b\subset\alpha,\ a\cap b=P,\ a\parallel\beta,\ b\parallel\beta\ \Rightarrow\ \alpha\parallel\beta</x-m></div>
-        <div class="fml"><x-m>\alpha\parallel\beta,\ \gamma\cap\alpha=a,\ \gamma\cap\beta=b\ \Rightarrow\ a\parallel b</x-m></div>
-        <p class="note">四条定理的逻辑是“线线平行 ⇒ 线面平行 ⇒ 面面平行”，反过来再由面面推线线。证明线面平行时，关键是在面内找一条与已知直线平行的线；证明面面平行时，关键是在一个面内找两条相交线都平行于另一个面。注意“相交”二字不能丢。</p>
-      </div>
-
-      <div class="item">
-        <div class="name">垂直的判定链<span class="lbl">定理</span></div>
-        <div class="fml"><x-m>l\perp a,\ l\perp b,\ a\cap b=P,\ a,b\subset\alpha\ \Rightarrow\ l\perp\alpha</x-m></div>
-        <div class="fml"><x-m>l\perp\alpha,\ m\subset\alpha\ \Rightarrow\ l\perp m</x-m></div>
-        <div class="fml"><x-m>l\perp\alpha,\ l\subset\beta\ \Rightarrow\ \alpha\perp\beta</x-m></div>
-        <div class="fml"><x-m>\alpha\perp\beta,\ \alpha\cap\beta=l,\ m\subset\alpha,\ m\perp l\ \Rightarrow\ m\perp\beta</x-m></div>
-        <p class="note">第一条是线面垂直的判定，必须强调“平面内两条相交直线”。第四条是面面垂直的性质，用来“把面内的垂直转移到面外”，是作高线的依据。</p>
-        <div class="warn"><b>易错：</b><x-m>l\perp a</x-m> 且 <x-m>l\perp b</x-m> 时，若 <x-m>a\parallel b</x-m>，推不出 <x-m>l\perp\alpha</x-m>。相交这个条件不是多余的。</div>
-      </div>
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中，证明 <x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。</div><div class="qt-a">
+          <p class="st">要证线面垂直，需要平面内两条相交直线都与 AC 垂直。</p>
+          <p class="st">底面 ABCD 是正方形，对角线互相垂直：<x-m>AC\perp BD</x-m>。</p>
+          <p class="st">棱 <x-m>BB_1\perp</x-m> 底面 ABCD，而 <x-m>AC\subset</x-m> 平面 ABCD，所以 <x-m>BB_1\perp AC</x-m>。</p>
+          <p class="st">在平面 <x-m>BB_1D_1D</x-m> 内，<x-m>BD</x-m> 与 <x-m>BB_1</x-m> 相交于点 B。由线面垂直判定定理，<x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>AB_1\parallel</x-m> 平面 <x-m>C_1BD</x-m>。</div><div class="qt-a">
+          <p class="st">要找平面 <x-m>C_1BD</x-m> 内与 <x-m>AB_1</x-m> 平行的直线。</p>
+          <p class="st">在正方体中，<x-m>AD\parallel B_1C_1</x-m> 且 <x-m>AD=B_1C_1</x-m>，所以四边形 <x-m>ADC_1B_1</x-m> 是平行四边形（按顺序 A→D→C₁→B₁→A 连接），对边 <x-m>AB_1\parallel DC_1</x-m>。</p>
+          <p class="st">又 <x-m>DC_1\subset</x-m> 平面 <x-m>C_1BD</x-m>，<x-m>AB_1\not\subset</x-m> 平面 <x-m>C_1BD</x-m>，由线面平行判定定理，<x-m>AB_1\parallel</x-m> 平面 <x-m>C_1BD</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>BD_1\perp AC</x-m>。</div><div class="qt-a">
+          <p class="st">借用上一题的结论：<x-m>AC\perp</x-m> 平面 <x-m>BB_1D_1D</x-m>。</p>
+          <p class="st"><x-m>BD_1</x-m> 是平面 <x-m>BB_1D_1D</x-m> 内的直线，因为 B 和 D₁ 都在这个平面内。由线面垂直的性质（线垂直于面，则垂直于面内每条直线），得 <x-m>AC\perp BD_1</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>证明 <x-m>B_1D_1\parallel</x-m> 平面 <x-m>BC_1D</x-m>。</div><div class="qt-a">
+          <p class="st">在正方体中，上底面的对角线 <x-m>B_1D_1</x-m> 与下底面的对应对角线 <x-m>BD</x-m> 平行。</p>
+          <p class="st"><x-m>BD\subset</x-m> 平面 <x-m>BC_1D</x-m>，而 <x-m>B_1D_1\not\subset</x-m> 平面 <x-m>BC_1D</x-m>，由线面平行判定定理，<x-m>B_1D_1\parallel</x-m> 平面 <x-m>BC_1D</x-m>。</p>
+        </div></div>
+      </details>
 
       <h3 class="sec" id="s3">8.3 空间向量法</h3>
-
-      <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 棱长为 2，以 <x-m>A</x-m> 为原点建系，求直线 <x-m>A_1B</x-m> 与底面 <x-m>ABCD</x-m> 所成角。</div><div class="qt-a"><div class="calc"><div class="cl">解：正方体棱长 2，A 为原点</div><div class="ar"><i></i><span>建系写坐标</span><span class="why">三条棱两两垂直，正好当坐标轴</span></div><div class="cl"><x-m>A(0,0,0)</x-m>，<x-m>B(2,0,0)</x-m>，<x-m>D(0,2,0)</x-m>，<x-m>A_1(0,0,2)</x-m></div><div class="ar"><i></i><span>求方向向量与法向量</span><span class="why">直线的方向向量用终点减起点，底面的法向量取竖直的轴</span></div><div class="cl"><x-m>\vec{A_1B}=(2,0,-2)</x-m>，<x-m>\vec n=(0,0,1)</x-m></div><div class="ar"><i></i><span>套线面角公式</span><span class="why">线面角的正弦等于方向向量与法向量夹角的余弦，取绝对值</span></div><div class="cl"><x-m>\sin\theta=\frac{|2|}{2\sqrt2\cdot 1}=\frac{\sqrt2}{2}</x-m></div><div class="ar"><i></i><span>得角</span><span class="why">正弦值对应唯一锐角</span></div><div class="cl"><x-m>\theta=45^\circ</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求直线 <x-m>A_1C</x-m> 与底面 <x-m>ABCD</x-m> 所成角的正弦值。</div><div class="qt-a"><div class="calc"><div class="cl">解：直线 A₁C 与底面所成角</div><div class="ar"><i></i><span>补坐标</span><span class="why">C 在底面另一角，坐标 (2,2,0)</span></div><div class="cl"><x-m>\vec{A_1C}=(2,2,-2)</x-m>，<x-m>|\vec{A_1C}|=2\sqrt3</x-m></div><div class="ar"><i></i><span>套公式</span><span class="why">法向量仍取竖直轴，分子取绝对值</span></div><div class="cl"><x-m>\sin\theta=\frac{2}{2\sqrt3}=\frac{\sqrt3}{3}</x-m></div><div class="ar"><i></i><span>检查量级</span><span class="why">√3/3 小于 1，对应一个较小的角，合理</span></div><div class="cl">正弦值为 <x-m>\frac{\sqrt3}{3}</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求点 <x-m>A_1</x-m> 到平面 <x-m>AB_1D</x-m> 的距离。</div><div class="qt-a"><div class="calc"><div class="cl">解：求点 A₁ 到平面 AB₁D 的距离</div><div class="ar"><i></i><span>写坐标</span><span class="why">三个点定平面，先写出它们</span></div><div class="cl"><x-m>A_1(0,0,2)</x-m>，<x-m>B_1(2,0,2)</x-m>，<x-m>D(0,2,0)</x-m></div><div class="ar"><i></i><span>面内取两向量</span><span class="why">法向量要垂直于面内两条不共线的向量</span></div><div class="cl"><x-m>\vec{AB_1}=(2,0,2)</x-m>，<x-m>\vec{AD}=(0,2,0)</x-m></div><div class="ar"><i></i><span>求法向量</span><span class="why">解垂直方程组，取一组最简单整数解</span></div><div class="cl"><x-m>2x+2z=0</x-m>，<x-m>2y=0</x-m>，取 <x-m>\vec n=(1,0,-1)</x-m></div><div class="ar"><i></i><span>算距离</span><span class="why">距离 = 连线在法向量上的投影长度</span></div><div class="cl"><x-m>d=\frac{|(0,0,2)\cdot(1,0,-1)|}{\sqrt2}=\sqrt2</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求直线 <x-m>A_1B</x-m> 与 <x-m>B_1C</x-m> 所成角。</div><div class="qt-a"><div class="calc"><div class="cl">解：求异面直线 A₁B 与 B₁C 所成角</div><div class="ar"><i></i><span>写方向向量</span><span class="why">终点减起点，两条线各取一个</span></div><div class="cl"><x-m>\vec{A_1B}=(2,0,-2)</x-m>，<x-m>\vec{B_1C}=(0,2,-2)</x-m></div><div class="ar"><i></i><span>算数量积</span><span class="why">用夹角余弦公式</span></div><div class="cl"><x-m>\vec{A_1B}\cdot\vec{B_1C}=4</x-m>，两模都是 <x-m>2\sqrt2</x-m></div><div class="ar"><i></i><span>求余弦</span><span class="why">异面直线所成角取锐角，余弦取绝对值</span></div><div class="cl"><x-m>\cos\theta=\frac{4}{8}=\frac12</x-m></div><div class="ar"><i></i><span>得角</span><span class="why">余弦 1/2 对应 60°</span></div><div class="cl"><x-m>\theta=60^\circ</x-m></div></div></div></div>
-</details>
-
-      
-
-      
+      <p class="note">几何法需要找线、作辅助线，有时很难看出该连哪条线。空间向量法换了一个思路：建立坐标系，把点写成坐标，把直线方向、平面方向写成向量，再用向量运算求角、求距离、证平行垂直。它不需要很强的空间想象，只要坐标写对、算对，就能得到结果。这一节先学怎样建系写坐标，再学平面法向量的求法和几个核心公式。</p>
 
       <div class="item">
-        <div class="name">建系与坐标<span class="lbl">方法</span></div>
-        <p class="note">建系三条原则：原点放在三条两两垂直的棱的交点（通常是直角顶点）；三条坐标轴沿三条两两垂直的棱；尽量让更多点落在坐标轴上或坐标平面内。写坐标时先标出每条棱的长度，再逐个点写，不要跳过中间步骤。</p>
+        <div class="name">建立空间直角坐标系<span class="lbl">方法</span></div>
+        <p class="note">在平面直角坐标系中，我们选一个原点 O、两条互相垂直的坐标轴 x 轴与 y 轴，用有序数对 <x-m>(x,y)</x-m> 表示点的位置。空间里需要三个坐标：选一个原点 O，过 O 作三条两两垂直的轴，分别叫 x 轴、y 轴、z 轴，空间中每一点 P 对应有序三元组 <x-m>(x,y,z)</x-m>。原点是 <x-m>(0,0,0)</x-m>，在 x 轴上的点坐标形如 <x-m>(x,0,0)</x-m>，在 xOy 平面内的点坐标形如 <x-m>(x,y,0)</x-m>。</p>
+        <p class="note">建系的第一原则是找“现成的三条两两垂直的线”。常见模型有：正方体或长方体以同一顶点出发的三条棱为三轴；棱锥若有一条侧棱垂直于底面，就以垂足为原点，侧棱为 z 轴，底面内过垂足的两条垂线为 x、y 轴；底面是正三角形或正方形时，常取中心、中点或一条边为轴。没有现成直角时，可以作高：从某顶点向底面作垂线，垂足为原点，再在底面内取两条互相垂直的线。</p>
+        <p class="note">写坐标时先给每个轴规定“1 个单位长度是几”。例如正方体棱长 2，令 A 为原点，AB 为 x 轴正方向，AD 为 y 轴正方向，AA₁ 为 z 轴正方向，则 <x-m>A(0,0,0)</x-m>，<x-m>B(2,0,0)</x-m>，<x-m>D(0,2,0)</x-m>，<x-m>A_1(0,0,2)</x-m>，<x-m>C(2,2,0)</x-m>，<x-m>B_1(2,0,2)</x-m>，<x-m>C_1(2,2,2)</x-m>，<x-m>D_1(0,2,2)</x-m>。若取棱长 1，所有坐标同时除以 2，结果角度、距离比例不变（距离会按比例缩放，题目若问具体长度就按原棱长）。</p>
+        <p class="note">空间中两点的距离与平面一样：<x-m>P(x_1,y_1,z_1)</x-m>、<x-m>Q(x_2,y_2,z_2)</x-m>，则 <x-m>|PQ|=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2+(z_1-z_2)^2}</x-m>，这是把三维勾股定理用了两次。中点坐标是两坐标的平均：<x-m>\left(\frac{x_1+x_2}2,\frac{y_1+y_2}2,\frac{z_1+z_2}2\right)</x-m>。向量的坐标就是终点坐标减起点坐标，运算与平面向量相同，见 <a href="ch05.html#s2">5.2 线性运算</a>。</p>
+        <p class="note">建系时还要注意：坐标系选得合适，点坐标尽量简单，最好很多坐标为 0 或相同数值；如果选错原点或轴方向，虽然也能算，但坐标复杂、计算难度大增。考试中若没有规定坐标系，只要说明“以 A 为原点，AB、AD、AA₁ 所在直线为 x、y、z 轴，建立空间直角坐标系”即可，不必画出坐标轴的单位点。</p>
+        <div class="eg"><span class="q">例：棱长为 2 的正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m>，按上面的方式建立坐标系（A 为原点，AB、AD、AA₁ 分别为 x、y、z 轴），写出对角线 <x-m>AC_1</x-m> 的中点 M 的坐标。C₁ 的坐标是 <x-m>(2,2,2)</x-m>，所以 M 是 A(0,0,0) 与 C₁(2,2,2) 的中点：<x-m>M(1,1,1)</x-m>。</span></div>
+        <p class="note">空间直角坐标系与平面直角坐标系的联系见 <a href="ch09.html#s1">9.1 直线</a>，向量的坐标运算见 <a href="ch05.html#s3">5.3 数量积</a>。</p>
         <figure class="fig cm">
           <svg class="figsvg" data-name="space" data-geo="36,46.5,402,348.9,-0.9,4.4,-0.7,3.9" data-w="460" data-h="440" viewBox="0 0 460 440" width="460" height="440" role="img" aria-label="空间直角坐标系"><rect x="0" y="0" width="460" height="440" fill="#ffffff"/><g class="fg"><line x1="104.3" y1="342.4" x2="271.1" y2="342.4" stroke="#33465c" stroke-width="1.40"/>
 <line x1="271.1" y1="342.4" x2="374.6" y2="275.6" stroke="#33465c" stroke-width="1.40"/>
@@ -165,124 +220,149 @@
 <text x="193.7" y="98.7" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="11" fill="#22303f" text-anchor="middle" dominant-baseline="central">D1</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm arrow" style="--c:#1f4e8c"></i>坐标轴</span><span class="lgi"><i class="lgm dash" style="border-top-color:#b83a2e"></i>体对角线</span></div>
           <figcaption>图 14　以正方体一个顶点为原点建系：把“线面平行、线面垂直、夹角、距离”全部转成坐标运算</figcaption>
         </figure>
-        <div class="fml"><x-m>\vec a\cdot\vec b=x_1x_2+y_1y_2+z_1z_2,\qquad |\vec a|=\sqrt{x_1^2+y_1^2+z_1^2}</x-m></div>
       </div>
 
       <div class="item">
-        <div class="name">法向量的求法<span class="lbl">核心</span></div>
-        <div class="fml"><x-m>\vec n=(x,y,z):\quad \vec n\cdot\vec{AB}=0,\ \vec n\cdot\vec{AC}=0</x-m></div>
-        <p class="note">在平面内任取两个不共线的向量 <x-m>\vec{AB},\vec{AC}</x-m>，与法向量点乘都为零，得到两个方程三个未知数。令其中一个为 1（或其他方便的值），解出另外两个。法向量不唯一，但方向只有正反两种。</p>
-        <details class="deriv">
-          <summary>推导与依据</summary>
-          <p class="note">为什么两个方程够用：法向量只关心方向，长度可以任意，所以三个未知量里有一个是自由的。</p>
-          <div class="calc">
-            <div class="cl">目标：求平面 ABC 的一个法向量</div>
-            <div class="ar"><i></i><span>用定义</span><span class="why">法向量垂直于平面内的一切向量，所以与任取的两条都点乘为零</span></div>
-            <div class="cl"><x-m>\vec n\cdot\vec{AB}=0</x-m>，<x-m>\vec n\cdot\vec{AC}=0</x-m></div>
-            <div class="ar"><i></i><span>数一数未知量</span><span class="why">两个方程、三个未知数，解不唯一</span></div>
-            <div class="cl">解集是一条直线（一维）</div>
-            <div class="ar"><i></i><span>说明为什么不唯一</span><span class="why">法向量乘任意非零常数仍是法向量，长度无关紧要</span></div>
-            <div class="cl">只需定方向，可自由取一个分量</div>
-            <div class="ar"><i></i><span>取一个方便值</span><span class="why">令某个分量为 1（或 −1），避开分数，解出另外两个</span></div>
-            <div class="cl">得一个具体的 <x-m>\vec n</x-m></div>
-            <div class="ar"><i></i><span>验证</span><span class="why">把解出的 n 代回两个点乘式，都应为零</span></div>
-            <div class="cl">两个式子都为 0 才算对</div>
-          </div>
-          <p class="note">什么时候不能令某分量为 1：如果那个分量本来是 0，令 1 会得到错误结果。判断方法是先随意解，看哪个分量不为零，再取它；或者直接令 z = −1 这类固定值，解完若出现矛盾就换一个。</p>
-        </details>
-        <div class="eg"><span class="q">例：平面内取 <x-m>\vec{AB}=(1,0,1)</x-m>，<x-m>\vec{AC}=(0,1,1)</x-m>。设 <x-m>\vec n=(x,y,z)</x-m>，则 <x-m>x+z=0</x-m>，<x-m>y+z=0</x-m>。令 <x-m>z=-1</x-m> 得 <x-m>\vec n=(1,1,-1)</x-m>。</span></div>
+        <div class="name">方向向量与平面的法向量<span class="lbl">核心</span></div>
+        <p class="note">空间中一条直线的方向由它的一个方向向量确定：直线 l 上任意两点构成的向量，或与它平行的任意非零向量，都叫 l 的方向向量。一个平面没有唯一的方向，但有一个垂直于它的方向：与平面 α 内所有向量都垂直的非零向量，叫平面 α 的法向量，记作 <x-m>\vec n</x-m>。法向量是平面的“方向盘”：知道法向量，就知道平面朝哪倾斜。</p>
+        <div class="fml"><x-m>\vec n\perp\alpha\iff \vec n\cdot\vec u=0\ \text{对平面内任意向量}\ \vec u\ \text{成立}</x-m></div>
+        <p class="note">求法向量的步骤：在平面内找两个不共线的向量 <x-m>\vec u,\vec v</x-m>（通常是已知顶点的坐标差），设法向量 <x-m>\vec n=(x,y,z)</x-m>，根据 <x-m>\vec n\cdot\vec u=0</x-m>、<x-m>\vec n\cdot\vec v=0</x-m> 列出两个方程。三个未知数、两个方程，一般有一组解的自由度；可以给其中一个未知数取方便的非零值（如令 <x-m>z=1</x-m>），解出另外两个。取不同的值得到互相平行的法向量，它们都正确，因为法向量乘以任何非零实数表示同一方向。</p>
+        <p class="note d">为什么只解出两个方程就够：平面内两条不共线的方向确定一个平面的“倾斜”，垂直于这两条方向的向量方向就唯一确定了（相差一个倍数）。代数是：两个独立方程约束三个未知数，解空间是一维的，正对应“垂直于平面的一条直线”。如果计算中出现“某未知数系数为零”不能直接除，选择令另一个未被约束的变量为方便的数（例如令 <x-m>x=1</x-m>）即可，不要令所有自由变量都为零，那样得到的是零向量，不是法向量。</p>
+        <div class="eg"><span class="q">例：棱长 2 的正方体按 A 为原点建系，求平面 <x-m>A_1BD</x-m> 的一个法向量。<x-m>A_1(0,0,2),B(2,0,0),D(0,2,0)</x-m>。取平面内两个不共线向量 <x-m>\vec{A_1B}=(2,0,-2)</x-m>、<x-m>\vec{A_1D}=(0,2,-2)</x-m>。设 <x-m>\vec n=(x,y,z)</x-m>，则 <x-m>\vec n\cdot\vec{A_1B}=2x-2z=0</x-m>，<x-m>\vec n\cdot\vec{A_1D}=2y-2z=0</x-m>，所以 <x-m>x=z,y=z</x-m>。令 <x-m>z=1</x-m> 得 <x-m>\vec n=(1,1,1)</x-m>。检验：它与两个方向向量的数量积都是 0，确实垂直。</span></div>
+        <p class="note">法向量求法中容易出错的地方：一是取的 <x-m>\vec u,\vec v</x-m> 共线（解不出确定的平面），所以必须选两条相交直线对应的方向向量；二是忘记检查算出的法向量是否真的与两个向量都垂直；三是分母为零时强行令某个分量为 1，导致求不出，改令另一个变量即可。空间平面的法向量与平面向量的垂直关系相通，见 <a href="ch05.html#s3">5.3 数量积</a>。</p>
       </div>
 
       <div class="item">
-        <div class="name">三种角的公式<span class="lbl">核心</span></div>
-        <div class="fml"><x-m>\text{线线角}\ \theta:\quad \cos\theta=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|},\ \theta\in\left[0,\frac{\pi}{2}\right]</x-m></div>
-        <div class="fml"><x-m>\text{线面角}\ \theta:\quad \sin\theta=\frac{|\vec a\cdot\vec n|}{|\vec a||\vec n|},\ \theta\in\left[0,\frac{\pi}{2}\right]</x-m></div>
-        <div class="fml"><x-m>\text{二面角}\ \theta:\quad \cos\theta=\frac{\vec n_1\cdot\vec n_2}{|\vec n_1||\vec n_2|},\ \theta\in[0,\pi]</x-m></div>
-        <p class="note">三个公式共用同一句话：线与线、线与面、面与面之间的夹角，都化归成“方向向量与法向量的夹角”。差别只在用余弦还是正弦、要不要取绝对值。</p>
-        <details class="deriv">
-          <summary>推导与依据</summary>
-          <p class="note">三条公式都来自同一个向量夹角公式，差别只是“取哪一个角作参照”。</p>
-          <div class="calc">
-            <div class="cl">起点：向量夹角公式 <x-m>\cos\langle\vec a,\vec b\rangle=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}</x-m></div>
-            <div class="ar"><i></i><span>线线角</span><span class="why">两条直线的方向向量夹角可能是锐角也可能是钝角，但所成角只取锐角</span></div>
-            <div class="cl"><x-m>\cos\theta=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}</x-m>，加绝对值把钝角折成锐角</div>
-            <div class="ar"><i></i><span>线面角先找参照</span><span class="why">线与面所成角是线与它投影的夹角，而投影方向垂直于法向量</span></div>
-            <div class="cl">设线与法向量夹角为 φ，则 <x-m>\theta=\frac{\pi}{2}-\varphi</x-m></div>
-            <div class="ar"><i></i><span>换成正弦</span><span class="why">互余的两个角，一个的余弦等于另一个的正弦</span></div>
-            <div class="cl"><x-m>\sin\theta=\cos\varphi=\frac{|\vec a\cdot\vec n|}{|\vec a||\vec n|}</x-m></div>
-            <div class="ar"><i></i><span>二面角</span><span class="why">两个半平面的夹角直接对应两个法向量的夹角，但要区分锐钝</span></div>
-            <div class="cl"><x-m>\cos\theta=\frac{\vec n_1\cdot\vec n_2}{|\vec n_1||\vec n_2|}</x-m>，不加绝对值</div>
-            <div class="ar"><i></i><span>说明差别</span><span class="why">线线角与线面角只取锐角，所以能加绝对值；二面角可以取到钝角，绝对值会抹掉信息</span></div>
-            <div class="cl">二面角必须结合图形定符号</div>
-          </div>
-          <p class="note">这就是为什么二面角最容易错：前两个角的范围是 [0, π/2]，取绝对值不会丢信息；二面角的范围是 [0, π]，取绝对值就把钝角当成锐角了。</p>
-        </details>
-        <p class="note">二面角要注意锐钝：算出 <x-m>\cos\theta</x-m> 后，必须结合图形判断是锐角还是钝角。若无法判断，可用“在二面角内取一点，看向两个面的方向”辅助判断。</p>
+        <div class="name">空间角与距离的向量公式<span class="lbl">核心</span></div>
+        <p class="note">有了方向向量和法向量，各种角与距离都可以用向量的数量积表示。数量积 <x-m>\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta</x-m>，所以夹角余弦等于数量积除以两向量长度之积。空间中的角要注意各自的范围和用的是正弦还是余弦。</p>
+        <table class="tbl">
+          <tr><th style="width:26%">求什么</th><th>向量公式</th><th>范围与取法</th></tr>
+          <tr><td>异面直线所成角 <x-m>\theta</x-m></td><td><x-m>\cos\theta=\frac{|\vec a\cdot\vec b|}{|\vec a||\vec b|}</x-m></td><td><x-m>\theta\in(0^\circ,90^\circ]</x-m>，取绝对值</td></tr>
+          <tr><td>直线与平面所成角 <x-m>\theta</x-m></td><td><x-m>\sin\theta=\frac{|\vec a\cdot\vec n|}{|\vec a||\vec n|}</x-m></td><td><x-m>\theta\in[0^\circ,90^\circ]</x-m>，直线方向 <x-m>\vec a</x-m>，平面法向量 <x-m>\vec n</x-m></td></tr>
+          <tr><td>两平面的夹角 / 二面角</td><td><x-m>|\cos\theta|=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}</x-m></td><td>法向量夹角可能与二面角相等或互补，要结合图形判断锐钝</td></tr>
+          <tr><td>点 P 到平面 α 的距离</td><td><x-m>d=\frac{|\vec{PA}\cdot\vec n|}{|\vec n|}</x-m></td><td>A 为平面内任意一点，<x-m>\vec n</x-m> 为 α 的法向量</td></tr>
+        </table>
+        <p class="note d">线面角为什么用正弦：设直线方向向量为 <x-m>\vec a</x-m>，平面法向量为 <x-m>\vec n</x-m>。<x-m>\vec a</x-m> 与 <x-m>\vec n</x-m> 夹角的余弦等于“直线与法向量夹角的余弦”，而直线与平面所成的角 <x-m>\theta</x-m> 与直线—法线夹角互余：若直线与平面成角 <x-m>\theta</x-m>，它与法线的夹角就是 <x-m>90^\circ-\theta</x-m>，所以 <x-m>\cos(90^\circ-\theta)=\sin\theta=\frac{|\vec a\cdot\vec n|}{|\vec a||\vec n|}</x-m>。画图时可以想：直线越接近平面，<x-m>\theta</x-m> 越小，直线越接近法线的垂直方向，与法向量数量积的绝对值越大，二者变化一致。</p>
+        <p class="note d">点面距公式的推导：在平面 α 内取一点 A，连接 P A 得向量 <x-m>\vec{PA}</x-m>。点 P 到平面的垂线段长度等于 <x-m>\vec{PA}</x-m> 在法向量方向上的投影长度：把 <x-m>\vec{PA}</x-m> 分解成“平行于平面的部分”和“垂直于平面的部分”，平行部分对距离没贡献，垂直部分的长度就是 <x-m>|\vec{PA}|\cdot|\cos\langle\vec{PA},\vec n\rangle|=\frac{|\vec{PA}\cdot\vec n|}{|\vec n|}</x-m>。取绝对值是因为距离非负；A 在平面内怎么选都可以，结果不依赖 A。</p>
+        <p class="note">二面角要特别小心。两个平面的法向量夹角与二面角相等或互补，公式给出的是法向量夹角的余弦绝对值，也就是两平面所成的锐角。若题目要具体二面角（可能是钝角），需要根据图形或法向量在二面角内部/外部的方向判断正负：可以在二面角的棱上取一点，向两个半平面内各作垂直于棱的射线，看这两条射线夹角是锐还是钝，再决定余弦符号。只写公式不看图是常见失分点。</p>
+        <div class="eg"><span class="q">例：棱长 2 的正方体，求直线 <x-m>A_1B</x-m> 与平面 <x-m>BB_1D_1D</x-m> 所成的角。<x-m>A_1(0,0,2),B(2,0,0)</x-m>，方向向量 <x-m>\vec{A_1B}=(2,0,-2)</x-m>。平面 <x-m>BB_1D_1D</x-m> 内取 <x-m>\vec{BD}=(-2,2,0)</x-m>、<x-m>\vec{BB_1}=(0,0,2)</x-m>，求法向量 <x-m>\vec n=(x,y,z)</x-m>：<x-m>-2x+2y=0</x-m>，<x-m>2z=0</x-m>，令 <x-m>x=y=1</x-m> 得 <x-m>\vec n=(1,1,0)</x-m>。设线面角为 <x-m>\theta</x-m>，则 <x-m>\sin\theta=\frac{|(2,0,-2)\cdot(1,1,0)|}{\sqrt8\cdot\sqrt2}=\frac2{4}=\frac12</x-m>，所以 <x-m>\theta=30^\circ</x-m>。</span></div>
       </div>
 
       <div class="item">
-        <div class="name">点面距公式<span class="lbl">公式</span></div>
-        <div class="fml"><x-m>d=\frac{|\vec{AP}\cdot\vec n|}{|\vec n|}</x-m></div>
-        <p class="note"><x-m>A</x-m> 是平面内任意一点，<x-m>P</x-m> 是平面外一点，<x-m>\vec n</x-m> 是平面法向量。依据是“斜向量在法向量方向上的投影长度”。这一式也常用于求棱锥的高，从而求体积。</p>
+        <div class="name">向量法解题的固定流程<span class="lbl">方法</span></div>
+        <p class="note">用向量法解一道立体几何题，可以按下面五步走：</p>
+        <p class="note">第一步，建系并写出所需点的坐标。先在图上标出原点、x、y、z 轴方向，说明单位长度，再写出题目涉及的顶点、中点等坐标。第二步，写出需要的向量：直线的方向向量由两点坐标相减；平面的法向量用上一张卡片的待定系数法解方程。第三步，判断题型选公式：线线角用余弦绝对值，线面角用正弦，二面角用法向量并判断锐钝，点面距用投影公式。第四步，代入计算并化简，注意根号和绝对值。第五步，回到几何问题回答：角或距离是什么，是否需要写出具体度数或保留根式。</p>
+        <p class="note">如果题目含动点，例如“点 P 在线段 CD 上”“点 E 是棱上一点满足某比例”，常用参数表示坐标：设 <x-m>\vec{DP}=\lambda\vec{DC}</x-m>，<x-m>0\le\lambda\le1</x-m>，则 P 的坐标用 <x-m>\lambda</x-m> 表示，再根据平行、垂直、角的条件列方程解 <x-m>\lambda</x-m>。参数范围的来源是点在线段上，而不是直线延长线上；若点在某平面区域内，则要写成两个参数的线性组合，并注明参数范围。</p>
+        <p class="note">向量法也能证明平行与垂直：方向向量与法向量垂直（数量积为 0）说明线面平行或线在面内，线面垂直则方向向量与法向量平行；两法向量平行说明两平面平行或重合，两法向量垂直说明两平面垂直。但要注意排除“线在面内”“两平面重合”等退化情形，并写清理由，不能只算数量积就完事。</p>
+        <div class="eg"><span class="q">例：正方体棱长 2，A 为原点建系，求点 A 到平面 <x-m>A_1BD</x-m> 的距离。由上一张卡片知平面 <x-m>A_1BD</x-m> 的一个法向量 <x-m>\vec n=(1,1,1)</x-m>，A 在平面外，在平面内取 <x-m>A_1(0,0,2)</x-m>，<x-m>\vec{A_1A}=(0,0,-2)</x-m>（或取 <x-m>\vec{AA_1}</x-m> 结果相同），距离 <x-m>d=\frac{|\vec{A_1A}\cdot\vec n|}{|\vec n|}=\frac{|0+0-2|}{\sqrt3}=\frac2{\sqrt3}=\frac{2\sqrt3}{3}</x-m>。</span></div>
+        <p class="note">向量法与几何法不是非此即彼：证明平行垂直时用几何法书写更简洁，计算角度距离时用向量法更机械可靠。两种方法在 <a href="ch05.html#s3">5.3 数量积</a>处是相通的，在 <a href="ch09.html#s6">9.6 直线与圆锥曲线</a>里用坐标法处理解析几何也是同一套“建系—设点—运算”的思想。</p>
       </div>
-
-      <h3 class="sec" id="s4">8.4 表面积与体积</h3>
 
       <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>棱长为 2 的正方体，求其外接球的表面积。</div><div class="qt-a"><div class="calc"><div class="cl">解：棱长 2 的正方体外接球</div><div class="ar"><i></i><span>找直径</span><span class="why">外接球直径等于正方体的体对角线，这是正方体专属结论</span></div><div class="cl"><x-m>2R=\sqrt{2^2+2^2+2^2}=2\sqrt3</x-m></div><div class="ar"><i></i><span>求半径</span><span class="why">除以 2</span></div><div class="cl"><x-m>R=\sqrt3</x-m></div><div class="ar"><i></i><span>算表面积</span><span class="why">球的表面积是 4πR²，别和体积 4/3πR³ 混</span></div><div class="cl"><x-m>S=4\pi R^2=12\pi</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>长方体的长、宽、高分别为 1、2、3，求其外接球半径。</div><div class="qt-a"><div class="calc"><div class="cl">解：长方体长宽高 1、2、3，求外接球半径</div><div class="ar"><i></i><span>用体对角线</span><span class="why">长方体与正方体一样，外接球直径就是体对角线</span></div><div class="cl"><x-m>2R=\sqrt{1^2+2^2+3^2}=\sqrt{14}</x-m></div><div class="ar"><i></i><span>求半径</span><span class="why">除以 2，别把直径当半径</span></div><div class="cl"><x-m>R=\frac{\sqrt{14}}{2}</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>棱长为 2 的正四面体，求其体积。</div><div class="qt-a"><div class="calc"><div class="cl">解：棱长 2 的正四面体，求体积</div><div class="ar"><i></i><span>选公式</span><span class="why">正四面体有专门的体积公式，不必再推高</span></div><div class="cl"><x-m>V=\frac{\sqrt2}{12}a^3</x-m></div><div class="ar"><i></i><span>代入</span><span class="why">a = 2，三次方为 8</span></div><div class="cl"><x-m>V=\frac{\sqrt2}{12}\times 8=\frac{2\sqrt2}{3}</x-m></div><div class="ar"><i></i><span>检查量级</span><span class="why">结果小于 1，与棱长 2 的正四面体尺度相符</span></div><div class="cl">体积 <x-m>\frac{2\sqrt2}{3}</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>三棱锥的底面是两直角边为 3、4 的直角三角形，高为 5，求体积。</div><div class="qt-a"><div class="calc"><div class="cl">解：底面两直角边 3、4，高 5，求三棱锥体积</div><div class="ar"><i></i><span>先求底面积</span><span class="why">直角三角形底面积是两直角边之积的一半</span></div><div class="cl"><x-m>S=\frac12\times 3\times 4=6</x-m></div><div class="ar"><i></i><span>套锥体公式</span><span class="why">锥体是柱体的三分之一，别忘 1/3</span></div><div class="cl"><x-m>V=\frac13Sh=\frac13\times 6\times 5=10</x-m></div></div></div></div>
-</details>
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>棱长为 2 的正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m>，以 A 为原点，AB、AD、AA₁ 为 x、y、z 轴，求异面直线 <x-m>A_1B</x-m> 与 <x-m>B_1C</x-m> 所成的角。</div><div class="qt-a">
+          <p class="st">建系后写出相关点：<x-m>A_1(0,0,2)</x-m>，<x-m>B(2,0,0)</x-m>，<x-m>B_1(2,0,2)</x-m>，<x-m>C(2,2,0)</x-m>。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\vec{A_1B}=(2,0,-2)</x-m></div>
+            <div class="ar"><i></i><span>方向向量</span><span class="why">终点坐标减起点坐标</span></div>
+            <div class="cl"><x-m>\vec{B_1C}=(0,2,-2)</x-m></div>
+            <div class="ar"><i></i><span>线线角公式</span><span class="why">取数量积绝对值，保证结果是锐角或直角</span></div>
+            <div class="cl"><x-m>\cos\theta=\frac{|(2,0,-2)\cdot(0,2,-2)|}{\sqrt{8}\cdot\sqrt{8}}=\frac4{8}=\frac12</x-m></div>
+            <div class="cl"><x-m>\theta=60^\circ</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在同一正方体中，求直线 <x-m>A_1B</x-m> 与平面 <x-m>BB_1D_1D</x-m> 所成的角。</div><div class="qt-a">
+          <p class="st">平面 <x-m>BB_1D_1D</x-m> 的一个法向量是 <x-m>\vec n=(1,1,0)</x-m>（可由 <x-m>\vec{BD}=(-2,2,0)</x-m> 与 <x-m>\vec{BB_1}=(0,0,2)</x-m> 解出）。</p>
+          <p class="st">直线方向向量 <x-m>\vec{A_1B}=(2,0,-2)</x-m>，线面角 <x-m>\theta</x-m> 满足 <x-m>\sin\theta=\frac{|\vec{A_1B}\cdot\vec n|}{|\vec{A_1B}||\vec n|}=\frac{2}{\sqrt8\sqrt2}=\frac12</x-m>，所以 <x-m>\theta=30^\circ</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求点 <x-m>A</x-m> 到平面 <x-m>A_1BD</x-m> 的距离。</div><div class="qt-a">
+          <p class="st">平面 <x-m>A_1BD</x-m> 的法向量为 <x-m>\vec n=(1,1,1)</x-m>，平面内取点 <x-m>A_1(0,0,2)</x-m>。</p>
+          <p class="st"><x-m>\vec{A_1A}=(0,0,-2)</x-m>，距离 <x-m>d=\frac{|\vec{A_1A}\cdot\vec n|}{|\vec n|}=\frac{2}{\sqrt3}=\frac{2\sqrt3}{3}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求平面 <x-m>A_1BD</x-m> 与底面 <x-m>ABCD</x-m> 夹角的余弦值。</div><div class="qt-a">
+          <p class="st">底面 <x-m>ABCD</x-m> 的法向量可取 <x-m>\vec n_2=(0,0,1)</x-m>（z 轴方向），平面 <x-m>A_1BD</x-m> 的法向量 <x-m>\vec n_1=(1,1,1)</x-m>。</p>
+          <p class="st"><x-m>\cos\theta=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|}=\frac1{\sqrt3\cdot1}=\frac{\sqrt3}{3}</x-m>。</p>
+          <p class="st">两平面夹角取锐角，所以余弦值为 <x-m>\frac{\sqrt3}{3}</x-m>，夹角约为 <x-m>54.7^\circ</x-m>。</p>
+        </div></div>
+      </details>
 
-      
-
-      
+      <h3 class="sec" id="s4">8.4 表面积与体积</h3>
+      <p class="note">几何体的表面积是所有面的面积之和，体积是它占空间的大小。这两类计算在高考中常以选择、填空题出现，也可能在解答题中作为一小问。计算公式不需要死背，理解了“展开图”和“截面”就能推出来；这一节先整理柱、锥、台、球的表面积与体积，再讲两类常考的球：外接球和内切球，最后说明体积公式背后的祖暅原理。</p>
 
       <div class="item">
-        <div class="name">体积公式表<span class="lbl">公式</span></div>
+        <div class="name">空间几何体的结构与表面积<span class="lbl">公式</span></div>
+        <p class="note">常见的空间几何体分两类。多面体由平面多边形围成：上下底面平行且全等、侧棱互相平行的叫棱柱；一个底面是多边形、其余各面是有公共顶点的三角形的叫棱锥；用平行于底面的平面截棱锥，截面与底面之间的部分叫棱台。旋转体由平面图形绕轴旋转得到：矩形绕一边旋转成圆柱，直角三角形绕一条直角边旋转成圆锥，直角梯形绕直角腰旋转成圆台，半圆绕直径旋转成球。</p>
         <table class="tbl">
-          <tr><th style="width:26%">几何体</th><th>体积</th><th>表面积</th></tr>
-          <tr><td>柱体</td><td><x-m>V=Sh</x-m></td><td>侧面积 + 2 底面积</td></tr>
-          <tr><td>锥体</td><td><x-m>V=\frac13Sh</x-m></td><td>侧面积 + 底面积</td></tr>
-          <tr><td>台体</td><td><x-m>V=\frac13\left(S_1+S_2+\sqrt{S_1S_2}\right)h</x-m></td><td>上下底 + 侧面</td></tr>
-          <tr><td>球</td><td><x-m>V=\frac43\pi R^3</x-m></td><td><x-m>S=4\pi R^2</x-m></td></tr>
+          <tr><th>几何体</th><th>侧面积</th><th>表面积</th><th>体积</th></tr>
+          <tr><td>圆柱（底面半径 r，母线 l，高 h，l=h）</td><td><x-m>2\pi rl</x-m></td><td><x-m>2\pi r(r+l)</x-m></td><td><x-m>\pi r^2h</x-m></td></tr>
+          <tr><td>圆锥（底面半径 r，母线 l，高 h，<x-m>l^2=r^2+h^2</x-m>）</td><td><x-m>\pi rl</x-m></td><td><x-m>\pi r(r+l)</x-m></td><td><x-m>\frac13\pi r^2h</x-m></td></tr>
+          <tr><td>圆台（上、下底半径 <x-m>r_1,r_2</x-m>，母线 l，高 h）</td><td><x-m>\pi(r_1+r_2)l</x-m></td><td><x-m>\pi(r_1^2+r_2^2)+\pi(r_1+r_2)l</x-m></td><td><x-m>\frac13\pi h(r_1^2+r_1r_2+r_2^2)</x-m></td></tr>
+          <tr><td>球（半径 R）</td><td>—</td><td><x-m>4\pi R^2</x-m></td><td><x-m>\frac43\pi R^3</x-m></td></tr>
+          <tr><td>柱体（底面积 S，高 h）</td><td colspan="2">侧面积按侧面形状求</td><td><x-m>Sh</x-m></td></tr>
+          <tr><td>锥体（底面积 S，高 h）</td><td colspan="2">侧面积按各侧面求和</td><td><x-m>\frac13Sh</x-m></td></tr>
         </table>
-        <p class="note">锥体体积是与它同底等高的柱体的三分之一，这一结论可用祖暅原理证明。台体公式在 <x-m>S_1=S_2</x-m> 时退化为柱体，在 <x-m>S_1=0</x-m> 时退化为锥体，可以作为检验。</p>
+        <p class="note d">圆柱侧面积的推导：把圆柱侧面沿一条母线剪开摊平，得到一个矩形，它的宽是母线长 <x-m>l</x-m>，长是底面圆周长 <x-m>2\pi r</x-m>，所以侧面积 <x-m>2\pi rl</x-m>；加上上下两个底面 <x-m>2\pi r^2</x-m> 得表面积。圆锥侧面展开是扇形，扇形半径是母线 <x-m>l</x-m>，弧长是底面周长 <x-m>2\pi r</x-m>，扇形面积是 <x-m>\frac12\times\text{弧长}\times\text{半径}=\frac12\cdot2\pi r\cdot l=\pi rl</x-m>。圆台侧面展开是扇环，大、小弧长分别是 <x-m>2\pi r_2,2\pi r_1</x-m>，推出 <x-m>\pi(r_1+r_2)l</x-m>。</p>
+        <p class="note">球的表面积 <x-m>4\pi R^2</x-m> 与圆面积 <x-m>\pi R^2</x-m> 是 4 倍关系，可以用“球面分成许多小块，每小块近似平面”直观理解，严格推导在高中不作要求，但公式必须记准。组合体的表面积要注意重合面：拼接后重合的两个面不再算入表面积；挖去一块时，要看是否有新的内表面暴露出来。</p>
+        <div class="eg"><span class="q">例：一个圆锥的底面半径为 3，高为 4，求它的侧面积与表面积。母线 <x-m>l=\sqrt{3^2+4^2}=5</x-m>，侧面积 <x-m>\pi rl=15\pi</x-m>，底面积 <x-m>\pi r^2=9\pi</x-m>，表面积 <x-m>15\pi+9\pi=24\pi</x-m>。</span></div>
+        <p class="note">旋转体与空间几何体的直观认识可以借助平面图形与坐标系的类比，见 <a href="ch09.html#s2">9.2 圆</a>中圆的方程；展开图与平面几何中的扇形、矩形面积公式见 <a href="ch04.html#s1">4.1 弧度制与扇形</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">体积与等体积法<span class="lbl">方法</span></div>
+        <p class="note">柱体体积等于底面积乘高；锥体体积等于 <x-m>\frac13</x-m> 底面积乘高；台体可以看成大锥体减去小锥体，公式为 <x-m>V=\frac13h(S_1+S_2+\sqrt{S_1S_2})</x-m>（其中 <x-m>S_1,S_2</x-m> 为上、下底面积）。为什么锥体要乘 <x-m>\frac13</x-m>：三个等底等高的锥体可以拼成一个等底等高的柱体（这是小学、初中几何实验的结论，严格证明用祖暅原理或积分）。在高中做题时直接用公式即可。</p>
+        <div class="fml"><x-m>V_{\text{柱}}=Sh,\qquad V_{\text{锥}}=\frac13Sh,\qquad V_{\text{球}}=\frac43\pi R^3</x-m></div>
+        <p class="note">“高”是指对应底面上的高：锥体的高是从顶点向底面所在平面作垂线的垂线段长度，不要误用斜高或侧棱长；圆柱、圆锥中，圆柱的高是两底面间距离（直圆柱等于母线），圆锥的高 <x-m>h=\sqrt{l^2-r^2}</x-m>。</p>
+        <p class="note">等体积法是求点到平面的距离或求三棱锥高的常用技巧。同一个三棱锥可以选不同的面作底面：<x-m>V_{A-BCD}=V_{B-ACD}=V_{C-ABD}=V_{D-ABC}</x-m>。当面积和距离中有一个容易求时，选它作底；另一个通过等式 <x-m>\frac13S_1h_1=\frac13S_2h_2</x-m> 求出。尤其三棱锥的四个面都可以当底，常常能避开作高。</p>
+        <div class="eg"><span class="q">例：正方体棱长 2，求三棱锥 <x-m>A_1-ABD</x-m> 的体积。以底面 <x-m>ABD</x-m> 为底，它是直角三角形，面积 <x-m>\frac12\cdot2\cdot2=2</x-m>；高为 <x-m>AA_1=2</x-m>，所以 <x-m>V=\frac13\cdot2\cdot2=\frac43</x-m>。</span></div>
+        <p class="note">体积公式中的“高”与平面几何的高在概念上一致，只是空间里要过顶点向底面作垂线；点到平面的距离与高是同一个量，见 <a href="#s3">8.3 空间向量法</a>的点面距公式。</p>
       </div>
 
       <div class="item">
         <div class="name">外接球与内切球<span class="lbl">模型</span></div>
-        <div class="fml"><x-m>\text{长方体：}2R=\sqrt{a^2+b^2+c^2},\qquad \text{正方体：}R=\frac{\sqrt3}{2}a</x-m></div>
-        <div class="fml"><x-m>\text{正四面体：}R=\frac{\sqrt6}{4}a,\qquad r=\frac{\sqrt6}{12}a,\qquad h=\frac{\sqrt6}{3}a</x-m></div>
-        <p class="note">长方体（含正方体）的外接球球心就是体对角线中点，直径是体对角线长，这是“补形法”的依据：三棱锥若有三个面两两垂直，可以补成一个长方体，外接球不变。</p>
-        <details class="deriv">
-          <summary>推导与依据</summary>
-          <p class="note">外接球的关键永远是“球心在哪”。长方体最特殊：球心一眼可见，所以其余模型都往它身上靠。</p>
-          <div class="calc">
-            <div class="cl">目标：求长方体外接球的半径</div>
-            <div class="ar"><i></i><span>找球心</span><span class="why">长方体八个顶点到中心距离相等，所以中心就是球心</span></div>
-            <div class="cl">球心 = 体对角线中点</div>
-            <div class="ar"><i></i><span>求半径</span><span class="why">球心到顶点的距离就是半径，等于体对角线的一半</span></div>
-            <div class="cl"><x-m>2R=\sqrt{a^2+b^2+c^2}</x-m></div>
-            <div class="ar"><i></i><span>推正方体</span><span class="why">令 a = b = c，体对角线是 √3·a</span></div>
-            <div class="cl"><x-m>R=\frac{\sqrt3}{2}a</x-m></div>
-            <div class="ar"><i></i><span>为什么能补形</span><span class="why">三棱锥若三面两两垂直，补成长方体后顶点仍是原来几个，外接球不变</span></div>
-            <div class="cl">补形后直接用体对角线</div>
-            <div class="ar"><i></i><span>内切球同理</span><span class="why">内切球心到各面距离都等于 r，把体积分成若干小锥体</span></div>
-            <div class="cl"><x-m>V=\frac13rS_{\text{全}}</x-m></div>
-          </div>
-          <p class="note">为什么正四面体不能用体对角线：它没有对角线中点这个天然球心，必须靠“球心在高的四分之一处”这条性质，所以 R 的公式要单独推。高中不要求推导，直接记结论即可。</p>
-        </details>
-        <p class="note">内切球用等体积法：<x-m>V=\frac13 r S_{\text{全}}</x-m>，因为球心到每个面的距离都是 <x-m>r</x-m>，把几何体分成若干个以球心为顶点、各面为底的小锥体。</p>
-        <div class="eg"><span class="q">例：棱长为 2 的正方体外接球半径 <x-m>R=\frac{\sqrt3}{2}\cdot 2=\sqrt3</x-m>，表面积 <x-m>4\pi R^2=12\pi</x-m>。</span></div>
+        <p class="note">外接球是经过几何体所有顶点的球：每个顶点到球心的距离都等于半径 R。内切球是与几何体每个面相切的球：球心到每个面的距离都等于半径 r。求球的半径关键是找球心，而几何不直观时可以用补形或公式。</p>
+        <p class="note">长方形/正方体的外接球最常用：长方体的体对角线就是外接球直径，因为体对角线中点到 8 个顶点距离相等，所以 <x-m>2R=\sqrt{a^2+b^2+c^2}</x-m>。正方体棱长 <x-m>a</x-m> 时 <x-m>R=\frac{\sqrt3}2a</x-m>，内切球半径 <x-m>r=\frac a2</x-m>。三条棱两两垂直的“墙角模型”可以补成长方体再套这个公式。</p>
+        <p class="note">直棱柱的外接球：球心在上下底面外心的连线中点上，设底面外接圆半径为 r，高为 h，则 <x-m>R^2=r^2+\left(\frac h2\right)^2</x-m>（因为球心到底面圆心距离为 <x-m>h/2</x-m>，底面顶点到圆心距离为 r，球心到底面顶点的距离为 R，用勾股定理）。正四面体棱长 <x-m>a</x-m> 时 <x-m>R=\frac{\sqrt6}4a</x-m>，内切球半径 <x-m>r=\frac{\sqrt6}{12}a</x-m>，可用补成正方体或等体积法推出。</p>
+        <p class="note">内切球半径的万能式（适用于多面体，尤其是每个面都相切的）：把内切球球心与各顶点连接，多面体被分成若干个锥体，每个锥体的高都是内切球半径 r，体积之和为 <x-m>V=\frac13 r\cdot S_{\text{表}}</x-m>，所以 <x-m>r=\frac{3V}{S_{\text{表}}}</x-m>。这里 <x-m>S_{\text{表}}</x-m> 是全面积。多面体有内切球时，球心到每个面的距离都等于 r，上述分割的锥体体积才能相加。</p>
+        <p class="note">球与平面相交的截面是圆：设球心到截面的距离为 d，截面圆半径为 r，球半径为 R，则 <x-m>R^2=r^2+d^2</x-m>。球的内接圆柱、圆锥等组合体问题，用这个关系列方程。</p>
+        <div class="eg"><span class="q">例：棱长分别为 1、2、3 的长方体，外接球半径 <x-m>R=\frac{\sqrt{1^2+2^2+3^2}}2=\frac{\sqrt{14}}2</x-m>，表面积 <x-m>S=4\pi R^2=4\pi\cdot\frac{14}4=14\pi</x-m>。<br>正方体棱长 2，外接球半径 <x-m>\sqrt3</x-m>，内切球半径 1，外接球与内切球的体积之比为 <x-m>(\sqrt3)^3:1^3=3\sqrt3:1</x-m>。</span></div>
+        <p class="note">球的表面积、体积公式以及内切球等体积法中的 <x-m>V=\frac13Sh</x-m> 就是上一张卡片锥体公式的应用；补形法用到长方体的空间结构，和 <a href="#s3">8.3 空间向量法</a>建系时选择长方体原点思路相通。</p>
       </div>
 
       <div class="item">
         <div class="name">祖暅原理<span class="lbl">原理</span></div>
-        <p class="note">“幂势既同，则积不容异”：两个等高的几何体，若在任意等高处的水平截面面积都相等，则它们的体积相等。它是推导柱体、锥体、球体体积公式的共同基础，也解释了“斜棱柱与直棱柱同底等高时体积相同”。</p>
+        <p class="note">祖暅原理（也叫 Cavalieri 原理）说的是：夹在两个平行平面之间的两个几何体，被平行于这两个平面的任意一个平面所截，如果截得的两个截面面积总相等，那么这两个几何体的体积相等。用一句话概括：“幂势既同，则积不容异”——高度相同时，每一层的截面积都相同，体积就相等。</p>
+        <div class="fml"><x-m>\text{等高且对应截面面积相等}\ \Rightarrow\ \text{体积相等}</x-m></div>
+        <p class="note">这个原理可以把不熟悉的体积化成熟悉的体积。例如同底等高的两个柱体，任意高度处截面面积都等于底面积，所以体积相等，都是 Sh；同底等高的两个锥体，截面面积按高度比例平方缩放，同一高度处截面积相等，所以体积相等，为 <x-m>\frac13Sh</x-m>。球的体积 <x-m>\frac43\pi R^3</x-m> 也可以用祖暅原理推出：把半球与一个圆柱挖去一个圆锥后的剩余部分比较，同一高度处两者的截面面积相等，由此得到半球体积。</p>
+        <p class="note">使用祖暅原理要说明三个条件：两个几何体夹在同样的两个平行平面之间（等高）；被任意平行平面截得的截面面积相等；截面可以随高度变化但两者逐层对应相等。只凭“看起来差不多”或“底面相等”不够。</p>
+        <div class="eg"><span class="q">例：为什么斜棱柱与同底等高的直棱柱体积相等？用平行于底面的平面截它们，截面形状虽然一个是斜截、一个是正截，但面积都等于底面积 S（斜棱柱的侧面把它“推斜”了，截面积不变），任意高度截面积相等，由祖暅原理体积都是 Sh。</span></div>
+        <p class="note">祖暅原理是“用已知求未知”的典型例子，与通过已知面积求不规则图形面积的割补思想一致；在立体几何中它只作为了解性内容，计算题仍以直接套公式为主。</p>
       </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>棱长分别为 1、2、3 的长方体，求其外接球的表面积。</div><div class="qt-a">
+          <p class="st">长方体的外接球直径等于体对角线。</p>
+          <div class="calc">
+            <div class="cl"><x-m>(2R)^2=1^2+2^2+3^2=14</x-m></div>
+            <div class="ar"><i></i><span>体对角线</span><span class="why">三维勾股定理</span></div>
+            <div class="cl"><x-m>R=\frac{\sqrt{14}}2</x-m></div>
+            <div class="ar"><i></i><span>球表面积公式</span></div>
+            <div class="cl"><x-m>S=4\pi R^2=4\pi\cdot\frac{14}4=14\pi</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>圆锥的底面半径为 3，母线长为 5，求它的侧面积与体积。</div><div class="qt-a">
+          <p class="st">侧面积 <x-m>S_{\text{侧}}=\pi rl=15\pi</x-m>。</p>
+          <p class="st">高 <x-m>h=\sqrt{l^2-r^2}=\sqrt{25-9}=4</x-m>，体积 <x-m>V=\frac13\pi r^2h=\frac13\pi\cdot9\cdot4=12\pi</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>正方体棱长为 2，求它的外接球与内切球的体积之比。</div><div class="qt-a">
+          <p class="st">外接球半径 <x-m>R=\frac{\sqrt3}2a=\sqrt3</x-m>；内切球半径 <x-m>r=\frac a2=1</x-m>。</p>
+          <p class="st">体积比等于半径比的立方：<x-m>\frac{V_{\text{外}}}{V_{\text{内}}}=\left(\frac{R}{r}\right)^3=(\sqrt3)^3=3\sqrt3</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>棱长为 2 的正方体 <x-m>ABCD-A_1B_1C_1D_1</x-m> 中，求三棱锥 <x-m>A_1-ABD</x-m> 的体积，以及点 <x-m>A</x-m> 到平面 <x-m>A_1BD</x-m> 的距离。</div><div class="qt-a">
+          <p class="st">体积：以底面 <x-m>ABD</x-m> 为底，面积 <x-m>S_{\triangle ABD}=\frac12\cdot2\cdot2=2</x-m>，高 <x-m>AA_1=2</x-m>，所以 <x-m>V=\frac13\cdot2\cdot2=\frac43</x-m>。</p>
+          <p class="st">距离：等体积法或坐标法。平面 <x-m>A_1BD</x-m> 是边长为 <x-m>2\sqrt2</x-m> 的等边三角形，面积 <x-m>\frac{\sqrt3}4(2\sqrt2)^2=2\sqrt3</x-m>。设点 A 到该平面的距离为 d，由 <x-m>\frac13\cdot2\sqrt3\cdot d=\frac43</x-m> 得 <x-m>d=\frac{4}{2\sqrt3}=\frac{2\sqrt3}3</x-m>。这与 8.3 用向量法求出的结果一致。</p>
+        </div></div>
+      </details>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
 <section class="ch caselist">
@@ -339,5 +419,7 @@
 <script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 <script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
 </body>
 </html>

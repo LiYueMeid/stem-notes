@@ -28,58 +28,75 @@
   <nav class="secnav"><a href="#s1">9.1 直线</a><a href="#s2">9.2 圆</a><a href="#s3">9.3 椭圆</a><a href="#s4">9.4 双曲线</a><a href="#s5">9.5 抛物线</a><a href="#s6">9.6 直线与圆锥曲线</a></nav>
 </div>
 <section class="ch" id="c9">
-      
-      <p class="lead">解析几何的全部工作可以概括为一句话：把几何条件翻译成方程，再用代数手段解方程。直线与圆、圆锥曲线都一样。真正的技巧只有三个——韦达定理、点差法、设而不求。剩下的都是计算量。</p>
-      <p class="note flow">解析几何是“用方程研究图形”。直线与圆是初中的延续，圆锥曲线是二次曲线的系统理论。这一章的计算量最大，但套路最固定：设点设线、联立、韦达、代回目标量。真正需要动脑的只有“怎么设”和“怎么化简”。</p>
+      <p class="lead">解析几何的做法，是把平面上的点用坐标 <x-m>(x,y)</x-m> 表示，把曲线用含 <x-m>x,y</x-m> 的方程表示，于是“求交点”“判断位置关系”“求长度”“求轨迹”都变成了代数运算。这一章从直线和圆开始，依次学习椭圆、双曲线、抛物线的定义、方程与性质，最后用联立方程的方法处理直线与圆锥曲线的综合问题。内容多，但主线只有一条：几何条件翻译成方程，代数结果再翻译回几何。</p>
+      <p class="note flow">会用到平面直角坐标系、两点间距离、一元二次方程与韦达定理（<a href="ch01.html#s4">1.4 一元二次不等式</a>中有求根公式推导，<a href="ch01.html#s1">1.1 集合</a>中有区间记号），会用到两点间距离公式（在 9.1 中先复习并推出），还会用到三角函数（<a href="ch04.html#s2">4.2 三角函数的定义</a>）和平面向量（<a href="ch05.html#s3">5.3 数量积</a>）。每个新方程都从定义推出来，不需要提前背结论。</p>
 
-      
-
-      <div class="item">
-        <div class="name">本章题型总览<span class="lbl">题型</span></div>
-        <table class="tbl typetbl"><tr><th style="width:20%">题型</th><th style="width:24%">识别特征</th><th style="width:26%">第一步</th><th>常见变式</th></tr><tr><td>求曲线方程</td><td>给几何条件</td><td>待定系数或定义法</td><td>轨迹方程、含参</td></tr><tr><td>弦长</td><td>直线与曲线相交</td><td>联立 + 韦达 + 弦长公式</td><td>含参弦长、中点弦</td></tr><tr><td>中点弦</td><td>已知弦中点</td><td>点差法求斜率</td><td>斜率已知求中点轨迹</td></tr><tr><td>离心率</td><td>求 e 或范围</td><td>列 a、b、c 的齐次式</td><td>由几何条件列不等式</td></tr><tr><td>定点定值</td><td>证明过定点或某量为定值</td><td>设线 + 韦达 + 化简到参数消失</td><td>面积定值、斜率之积</td></tr><tr><td>面积最值</td><td>求三角形或四边形面积</td><td>底 × 高，化成单变量函数</td><td>基本不等式或二次函数</td></tr></table>
-        <p class="note">这一张是全章的鸟瞰，先判断属于哪一类。每个小节开头还有一张可展开的题型面板，写的是该类题更细的识别特征与变式。</p>
-      </div>
+      <details class="deriv">
+        <summary>本章记号与读法（点击展开）</summary>
+        <table class="tbl">
+          <tr><th style="width:22%">记号</th><th style="width:28%">读法</th><th>含义</th></tr>
+          <tr><td><x-m>(x_0,y_0)</x-m></td><td>横坐标 x₀、纵坐标 y₀</td><td>平面直角坐标系中的一个点</td></tr>
+          <tr><td><x-m>k</x-m></td><td>斜率</td><td>直线倾斜角的正切值，表示直线的倾斜程度</td></tr>
+          <tr><td><x-m>d</x-m></td><td>距离</td><td>两点之间、点到直线、圆心到直线等的距离</td></tr>
+          <tr><td><x-m>a,b,c</x-m></td><td>椭圆的半长轴、半短轴、半焦距</td><td>椭圆与双曲线中 <x-m>a^2=b^2+c^2</x-m> 或 <x-m>c^2=a^2+b^2</x-m> 的关系</td></tr>
+          <tr><td><x-m>e</x-m></td><td>离心率</td><td>椭圆中 <x-m>e=\frac ca\in(0,1)</x-m>，双曲线中 <x-m>e=\frac ca\gt1</x-m>，抛物线中 <x-m>e=1</x-m></td></tr>
+          <tr><td><x-m>F_1,F_2</x-m></td><td>焦点</td><td>椭圆、双曲线、抛物线上定义中用到的一到两个定点</td></tr>
+          <tr><td><x-m>\Delta</x-m></td><td>判别式</td><td>联立后一元二次方程的判别式，决定交点个数</td></tr>
+          <tr><td><x-m>x_1+x_2,\ x_1x_2</x-m></td><td>两根之和、两根之积</td><td>韦达定理，联立后避免解出具体根</td></tr>
+        </table>
+      </details>
 
       <h3 class="sec" id="s1">9.1 直线</h3>
-
-      <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求过点 <x-m>(1,2)</x-m> 且与直线 <x-m>2x-y+1=0</x-m> 垂直的直线方程。</div><div class="qt-a"><div class="calc"><div class="cl">解：过 (1,2)，与 2x − y + 1 = 0 垂直</div><div class="ar"><i></i><span>求原斜率</span><span class="why">化成 y = 2x + 1，斜率就是 x 的系数</span></div><div class="cl">原斜率 <x-m>k_1=2</x-m></div><div class="ar"><i></i><span>用垂直关系</span><span class="why">垂直的两直线斜率之积为 −1，所以取负倒数</span></div><div class="cl"><x-m>k=-\\frac12</x-m></div><div class="ar"><i></i><span>点斜式</span><span class="why">已知一点和斜率，直接写</span></div><div class="cl"><x-m>y-2=-\\frac12(x-1)</x-m></div><div class="ar"><i></i><span>整理成一般式</span><span class="why">两边乘 2 移项</span></div><div class="cl"><x-m>x+2y-5=0</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求原点 <x-m>(0,0)</x-m> 到直线 <x-m>3x+4y-5=0</x-m> 的距离。</div><div class="qt-a"><div class="calc"><div class="cl">解：原点 (0,0) 到 3x + 4y − 5 = 0</div><div class="ar"><i></i><span>套点到直线距离</span><span class="why">分子是把坐标代进左边取绝对值，分母是系数的平方和开根</span></div><div class="cl"><x-m>d=\frac{|3\times 0+4\times 0-5|}{\sqrt{9+16}}</x-m></div><div class="ar"><i></i><span>化简</span><span class="why">分子 5，分母 5</span></div><div class="cl"><x-m>d=1</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求两平行线 <x-m>3x+4y-5=0</x-m> 与 <x-m>3x+4y+10=0</x-m> 之间的距离。</div><div class="qt-a"><div class="calc"><div class="cl">解：平行线 3x + 4y − 5 = 0 与 3x + 4y + 10 = 0</div><div class="ar"><i></i><span>确认前提</span><span class="why">平行线距离公式要求两条线的 A、B 系数完全相同，这里已满足</span></div><div class="cl">两式系数一致，可直接用</div><div class="ar"><i></i><span>套公式</span><span class="why">分子是两个常数项之差，分母同点到直线距离</span></div><div class="cl"><x-m>d=\frac{|-5-10|}{\sqrt{9+16}}=\frac{15}{5}=3</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求过点 <x-m>(1,2)</x-m> 且与直线 <x-m>2x-y+1=0</x-m> 平行的直线方程。</div><div class="qt-a"><div class="calc"><div class="cl">解：过 (1,2)，与 2x − y + 1 = 0 平行</div><div class="ar"><i></i><span>用平行关系</span><span class="why">平行则斜率相同，不必重新算</span></div><div class="cl">斜率仍为 2</div><div class="ar"><i></i><span>点斜式</span><span class="why">已知一点和斜率</span></div><div class="cl"><x-m>y-2=2(x-1)</x-m></div><div class="ar"><i></i><span>整理</span><span class="why">移项合并</span></div><div class="cl"><x-m>2x-y=0</x-m></div></div></div></div>
-</details>
-
-      
-
-      
+      <p class="note">在平面直角坐标系中，每个点用一对实数 <x-m>(x,y)</x-m> 表示。平面上一条直线可以看成满足某个一次方程 <x-m>Ax+By+C=0</x-m> 的所有点组成的集合。例如 <x-m>y=2x+1</x-m> 表示斜率为 2、与 y 轴交于 <x-m>(0,1)</x-m> 的直线。这一节先解决三件事：怎样用方程描述一条直线，怎样判断两条直线的位置关系，怎样求点到直线、两点之间的距离。</p>
 
       <div class="item">
-        <div class="name">斜率与倾斜角<span class="lbl">定义</span></div>
-        <div class="fml"><x-m>k=\tan\alpha\ (\alpha\ne 90^\circ),\qquad k=\frac{y_2-y_1}{x_2-x_1}</x-m></div>
-        <p class="note">倾斜角 <x-m>\alpha</x-m> 的取值范围是 <x-m>[0^\circ,180^\circ)</x-m>。</p>
-        <p class="note">当 <x-m>\alpha=90^\circ</x-m> 时斜率不存在，直线垂直于 <x-m>x</x-m> 轴，方程写 <x-m>x=x_0</x-m>。这是讨论斜率时必须先排除的情形。</p>
-        <p class="note">两条直线 <x-m>l_1,l_2</x-m> 的斜率都存在时：<x-m>l_1\parallel l_2\iff k_1=k_2</x-m>；<x-m>l_1\perp l_2\iff k_1k_2=-1</x-m>。</p>
+        <div class="name">倾斜角与斜率<span class="lbl">概念</span></div>
+        <p class="note">一条直线与 x 轴相交时，直线向上的方向与 x 轴正方向所成的角叫倾斜角；当直线与 x 轴平行或重合时，倾斜角规定为 <x-m>0^\circ</x-m>。所以倾斜角 <x-m>\alpha</x-m> 的范围是 <x-m>0^\circ\le\alpha\lt180^\circ</x-m>。直线倾斜程度用倾斜角的正切 <x-m>k=\tan\alpha</x-m> 表示，叫直线的斜率。</p>
+        <div class="fml"><x-m>k=\tan\alpha\ (\alpha\ne90^\circ),\qquad k=\frac{y_2-y_1}{x_2-x_1}\ (x_1\ne x_2)</x-m></div>
+        <p class="note d">两点之间斜率公式为什么是 <x-m>\frac{y_2-y_1}{x_2-x_1}</x-m>：在直线上取两点 <x-m>A(x_1,y_1),B(x_2,y_2)</x-m>，过 A 作水平线、过 B 作竖直线，构成直角三角形，竖直边长为 <x-m>|y_2-y_1|</x-m>，水平边长为 <x-m>|x_2-x_1|</x-m>。倾斜角的正切等于竖直变化量与水平变化量之比（符号由直线方向决定），所以 <x-m>k=\frac{y_2-y_1}{x_2-x_1}</x-m>。与正切函数的定义一致，见 <a href="ch04.html#s2">4.2 三角函数的定义</a>。</p>
+        <p class="note">当 <x-m>\alpha=90^\circ</x-m> 时直线垂直于 x 轴（竖直直线），正切无意义，斜率不存在；但这样的直线依然存在，方程形如 <x-m>x=x_0</x-m>。当 <x-m>x_1=x_2</x-m> 时两点连线竖直，斜率也不存在，公式要求 <x-m>x_1\ne x_2</x-m>。当倾斜角为锐角时 <x-m>k\gt0</x-m>；为钝角时 <x-m>k\lt0</x-m>；为 <x-m>0^\circ</x-m> 时 <x-m>k=0</x-m>。</p>
+        <p class="note">两条直线平行的条件：若两条直线斜率都存在，则平行 <x-m>\iff</x-m> 斜率相等；若一条斜率不存在，另一条斜率也不存在时两直线平行或重合。两条直线垂直的条件：若斜率都存在，则垂直 <x-m>\iff k_1k_2=-1</x-m>；若一条斜率不存在（竖直），另一条斜率为 0（水平）时垂直。斜率的关系与向量方向的关系相通，见 <a href="ch05.html#s3">5.3 数量积</a>。</p>
+        <div class="eg"><span class="q">例：求过 <x-m>A(1,2)</x-m>、<x-m>B(3,6)</x-m> 两点的直线的斜率与倾斜角。<x-m>k=\frac{6-2}{3-1}=2</x-m>，由 <x-m>\tan\alpha=2</x-m> 得倾斜角 <x-m>\alpha=\arctan2</x-m>（一个锐角，约 <x-m>63.4^\circ</x-m>）。</span></div>
+        <p class="note">斜率是“每向右走 1 个单位，纵坐标变化多少”；斜率越大（正时）直线越陡，斜率为负时直线向右下方倾斜。下一张卡片用斜率和点写出直线方程。</p>
       </div>
 
       <div class="item">
         <div class="name">直线方程的五种形式<span class="lbl">公式</span></div>
+        <p class="note">确定一条直线需要两个独立条件，比如一个点和斜率，或者两个点。把条件写成方程，就有下面几种常用形式。</p>
         <table class="tbl">
-          <tr><th style="width:22%">形式</th><th style="width:34%">方程</th><th>适用条件</th></tr>
-          <tr><td>点斜式</td><td><x-m>y-y_0=k(x-x_0)</x-m></td><td>斜率存在</td></tr>
-          <tr><td>斜截式</td><td><x-m>y=kx+b</x-m></td><td>斜率存在，<x-m>b</x-m> 为纵截距</td></tr>
-          <tr><td>两点式</td><td><x-m>\frac{y-y_1}{y_2-y_1}=\frac{x-x_1}{x_2-x_1}</x-m></td><td>不与坐标轴平行</td></tr>
-          <tr><td>截距式</td><td><x-m>\frac xa+\frac yb=1</x-m></td><td>不过原点，不与轴垂直</td></tr>
-          <tr><td>一般式</td><td><x-m>Ax+By+C=0</x-m></td><td>万能，<x-m>A,B</x-m> 不同时为零</td></tr>
+          <tr><th style="width:20%">形式</th><th>方程</th><th>适用条件 / 限制</th></tr>
+          <tr><td>点斜式</td><td><x-m>y-y_0=k(x-x_0)</x-m></td><td>已知点 <x-m>(x_0,y_0)</x-m> 和斜率 k；不表示竖直直线</td></tr>
+          <tr><td>斜截式</td><td><x-m>y=kx+b</x-m></td><td>已知斜率 k 与 y 轴截距 b；不表示竖直直线</td></tr>
+          <tr><td>两点式</td><td><x-m>\frac{y-y_1}{y_2-y_1}=\frac{x-x_1}{x_2-x_1}</x-m></td><td>两点 <x-m>x_1\ne x_2</x-m> 且 <x-m>y_1\ne y_2</x-m>；否则需用另外形式</td></tr>
+          <tr><td>截距式</td><td><x-m>\frac xa+\frac yb=1</x-m></td><td>直线在 x、y 轴上的截距分别为 a、b，且 <x-m>a,b\ne0</x-m></td></tr>
+          <tr><td>一般式</td><td><x-m>Ax+By+C=0</x-m></td><td><x-m>A,B</x-m> 不同时为 0；可以表示所有直线</td></tr>
         </table>
-        <p class="note">截距式最容易出错的点：截距是坐标，可以为负；“截距相等”不等于“斜率为 −1”；过原点的直线两个截距都是零，也满足“截距相等”，不能漏。</p>
+        <p class="note d">点斜式的由来：设直线上任意一点 <x-m>P(x,y)</x-m>，它与已知点 <x-m>P_0(x_0,y_0)</x-m> 的连线斜率应等于 k，即 <x-m>\frac{y-y_0}{x-x_0}=k</x-m>，整理得 <x-m>y-y_0=k(x-x_0)</x-m>；当 <x-m>x=x_0</x-m> 时 <x-m>y=y_0</x-m>，也满足方程，所以整条直线都在方程上。斜截式是点斜式取 <x-m>x_0=0</x-m>、<x-m>y_0=b</x-m> 的特例。一般式 <x-m>Ax+By+C=0</x-m> 统一了所有直线：<x-m>B\ne0</x-m> 时化为 <x-m>y=-\frac ABx-\frac CB</x-m> 就是斜截式；<x-m>B=0</x-m> 时为 <x-m>x=-\frac CA</x-m>，是竖直直线。</p>
+        <p class="note">“截距”不是距离，是直线与坐标轴交点的坐标值，可正可负可为零。例如直线 <x-m>x-y+2=0</x-m> 在 x 轴截距为 −2、在 y 轴截距为 2，截距式写成 <x-m>\frac{x}{-2}+\frac y2=1</x-m>。过原点的直线截距都是 0，不能用截距式，直接写 <x-m>y=kx</x-m>。</p>
+        <div class="eg"><span class="q">例：过点 <x-m>A(1,2)</x-m> 且斜率为 3 的直线：<x-m>y-2=3(x-1)</x-m>，即 <x-m>y=3x-1</x-m>，一般式 <x-m>3x-y-1=0</x-m>。<br>过 <x-m>A(1,2)</x-m>、<x-m>B(3,4)</x-m> 的直线：两点式 <x-m>\frac{y-2}{4-2}=\frac{x-1}{3-1}</x-m>，化简 <x-m>y=x+1</x-m>。</span></div>
+        <p class="note">求直线方程时，先判断所给条件适合哪种形式，最后通常化为一般式或斜截式作答；如果条件中含参数、参数可能使直线变为竖直，要单独检查。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">两条直线的位置关系<span class="lbl">判定</span></div>
+        <p class="note">设两条直线 <x-m>l_1:y=k_1x+b_1</x-m>、<x-m>l_2:y=k_2x+b_2</x-m>（斜率都存在），则：<x-m>l_1\parallel l_2\iff k_1=k_2</x-m> 且 <x-m>b_1\ne b_2</x-m>；<x-m>l_1\perp l_2\iff k_1k_2=-1</x-m>；相交时交点坐标就是两方程联立后的解。</p>
+        <div class="fml"><x-m>l_1\parallel l_2\iff k_1=k_2\ \text{且}\ b_1\ne b_2;\qquad l_1\perp l_2\iff k_1k_2=-1</x-m></div>
+        <p class="note">用一般式 <x-m>l_1:A_1x+B_1y+C_1=0</x-m>、<x-m>l_2:A_2x+B_2y+C_2=0</x-m> 判定更完整：平行或重合 <x-m>\iff A_1B_2-A_2B_1=0</x-m>（此时还要比较常数项区分平行与重合）；垂直 <x-m>\iff A_1A_2+B_1B_2=0</x-m>。一般式不用考虑斜率不存在的特殊情形。</p>
+        <p class="note d">垂直条件为什么是 <x-m>k_1k_2=-1</x-m>：两条非竖直非水平直线垂直，可以画一个直角三角形，一条边的斜率是 <x-m>k_1</x-m>，另一条边的斜率是 <x-m>-\frac1{k_1}</x-m>（因为两条方向向量的数量积为 0：方向向量分别取 <x-m>(1,k_1)</x-m> 与 <x-m>(1,k_2)</x-m>，垂直要求 <x-m>1+k_1k_2=0</x-m>）。若一条是竖直（斜率不存在），另一条必须是水平（斜率 0），不能用该式，要单独判断。</p>
+        <p class="note">平行条件为什么还要 <x-m>b_1\ne b_2</x-m>：若 <x-m>k_1=k_2</x-m> 且 <x-m>b_1=b_2</x-m>，两条直线是重合的，不是狭义的平行。做题问“平行”时通常指不重合；问“位置关系”要说明平行、重合还是相交。在平面内，两条互相垂直的直线一定相交。</p>
+        <div class="eg"><span class="q">例：过点 <x-m>(2,-1)</x-m> 且与直线 <x-m>3x+4y-5=0</x-m> 平行的直线：已知直线斜率 <x-m>k=-\frac34</x-m>，设所求直线为 <x-m>y+1=-\frac34(x-2)</x-m>，即 <x-m>3x+4y-2=0</x-m>。过同一点且与它垂直的直线斜率为 <x-m>\frac43</x-m>，方程为 <x-m>y+1=\frac43(x-2)</x-m>，即 <x-m>4x-3y-11=0</x-m>。</span></div>
+        <p class="note">两直线垂直与平行的判定在 <a href="ch05.html#s3">5.3 数量积</a>中有向量版本：方向向量数量积为 0 对应垂直，方向向量成比例对应平行。</p>
       </div>
 
       <div class="item">
         <div class="name">距离公式<span class="lbl">核心</span></div>
+        <p class="note">先看两点间距离。平面上 <x-m>A(x_1,y_1)</x-m>、<x-m>B(x_2,y_2)</x-m>，过 A 作水平线、过 B 作竖直线，构成直角三角形，两条直角边长为 <x-m>|x_1-x_2|</x-m> 与 <x-m>|y_1-y_2|</x-m>，由勾股定理：</p>
+        <div class="fml"><x-m>|AB|=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}</x-m></div>
+        <p class="note">点到直线的距离公式：点 <x-m>P(x_0,y_0)</x-m> 到直线 <x-m>l:Ax+By+C=0</x-m> 的距离为</p>
         <div class="fml"><x-m>d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}</x-m></div>
-        <div class="fml"><x-m>\text{两平行线}\ Ax+By+C_1=0,\ Ax+By+C_2=0:\quad d=\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}</x-m></div>
-        <div class="fml"><x-m>|AB|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2},\qquad \text{中点}\ \left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)</x-m></div>
+        <p class="note d">公式的由来可以用向量投影说明（也可以只作验证）：直线 <x-m>Ax+By+C=0</x-m> 的一个法向量是 <x-m>\vec n=(A,B)</x-m>，因为法向量垂直于直线。在直线 l 上任取一点 <x-m>Q(x_1,y_1)</x-m>，则 <x-m>Ax_1+By_1+C=0</x-m>。点 P 到直线的距离等于向量 <x-m>\vec{PQ}</x-m> 在法向量方向上的投影的绝对值：<x-m>d=\frac{|\vec{PQ}\cdot\vec n|}{|\vec n|}=\frac{|A(x_1-x_0)+B(y_1-y_0)|}{\sqrt{A^2+B^2}}</x-m>。由 <x-m>Ax_1+By_1=-C</x-m>，分子化为 <x-m>|{-C}-Ax_0-By_0|=|Ax_0+By_0+C|</x-m>，得到公式。这是 <a href="ch05.html#s3">5.3 数量积</a>中投影概念的典型应用。</p>
+        <p class="note">公式只适用于一般式，使用前先把直线方程化为 <x-m>Ax+By+C=0</x-m>，并注意分母是 <x-m>\sqrt{A^2+B^2}</x-m>，不是 A+B。若直线是 <x-m>y=kx+b</x-m>，化为 <x-m>kx-y+b=0</x-m> 后再代：<x-m>d=\frac{|kx_0-y_0+b|}{\sqrt{k^2+1}}</x-m>。</p>
+        <p class="note">两条平行直线的距离：把两条直线化成一般式并使 <x-m>x,y</x-m> 的系数分别相同（或成比例且统一），即 <x-m>l_1:Ax+By+C_1=0</x-m>、<x-m>l_2:Ax+By+C_2=0</x-m>，则 <x-m>d=\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}</x-m>。例如 <x-m>3x+4y-1=0</x-m> 与 <x-m>6x+8y+5=0</x-m>，先把第二条除以 2 得 <x-m>3x+4y+\frac52=0</x-m>，再算 <x-m>d=\frac{|-1-\frac52|}{5}=\frac7{10}</x-m>。不统一系数直接代公式会得到错误结果。</p>
         <figure class="fig cm">
           <svg class="figsvg distance" data-name="distance" data-geo="36,26,382,280,-0.8,5,-1.4,4" data-w="440" data-h="330" data-anim="distance" viewBox="0 0 440 330" width="440" height="330" role="img" aria-label="点到直线的距离"><rect x="0" y="0" width="440" height="330" fill="#ffffff"/><g class="fg"><line x1="154.6" y1="306" x2="154.6" y2="26" stroke="#dfe6ef" stroke-width="1"/>
 <line x1="220.4" y1="306" x2="220.4" y2="26" stroke="#dfe6ef" stroke-width="1"/>
@@ -127,33 +144,69 @@
 <text x="223.7" y="142.7" font-family="'Times New Roman',Times,serif" font-size="11" fill="#b83a2e" text-anchor="start" dominant-baseline="central" id="ds-val">d = 1.8</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>直线 l</span><span class="lgi"><i class="lgm dash" style="border-top-color:#b83a2e"></i>垂线段</span><span class="lgi"><i class="lgm dot" style="background:#1f4e8c"></i>垂足</span><span class="lgi"><i class="lgm ring" style="border-color:#b83a2e"></i>动点 P</span></div>
           <figcaption>图 15　点到直线的距离：把点与直线上任一点连线，向法线方向投影</figcaption>
         </figure>
-        <p class="note">两平行线距离公式的前提是 <x-m>x,y</x-m> 的系数已经化成相同。若不同，先同乘化成相同再套公式。</p>
+        <div class="eg"><span class="q">例：求点 <x-m>P(1,2)</x-m> 到直线 <x-m>3x+4y-5=0</x-m> 的距离。<x-m>d=\frac{|3\cdot1+4\cdot2-5|}{\sqrt{9+16}}=\frac{6}{5}</x-m>。</span></div>
+        <p class="note">求点到直线距离时，如果垂足或距离容易由几何图形看出，也可以先求垂线方程再求交点；公式法更直接，且不会漏斜率不存在的情形。距离公式在下一节的圆、9.2 的切线，以及 9.6 的弦长问题里都会反复使用。</p>
       </div>
 
-      <h3 class="sec" id="s2">9.2 圆</h3>
-
       <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求过三点 <x-m>O(0,0)</x-m>、<x-m>A(2,0)</x-m>、<x-m>B(0,2)</x-m> 的圆的方程。</div><div class="qt-a"><div class="calc"><div class="cl">解：过 O(0,0)、A(2,0)、B(0,2) 的圆</div><div class="ar"><i></i><span>设一般式</span><span class="why">三点定圆，用一般式代入最省事，不必先找圆心</span></div><div class="cl"><x-m>x^2+y^2+Dx+Ey+F=0</x-m></div><div class="ar"><i></i><span>代 O 点</span><span class="why">原点代入后只剩常数项</span></div><div class="cl"><x-m>F=0</x-m></div><div class="ar"><i></i><span>代 A 点</span><span class="why">得一个关于 D 的方程</span></div><div class="cl"><x-m>4+2D=0\Rightarrow D=-2</x-m></div><div class="ar"><i></i><span>代 B 点</span><span class="why">同理求 E</span></div><div class="cl"><x-m>4+2E=0\Rightarrow E=-2</x-m></div><div class="ar"><i></i><span>写结果</span><span class="why">D、E、F 都齐了，可读出圆心与半径</span></div><div class="cl"><x-m>x^2+y^2-2x-2y=0</x-m>，圆心 (1,1)，半径 √2</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求直线 <x-m>x+y=0</x-m> 被圆 <x-m>x^2+y^2=4</x-m> 截得的弦长。</div><div class="qt-a"><div class="calc"><div class="cl">解：直线 x + y = 0 截圆 x² + y² = 4 的弦长</div><div class="ar"><i></i><span>先算弦心距</span><span class="why">弦长公式是 2√(r²−d²)，d 是圆心到直线的距离</span></div><div class="cl"><x-m>d=\frac{|0|}{\sqrt2}=0</x-m></div><div class="ar"><i></i><span>解读结果</span><span class="why">d = 0 说明直线过圆心，弦就是直径</span></div><div class="cl">弦长 <x-m>=2r=4</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求圆 <x-m>x^2+y^2=4</x-m> 在点 <x-m>(1,\sqrt3)</x-m> 处的切线方程。</div><div class="qt-a"><p class="st">解：点 <x-m>(1,\sqrt3)</x-m> 满足 <x-m>1+3=4</x-m>，在圆上。</p><p class="st">用替换法则，切线为</p><p class="st"><x-m>1\cdot x+\sqrt3\cdot y=4</x-m>，</p><p class="st">即 <x-m>x+\sqrt3y-4=0</x-m>。</p></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若直线 <x-m>y=x+m</x-m> 与圆 <x-m>x^2+y^2=2</x-m> 相切，求 <x-m>m</x-m>。</div><div class="qt-a"><p class="st">解：化为一般式 <x-m>x-y+m=0</x-m>，</p><p class="st">圆心到直线的距离等于半径：</p><p class="st"><x-m>\frac{|m|}{\sqrt2}=\sqrt2</x-m>。</p><p class="st">所以 <x-m>|m|=2</x-m>，即 <x-m>m=\pm 2</x-m>。</p></div></div>
-</details>
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求过点 <x-m>A(1,2)</x-m> 且与直线 <x-m>l:3x+4y-5=0</x-m> 垂直的直线方程。</div><div class="qt-a">
+          <p class="st">先求已知直线的斜率，再求所求直线的斜率，用点斜式。</p>
+          <div class="calc">
+            <div class="cl"><x-m>l:3x+4y-5=0\Rightarrow y=-\frac34x+\frac54</x-m></div>
+            <div class="ar"><i></i><span>化为斜截式</span><span class="why">读出斜率 k = −3/4</span></div>
+            <div class="cl"><x-m>k_{\perp}=\frac43</x-m></div>
+            <div class="ar"><i></i><span>垂直条件</span><span class="why">k·k′=−1，所以 k′=4/3</span></div>
+            <div class="cl"><x-m>y-2=\frac43(x-1)</x-m></div>
+            <div class="ar"><i></i><span>点斜式</span></div>
+            <div class="cl"><x-m>4x-3y+2=0</x-m></div>
+            <div class="ar"><i></i><span>化简为一般式</span></div>
+          </div>
+          <p class="st">检验：原直线斜率为 −3/4，新的为 4/3，乘积为 −1，垂直；代入 (1,2) 得 4−6+2=0，过点。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求两平行直线 <x-m>3x+4y-1=0</x-m> 与 <x-m>6x+8y+5=0</x-m> 之间的距离。</div><div class="qt-a">
+          <p class="st">先统一系数：第二条乘 <x-m>\frac12</x-m> 得 <x-m>3x+4y+\frac52=0</x-m>。</p>
+          <p class="st">再套平行线距离公式：<x-m>d=\frac{|{-1}-\frac52|}{\sqrt{3^2+4^2}}=\frac{\frac72}{5}=\frac7{10}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知 <x-m>A(3,-2)</x-m>、<x-m>B(-1,2)</x-m>，求直线 AB 的方程与线段 AB 中点到直线 AB 的距离。</div><div class="qt-a">
+          <p class="st">斜率 <x-m>k=\frac{2-(-2)}{-1-3}=\frac4{-4}=-1</x-m>，用点 <x-m>A</x-m>：<x-m>y+2=-(x-3)</x-m>，即 <x-m>x+y-1=0</x-m>。</p>
+          <p class="st">中点 <x-m>M\left(\frac{3-1}2,\frac{-2+2}2\right)=(1,0)</x-m>。</p>
+          <p class="st">中点 M 在直线 AB 上，所以到 AB 的距离为 0。（若问的是到另一条直线的距离，再用点线距公式。）</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求过点 <x-m>P(0,3)</x-m> 且到点 <x-m>Q(2,0)</x-m> 距离为 2 的直线方程。</div><div class="qt-a">
+          <p class="st">设直线斜率为 k（先讨论斜率是否存在）：<x-m>y=kx+3</x-m>，即 <x-m>kx-y+3=0</x-m>。</p>
+          <p class="st">由点 <x-m>Q(2,0)</x-m> 到直线距离为 2：<x-m>\frac{|2k+3|}{\sqrt{k^2+1}}=2</x-m>，两边平方得 <x-m>4k^2+12k+9=4k^2+4</x-m>，解得 <x-m>12k=-5</x-m>，<x-m>k=-\frac5{12}</x-m>。直线为 <x-m>5x+12y-36=0</x-m>。</p>
+          <p class="st">斜率不存在的直线 <x-m>x=0</x-m>：Q 到它的距离为 2，也满足条件。所以答案有两条：<x-m>x=0</x-m> 或 <x-m>5x+12y-36=0</x-m>。只设斜率的做法会漏掉竖直直线。</p>
+        </div></div>
+      </details>
 
-      
-
-      
+      <h3 class="sec" id="s2">9.2 圆</h3>
+      <p class="note">圆是最熟悉的曲线：平面内到定点（圆心）的距离等于定长（半径）的点的集合。在坐标系中，这个定义直接翻译成方程。直线与圆、圆与圆的位置关系都可以通过“圆心到直线的距离与半径的大小”或“联立方程看判别式”来判断。这一节从圆的标准方程出发，讲清判定方法、弦长与切线。</p>
 
       <div class="item">
-        <div class="name">圆的两种方程<span class="lbl">公式</span></div>
-        <div class="fml"><x-m>(x-a)^2+(y-b)^2=r^2\ \iff\ x^2+y^2+Dx+Ey+F=0\ (D^2+E^2-4F\gt 0)</x-m></div>
-        <p class="note">一般式配方后得圆心 <x-m>\left(-\frac D2,-\frac E2\right)</x-m>，半径 <x-m>r=\frac12\sqrt{D^2+E^2-4F}</x-m>。注意判别条件 <x-m>D^2+E^2-4F\gt 0</x-m>，否则不表示圆。</p>
-        <p class="use"><span class="k">用在</span>求圆的方程时，若已知圆心用标准式，若已知圆上三点用一般式（代入三点解三元一次方程组）。</p>
+        <div class="name">圆的方程<span class="lbl">公式</span></div>
+        <p class="note">设圆心为 <x-m>C(a,b)</x-m>，半径为 <x-m>r</x-m>（<x-m>r\gt0</x-m>）。圆上任意一点 <x-m>P(x,y)</x-m> 满足 <x-m>|PC|=r</x-m>，由两点间距离公式 <x-m>\sqrt{(x-a)^2+(y-b)^2}=r</x-m>，两边平方得标准方程。</p>
+        <div class="fml"><x-m>(x-a)^2+(y-b)^2=r^2</x-m></div>
+        <p class="note">把标准方程展开：<x-m>x^2+y^2-2ax-2by+a^2+b^2-r^2=0</x-m>，令 <x-m>D=-2a,E=-2b,F=a^2+b^2-r^2</x-m>，得到一般式 <x-m>x^2+y^2+Dx+Ey+F=0</x-m>。反过来，对一般式配方：</p>
+        <div class="fml"><x-m>\left(x+\frac D2\right)^2+\left(y+\frac E2\right)^2=\frac{D^2+E^2-4F}4</x-m></div>
+        <p class="note d">配方后右边是半径的平方。因此一般式表示圆的条件是 <x-m>D^2+E^2-4F\gt0</x-m>，此时圆心为 <x-m>\left(-\frac D2,-\frac E2\right)</x-m>，半径 <x-m>r=\frac12\sqrt{D^2+E^2-4F}</x-m>。若右边等于 0，方程只表示一个点 <x-m>\left(-\frac D2,-\frac E2\right)</x-m>，不是圆；若小于 0，没有实点。看到 <x-m>x^2+y^2</x-m> 系数相同且有 <x-m>Dx,Ey</x-m> 项的方程，先配方判断它是不是圆、圆心和半径是什么。</p>
+        <div class="eg"><span class="q">例：求圆心为 <x-m>(1,2)</x-m>、过原点 <x-m>O(0,0)</x-m> 的圆的方程。半径 <x-m>r=|CO|=\sqrt{(1-0)^2+(2-0)^2}=\sqrt5</x-m>，圆方程 <x-m>(x-1)^2+(y-2)^2=5</x-m>。展开为 <x-m>x^2+y^2-2x-4y=0</x-m>，配方检验圆心 <x-m>(1,2)</x-m>、<x-m>r^2=1+4=5</x-m>。</span></div>
+        <p class="note">圆的位置由圆心决定，大小由半径决定；求圆的方程通常用待定系数法：已知圆心坐标和半径用标准式，已知圆过几个点用一般式列方程组，三种条件下三个方程解 <x-m>D,E,F</x-m>。这在 <a href="ch09.html#s1">9.1 直线</a>的方程求法中是同一套待定系数思想。</p>
       </div>
 
       <div class="item">
         <div class="name">直线与圆的位置关系<span class="lbl">判定</span></div>
-        <div class="fml"><x-m>d\gt r\ \text{相离};\qquad d=r\ \text{相切};\qquad d\lt r\ \text{相交}</x-m></div>
+        <p class="note">设圆心 <x-m>C(a,b)</x-m> 到直线 l 的距离为 d，圆半径为 r。比较 d 与 r 的大小，就能判断直线与圆有几个公共点。</p>
+        <table class="tbl">
+          <tr><th>位置关系</th><th>公共点个数</th><th>d 与 r 的关系</th><th>联立方程组的判别式</th></tr>
+          <tr><td>相交</td><td>2 个</td><td><x-m>d\lt r</x-m></td><td><x-m>\Delta\gt0</x-m></td></tr>
+          <tr><td>相切</td><td>1 个</td><td><x-m>d=r</x-m></td><td><x-m>\Delta=0</x-m></td></tr>
+          <tr><td>相离</td><td>0 个</td><td><x-m>d\gt r</x-m></td><td><x-m>\Delta\lt0</x-m></td></tr>
+        </table>
+        <p class="note d">为什么两种判定一致：直线与圆相交，等价于圆心到直线的垂线段（长度 d）小于半径 r；当垂足在圆内时直线穿过圆。若 d=r，直线与圆只有一个公共点；d&gt;r 时没有公共点。联立直线与圆方程消元后得到的一元二次方程，其根的个数就是交点个数，判别式的符号与上述三种情况一致。</p>
+        <p class="note">弦长公式：直线与圆相交于 A、B 两点时，圆心到直线的距离 d、半径 r 与弦长 <x-m>|AB|</x-m> 构成直角三角形（半弦、d、半径）：<x-m>\left(\frac{|AB|}{2}\right)^2+d^2=r^2</x-m>，所以</p>
+        <div class="fml"><x-m>|AB|=2\sqrt{r^2-d^2}</x-m></div>
+        <p class="note">用几何法（点到直线距离公式算 d，再与 r 比较）通常比联立方程快，尤其只问位置关系或弦长时；若题目要交点坐标或涉及其他条件，才联立方程。使用 d 法前注意直线方程要化为一般式，且圆要写成标准式读出圆心和半径。</p>
         <figure class="fig cm">
           <svg class="figsvg circline" data-name="circline" data-geo="49.3,26,335.4,350,-2.3,2.3,-2.5,2.3" data-w="420" data-h="400" data-anim="circline" viewBox="0 0 420 400" width="420" height="400" role="img" aria-label="直线与圆的位置关系"><rect x="0" y="0" width="420" height="400" fill="#ffffff"/><g class="fg"><g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="49.3" y1="193.7" x2="384.7" y2="193.7"/><path class="hd" d="M384.7,193.7 L376.7,190.1 L376.7,197.3 Z" fill="#33465c" stroke="none"/></g>
 <g class="arw" stroke="#33465c" stroke-width="1.10" stroke-linecap="round"><line x1="217" y1="376" x2="217" y2="26"/><path class="hd" d="M217,26 L213.4,34 L220.6,34 Z" fill="#33465c" stroke="none"/></g>
@@ -175,46 +228,83 @@
 <text x="373.8" y="126.4" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="10" fill="#b83a2e" text-anchor="end" dominant-baseline="central" id="cc-lab">d &lt; r 相交</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#33465c"></i>圆（半径 r）</span><span class="lgi"><i class="lgm seg" style="background:#c9d2de"></i>相离 / 相切 / 相交</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>移动中的直线</span><span class="lgi"><i class="lgm dash" style="border-top-color:#b83a2e"></i>圆心到直线的距离 d</span></div>
           <figcaption>图 16　圆心到直线的距离与半径的大小关系，决定了三种位置关系</figcaption>
         </figure>
-        <p class="note">几何法（比较 <x-m>d</x-m> 与 <x-m>r</x-m>）比代数法（联立后看 <x-m>\Delta</x-m>）快，优先用几何法。只有求交点坐标时才必须联立。</p>
-        <div class="fml"><x-m>\text{弦长}\ |AB|=2\sqrt{r^2-d^2}</x-m></div>
-        <p class="note">这是“半径、弦心距、半弦长”构成的直角三角形，勾股定理的直接应用。它是圆里求弦长的唯一公式。</p>
+        <div class="eg"><span class="q">例：直线 <x-m>3x+4y-5=0</x-m> 与圆 <x-m>(x-1)^2+(y-2)^2=4</x-m>。圆心 <x-m>(1,2)</x-m>，半径 r=2。圆心到直线距离 <x-m>d=\frac{|3+8-5|}{5}=\frac65\lt2</x-m>，所以相交。弦长 <x-m>|AB|=2\sqrt{4-\left(\frac65\right)^2}=2\sqrt{\frac{64}{25}}=\frac{16}{5}</x-m>。</span></div>
       </div>
 
       <div class="item">
-        <div class="name">切线方程与切点弦<span class="lbl">公式</span></div>
-        <div class="fml"><x-m>\text{过圆上一点}\ (x_0,y_0):\quad (x_0-a)(x-a)+(y_0-b)(y-b)=r^2</x-m></div>
-        <div class="fml"><x-m>\text{过圆外一点}\ P\ \text{的切点弦}:\quad (x_0-a)(x-a)+(y_0-b)(y-b)=r^2</x-m></div>
-        <p class="note">两个式子形式完全相同，区别在于 <x-m>(x_0,y_0)</x-m> 在圆上还是圆外：在圆上得到切线，在圆外得到两切点连线。这种“把 <x-m>x^2</x-m> 换成 <x-m>x_0x</x-m>”的写法叫替换法则。</p>
-        <p class="note">过圆外一点作切线，切线有两条，先判断斜率是否存在，再设点斜式用 <x-m>d=r</x-m> 求斜率。</p>
+        <div class="name">切线方程与切点弦<span class="lbl">方法</span></div>
+        <p class="note">直线与圆相切，有两个常用入手点：圆心到直线的距离等于半径；或圆心与切点的连线垂直于切线。根据使用哪一个条件，可以得到不同的解法。</p>
+        <p class="note">过圆上一点 <x-m>P(x_0,y_0)</x-m> 的切线：圆 <x-m>x^2+y^2=r^2</x-m>，切点 P 处的半径 OP 斜率（P 不在坐标轴上时）为 <x-m>\frac{y_0}{x_0}</x-m>，切线垂直于 OP，斜率为 <x-m>-\frac{x_0}{y_0}</x-m>，点斜式整理得 <x-m>x_0x+y_0y=r^2</x-m>。这个结论对 P 在坐标轴上也成立（此时 <x-m>x_0=0</x-m> 或 <x-m>y_0=0</x-m>，直接得水平或竖直线）。对一般圆 <x-m>(x-a)^2+(y-b)^2=r^2</x-m>，过圆上一点 <x-m>P(x_0,y_0)</x-m> 的切线为 <x-m>(x_0-a)(x-a)+(y_0-b)(y-b)=r^2</x-m>。</p>
+        <p class="note">过圆外一点 <x-m>Q(x_1,y_1)</x-m> 作圆的切线：一般有两条。设切线斜率 k（先检查斜率是否存在），写成点斜式 <x-m>y-y_1=k(x-x_1)</x-m>，用圆心到直线距离等于 r 列方程，解出 k；若二次方程只有一个解，说明另一条切线是竖直的，别漏。也可以设切点 <x-m>P(x_0,y_0)</x-m>，联立 P 在圆上与 OP⊥QP 两个条件解切点。</p>
+        <p class="note">切点弦方程：过圆外一点 <x-m>Q(x_1,y_1)</x-m> 作圆的两条切线，切点分别为 A、B，则过 A、B 的直线（切点弦）方程为 <x-m>x_1x+y_1y=r^2</x-m>（对圆 <x-m>x^2+y^2=r^2</x-m>；一般圆相应替换）。它看起来和过圆上一点的切线方程形式相同，但这里的 <x-m>(x_1,y_1)</x-m> 是把 Q 代入左边得到的法线方向，意义是两切点都满足这个一次方程，因此两点确定这条直线。</p>
+        <div class="eg"><span class="q">例：求过点 <x-m>Q(3,0)</x-m> 且与圆 <x-m>x^2+y^2=1</x-m> 相切的直线方程。设切线斜率 k，方程 <x-m>y=k(x-3)</x-m>，即 <x-m>kx-y-3k=0</x-m>。圆心到直线距离 <x-m>\frac{|{-3k}|}{\sqrt{k^2+1}}=1</x-m>，平方得 <x-m>9k^2=k^2+1</x-m>，<x-m>8k^2=1</x-m>，<x-m>k=\pm\frac{1}{2\sqrt2}=\pm\frac{\sqrt2}4</x-m>。所以两条切线为 <x-m>y=\pm\frac{\sqrt2}4(x-3)</x-m>。竖直直线 <x-m>x=3</x-m> 到圆心距离为 3，不相切，没有漏解。</span></div>
+        <p class="note">切线问题中“斜率是否存在”一定要先讨论。若设斜率的二次方程解出两个 k，说明两条切线都不竖直；若只解出一个 k，别忘了检查竖直直线 <x-m>x=x_1</x-m>。切线与半径垂直的依据是圆的切线定义；圆与直线相切的位置关系判定见上一张卡片。</p>
       </div>
 
       <div class="item">
         <div class="name">圆与圆的位置关系<span class="lbl">判定</span></div>
-        <div class="fml"><x-m>|r_1-r_2|\lt d\lt r_1+r_2\ \text{相交};\quad d=r_1+r_2\ \text{外切};\quad d=|r_1-r_2|\ \text{内切}</x-m></div>
-        <p class="note">两圆方程相减得到的是公共弦所在直线（<x-m>d\gt|r_1-r_2|</x-m> 时）或公切线（相切时）。这一招在“求公共弦长”时最省事。</p>
-        <p class="note">完整的位置关系有五种：外离、外切、相交、内切、内含。判断只用两个量——圆心距 <x-m>d</x-m> 与半径和、半径差。外离是 <x-m>d\gt r_1+r_2</x-m>，内含是 <x-m>d\lt|r_1-r_2|</x-m>，中间的三种就是上面那条式子。</p>
-        <div class="eg"><span class="q">例：<x-m>x^2+y^2=4</x-m> 与 <x-m>(x-3)^2+y^2=1</x-m>。圆心距 <x-m>d=3</x-m>，半径和 <x-m>2+1=3</x-m>，故两圆外切，恰有一个公共点。</span></div>
+        <p class="note">两个圆的位置关系由圆心距 d 与两半径 <x-m>r_1,r_2</x-m> 的大小决定。设两圆圆心距为 d：</p>
+        <table class="tbl">
+          <tr><th>关系</th><th>条件</th><th>公共点个数</th></tr>
+          <tr><td>外离</td><td><x-m>d\gt r_1+r_2</x-m></td><td>0</td></tr>
+          <tr><td>外切</td><td><x-m>d=r_1+r_2</x-m></td><td>1</td></tr>
+          <tr><td>相交</td><td><x-m>|r_1-r_2|\lt d\lt r_1+r_2</x-m></td><td>2</td></tr>
+          <tr><td>内切</td><td><x-m>d=|r_1-r_2|</x-m></td><td>1</td></tr>
+          <tr><td>内含</td><td><x-m>d\lt|r_1-r_2|</x-m></td><td>0（重合是特殊情况）</td></tr>
+        </table>
+        <p class="note d">这些条件来自三角形三边关系：两圆相交时，两个圆心和交点构成三角形，三边为 <x-m>r_1,r_2,d</x-m>，三角形两边之和大于第三边、两边之差小于第三边，恰好给出 <x-m>|r_1-r_2|\lt d\lt r_1+r_2</x-m>；取等号时三点共线，两圆相切。</p>
+        <p class="note">两圆相交时，公共弦所在直线的方程可以用两个圆的一般方程相减得到：<x-m>C_1:x^2+y^2+D_1x+E_1y+F_1=0</x-m>，<x-m>C_2:x^2+y^2+D_2x+E_2y+F_2=0</x-m>，相减消去二次项得 <x-m>(D_1-D_2)x+(E_1-E_2)y+(F_1-F_2)=0</x-m>，这就是两圆公共弦所在直线（或根轴）的方程。若两圆相切，这条直线就是公切线在切点处的切线。</p>
+        <div class="eg"><span class="q">例：<x-m>C_1:x^2+y^2-4x=0</x-m>（圆心 <x-m>(2,0)</x-m>，r=2）与 <x-m>C_2:x^2+y^2-2y=0</x-m>（圆心 <x-m>(0,1)</x-m>，r=1）。圆心距 <x-m>d=\sqrt{(2-0)^2+(0-1)^2}=\sqrt5</x-m>，而 <x-m>|r_1-r_2|=1\lt\sqrt5\lt3=r_1+r_2</x-m>，所以两圆相交。两式相减得 <x-m>-4x+2y=0</x-m>，即 <x-m>y=2x</x-m>，这是公共弦所在直线。</span></div>
+        <p class="note">圆与圆的位置关系、直线与圆的位置关系都是“距离与半径比较”，和后面圆锥曲线中“联立方程判别式”的思路一脉相承。圆的一般方程配方与一元二次方程配方相似，见 <a href="ch01.html#s4">1.4 一元二次不等式</a>。</p>
       </div>
 
-      <h3 class="sec" id="s3">9.3 椭圆</h3>
-
       <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{9}=1</x-m>，求 <x-m>a,b,c</x-m>、焦点坐标与离心率。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>\frac{x^2}{25}+\frac{y^2}{9}=1</x-m></div><div class="ar"><i></i><span>读标准式</span><span class="why">分母大的对应 a，对应长轴方向</span></div><div class="cl"><x-m>a^2=25</x-m>，<x-m>b^2=9</x-m>，即 <x-m>a=5</x-m>，<x-m>b=3</x-m></div><div class="ar"><i></i><span>求 c</span><span class="why">椭圆里 a² = b² + c²，所以 c 最小</span></div><div class="cl"><x-m>c^2=25-9=16\Rightarrow c=4</x-m></div><div class="ar"><i></i><span>定焦点位置</span><span class="why">长轴在 x 轴，焦点就在 x 轴上</span></div><div class="cl">焦点 <x-m>(\pm 4,0)</x-m></div><div class="ar"><i></i><span>求离心率</span><span class="why">e = c / a，椭圆中 e < 1</span></div><div class="cl"><x-m>e=\frac45</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该椭圆的通径长。</div><div class="qt-a"><div class="calc"><div class="cl">解：求通径长</div><div class="ar"><i></i><span>认通径</span><span class="why">通径是过焦点且垂直于长轴的弦，是焦点弦中最短的一条</span></div><div class="cl">通径 <x-m>=\frac{2b^2}{a}</x-m></div><div class="ar"><i></i><span>代入</span><span class="why">b² = 9，a = 5</span></div><div class="cl"><x-m>=\frac{18}{5}</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>点 <x-m>P</x-m> 在椭圆上，<x-m>|PF_1|=2</x-m>，求 <x-m>|PF_2|</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：点 P 在椭圆上，<x-m>|PF_1|=2</x-m></div><div class="ar"><i></i><span>用椭圆定义</span><span class="why">椭圆上任意一点到两焦点距离之和恒等于 2a</span></div><div class="cl"><x-m>|PF_1|+|PF_2|=2a=10</x-m></div><div class="ar"><i></i><span>代入</span><span class="why">已知一条，另一条直接减</span></div><div class="cl"><x-m>|PF_2|=10-2=8</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该椭圆上的点到焦点距离的取值范围。</div><div class="qt-a"><div class="calc"><div class="cl">解：椭圆上点到焦点距离的取值范围</div><div class="ar"><i></i><span>用焦半径公式</span><span class="why">|PF| = a ± ex₀，e 与 x₀ 共同决定</span></div><div class="cl"><x-m>|PF|=a\pm ex_0</x-m>，<x-m>x_0\in[-5,5]</x-m></div><div class="ar"><i></i><span>取端点</span><span class="why">x₀ 取到两端时距离取到最值，即顶点到焦点</span></div><div class="cl"><x-m>a-c=1</x-m>，<x-m>a+c=9</x-m></div><div class="ar"><i></i><span>写范围</span><span class="why">距离连续变化，取满闭区间</span></div><div class="cl"><x-m>[1,9]</x-m></div></div></div></div>
-</details>
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求圆心为 <x-m>C(1,2)</x-m> 且经过原点 O 的圆的方程。</div><div class="qt-a">
+          <p class="st">半径等于圆心到圆上一点的距离。</p>
+          <div class="calc">
+            <div class="cl"><x-m>r=|CO|=\sqrt{(1-0)^2+(2-0)^2}=\sqrt5</x-m></div>
+            <div class="ar"><i></i><span>两点距离公式</span></div>
+            <div class="cl"><x-m>(x-1)^2+(y-2)^2=5</x-m></div>
+            <div class="ar"><i></i><span>标准方程</span><span class="why">圆心 (1,2)，半径平方 5</span></div>
+          </div>
+          <p class="st">展开为 <x-m>x^2+y^2-2x-4y=0</x-m>，可作为一般式答案。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断直线 <x-m>3x+4y-5=0</x-m> 与圆 <x-m>(x-1)^2+(y-2)^2=4</x-m> 的位置关系，若相交求弦长。</div><div class="qt-a">
+          <p class="st">圆心 <x-m>(1,2)</x-m>，半径 <x-m>r=2</x-m>。点到直线距离 <x-m>d=\frac{|3+8-5|}{5}=\frac65</x-m>。</p>
+          <p class="st">因为 <x-m>d\lt r</x-m>，相交。弦长 <x-m>2\sqrt{r^2-d^2}=2\sqrt{4-\frac{36}{25}}=2\cdot\frac85=\frac{16}{5}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求过点 <x-m>Q(3,0)</x-m> 且与圆 <x-m>x^2+y^2=1</x-m> 相切的直线方程。</div><div class="qt-a">
+          <p class="st">设切线 <x-m>y=k(x-3)</x-m>（先设斜率存在），圆心到切线的距离等于半径：</p>
+          <p class="st"><x-m>\frac{|{-3k}|}{\sqrt{k^2+1}}=1\Rightarrow 9k^2=k^2+1\Rightarrow k=\pm\frac{\sqrt2}4</x-m>。</p>
+          <p class="st">两条切线为 <x-m>y=\frac{\sqrt2}4(x-3)</x-m> 与 <x-m>y=-\frac{\sqrt2}4(x-3)</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>判断圆 <x-m>C_1:x^2+y^2-4x=0</x-m> 与圆 <x-m>C_2:x^2+y^2-2y=0</x-m> 的位置关系，并求公共弦所在直线。</div><div class="qt-a">
+          <p class="st"><x-m>C_1</x-m> 配方 <x-m>(x-2)^2+y^2=4</x-m>，圆心 <x-m>(2,0)</x-m>，半径 2；<x-m>C_2</x-m> 配方 <x-m>x^2+(y-1)^2=1</x-m>，圆心 <x-m>(0,1)</x-m>，半径 1。</p>
+          <p class="st">圆心距 <x-m>d=\sqrt{2^2+(-1)^2}=\sqrt5</x-m>，满足 <x-m>|2-1|\lt\sqrt5\lt3</x-m>，两圆相交。</p>
+          <p class="st">两圆方程相减：<x-m>-4x+2y=0</x-m>，即公共弦所在直线 <x-m>y=2x</x-m>。</p>
+        </div></div>
+      </details>
 
-      
-
-      
+      <h3 class="sec" id="s3">9.3 椭圆</h3>
+      <p class="note">用一把图钉固定在两点，套上一根绳子，用笔拉紧绳子画一圈，笔尖的轨迹就是一个椭圆：到两个固定点（焦点）的距离之和保持不变。行星绕太阳运行的轨道、鸡蛋的轮廓都可以近似看成椭圆。这一节从这个几何定义出发，在坐标系中推出它的标准方程，再讲清 a、b、c、e 各表示什么以及它们之间的关系。</p>
 
       <div class="item">
-        <div class="name">定义与标准方程<span class="lbl">核心</span></div>
-        <div class="fml"><x-m>|PF_1|+|PF_2|=2a\gt|F_1F_2|=2c</x-m></div>
-        <div class="fml"><x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\ (a\gt b\gt 0),\qquad a^2=b^2+c^2,\qquad e=\frac ca\in(0,1)</x-m></div>
-        <p class="note">定义中 <x-m>2a\gt 2c</x-m> 不能取等：取等时轨迹退化为线段 <x-m>F_1F_2</x-m>；小于时不存在。标准方程的前提是焦点在 <x-m>x</x-m> 轴上；若焦点在 <x-m>y</x-m> 轴上，则 <x-m>y^2</x-m> 下面的分母更大。</p>
+        <div class="name">椭圆的定义与标准方程<span class="lbl">核心</span></div>
+        <p class="note">平面内与两个定点 <x-m>F_1,F_2</x-m> 的距离之和等于常数（大于 <x-m>|F_1F_2|</x-m>）的点的轨迹叫椭圆，两个定点叫焦点，两焦点间的距离叫焦距。</p>
+        <div class="fml"><x-m>|PF_1|+|PF_2|=2a\qquad(2a\gt|F_1F_2|=2c\gt0)</x-m></div>
+        <p class="note">由 <x-m>2a\gt2c</x-m> 得 <x-m>a\gt c\gt0</x-m>。如果 <x-m>2a=2c</x-m>，点到两焦点的距离之和刚好等于两点间距离，这样的点只能在线段 <x-m>F_1F_2</x-m> 上，轨迹退化为线段，不是椭圆；如果 <x-m>2a\lt2c</x-m>，由三角形两边之和大于第三边，找不到这样的点，轨迹不存在。</p>
+        <p class="note d">标准方程怎么推出来：取两个焦点在 x 轴上、关于原点对称：<x-m>F_1(-c,0)</x-m>，<x-m>F_2(c,0)</x-m>，椭圆上任意点 <x-m>P(x,y)</x-m>。由定义 <x-m>\sqrt{(x+c)^2+y^2}+\sqrt{(x-c)^2+y^2}=2a</x-m>。先把一个根式移到右边，再两边平方，整理后再平方一次，并用 <x-m>a^2-c^2=b^2</x-m> 换元，得到 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m>。反过来，从这个方程就能验证椭圆上任意点满足 <x-m>|PF_1|+|PF_2|=2a</x-m>，所以方程与定义等价。推导过程较长，但核心是两次平方消去根号和 <x-m>a^2-c^2</x-m> 换元。</p>
+        <div class="fml"><x-m>\text{焦点在 x 轴：}\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\quad(a\gt b\gt0,\ c^2=a^2-b^2)</x-m></div>
+        <div class="fml"><x-m>\text{焦点在 y 轴：}\frac{y^2}{a^2}+\frac{x^2}{b^2}=1\quad(a\gt b\gt0,\ c^2=a^2-b^2)</x-m></div>
+        <p class="note">判断焦点在哪条轴上，看方程中哪个分母大：分母大的对应坐标轴就是长轴所在轴，也就是焦点所在的轴。例如 <x-m>\frac{x^2}{25}+\frac{y^2}{16}=1</x-m> 中 <x-m>25\gt16</x-m>，a=5，b=4，c=3，焦点在 x 轴 <x-m>(\pm3,0)</x-m>；<x-m>\frac{y^2}{25}+\frac{x^2}{16}=1</x-m> 中焦点在 y 轴 <x-m>(0,\pm3)</x-m>。不要只看 x 或 y 写在前面。</p>
+        <div class="eg"><span class="q">例：椭圆的焦点为 <x-m>(0,\pm3)</x-m>，且椭圆经过点 <x-m>(0,5)</x-m>，求标准方程。焦点在 y 轴，设 <x-m>\frac{y^2}{a^2}+\frac{x^2}{b^2}=1</x-m>。顶点 <x-m>(0,5)</x-m> 给出 <x-m>a=5</x-m>，又 <x-m>c=3</x-m>，所以 <x-m>b^2=a^2-c^2=25-9=16</x-m>，方程为 <x-m>\frac{y^2}{25}+\frac{x^2}{16}=1</x-m>。</span></div>
+        <p class="note">椭圆的定义和标准方程是后面性质的源头：所有“焦点”“距离和”“a,b,c”之间的关系都从这里出。焦点三角形问题见本节的下一节内容，它把定义、余弦定理和面积公式连在一起。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">椭圆的几何性质<span class="lbl">性质</span></div>
+        <p class="note">以焦点在 x 轴的标准方程 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\ (a\gt b\gt0)</x-m> 为例，直接从方程和图形读出性质。</p>
         <figure class="fig cm">
           <svg class="figsvg ellipse" data-name="ellipse" data-geo="36,40.5,412,280.9,-4.4,4.4,-3,3" data-w="470" data-h="360" data-anim="ellipse" viewBox="0 0 470 360" width="470" height="360" role="img" aria-label="椭圆与焦半径"><rect x="0" y="0" width="470" height="360" fill="#ffffff"/><g class="fg"><line x1="54.7" y1="321.5" x2="54.7" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
 <line x1="101.5" y1="321.5" x2="101.5" y2="40.5" stroke="#dfe6ef" stroke-width="1"/>
@@ -279,64 +369,76 @@
 <text x="300.2" y="83.9" font-family="'Times New Roman',Times,serif" font-size="12" fill="#22303f" text-anchor="start" dominant-baseline="central" font-style="italic" id="el-lab-p">P</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>椭圆</span><span class="lgi"><i class="lgm dot" style="background:#b83a2e"></i>焦点 F₁ / F₂</span><span class="lgi"><i class="lgm seg" style="background:#b83a2e"></i>焦半径</span><span class="lgi"><i class="lgm ring" style="border-color:#22303f"></i>动点 P</span></div>
           <figcaption>图 17　椭圆：到两焦点距离之和恒为 <x-m>2a</x-m>，<x-m>c^2=a^2-b^2</x-m></figcaption>
         </figure>
-        <p class="note">离心率刻画“扁”的程度：<x-m>e\to 0</x-m> 越接近圆，<x-m>e\to 1</x-m> 越扁。求离心率的通法是列一个只含 <x-m>a,c</x-m> 的齐次方程，再解 <x-m>\frac ca</x-m>。</p>
-        <details class="deriv">
-          <summary>推导与依据</summary>
-          <p class="note">从几何定义到标准方程只有一步：移项平方两次。b² = a² − c² 不是额外规定，而是化简过程中自然冒出来的。</p>
-          <div class="calc">
-            <div class="cl">起点：<x-m>|PF_1|+|PF_2|=2a</x-m>，焦点 <x-m>F_1(-c,0)</x-m>、<x-m>F_2(c,0)</x-m></div>
-            <div class="ar"><i></i><span>写成距离式</span><span class="why">用两点距离公式把两个绝对值展开</span></div>
-            <div class="cl"><x-m>\sqrt{(x+c)^2+y^2}+\sqrt{(x-c)^2+y^2}=2a</x-m></div>
-            <div class="ar"><i></i><span>移项再平方</span><span class="why">把一根根号单独留在一边，平方后另一根仍在，但可控</span></div>
-            <div class="cl"><x-m>a^2-cx=a\sqrt{(x-c)^2+y^2}</x-m></div>
-            <div class="ar"><i></i><span>再平方一次</span><span class="why">第二次平方后根号消失，得到含 x²、y² 的多项式</span></div>
-            <div class="cl"><x-m>(a^2-c^2)x^2+a^2y^2=a^2(a^2-c^2)</x-m></div>
-            <div class="ar"><i></i><span>发现多余常数</span><span class="why">a²−c² 这个组合反复出现，给它起名 b² 能让式子变简单</span></div>
-            <div class="cl">令 <x-m>b^2=a^2-c^2</x-m></div>
-            <div class="ar"><i></i><span>整理</span><span class="why">两边同除 a²b² 即得标准形式</span></div>
-            <div class="cl"><x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m></div>
-            <div class="ar"><i></i><span>看 b 的几何意义</span><span class="why">令 x = 0 得 y = ±b，所以 b 是短半轴，且 b² = a² − c²</span></div>
-            <div class="cl">b 是短半轴，<x-m>a^2=b^2+c^2</x-m></div>
-          </div>
-          <p class="note">这就是为什么 2a 必须大于 2c：只有 a &gt; c 时 a² − c² 才是正数，才能定义 b。取等时 b = 0，椭圆退化成线段；小于时 b² 为负，轨迹不存在。定义里那个不等式不是谨慎，是方程要有实数解的前提。</p>
-        </details>
+        <table class="tbl">
+          <tr><th style="width:22%">性质</th><th>结论</th><th>由来</th></tr>
+          <tr><td>范围</td><td><x-m>-a\le x\le a</x-m>，<x-m>-b\le y\le b</x-m></td><td>由 <x-m>\frac{x^2}{a^2}\le1</x-m>、<x-m>\frac{y^2}{b^2}\le1</x-m></td></tr>
+          <tr><td>对称性</td><td>关于 x 轴、y 轴、原点对称</td><td>把 <x-m>x\to-x</x-m> 或 <x-m>y\to-y</x-m> 代入方程不变</td></tr>
+          <tr><td>顶点</td><td><x-m>(\pm a,0)</x-m>、<x-m>(0,\pm b)</x-m></td><td>令 <x-m>y=0</x-m> 或 <x-m>x=0</x-m> 解出</td></tr>
+          <tr><td>长轴、短轴</td><td>长轴长 <x-m>2a</x-m>，短轴长 <x-m>2b</x-m></td><td>横向、纵向最大宽度</td></tr>
+          <tr><td>焦点</td><td><x-m>(\pm c,0)</x-m>，<x-m>c^2=a^2-b^2</x-m></td><td>由定义推导时的换元关系</td></tr>
+          <tr><td>离心率</td><td><x-m>e=\frac ca\in(0,1)</x-m></td><td>c 与 a 的比，a 不变时 e 越大，c 越大、b 越小</td></tr>
+        </table>
+        <p class="note">离心率 <x-m>e=\frac ca</x-m> 描述椭圆的“扁”的程度：由 <x-m>c^2=a^2-b^2</x-m> 得 <x-m>b^2=a^2(1-e^2)</x-m>。当 e 接近 0 时 <x-m>c</x-m> 接近 0，两焦点几乎重合，椭圆接近圆；当 e 接近 1 时 <x-m>b</x-m> 相对 <x-m>a</x-m> 很小，椭圆很扁。e=0 时两焦点重合，a=b，方程变成圆，但通常不把圆叫椭圆。</p>
+        <p class="note">如果焦点在 y 轴，性质表把 x、y 对换：焦点 <x-m>(0,\pm c)</x-m>，顶点 <x-m>(0,\pm a)</x-m>、<x-m>(\pm b,0)</x-m>，范围 <x-m>-b\le x\le b</x-m>、<x-m>-a\le y\le a</x-m>。</p>
+        <div class="eg"><span class="q">例：椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{9}=1</x-m> 中 <x-m>a=5,b=3</x-m>，<x-m>c=\sqrt{25-9}=4</x-m>。焦点 <x-m>(\pm4,0)</x-m>，长轴长 10，短轴长 6，离心率 <x-m>e=\frac45</x-m>。<br>若方程改成 <x-m>25x^2+16y^2=400</x-m>，先除以 400 化为标准式 <x-m>\frac{x^2}{16}+\frac{y^2}{25}=1</x-m>，此时 <x-m>a=5</x-m> 对应 y，焦点在 y 轴 <x-m>(0,\pm3)</x-m>，<x-m>e=\frac35</x-m>。先化标准式再读数。</span></div>
+        <p class="note">椭圆的几何性质与圆的性质（<a href="ch09.html#s2">9.2 圆</a>）相对照：圆是特殊椭圆（a=b, c=0），所以圆多了“半径处处相等、切线垂直半径”等性质，椭圆则用两个焦点和离心率刻画。</p>
       </div>
 
       <div class="item">
-        <div class="name">椭圆的几何性质<span class="lbl">性质</span></div>
-        <table class="tbl">
-          <tr><th>项目</th><th>表达式</th></tr>
-          <tr><td>范围</td><td><x-m>-a\le x\le a,\ -b\le y\le b</x-m></td></tr>
-          <tr><td>对称性</td><td>关于两坐标轴、原点对称</td></tr>
-          <tr><td>顶点</td><td><x-m>(\pm a,0),(0,\pm b)</x-m></td></tr>
-          <tr><td>长轴 / 短轴</td><td><x-m>2a</x-m> / <x-m>2b</x-m></td></tr>
-          <tr><td>通径</td><td><x-m>\frac{2b^2}{a}</x-m>（过焦点垂直于长轴的弦）</td></tr>
-          <tr><td>焦半径</td><td><x-m>|PF_1|=a+ex_0,\ |PF_2|=a-ex_0</x-m></td></tr>
-          <tr><td>焦点三角形面积</td><td><x-m>S=b^2\tan\frac{\theta}{2}</x-m>（<x-m>\theta=\angle F_1PF_2</x-m>）</td></tr>
-        </table>
-        <p class="note">焦半径公式来自椭圆的第二定义（到焦点距离与到准线距离之比为 <x-m>e</x-m>）。焦点三角形面积公式可由余弦定理加面积公式推出，是选择填空题的常用捷径。</p>
-        <p class="note d">把 <x-m>|PF_2|=a-ex_0</x-m> 推一遍：右准线是 <x-m>x=\frac{a^2}{c}</x-m>，点 <x-m>P(x_0,y_0)</x-m> 到它的距离是 <x-m>\frac{a^2}{c}-x_0</x-m>。第二定义说这个距离乘 <x-m>e</x-m> 就是 <x-m>|PF_2|</x-m>，于是 <x-m>|PF_2|=\frac{c}{a}\left(\frac{a^2}{c}-x_0\right)=a-ex_0</x-m>。左边的焦点同理得到 <x-m>a+ex_0</x-m>，两个加起来正好 <x-m>2a</x-m>，这既是验算，也是定义本身。</p>
+        <div class="name">焦点三角形与焦半径<span class="lbl">拓展</span></div>
+        <p class="note">设 P 是椭圆 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m> 上一点，<x-m>F_1,F_2</x-m> 为左右焦点。由定义立刻有 <x-m>|PF_1|+|PF_2|=2a</x-m>。如果设 P 的横坐标为 <x-m>x_0</x-m>，离心率 <x-m>e=\frac ca</x-m>，还可以得到焦半径公式：<x-m>|PF_1|=a+ex_0</x-m>，<x-m>|PF_2|=a-ex_0</x-m>（焦点在 x 轴时；焦点在 y 轴时把 <x-m>x_0</x-m> 换成 <x-m>y_0</x-m>）。</p>
+        <p class="note d">焦半径公式的由来：由距离公式平方后利用椭圆方程消去 <x-m>y_0^2</x-m>，得到 <x-m>(a+ex_0)^2</x-m> 的完全平方形式，再由 <x-m>|x_0|\le a</x-m> 知 <x-m>a+ex_0\ge0</x-m>，开方取正。推导的关键是 <x-m>\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}=1</x-m> 和 <x-m>c^2=a^2-b^2</x-m>。做题时若记不清公式，可以直接用定义 <x-m>|PF_1|+|PF_2|=2a</x-m> 结合其中一个距离求另一个。</p>
+        <p class="note">焦点三角形面积有一个常用结论：若 <x-m>\angle F_1PF_2=\theta</x-m>，则 <x-m>S_{\triangle PF_1F_2}=b^2\tan\frac\theta2</x-m>。</p>
+        <p class="note d">推导：设 <x-m>m=|PF_1|</x-m>，<x-m>n=|PF_2|</x-m>，则 <x-m>m+n=2a</x-m>。在三角形 <x-m>PF_1F_2</x-m> 中，由余弦定理 <x-m>4c^2=m^2+n^2-2mn\cos\theta=(m+n)^2-2mn(1+\cos\theta)=4a^2-2mn(1+\cos\theta)</x-m>。移项得 <x-m>mn(1+\cos\theta)=2(a^2-c^2)=2b^2</x-m>，所以 <x-m>mn=\frac{2b^2}{1+\cos\theta}</x-m>。三角形面积 <x-m>S=\frac12 mn\sin\theta=\frac{b^2\sin\theta}{1+\cos\theta}=b^2\tan\frac\theta2</x-m>，最后一个等号用了半角公式 <x-m>\frac{\sin\theta}{1+\cos\theta}=\tan\frac\theta2</x-m>（见 <a href="ch04.html#s4">4.4 和差倍半与辅助角</a>）。</p>
+        <div class="eg"><span class="q">例：椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{16}=1</x-m> 中 <x-m>a=5,b=4,c=3</x-m>。若 P 在椭圆上且 <x-m>\angle F_1PF_2=60^\circ</x-m>，则 <x-m>S=b^2\tan30^\circ=16\cdot\frac{\sqrt3}3=\frac{16\sqrt3}{3}</x-m>。<br>若 P 的横坐标 <x-m>x_0=3</x-m>，则 <x-m>e=\frac35</x-m>，<x-m>|PF_1|=a+ex_0=5+\frac35\cdot3=\frac{34}{5}</x-m>，<x-m>|PF_2|=a-ex_0=\frac{16}{5}</x-m>，和为 10，符合定义。</span></div>
+        <p class="note">焦点三角形是椭圆定义与余弦定理、面积公式的综合，考试中常以选择、填空出现；如果题目只问焦半径之和，直接用定义最快，不必套公式。椭圆与余弦定理的结合见 <a href="ch04.html#s6">4.6 解三角形</a>。</p>
       </div>
-
-      <h3 class="sec" id="s4">9.4 双曲线</h3>
 
       <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>双曲线 <x-m>\frac{x^2}{4}-\frac{y^2}{5}=1</x-m>，求 <x-m>a,b,c</x-m>、焦点、离心率与渐近线。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>\frac{x^2}{4}-\frac{y^2}{5}=1</x-m></div><div class="ar"><i></i><span>读标准式</span><span class="why">双曲线中正项决定实轴方向，这里正项在 x² 上</span></div><div class="cl"><x-m>a^2=4</x-m>，<x-m>b^2=5</x-m>，即 <x-m>a=2</x-m>，<x-m>b=\sqrt5</x-m></div><div class="ar"><i></i><span>求 c</span><span class="why">双曲线里 c² = a² + b²，c 最大，与椭圆相反</span></div><div class="cl"><x-m>c^2=4+5=9\Rightarrow c=3</x-m></div><div class="ar"><i></i><span>定焦点</span><span class="why">实轴在 x 轴，焦点就在 x 轴</span></div><div class="cl">焦点 <x-m>(\pm 3,0)</x-m></div><div class="ar"><i></i><span>求离心率</span><span class="why">双曲线 e > 1，这里 3/2 符合</span></div><div class="cl"><x-m>e=\frac32</x-m></div><div class="ar"><i></i><span>写渐近线</span><span class="why">渐近线 y = ±(b/a)x，只由 a、b 决定</span></div><div class="cl"><x-m>y=\pm\frac{\sqrt5}{2}x</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该双曲线的实轴长与虚轴长。</div><div class="qt-a"><div class="calc"><div class="cl">解：求实轴长与虚轴长</div><div class="ar"><i></i><span>直接读</span><span class="why">实轴 2a、虚轴 2b，注意是两倍不是一半</span></div><div class="cl">实轴 <x-m>2a=4</x-m>，虚轴 <x-m>2b=2\sqrt5</x-m></div><div class="ar"><i></i><span>判焦点位置</span><span class="why">看哪个平方项带正号，正项在哪轴焦点就在哪轴</span></div><div class="cl">正项在 x²，焦点在 x 轴</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求等轴双曲线 <x-m>x^2-y^2=4</x-m> 的离心率与渐近线。</div><div class="qt-a"><div class="calc"><div class="cl">解：等轴双曲线 <x-m>x^2-y^2=4</x-m></div><div class="ar"><i></i><span>化成标准式</span><span class="why">右边要化成 1，两边同除以 4</span></div><div class="cl"><x-m>\frac{x^2}{4}-\frac{y^2}{4}=1</x-m>，即 <x-m>a=b=2</x-m></div><div class="ar"><i></i><span>求 c</span><span class="why">c² = a² + b² = 8</span></div><div class="cl"><x-m>c=2\sqrt2</x-m></div><div class="ar"><i></i><span>求离心率</span><span class="why">e = c/a，等轴双曲线的 e 恒为 √2</span></div><div class="cl"><x-m>e=\sqrt2</x-m></div><div class="ar"><i></i><span>写渐近线</span><span class="why">a = b 时渐近线互相垂直，为 y = ±x</span></div><div class="cl"><x-m>y=\pm x</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求以 <x-m>y=\pm 2x</x-m> 为渐近线且过点 <x-m>(1,3)</x-m> 的双曲线方程。</div><div class="qt-a"><div class="calc"><div class="cl">解：渐近线 y = ±2x，过点 (1,3)</div><div class="ar"><i></i><span>设方程</span><span class="why">以 y = ±(b/a)x 为渐近线时，可设成 (b/a)²x² − y² = λ 的形式</span></div><div class="cl">设 <x-m>4x^2-y^2=\lambda</x-m>（λ ≠ 0）</div><div class="ar"><i></i><span>代点求 λ</span><span class="why">用过的点确定 λ 的值与符号</span></div><div class="cl"><x-m>4-9=-5</x-m>，即 <x-m>\lambda=-5</x-m></div><div class="ar"><i></i><span>化成标准式</span><span class="why">λ 为负说明焦点在 y 轴</span></div><div class="cl"><x-m>\frac{y^2}{5}-\frac{4x^2}{5}=1</x-m></div></div></div></div>
-</details>
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求椭圆 <x-m>25x^2+16y^2=400</x-m> 的长轴长、短轴长、焦点坐标和离心率。</div><div class="qt-a">
+          <p class="st">先把方程化为标准式，再读数。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\frac{x^2}{16}+\frac{y^2}{25}=1</x-m></div>
+            <div class="ar"><i></i><span>两边除以 400</span><span class="why">化成标准形式</span></div>
+            <div class="cl"><x-m>a=5,\ b=4,\ c=\sqrt{25-16}=3</x-m></div>
+            <div class="ar"><i></i><span>分母大的 25 在 y² 下</span><span class="why">焦点在 y 轴</span></div>
+            <div class="cl">长轴长 <x-m>10</x-m>，短轴长 <x-m>8</x-m>，焦点 <x-m>(0,\pm3)</x-m>，<x-m>e=\frac35</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{9}=1</x-m> 上一点 P 到一个焦点的距离为 4，求 P 到另一个焦点的距离。</div><div class="qt-a">
+          <p class="st">由椭圆定义，P 到两焦点距离之和等于 <x-m>2a=10</x-m>。</p>
+          <p class="st">所以另一个距离为 <x-m>10-4=6</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>椭圆 <x-m>\frac{x^2}{25}+\frac{y^2}{16}=1</x-m> 上一点 P 满足 <x-m>\angle F_1PF_2=60^\circ</x-m>，求三角形 <x-m>PF_1F_2</x-m> 的面积。</div><div class="qt-a">
+          <p class="st">这里 <x-m>a=5,b=4</x-m>。由焦点三角形面积公式 <x-m>S=b^2\tan\frac\theta2</x-m>，θ=60°：</p>
+          <p class="st"><x-m>S=16\tan30^\circ=\frac{16\sqrt3}{3}</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知椭圆的一个焦点为 <x-m>(2,0)</x-m>，离心率为 <x-m>\frac23</x-m>，求它的标准方程。</div><div class="qt-a">
+          <p class="st">焦点在 x 轴，设标准方程为 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m>。由 <x-m>c=2</x-m>，<x-m>e=\frac ca=\frac23</x-m> 得 <x-m>a=3</x-m>。</p>
+          <p class="st">于是 <x-m>b^2=a^2-c^2=9-4=5</x-m>，椭圆方程 <x-m>\frac{x^2}{9}+\frac{y^2}{5}=1</x-m>。</p>
+        </div></div>
+      </details>
 
-      
-
-      
+      <h3 class="sec" id="s4">9.4 双曲线</h3>
+      <p class="note">把椭圆定义中的“距离之和”改为“距离之差的绝对值”，轨迹就变成双曲线：到两个定点距离之差的绝对值保持为常数。双曲线有两条分支，分别向左右（或上下）无限延伸，中间有两条越来越接近的直线，叫渐近线。这一节同样从定义推出方程，再讨论渐近线和离心率。</p>
 
       <div class="item">
-        <div class="name">定义与标准方程<span class="lbl">核心</span></div>
-        <div class="fml"><x-m>\big||PF_1|-|PF_2|\big|=2a\lt|F_1F_2|=2c</x-m></div>
-        <div class="fml"><x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\qquad c^2=a^2+b^2,\qquad e=\frac ca\gt 1</x-m></div>
-        <p class="note">和椭圆唯一的实质差别：这里是“差的绝对值”，且 <x-m>c^2=a^2+b^2</x-m>（加号）。绝对值不能丢，否则只剩一支。离心率恒大于 1。</p>
+        <div class="name">双曲线的定义与标准方程<span class="lbl">核心</span></div>
+        <p class="note">平面内与两个定点 <x-m>F_1,F_2</x-m> 的距离之差的绝对值等于常数（小于 <x-m>|F_1F_2|</x-m> 且大于 0）的点的轨迹叫双曲线，两个定点叫焦点，距离 <x-m>|F_1F_2|=2c</x-m> 叫焦距。</p>
+        <div class="fml"><x-m>\big||PF_1|-|PF_2|\big|=2a\qquad(0\lt2a\lt|F_1F_2|=2c)</x-m></div>
+        <p class="note">条件为什么是 <x-m>0\lt2a\lt2c</x-m>：若 <x-m>2a=2c</x-m>，到两焦点距离之差的绝对值等于两焦点距离，点只能在两焦点所在直线上、焦点外侧的射线上（两条射线），不是双曲线；若 <x-m>2a\gt2c</x-m>，由三角不等式 <x-m>\big||PF_1|-|PF_2|\big|\le|F_1F_2|=2c\lt2a</x-m>，没有点满足；<x-m>2a=0</x-m> 时是线段 <x-m>F_1F_2</x-m> 的垂直平分线，也不是双曲线。</p>
+        <div class="fml"><x-m>\text{焦点在 x 轴：}\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\quad(a\gt0,b\gt0,\ c^2=a^2+b^2)</x-m></div>
+        <div class="fml"><x-m>\text{焦点在 y 轴：}\frac{y^2}{a^2}-\frac{x^2}{b^2}=1\quad(a\gt0,b\gt0,\ c^2=a^2+b^2)</x-m></div>
+        <p class="note d">标准方程的推导与椭圆类似：取焦点 <x-m>F_1(-c,0),F_2(c,0)</x-m>，设 <x-m>P(x,y)</x-m>，由 <x-m>\big|\sqrt{(x+c)^2+y^2}-\sqrt{(x-c)^2+y^2}\big|=2a</x-m>，移项、平方两次，利用 <x-m>c^2-a^2=b^2</x-m> 换元，得 <x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=1</x-m>。与椭圆最大的不同是 <x-m>c^2=a^2+b^2</x-m>，所以 c 比 a、b 都大，双曲线没有“长轴短轴”的长短之分，但有实轴（2a）和虚轴（2b）。</p>
+        <p class="note">判断焦点在哪个轴：与椭圆不同，双曲线看哪一项为正。方程形如 <x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=1</x-m>，x² 项为正，焦点在 x 轴；形如 <x-m>\frac{y^2}{a^2}-\frac{x^2}{b^2}=1</x-m>，y² 项为正，焦点在 y 轴。例如 <x-m>\frac{y^2}{9}-\frac{x^2}{16}=1</x-m> 焦点在 y 轴，<x-m>a=3,b=4,c=5</x-m>，焦点 <x-m>(0,\pm5)</x-m>。</p>
+        <div class="eg"><span class="q">例：双曲线焦点 <x-m>(\pm5,0)</x-m>，且 <x-m>a=3</x-m>，求标准方程。焦点在 x 轴，<x-m>c=5,a=3</x-m>，<x-m>b^2=c^2-a^2=25-9=16</x-m>，方程为 <x-m>\frac{x^2}{9}-\frac{y^2}{16}=1</x-m>。</span></div>
+        <p class="note">双曲线与椭圆的定义仅差“和”与“差的绝对值”，但变量关系与几何形状差别很大。二者的标准方程形式对称，记的时候抓住“加号是椭圆（a 大），减号是双曲线（c 大）”。下面的性质从方程直接推出。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">双曲线的几何性质与渐近线<span class="lbl">性质</span></div>
+        <p class="note">以焦点在 x 轴的双曲线 <x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=1</x-m> 为例，由方程 <x-m>\frac{x^2}{a^2}=1+\frac{y^2}{b^2}\ge1</x-m> 得 <x-m>|x|\ge a</x-m>，所以图形分成左右两支，分别在直线 <x-m>x=-a</x-m> 左侧和 <x-m>x=a</x-m> 右侧；y 可以取任意实数。</p>
         <figure class="fig cm">
           <svg class="figsvg hyperbola" data-name="hyperbola" data-geo="36,30.8,412,320.4,-5.4,5.4,-4.2,4.2" data-w="470" data-h="380" data-anim="hyperbola" viewBox="0 0 470 380" width="470" height="380" role="img" aria-label="双曲线与焦半径"><rect x="0" y="0" width="470" height="380" fill="#ffffff"/><g class="fg"><line x1="51.3" y1="351.2" x2="51.3" y2="30.8" stroke="#dfe6ef" stroke-width="1"/>
 <line x1="89.4" y1="351.2" x2="89.4" y2="30.8" stroke="#dfe6ef" stroke-width="1"/>
@@ -416,53 +518,82 @@
 <text x="392.8" y="91.8" font-family="'Times New Roman',Times,serif" font-size="12" fill="#22303f" text-anchor="start" dominant-baseline="central" font-style="italic" id="hy-lab-p">P</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>双曲线</span><span class="lgi"><i class="lgm dash" style="border-top-color:#8a97a8"></i>渐近线</span><span class="lgi"><i class="lgm dot" style="background:#b83a2e"></i>焦点</span><span class="lgi"><i class="lgm ring" style="border-color:#22303f"></i>动点 P</span></div>
           <figcaption>图 18　双曲线：两支分别对应差为正、为负；渐近线把平面分成四个区域</figcaption>
         </figure>
+        <table class="tbl">
+          <tr><th style="width:22%">性质</th><th>结论</th></tr>
+          <tr><td>范围</td><td><x-m>|x|\ge a</x-m>，<x-m>y\in\mathbb R</x-m></td></tr>
+          <tr><td>对称性</td><td>关于 x 轴、y 轴、原点对称</td></tr>
+          <tr><td>顶点</td><td><x-m>(\pm a,0)</x-m></td></tr>
+          <tr><td>实轴与虚轴</td><td>实轴长 <x-m>2a</x-m>，虚轴长 <x-m>2b</x-m></td></tr>
+          <tr><td>焦点</td><td><x-m>(\pm c,0)</x-m>，<x-m>c^2=a^2+b^2</x-m></td></tr>
+          <tr><td>渐近线</td><td><x-m>y=\pm\frac ba x</x-m></td></tr>
+          <tr><td>离心率</td><td><x-m>e=\frac ca\gt1</x-m></td></tr>
+        </table>
+        <p class="note d">渐近线怎么来：把方程改写成 <x-m>\frac{y^2}{x^2}=\frac{b^2}{a^2}\left(1-\frac{a^2}{x^2}\right)</x-m>。当 <x-m>|x|</x-m> 越来越大时，<x-m>\frac{a^2}{x^2}</x-m> 越来越接近 0，右边越来越接近 <x-m>\frac{b^2}{a^2}</x-m>，所以 <x-m>\frac yx\to\pm\frac ba</x-m>。这说明当点沿双曲线无限远离原点时，它越来越贴近直线 <x-m>y=\pm\frac ba x</x-m>，这两条直线就是渐近线。渐近线不是双曲线的一部分，双曲线永远不会碰到它，但离原点越远越接近。</p>
+        <p class="note">渐近线的快速记忆：把标准方程右边的 1 改成 0：<x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=0</x-m>，即 <x-m>y=\pm\frac ba x</x-m>。焦点在 y 轴时 <x-m>\frac{y^2}{a^2}-\frac{x^2}{b^2}=1</x-m>，渐近线相应为 <x-m>y=\pm\frac ab x</x-m>（斜率是 <x-m>a/b</x-m>，别把 a、b 搞反）。等轴双曲线是 a=b 的情形，渐近线为 <x-m>y=\pm x</x-m>（互相垂直），离心率 <x-m>e=\sqrt2</x-m>。</p>
+        <p class="note">离心率与形状：<x-m>e=\frac ca=\sqrt{1+\frac{b^2}{a^2}}</x-m>。e 越接近 1，<x-m>\frac ba</x-m> 越小，渐近线越接近 x 轴，双曲线的开口越窄；e 越大，渐近线越陡，开口越宽。这与椭圆的“e 越大越扁”相反，因为双曲线用的是差而不是和。</p>
+        <div class="eg"><span class="q">例：双曲线 <x-m>\frac{x^2}{9}-\frac{y^2}{16}=1</x-m> 中 <x-m>a=3,b=4</x-m>，<x-m>c=\sqrt{9+16}=5</x-m>。顶点 <x-m>(\pm3,0)</x-m>，焦点 <x-m>(\pm5,0)</x-m>，离心率 <x-m>e=\frac53</x-m>，渐近线 <x-m>y=\pm\frac43x</x-m>。</span></div>
+        <p class="note">双曲线的方程、渐近线与离心率的关系，是后面求双曲线标准方程和离心率范围题的常用依据；与椭圆的性质对照见 <a href="#s3">9.3 椭圆</a>。</p>
       </div>
 
       <div class="item">
-        <div class="name">渐近线与常见变形<span class="lbl">性质</span></div>
-        <div class="fml"><x-m>\text{渐近线}:\quad y=\pm\frac ba x\iff \frac{x^2}{a^2}-\frac{y^2}{b^2}=0</x-m></div>
-        <p class="note">渐近线方程就是把标准方程右边的 1 换成 0。反过来，已知渐近线 <x-m>y=\pm\frac ba x</x-m> 求双曲线，可设 <x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=\lambda\ (\lambda\ne 0)</x-m>，再由过某点定 <x-m>\lambda</x-m>。</p>
-        <details class="deriv">
-          <summary>推导与依据</summary>
-          <p class="note">“把 1 换成 0”不是口诀，而是“远处看双曲线像哪两条直线”的直接结果。</p>
-          <div class="calc">
-            <div class="cl">起点：<x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=1</x-m></div>
-            <div class="ar"><i></i><span>解出 y</span><span class="why">把式子写成 y 关于 x 的显式，才能看 x 很大时的行为</span></div>
-            <div class="cl"><x-m>y=\pm\frac ba\sqrt{x^2-a^2}</x-m></div>
-            <div class="ar"><i></i><span>取远处极限</span><span class="why">当 |x| 远大于 a 时，x² − a² 与 x² 几乎相等</span></div>
-            <div class="cl"><x-m>y\approx\pm\frac ba x</x-m></div>
-            <div class="ar"><i></i><span>写严格版</span><span class="why">把 y 与直线的差取极限，可证明差值趋于零，这才是“渐近”的定义</span></div>
-            <div class="cl"><x-m>\lim_{x\to\infty}\left(y-\frac ba x\right)=0</x-m></div>
-            <div class="ar"><i></i><span>反看“换成 0”</span><span class="why">把 1 换成 0，正是“忽略常数项、只留二次项”的结果</span></div>
-            <div class="cl"><x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=0\Rightarrow y=\pm\frac ba x</x-m></div>
-            <div class="ar"><i></i><span>说明依据</span><span class="why">远处二次项占主导，常数 1 相比之下可以忽略，于是得到那两条直线</span></div>
-            <div class="cl">渐近线只由 a、b 决定</div>
-          </div>
-          <p class="note">这也解释了为什么共轭双曲线有相同的渐近线：交换 x² 与 y² 的位置只改变二次项的正负，而“让二次项为零”得到的直线方程不变。</p>
-        </details>
-        <p class="note">等轴双曲线：<x-m>a=b</x-m>，渐近线 <x-m>y=\pm x</x-m>，离心率 <x-m>e=\sqrt2</x-m>。共轭双曲线 <x-m>\frac{y^2}{b^2}-\frac{x^2}{a^2}=1</x-m> 与原来有相同的渐近线。</p>
-        <p class="note">焦点三角形面积 <x-m>S=\frac{b^2}{\tan\frac{\theta}{2}}=b^2\cot\frac{\theta}{2}</x-m>，与椭圆恰好互为倒数形式。</p>
+        <div class="name">焦点三角形与焦半径<span class="lbl">拓展</span></div>
+        <p class="note">设 P 是双曲线 <x-m>\frac{x^2}{a^2}-\frac{y^2}{b^2}=1</x-m> 上一点，<x-m>F_1,F_2</x-m> 为焦点。由定义，P 到两焦点距离的差的绝对值为 <x-m>2a</x-m>：<x-m>\big||PF_1|-|PF_2|\big|=2a</x-m>。注意这里不是求和为常数，所以如果题目给出 <x-m>|PF_1|=8</x-m>，另一焦点距离有两个可能值 <x-m>8+2a</x-m> 和 <x-m>8-2a</x-m>（只要大于 0 且满足在双曲线上），需要结合 P 在哪一支、到哪个焦点来判断。</p>
+        <p class="note">焦点三角形面积：若 <x-m>\angle F_1PF_2=\theta</x-m>，则 <x-m>S_{\triangle PF_1F_2}=\frac{b^2}{\tan\frac\theta2}=b^2\cot\frac\theta2</x-m>。</p>
+        <p class="note d">推导：设 <x-m>m=|PF_1|</x-m>，<x-m>n=|PF_2|</x-m>，不妨设 P 在右支，则 <x-m>m-n=2a</x-m>。由余弦定理 <x-m>4c^2=m^2+n^2-2mn\cos\theta=(m-n)^2+2mn(1-\cos\theta)=4a^2+2mn(1-\cos\theta)</x-m>。移项并用 <x-m>c^2-a^2=b^2</x-m>：<x-m>4b^2=2mn(1-\cos\theta)</x-m>，所以 <x-m>mn=\frac{2b^2}{1-\cos\theta}</x-m>。面积 <x-m>S=\frac12 mn\sin\theta=\frac{b^2\sin\theta}{1-\cos\theta}=b^2\cot\frac\theta2</x-m>（用了 <x-m>\frac{\sin\theta}{1-\cos\theta}=\cot\frac\theta2</x-m>）。和椭圆公式对比：椭圆是 <x-m>b^2\tan\frac\theta2</x-m>，双曲线是 <x-m>b^2\cot\frac\theta2</x-m>，不要混。</p>
+        <div class="eg"><span class="q">例：双曲线 <x-m>\frac{x^2}{9}-\frac{y^2}{16}=1</x-m> 上一点 P 满足 <x-m>\angle F_1PF_2=60^\circ</x-m>，求三角形面积。<x-m>b=4</x-m>，<x-m>S=\frac{16}{\tan30^\circ}=16\sqrt3</x-m>。<br>若 P 到焦点 <x-m>F_1</x-m> 的距离为 8，<x-m>2a=6</x-m>，则 <x-m>\big||PF_2|-8\big|=6</x-m>，<x-m>|PF_2|=14</x-m> 或 2。两个距离都为正；具体是哪一个，要由 P 在哪一支、哪个焦点离 P 更近判断，题目若没有限制则两个都可能。</span></div>
+        <p class="note">焦点三角形把定义、余弦定理和三角形面积连起来，与椭圆对应内容对照学习最不容易混；余弦定理见 <a href="ch04.html#s6">4.6 解三角形</a>。</p>
       </div>
-
-      <h3 class="sec" id="s5">9.5 抛物线</h3>
 
       <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>抛物线 <x-m>y^2=8x</x-m>，求焦点、准线、通径与焦半径公式。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>y^2=8x</x-m></div><div class="ar"><i></i><span>读 p</span><span class="why">标准式 y² = 2px，2p 就是 x 的系数</span></div><div class="cl"><x-m>2p=8\Rightarrow p=4</x-m></div><div class="ar"><i></i><span>写焦点</span><span class="why">焦点在对称轴正方向，坐标是 (p/2, 0)</span></div><div class="cl">焦点 <x-m>(2,0)</x-m></div><div class="ar"><i></i><span>写准线</span><span class="why">准线与焦点关于顶点对称，在负方向</span></div><div class="cl">准线 <x-m>x=-2</x-m></div><div class="ar"><i></i><span>通径与焦半径</span><span class="why">通径 2p；焦半径等于到准线的距离，即 x₀ + p/2</span></div><div class="cl">通径 8，<x-m>|PF|=x_0+2</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>点 <x-m>P</x-m> 在抛物线上且横坐标为 3，求 <x-m>|PF|</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：点 P 在抛物线上，横坐标 3，求 |PF|</div><div class="ar"><i></i><span>用焦半径</span><span class="why">抛物线上点到焦点的距离等于到准线的距离</span></div><div class="cl"><x-m>|PF|=x_0+2=3+2=5</x-m></div><div class="ar"><i></i><span>换个角度验算</span><span class="why">到准线 x = −2 的距离是 3 − (−2) = 5，一致</span></div><div class="cl">距离为 5</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求过焦点且垂直于对称轴的焦点弦长。</div><div class="qt-a"><div class="calc"><div class="cl">解：过焦点且垂直于对称轴的焦点弦长</div><div class="ar"><i></i><span>认通径</span><span class="why">垂直于对称轴的焦点弦就是通径，是最短的焦点弦</span></div><div class="cl">长度 <x-m>2p=8</x-m></div><div class="ar"><i></i><span>交叉验证</span><span class="why">用焦点弦公式取 θ = 90°，sin²θ = 1，结果相同</span></div><div class="cl">与 <x-m>\frac{2p}{\sin^2\theta}</x-m> 在 90° 时一致</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求过焦点且倾斜角为 <x-m>45^\circ</x-m> 的焦点弦长。</div><div class="qt-a"><div class="calc"><div class="cl">解：过焦点、倾斜角 45° 的焦点弦长</div><div class="ar"><i></i><span>用焦点弦公式</span><span class="why">焦点弦长只与 p 和倾斜角有关，不必联立</span></div><div class="cl"><x-m>|AB|=\frac{2p}{\sin^2\theta}</x-m></div><div class="ar"><i></i><span>代入</span><span class="why">2p = 8，sin45° = √2/2，平方为 1/2</span></div><div class="cl"><x-m>=\frac{8}{1/2}=16</x-m></div></div></div></div>
-</details>
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>求双曲线 <x-m>\frac{x^2}{9}-\frac{y^2}{16}=1</x-m> 的 a、b、c、离心率与渐近线。</div><div class="qt-a">
+          <p class="st">标准形式中 x² 项为正，焦点在 x 轴。</p>
+          <div class="calc">
+            <div class="cl"><x-m>a=3,\ b=4</x-m></div>
+            <div class="ar"><i></i><span>从分母读出</span><span class="why">a²=9，b²=16，a、b 都取正</span></div>
+            <div class="cl"><x-m>c=\sqrt{a^2+b^2}=\sqrt{9+16}=5</x-m></div>
+            <div class="ar"><i></i><span>双曲线关系</span><span class="why">注意是 a²+b²=c²，不是减</span></div>
+            <div class="cl"><x-m>e=\frac ca=\frac53,\quad y=\pm\frac ba x=\pm\frac43x</x-m></div>
+          </div>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>双曲线 <x-m>\frac{x^2}{9}-\frac{y^2}{16}=1</x-m> 上一点 P 到一个焦点的距离为 8，求 P 到另一个焦点的距离。</div><div class="qt-a">
+          <p class="st">由双曲线定义，距离之差的绝对值等于 <x-m>2a=6</x-m>。</p>
+          <p class="st">设另一个距离为 d，则 <x-m>|d-8|=6</x-m>，所以 <x-m>d=14</x-m> 或 <x-m>d=2</x-m>。两个都满足与 8 相差 6，且都为正；具体取哪个需看 P 在左支还是右支以及 8 是对哪个焦点的距离，题目未给出时两个都要考虑。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知双曲线的渐近线为 <x-m>y=\pm\frac12x</x-m>，且经过点 <x-m>(4,\sqrt3)</x-m>，求双曲线标准方程。</div><div class="qt-a">
+          <p class="st">渐近线斜率 <x-m>\frac ba=\frac12</x-m>，所以 <x-m>a=2b</x-m>。焦点在 x 轴（因为渐近线斜率为正，且方程形式对应 <x-m>x^2/a^2-y^2/b^2=1</x-m>），设方程为 <x-m>\frac{x^2}{4b^2}-\frac{y^2}{b^2}=1</x-m>。</p>
+          <p class="st">代入 <x-m>(4,\sqrt3)</x-m>：<x-m>\frac{16}{4b^2}-\frac{3}{b^2}=1</x-m>，即 <x-m>\frac4{b^2}-\frac3{b^2}=1</x-m>，<x-m>b^2=1</x-m>。所以 <x-m>a^2=4</x-m>，方程为 <x-m>\frac{x^2}{4}-y^2=1</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求等轴双曲线的离心率，并说明它的渐近线有什么关系。</div><div class="qt-a">
+          <p class="st">等轴双曲线 a=b，由 <x-m>c^2=a^2+b^2=2a^2</x-m> 得 <x-m>c=\sqrt2a</x-m>，所以 <x-m>e=\frac ca=\sqrt2</x-m>。</p>
+          <p class="st">渐近线方程 <x-m>y=\pm\frac ba x=\pm x</x-m>，两条直线斜率分别为 1 和 −1，乘积为 −1，互相垂直。</p>
+        </div></div>
+      </details>
 
-      
-
-      
+      <h3 class="sec" id="s5">9.5 抛物线</h3>
+      <p class="note">抛出去的石头、喷泉的水流，轨迹都近似是抛物线。抛物线的几何定义只用一个点和一个平面内的直线：到定点的距离等于到定直线的距离。定点叫焦点，定直线叫准线。因为定义里是“距离相等”，抛物线的离心率固定为 1，它既不像椭圆那样“闭合”，也不像双曲线那样“两支”，而是只有一支、无限延伸。</p>
 
       <div class="item">
-        <div class="name">定义与标准方程<span class="lbl">核心</span></div>
-        <div class="fml"><x-m>|PF|=d(P,l)\ \Rightarrow\ y^2=2px\ (p\gt 0)</x-m></div>
-        <div class="fml"><x-m>\text{焦点}\ \left(\frac p2,0\right),\qquad \text{准线}\ x=-\frac p2,\qquad \text{通径}=2p</x-m></div>
-        <p class="note">抛物线只有一个焦点、一条准线，定义就是“到焦点距离等于到准线距离”。四个标准方程 <x-m>y^2=\pm 2px</x-m>、<x-m>x^2=\pm 2py</x-m> 的区别只在开口方向，焦点与准线随之改变。</p>
+        <div class="name">抛物线的定义与标准方程<span class="lbl">核心</span></div>
+        <p class="note">平面内与一个定点 F 和一条定直线 l（F 不在 l 上）的距离相等的点的轨迹叫抛物线，F 叫焦点，l 叫准线。</p>
+        <div class="fml"><x-m>|PF|=d(P,l)\qquad(F\notin l)</x-m></div>
+        <p class="note d">标准方程怎么推：取过焦点 F 且垂直于准线 l 的直线为 x 轴，x 轴与准线的交点为 K，取 FK 的中点（顶点）为原点 O。设 <x-m>|FK|=p\ (p\gt0)</x-m>，则焦点 <x-m>F(\frac p2,0)</x-m>，准线 <x-m>l:x=-\frac p2</x-m>。设抛物线上任意点 <x-m>P(x,y)</x-m>，由定义 <x-m>\sqrt{(x-\frac p2)^2+y^2}=|x+\frac p2|</x-m>。两边平方：<x-m>(x-\frac p2)^2+y^2=(x+\frac p2)^2</x-m>，展开消去 <x-m>x^2</x-m> 和 <x-m>\frac{p^2}4</x-m>，得 <x-m>y^2=2px</x-m>。这里 <x-m>p</x-m> 是焦点到准线的距离，<x-m>p\gt0</x-m>，开口向右。</p>
+        <div class="fml"><x-m>y^2=2px\ (p\gt0):\ \text{焦点}\ F\left(\frac p2,0\right),\ \text{准线}\ x=-\frac p2</x-m></div>
+        <table class="tbl">
+          <tr><th>标准方程</th><th>开口方向</th><th>焦点</th><th>准线</th></tr>
+          <tr><td><x-m>y^2=2px\ (p\gt0)</x-m></td><td>向右</td><td><x-m>(\frac p2,0)</x-m></td><td><x-m>x=-\frac p2</x-m></td></tr>
+          <tr><td><x-m>y^2=-2px\ (p\gt0)</x-m></td><td>向左</td><td><x-m>(-\frac p2,0)</x-m></td><td><x-m>x=\frac p2</x-m></td></tr>
+          <tr><td><x-m>x^2=2py\ (p\gt0)</x-m></td><td>向上</td><td><x-m>(0,\frac p2)</x-m></td><td><x-m>y=-\frac p2</x-m></td></tr>
+          <tr><td><x-m>x^2=-2py\ (p\gt0)</x-m></td><td>向下</td><td><x-m>(0,-\frac p2)</x-m></td><td><x-m>y=\frac p2</x-m></td></tr>
+        </table>
+        <p class="note">四种形式只需要看清一次项：<x-m>y^2=2px</x-m> 里 x 是一次项，开口沿 x 轴，系数正向右、负向左；<x-m>x^2=2py</x-m> 里 y 是一次项，开口沿 y 轴，系数正向上、负向下。所有形式中参数 <x-m>p</x-m> 都大于 0，焦点在开口方向的对称轴上、离顶点 <x-m>\frac p2</x-m>，准线在顶点另一侧同样距离处。顶点是焦点与准线垂足的中点。</p>
+        <div class="eg"><span class="q">例：抛物线 <x-m>y^2=8x</x-m> 中 <x-m>2p=8</x-m>，所以 <x-m>p=4</x-m>，焦点 <x-m>F(2,0)</x-m>，准线 <x-m>x=-2</x-m>。若顶点在原点、对称轴为 y 轴、过点 <x-m>(2,4)</x-m>，设 <x-m>x^2=2py</x-m>，代入得 <x-m>4=8p</x-m>，<x-m>p=\frac12</x-m>，方程 <x-m>x^2=y</x-m>。</span></div>
+        <p class="note">抛物线定义与椭圆、双曲线定义对比：一个定点（焦点）对应一条定直线（准线），“距离相等”；椭圆是两个定点“距离之和”，双曲线是“距离之差”。抛物线的标准方程与二次函数 <x-m>y=ax^2</x-m> 有关：把它写成 <x-m>x^2=\frac1a y</x-m>，就得到 <x-m>2p=\frac1a</x-m> 的标准形式，开口方向和焦点、准线也随之确定；二次函数的内容见 <a href="ch02.html#s5">2.5 三类基本函数的图象与性质</a>。</p>
+      </div>
+
+      <div class="item">
+        <div class="name">抛物线的几何性质、焦半径与焦点弦<span class="lbl">性质</span></div>
+        <p class="note">以 <x-m>y^2=2px\ (p\gt0)</x-m> 为例，从方程读出性质：因为 <x-m>y^2\ge0</x-m>，所以 <x-m>x\ge0</x-m>，图形在 y 轴右侧；它关于 x 轴对称，顶点在原点，对称轴是 x 轴；离心率恒为 1（定义就是 <x-m>|PF|=d</x-m>）。</p>
         <figure class="fig cm">
           <svg class="figsvg parabola" data-name="parabola" data-geo="67.1,26,359.7,350,-2.2,5.2,-3.6,3.6" data-w="480" data-h="400" data-anim="parabola" viewBox="0 0 480 400" width="480" height="400" role="img" aria-label="抛物线的焦点与准线"><rect x="0" y="0" width="480" height="400" fill="#ffffff"/><g class="fg"><line x1="76.9" y1="376" x2="76.9" y2="26" stroke="#dfe6ef" stroke-width="1"/>
 <line x1="125.5" y1="376" x2="125.5" y2="26" stroke="#dfe6ef" stroke-width="1"/>
@@ -522,80 +653,110 @@
 <text x="228.5" y="92.1" font-family="'Times New Roman',Times,serif" font-size="12" fill="#22303f" text-anchor="start" dominant-baseline="central" font-style="italic" id="pb-lab-p">P</text></g></svg><div class="figleg"><span class="lgi"><i class="lgm seg" style="background:#1f4e8c"></i>y² = 2px</span><span class="lgi"><i class="lgm dash" style="border-top-color:#b83a2e"></i>准线</span><span class="lgi"><i class="lgm dot" style="background:#b83a2e"></i>焦点 F</span><span class="lgi"><i class="lgm seg" style="background:#c1761a"></i>到准线的距离</span><span class="lgi"><i class="lgm ring" style="border-color:#22303f"></i>动点 P</span></div>
           <figcaption>图 19　抛物线：<x-m>|PF|</x-m> 恒等于 <x-m>P</x-m> 到准线的距离，这是它所有性质的源头</figcaption>
         </figure>
+        <p class="note">焦半径公式：设抛物线上一点 <x-m>P(x_0,y_0)</x-m>，由定义，P 到焦点距离等于 P 到准线 <x-m>x=-\frac p2</x-m> 的距离，这个距离是 <x-m>x_0+\frac p2</x-m>，所以</p>
+        <div class="fml"><x-m>|PF|=x_0+\frac p2\qquad(y^2=2px)</x-m></div>
+        <p class="note">焦点弦：过焦点 F 的直线与抛物线交于 <x-m>A(x_1,y_1),B(x_2,y_2)</x-m>。设直线斜率不为 0 时方程为 <x-m>y=k(x-\frac p2)</x-m>，代入 <x-m>y^2=2px</x-m> 得关于 x 的二次方程 <x-m>k^2x^2-(pk^2+2p)x+\frac{p^2k^2}{4}=0</x-m>。由韦达定理，两根之积 <x-m>x_1x_2=\frac{p^2}4</x-m>；又由 <x-m>y_1^2=2px_1,y_2^2=2px_2</x-m> 和 <x-m>y_1y_2\lt0</x-m> 得 <x-m>y_1y_2=-2p\sqrt{x_1x_2}=-p^2</x-m>。当直线垂直于 x 轴（通径）时直接验证也成立。</p>
+        <p class="note">焦点弦长：<x-m>|AB|=|AF|+|BF|=(x_1+\frac p2)+(x_2+\frac p2)=x_1+x_2+p</x-m>。若直线倾斜角为 θ，可进一步算得 <x-m>|AB|=\frac{2p}{\sin^2\theta}</x-m>（记住结论即可，推导用斜率 <x-m>k=\tan\theta</x-m> 与韦达定理）。焦半径倒数之和为定值：</p>
+        <div class="fml"><x-m>\frac1{|AF|}+\frac1{|BF|}=\frac2p\qquad(\text{焦点弦})</x-m></div>
+        <p class="note d">倒数和的推导：由 <x-m>x_1x_2=\frac{p^2}4</x-m>，<x-m>|AF||BF|=(x_1+\frac p2)(x_2+\frac p2)=x_1x_2+\frac p2(x_1+x_2)+\frac{p^2}4=\frac{p^2}2+\frac p2(x_1+x_2)=\frac p2(x_1+x_2+p)=\frac p2|AB|</x-m>，所以 <x-m>\frac1{|AF|}+\frac1{|BF|}=\frac{|AF|+|BF|}{|AF||BF|}=\frac{|AB|}{\frac p2|AB|}=\frac2p</x-m>，与直线的斜率无关。这就是很多“定点定值”题的来源。</p>
+        <div class="eg"><span class="q">例：抛物线 <x-m>y^2=4x</x-m>，<x-m>p=2</x-m>，焦点 <x-m>F(1,0)</x-m>，准线 <x-m>x=-1</x-m>。若 P 在抛物线上且到焦点距离为 5，则 <x-m>x_0+\frac p2=x_0+1=5</x-m>，<x-m>x_0=4</x-m>，<x-m>y_0^2=16</x-m>，<x-m>y_0=\pm4</x-m>。若过焦点作弦 AB，已知 <x-m>x_1+x_2=6</x-m>，则 <x-m>|AB|=6+p=8</x-m>，且 <x-m>\frac1{|AF|}+\frac1{|BF|}=\frac2p=1</x-m>。</span></div>
+        <p class="note">抛物线焦半径公式与定义“距离等于到准线距离”是同一件事，不要另外死记；焦点弦性质由韦达定理推出，和 9.6 的联立方程法是同一条路线。</p>
       </div>
-
-      <div class="item">
-        <div class="name">焦半径与焦点弦<span class="lbl">秒杀</span></div>
-        <div class="fml"><x-m>|PF|=x_0+\frac p2\quad\left(P\ \text{在}\ y^2=2px\ \text{上}\right)</x-m></div>
-        <div class="fml"><x-m>\text{焦点弦}\ |AB|=x_1+x_2+p=\frac{2p}{\sin^2\theta}</x-m></div>
-        <div class="fml"><x-m>y_1y_2=-p^2,\qquad x_1x_2=\frac{p^2}{4}</x-m></div>
-        <p class="note">这三个结论都来自“把焦点弦方程 <x-m>x=my+\frac p2</x-m> 代入 <x-m>y^2=2px</x-m> 后用韦达定理”。<x-m>\theta</x-m> 是弦的倾斜角。</p>
-        <p class="note d">焦半径 <x-m>|PF|=x_0+\frac p2</x-m> 的来历就是定义：<x-m>|PF|</x-m> 等于 <x-m>P</x-m> 到准线 <x-m>x=-\frac p2</x-m> 的距离，而 <x-m>P</x-m> 的横坐标是 <x-m>x_0</x-m>，距离就是 <x-m>x_0-\left(-\frac p2\right)</x-m>。所以抛物线里“到焦点的距离”永远可以换成一个横坐标加常数，这是它比椭圆好算的根本原因。</p>
-        <p class="note">记住 <x-m>|AB|=\frac{2p}{\sin^2\theta}</x-m>，焦点弦长的最值问题就变成了 <x-m>\sin\theta</x-m> 的取值问题。</p>
-      </div>
-
-      <h3 class="sec" id="s6">9.6 直线与圆锥曲线</h3>
 
       <details class="qbox">
-  <summary>典型题与变式 · 4 道</summary>
-  <div class="qt ex"><div class="qt-q"><span class="tag">例</span>直线 <x-m>y=x+1</x-m> 与椭圆 <x-m>\frac{x^2}{4}+y^2=1</x-m> 相交，求弦长。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>y=x+1</x-m> 与 <x-m>\frac{x^2}{4}+y^2=1</x-m> 相交，求弦长</div><div class="ar"><i></i><span>联立消元</span><span class="why">把直线代入曲线，得到一个一元二次方程，这是通法</span></div><div class="cl"><x-m>x^2+4(x+1)^2=4\Rightarrow 5x^2+8x=0</x-m></div><div class="ar"><i></i><span>解出交点横坐标</span><span class="why">本题能直接因式分解，不必用韦达</span></div><div class="cl"><x-m>x=0</x-m> 或 <x-m>x=-\frac85</x-m></div><div class="ar"><i></i><span>套弦长公式</span><span class="why">弦长 = √(1+k²) 乘横坐标之差，k 是直线斜率</span></div><div class="cl"><x-m>=\sqrt2\cdot\frac85=\frac{8\sqrt2}{5}</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求该弦的中点坐标。</div><div class="qt-a"><div class="calc"><div class="cl">解：求弦中点坐标</div><div class="ar"><i></i><span>用韦达定理</span><span class="why">中点只需两根之和，不必把两根分别解出来</span></div><div class="cl"><x-m>x_1+x_2=-\frac85\Rightarrow x_{mid}=-\frac45</x-m></div><div class="ar"><i></i><span>代回直线求纵坐标</span><span class="why">中点在直线上，代入最快</span></div><div class="cl"><x-m>y=x+1=\frac15</x-m></div><div class="ar"><i></i><span>写结果</span><span class="why">中点坐标是两个平均值</span></div><div class="cl"><x-m>\left(-\frac45,\frac15\right)</x-m></div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>若直线 <x-m>y=x+m</x-m> 与椭圆相切，求 <x-m>m</x-m>。</div><div class="qt-a"><div class="calc"><div class="cl">解：<x-m>y=x+m</x-m> 与椭圆相切</div><div class="ar"><i></i><span>联立消元</span><span class="why">含参数直线与曲线联立，得到带参数的一元二次</span></div><div class="cl"><x-m>x^2+4(x+m)^2=4\Rightarrow 5x^2+8mx+4m^2-4=0</x-m></div><div class="ar"><i></i><span>相切转判别式</span><span class="why">相切等价于只有一个交点，即 Δ = 0</span></div><div class="cl"><x-m>\Delta=64m^2-20(4m^2-4)=0</x-m></div><div class="ar"><i></i><span>解出 m</span><span class="why">化简得 −16m² + 80 = 0</span></div><div class="cl"><x-m>m=\pm\sqrt5</x-m></div><div class="ar"><i></i><span>读结果</span><span class="why">两个值对应上下两条平行切线，符合图像</span></div><div class="cl">切线有两条</div></div></div></div>
-  <div class="qt"><div class="qt-q"><span class="tag">变式</span>求椭圆 <x-m>\frac{x^2}{4}+y^2=1</x-m> 上的点到直线 <x-m>x+y-4=0</x-m> 的最短距离。</div><div class="qt-a"><div class="calc"><div class="cl">解：椭圆上点到直线 x + y − 4 = 0 的最短距离</div><div class="ar"><i></i><span>参数化椭圆</span><span class="why">椭圆上点写成 (2cosθ, sinθ)，把两个变量压成一个</span></div><div class="cl"><x-m>d=\frac{|2\cos\theta+\sin\theta-4|}{\sqrt2}</x-m></div><div class="ar"><i></i><span>用辅助角</span><span class="why">2cosθ + sinθ 的最大值是 √(2²+1²) = √5</span></div><div class="cl">最大值 <x-m>\sqrt5</x-m></div><div class="ar"><i></i><span>取最短</span><span class="why">分子要最小，即让 √5 抵消 4</span></div><div class="cl"><x-m>d_{\min}=\frac{4-\sqrt5}{\sqrt2}</x-m></div></div></div></div>
-</details>
-
-      
-
-      
-
-      <div class="item">
-        <div class="name">联立与韦达定理<span class="lbl">通法</span></div>
-        <div class="fml"><x-m>|AB|=\sqrt{1+k^2}\,|x_1-x_2|=\sqrt{1+k^2}\cdot\frac{\sqrt{\Delta}}{|a|}</x-m></div>
-        <div class="fml"><x-m>|AB|=\sqrt{1+\frac{1}{k^2}}\,|y_1-y_2|\quad(\text{竖直线附近用})</x-m></div>
-        <p class="note">标准流程：设直线 <x-m>y=kx+m</x-m> → 代入曲线方程 → 得到关于 <x-m>x</x-m> 的二次方程 → 写出 <x-m>\Delta\gt 0</x-m> 与 <x-m>x_1+x_2,\ x_1x_2</x-m> → 把目标量用韦达定理表示。</p>
-        <p class="warn"><b>易错：</b>设直线时若不能排除“斜率不存在”，必须单独讨论 <x-m>x=x_0</x-m> 的竖直情形。很多题的第二问答案就藏在竖直情形里。</p>
-        <div class="eg"><span class="q">例：直线 <x-m>y=x-1</x-m> 与椭圆 <x-m>\frac{x^2}{4}+y^2=1</x-m> 交于 <x-m>A,B</x-m>。代入得 <x-m>x^2+4(x-1)^2=4</x-m>，即 <x-m>5x^2-8x=0</x-m>，<x-m>x_1+x_2=\frac85,\ x_1x_2=0</x-m>，故 <x-m>|AB|=\sqrt2\cdot\sqrt{\left(\frac85\right)^2}=\frac{8\sqrt2}{5}</x-m>。</span></div>
-      </div>
-
-      <div class="item">
-        <div class="name">点差法<span class="lbl">秒杀</span></div>
-        <div class="fml"><x-m>\text{椭圆中点弦}:\quad k=-\frac{b^2x_0}{a^2y_0}\qquad \text{双曲线}:\quad k=\frac{b^2x_0}{a^2y_0}</x-m></div>
-        <p class="note">做法：设弦两端都在曲线上，两式相减，利用差值构造斜率，再用中点坐标化简。它避免了联立，但要注意检验所得直线与曲线确实有两个交点。</p>
-        <details class="deriv">
-          <summary>推导与依据</summary>
-          <p class="note">整个过程只用了“点在曲线上”和“平方差公式”，没有解方程。椭圆与双曲线只差一个符号，原因在方程本身的符号。</p>
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>已知抛物线 <x-m>y^2=8x</x-m>，求它的焦点坐标、准线方程；若抛物线上一点 P 到焦点的距离为 5，求 P 的横坐标。</div><div class="qt-a">
+          <p class="st">标准形式 <x-m>y^2=2px</x-m> 中 <x-m>2p=8</x-m>，所以 <x-m>p=4</x-m>。</p>
           <div class="calc">
-            <div class="cl">目标：已知弦中点 (x₀, y₀)，求弦的斜率 k</div>
-            <div class="ar"><i></i><span>设两端点</span><span class="why">两个端点都在椭圆上，所以都满足方程</span></div>
-            <div class="cl"><x-m>\frac{x_1^2}{a^2}+\frac{y_1^2}{b^2}=1</x-m>，<x-m>\frac{x_2^2}{a^2}+\frac{y_2^2}{b^2}=1</x-m></div>
-            <div class="ar"><i></i><span>两式相减</span><span class="why">消掉右边的 1，左边只剩平方差</span></div>
-            <div class="cl"><x-m>\frac{x_1^2-x_2^2}{a^2}+\frac{y_1^2-y_2^2}{b^2}=0</x-m></div>
-            <div class="ar"><i></i><span>平方差分解</span><span class="why">x₁²−x₂² = (x₁−x₂)(x₁+x₂)，y 同理</span></div>
-            <div class="cl"><x-m>\frac{(x_1-x_2)(x_1+x_2)}{a^2}+\frac{(y_1-y_2)(y_1+y_2)}{b^2}=0</x-m></div>
-            <div class="ar"><i></i><span>除以横向差</span><span class="why">两边同除 (x₁−x₂)，把纵向差与横向差凑成斜率</span></div>
-            <div class="cl"><x-m>\frac{x_1+x_2}{a^2}+k\cdot\frac{y_1+y_2}{b^2}=0</x-m></div>
-            <div class="ar"><i></i><span>换成中点</span><span class="why">x₁+x₂ = 2x₀，y₁+y₂ = 2y₀，两边的 2 一起约掉</span></div>
-            <div class="cl"><x-m>k=-\frac{b^2x_0}{a^2y_0}</x-m></div>
-            <div class="ar"><i></i><span>换成双曲线</span><span class="why">双曲线方程是减号，相减后符号翻转，结果变成正号</span></div>
-            <div class="cl"><x-m>k=\frac{b^2x_0}{a^2y_0}</x-m></div>
+            <div class="cl">焦点 <x-m>F(2,0)</x-m>，准线 <x-m>x=-2</x-m></div>
+            <div class="ar"><i></i><span>公式</span><span class="why">焦点 (p/2,0)，准线 x=−p/2</span></div>
+            <div class="cl"><x-m>|PF|=x_0+\frac p2=x_0+2=5</x-m></div>
+            <div class="ar"><i></i><span>焦半径公式</span></div>
+            <div class="cl"><x-m>x_0=3</x-m></div>
           </div>
-          <p class="note">为什么必须回代检验：点差法只保证“若这样的弦存在，斜率必是这个值”，没有保证弦真的存在。中点在曲线外时算出的 k 对应一条与该曲线无交点的直线，所以必须把直线代回方程验 Δ &gt; 0。</p>
-        </details>
-        <p class="use"><span class="k">用在</span>“已知中点求直线方程”“已知中点弦斜率求参数”。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>求抛物线 <x-m>x^2=8y</x-m> 的焦点坐标与准线方程。</div><div class="qt-a">
+          <p class="st">与 <x-m>x^2=2py</x-m> 对比，<x-m>2p=8</x-m>，<x-m>p=4</x-m>，开口向上。</p>
+          <p class="st">焦点 <x-m>(0,2)</x-m>，准线 <x-m>y=-2</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>过抛物线 <x-m>y^2=4x</x-m> 的焦点作一条弦 AB，若 <x-m>x_1+x_2=6</x-m>，求弦长 <x-m>|AB|</x-m>。</div><div class="qt-a">
+          <p class="st">焦点弦长公式 <x-m>|AB|=x_1+x_2+p</x-m>，这里 <x-m>p=2</x-m>，所以 <x-m>|AB|=6+2=8</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>已知抛物线的顶点在原点，对称轴为 x 轴，且经过点 <x-m>(2,-4)</x-m>，求其标准方程。</div><div class="qt-a">
+          <p class="st">对称轴为 x 轴，设方程为 <x-m>y^2=2px\ (p\gt0)</x-m> 或 <x-m>y^2=-2px</x-m>。代入 <x-m>(2,-4)</x-m>：<x-m>16=4p</x-m> 得 <x-m>p=4\gt0</x-m>，取正向 <x-m>y^2=8x</x-m>（点 (2,-4) 在 y 轴右侧，<x-m>x=2\gt0</x-m>，不可能是负向开口）。</p>
+        </div></div>
+      </details>
+
+      <h3 class="sec" id="s6">9.6 直线与圆锥曲线</h3>
+      <p class="note">前面分别研究了直线、圆、椭圆、双曲线、抛物线，最后要把它们放在一起：当一条直线与一个圆锥曲线相交时，交点个数、弦长、中点、以及含参数时参数的范围如何求。最通用的办法是联立方程，消去一个未知数得到一元二次方程，再用判别式和韦达定理；不一定非要解出交点坐标。这一节把步骤、公式和常见题型整理清楚。</p>
+
+      <div class="item">
+        <div class="name">联立方程与韦达定理<span class="lbl">通法</span></div>
+        <p class="note">设直线与椭圆（或双曲线、抛物线）相交，一般的处理步骤是五步：设直线方程；把直线方程代入曲线方程，消去 y 或 x，得到关于一个未知数的一元二次方程；令判别式大于 0（保证有两个不同交点）；用韦达定理写出两根之和、两根之积；把题目要求的量（弦长、中点、斜率、面积、定值等）用两根之和与积表示。</p>
+        <p class="note">设直线方程时要注意斜率是否存在。如果直线斜率可能不存在，通常把直线设为 <x-m>x=my+n</x-m>（这叫斜率的倒式，<x-m>m</x-m> 是斜率的倒数，竖直直线对应 <x-m>m=0</x-m>），可以统一包括竖直直线；或者先讨论斜率不存在的情形再设 <x-m>y=kx+m</x-m>。含参时要写清参数范围。</p>
+        <div class="fml"><x-m>\text{联立}\begin{cases}y=kx+m\\ \text{曲线方程}\end{cases}\Rightarrow Ax^2+Bx+C=0,\quad \Delta=B^2-4AC\gt0</x-m></div>
+        <div class="fml"><x-m>x_1+x_2=-\frac BA,\qquad x_1x_2=\frac CA</x-m></div>
+        <p class="note d">以直线 <x-m>y=x+m</x-m> 与椭圆 <x-m>\frac{x^2}4+y^2=1</x-m> 为例：代入 <x-m>\frac{x^2}4+(x+m)^2=1</x-m>，乘 4 整理得 <x-m>5x^2+8mx+4m^2-4=0</x-m>。要有两个不同交点，判别式 <x-m>\Delta=(8m)^2-20(4m^2-4)=-16m^2+80\gt0</x-m>，所以 <x-m>|m|\lt\sqrt5</x-m>。若求弦长，用 <x-m>x_1+x_2=-\frac{8m}5</x-m>，<x-m>x_1x_2=\frac{4m^2-4}5</x-m>，再代入弦长公式，不必解出根。</p>
+        <p class="note">注意 <x-m>\Delta\gt0</x-m> 只是“有两个不同交点”的条件；若题目说“直线与曲线只有一个公共点”，可能有两种情况：二次方程有两个相等实根（相切）或二次项系数为 0 退化为一次方程（与渐近线平行、或抛物线对称轴平行），要把退化情形单独讨论，否则会漏。</p>
+        <div class="eg"><span class="q">例：直线 <x-m>y=x+m</x-m> 与椭圆 <x-m>\frac{x^2}4+y^2=1</x-m> 相交于 A、B 两点，求 m 的取值范围。联立得 <x-m>5x^2+8mx+4m^2-4=0</x-m>，<x-m>\Delta=80-16m^2\gt0</x-m>，解得 <x-m>m^2\lt5</x-m>，即 <x-m>-\sqrt5\lt m\lt\sqrt5</x-m>。</span></div>
+        <p class="note">这种“设而不求”的做法在解析几何综合题里是核心：交点坐标不具体求出来，只用两根之和与积表达目标量。下一张卡片把常用的表达工具列出来。</p>
       </div>
 
       <div class="item">
-        <div class="name">设而不求与整体代换<span class="lbl">策略</span></div>
-        <p class="note">圆锥曲线大题的第二问几乎都遵循同一套路：把目标量（面积、斜率之积、向量数量积、定值）写成 <x-m>x_1+x_2</x-m> 与 <x-m>x_1x_2</x-m> 的表达式，代入韦达定理后化简。不要在中间步骤解出 <x-m>x_1,x_2</x-m>，那会让式子爆炸。</p>
-        <p class="note">求面积最值的常用手段：<x-m>S=\frac12|AB|\cdot d</x-m>（底乘高），把 <x-m>|AB|</x-m> 与 <x-m>d</x-m> 都用参数表示，再求函数最值。多数情况下最后会化归成基本不等式或二次函数。</p>
+        <div class="name">弦长、中点弦与点差法<span class="lbl">公式</span></div>
+        <p class="note">直线与圆锥曲线交于 <x-m>A(x_1,y_1),B(x_2,y_2)</x-m>，直线斜率为 k，则弦长</p>
+        <div class="fml"><x-m>|AB|=\sqrt{1+k^2}\,|x_1-x_2|=\sqrt{1+k^2}\sqrt{(x_1+x_2)^2-4x_1x_2}</x-m></div>
+        <p class="note d">公式的由来：两点距离 <x-m>|AB|=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}</x-m>，而 <x-m>y_1-y_2=k(x_1-x_2)</x-m>，所以 <x-m>|AB|=\sqrt{(x_1-x_2)^2+k^2(x_1-x_2)^2}=|x_1-x_2|\sqrt{1+k^2}</x-m>。用两根之和与积可算 <x-m>(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2</x-m>，不必求出两个根。若直线用 <x-m>x=my+n</x-m> 表示，则对应公式为 <x-m>|AB|=\sqrt{1+m^2}|y_1-y_2|</x-m>。直线与圆相交时也可以用前面的几何法 <x-m>|AB|=2\sqrt{r^2-d^2}</x-m>，与这个公式等价。</p>
+        <p class="note">中点弦问题：已知弦 AB 的中点为 <x-m>M(x_0,y_0)</x-m>，求弦所在直线方程。把 A、B 的坐标代入曲线方程，两式相减并利用中点坐标，可以求出弦的斜率，这种方法叫点差法。以椭圆 <x-m>\frac{x^2}{a^2}+\frac{y^2}{b^2}=1</x-m> 为例：</p>
+        <p class="note d">点差法推导：设 <x-m>A(x_1,y_1),B(x_2,y_2)</x-m> 在椭圆上，则 <x-m>\frac{x_1^2}{a^2}+\frac{y_1^2}{b^2}=1</x-m>，<x-m>\frac{x_2^2}{a^2}+\frac{y_2^2}{b^2}=1</x-m>。两式相减并因式分解：<x-m>\frac{(x_1-x_2)(x_1+x_2)}{a^2}+\frac{(y_1-y_2)(y_1+y_2)}{b^2}=0</x-m>。设弦斜率 <x-m>k=\frac{y_1-y_2}{x_1-x_2}</x-m>，中点 <x-m>x_1+x_2=2x_0</x-m>，<x-m>y_1+y_2=2y_0</x-m>，代入得 <x-m>\frac{2x_0}{a^2}+\frac{2y_0}{b^2}k=0</x-m>，所以 <x-m>k=-\frac{b^2x_0}{a^2y_0}</x-m>（<x-m>y_0\ne0</x-m>）。弦方程用点斜式写出：<x-m>y-y_0=-\frac{b^2x_0}{a^2y_0}(x-x_0)</x-m>。</p>
+        <p class="note">点差法得到的只是“若弦存在，中点满足的必要条件”，用之前要检查该直线与曲线确实有两个交点（判别式大于 0），且中点 M 必须在曲线内部（对椭圆）等；否则可能求出一条与曲线无交点的“假弦”。若中点横坐标或纵坐标为 0，公式分母为零，要单独处理。</p>
+        <div class="eg"><span class="q">例：椭圆 <x-m>\frac{x^2}{16}+\frac{y^2}4=1</x-m> 中，弦 AB 的中点为 <x-m>M(2,1)</x-m>，求 AB 所在直线方程。这里 <x-m>a^2=16,b^2=4,x_0=2,y_0=1</x-m>。斜率 <x-m>k=-\frac{4\cdot2}{16\cdot1}=-\frac12</x-m>，直线 <x-m>y-1=-\frac12(x-2)</x-m>，即 <x-m>x+2y-4=0</x-m>。检验：与椭圆联立后交点 (4,0) 和 (0,2)，中点为 (2,1)，确实存在。</span></div>
+        <p class="note">弦长公式与点差法都来自“联立 + 韦达/两根关系”，不需要另外背；它们与 <a href="ch09.html#s1">9.1 直线</a>中的距离公式、<a href="ch01.html#s4">1.4 一元二次不等式</a>中的韦达定理相连。</p>
       </div>
 
       <div class="item">
-        <div class="name">参数方程与极坐标（选学）<span class="lbl">拓展</span></div>
-        <div class="fml"><x-m>\text{椭圆}:\ \begin{cases}x=a\cos\theta \\\\ y=b\sin\theta\end{cases}\qquad \text{圆}:\ \begin{cases}x=r\cos\theta \\\\ y=r\sin\theta\end{cases}</x-m></div>
-        <div class="fml"><x-m>\rho\cos\theta=x,\qquad \rho\sin\theta=y,\qquad \rho^2=x^2+y^2</x-m></div>
-        <p class="note">参数方程的价值在于把“椭圆上的动点”变成一个参数 <x-m>\theta</x-m>，从而把二元最值问题变成一元三角函数问题。极坐标则适合处理“过焦点的线段长度”一类问题。</p>
+        <div class="name">定点、定值与参数范围<span class="lbl">综合</span></div>
+        <p class="note">解析几何综合题常见的最后一问是“证明某式为定值”“证明直线过定点”或“求参数的取值范围”。思路仍然是先设元、联立、用韦达定理表示目标量，再看化简后的结构。这里把几类策略说明白。</p>
+        <p class="note">参数范围：除了联立后的 <x-m>\Delta\gt0</x-m>，还要把所有几何限制翻译成不等式：点在曲线上、点在圆内/外（距离与半径比较）、线段长度范围、斜率存在或不为 0、参数自身定义域等。求范围时先列全条件，再求交集，最后验证端点能否取到。直线设成 <x-m>y=kx+m</x-m> 时把“斜率不存在”的情形单独检查；设成 <x-m>x=my+n</x-m> 时“水平直线斜率 0”对应 <x-m>m\to\infty</x-m>，也要单独检查。</p>
+        <p class="note">定值：把目标式用 <x-m>x_1+x_2</x-m>、<x-m>x_1x_2</x-m>（或 <x-m>y_1+y_2</x-m>、<x-m>y_1y_2</x-m>）表示，代入韦达结果后看是否变量消去。例如抛物线 <x-m>y^2=4x</x-m> 中焦点弦有 <x-m>x_1x_2=1</x-m>，于是 <x-m>\frac1{|AF|}+\frac1{|BF|}=1</x-m> 为定值：<x-m>|AF|=x_1+1,|BF|=x_2+1</x-m>，<x-m>\frac1{x_1+1}+\frac1{x_2+1}=\frac{x_1+x_2+2}{x_1x_2+x_1+x_2+1}=\frac{x_1+x_2+2}{1+x_1+x_2+1}=1</x-m>。若弦垂直于 x 轴，<x-m>x_1=x_2=1</x-m>，直接验证距离都是 2，倒数和仍为 1。</p>
+        <p class="note">定点：含有参数的直线系，例如 <x-m>y=k(x-x_0)+y_0</x-m>，无论 k 取何值都过定点 <x-m>(x_0,y_0)</x-m>；一般做法是把直线方程整理成关于参数 k 的恒等式，令含 k 的项与不含 k 的项分别为 0，解出定点坐标。若参数由曲线上的点生成，可能需要先用韦达定理把斜率关系化简，再找与参数无关的点。</p>
+        <p class="note">“设而不求”的要点是：不要试图把交点坐标硬解出来，而是用两根之和、积和题目条件建立关系，最后通常会出现对称式，化简更方便。运算量大的题先画草图判断位置关系，再决定设 <x-m>y=kx+m</x-m> 还是 <x-m>x=my+n</x-m>，能减少讨论次数。</p>
+        <div class="eg"><span class="q">例：过抛物线 <x-m>y^2=4x</x-m> 的焦点 F(1,0) 作直线交抛物线于 A、B 两点，证明 <x-m>\frac1{|AF|}+\frac1{|BF|}</x-m> 为定值。设直线 <x-m>y=k(x-1)</x-m>（先设斜率存在），代入 <x-m>y^2=4x</x-m> 得 <x-m>k^2x^2-(2k^2+4)x+k^2=0</x-m>，由韦达定理 <x-m>x_1x_2=1</x-m>。又 <x-m>|AF|=x_1+1</x-m>，<x-m>|BF|=x_2+1</x-m>，于是 <x-m>\frac1{x_1+1}+\frac1{x_2+1}=\frac{x_1+x_2+2}{x_1x_2+x_1+x_2+1}=1</x-m>。当直线垂直于 x 轴时，A(1,2),B(1,-2)，<x-m>|AF|=|BF|=2</x-m>，倒数和也为 1。所以定值为 1。</span></div>
+        <p class="note">联立、韦达与曲线定义结合出定点定值，是圆锥曲线综合题的主线；圆的弦、切线与距离公式在 <a href="ch09.html#s2">9.2 圆</a>中已经练过，这里只是把圆换成椭圆、双曲线、抛物线。</p>
       </div>
+
+      <details class="qbox">
+        <summary>例题与变式 · 4 道</summary>
+        <div class="qt ex"><div class="qt-q"><span class="tag">例</span>直线 <x-m>y=x+m</x-m> 与椭圆 <x-m>\frac{x^2}4+y^2=1</x-m> 相交于 A、B 两点，求 m 的取值范围。</div><div class="qt-a">
+          <p class="st">联立直线与椭圆，得到关于 x 的二次方程，用判别式。</p>
+          <div class="calc">
+            <div class="cl"><x-m>\frac{x^2}4+(x+m)^2=1</x-m></div>
+            <div class="ar"><i></i><span>代入消元</span><span class="why">把 y=x+m 代入椭圆方程</span></div>
+            <div class="cl"><x-m>5x^2+8mx+4m^2-4=0</x-m></div>
+            <div class="ar"><i></i><span>整理</span><span class="why">两边乘 4 再合并同类项</span></div>
+            <div class="cl"><x-m>\Delta=64m^2-20(4m^2-4)=80-16m^2\gt0</x-m></div>
+            <div class="ar"><i></i><span>有两个不同交点</span></div>
+            <div class="cl"><x-m>|m|\lt\sqrt5</x-m></div>
+          </div>
+          <p class="st ans">m 的范围是 <x-m>(-\sqrt5,\sqrt5)</x-m>。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>在上一题中取 <x-m>m=1</x-m>，求弦长 <x-m>|AB|</x-m>。</div><div class="qt-a">
+          <p class="st">直线 <x-m>y=x+1</x-m>，椭圆 <x-m>\frac{x^2}4+y^2=1</x-m>。代入得 <x-m>5x^2+8x=0</x-m>，两根 <x-m>x_1+x_2=-\frac85</x-m>，<x-m>x_1x_2=0</x-m>。</p>
+          <p class="st">弦长公式：<x-m>|AB|=\sqrt{1+k^2}\sqrt{(x_1+x_2)^2-4x_1x_2}=\sqrt2\cdot\frac85=\frac{8\sqrt2}5</x-m>。</p>
+          <p class="st">也可直接解出两交点：x=0 得 (0,1)，x=−8/5 得 (−8/5,−3/5)，距离 <x-m>\sqrt{(8/5)^2+(8/5)^2}=8\sqrt2/5</x-m>，一致。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>椭圆 <x-m>\frac{x^2}{16}+\frac{y^2}4=1</x-m> 中，弦 AB 的中点为 <x-m>M(2,1)</x-m>，求直线 AB 的方程。</div><div class="qt-a">
+          <p class="st">用点差法。设 A、B 坐标，代入椭圆并相减，得中点与斜率关系 <x-m>k=-\frac{b^2x_0}{a^2y_0}</x-m>。</p>
+          <p class="st">这里 <x-m>a^2=16,b^2=4,x_0=2,y_0=1</x-m>，所以 <x-m>k=-\frac{4\cdot2}{16\cdot1}=-\frac12</x-m>。</p>
+          <p class="st">直线方程 <x-m>y-1=-\frac12(x-2)</x-m>，即 <x-m>x+2y-4=0</x-m>。检验该直线与椭圆交于 (4,0) 和 (0,2)，中点 (2,1)，确实存在。</p>
+        </div></div>
+        <div class="qt"><div class="qt-q"><span class="tag">变式</span>过抛物线 <x-m>y^2=4x</x-m> 的焦点 F 作弦 AB，证明 <x-m>\frac1{|AF|}+\frac1{|BF|}</x-m> 为定值，并求这个定值。</div><div class="qt-a">
+          <p class="st">先设斜率存在，直线 <x-m>y=k(x-1)</x-m> 与 <x-m>y^2=4x</x-m> 联立，得 <x-m>k^2x^2-(2k^2+4)x+k^2=0</x-m>。</p>
+          <p class="st">由韦达定理 <x-m>x_1x_2=1</x-m>。焦点半径 <x-m>|AF|=x_1+1</x-m>，<x-m>|BF|=x_2+1</x-m>，所以</p>
+          <p class="st"><x-m>\frac1{|AF|}+\frac1{|BF|}=\frac{x_1+x_2+2}{x_1x_2+x_1+x_2+1}=\frac{x_1+x_2+2}{1+x_1+x_2+1}=1</x-m>。</p>
+          <p class="st">若直线垂直于 x 轴，<x-m>A(1,2),B(1,-2)</x-m>，两距离都是 2，倒数和也是 1。所以定值为 1。</p>
+        </div></div>
+      </details>
     </section>
 <p id="empty" style="display:none;color:var(--ink3);padding:30px 0">本页没有匹配的条目，试试换关键词，或回到<a href="math.html">目录</a>。</p>
 <section class="ch caselist">
@@ -736,5 +897,7 @@
 <script src="assets/nav.js"></script>
 <script src="assets/mobile.js"></script>
 <script src="assets/fx.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/assoc.js"></script>
 </body>
 </html>
