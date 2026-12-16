@@ -44,9 +44,8 @@
 .nt-ul i.dash{height:0; margin-top:5px; border-top:2px dashed #8a97a8}
 .nt-ul i.faint{height:2px; margin-top:4px; background:#c9d2de; border-radius:1px}
 
-@media (min-width:1280px){
-  body.has-rail{padding-right:256px}
-  body.has-rail .bar{max-width:none; margin-left:16px; margin-right:16px}
+@media (min-width:1180px){
+  body.has-rail .wrap{max-width:min(940px, calc(100vw - 280px)); margin-left:max(16px, calc((100vw - 260px - 940px) / 2)); margin-right:auto}
   .notation-rail{
     position:fixed; right:14px; top:86px; width:228px; bottom:64px; z-index:70;
     border-radius:14px; display:flex; flex-direction:column;
@@ -56,7 +55,7 @@
   .notation-body{display:block; flex:1; min-height:0}
   .nt-filter{margin-top:8px}
 }
-@media (max-width:1279px){
+@media (max-width:1179px){
   body.has-rail{padding-bottom:48px}
   .notation-rail{
     position:fixed; left:0; right:0; bottom:0; z-index:86; max-height:72vh;
@@ -185,7 +184,7 @@
     });
 
     var handle = rail.querySelector('.notation-handle');
-    var narrow = window.matchMedia('(max-width:1279px)');
+    var narrow = window.matchMedia('(max-width:1179px)');
     handle.addEventListener('click', function () {
       if (narrow.matches) {
         rail.classList.toggle('open');
