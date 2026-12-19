@@ -43,7 +43,10 @@
   }
 
   // 与 3D 坐标一致：经度向东为正，lon = (12 - 地方时) * 15°
-  function sunLon(time) { return (12 - time) * 15; }
+  function sunLon(time, lon) {
+    var l = (lon || 0) + (12 - time) * 15;
+    return ((l + 180) % 360 + 360) % 360 - 180;
+  }
   function sunDirFor(dec, lonDeg) {
     var delta = dec * D2R, lam = lonDeg * D2R;
     return [Math.cos(delta) * Math.cos(lam), Math.sin(delta), Math.cos(delta) * Math.sin(lam)];
@@ -65,6 +68,10 @@
   function fmtDec(v) {
     if (Math.abs(v) < 0.05) return '0°';
     return (Math.round(Math.abs(v) * 10) / 10) + '°' + (v > 0 ? 'N' : 'S');
+  }
+  function fmtLon(v) {
+    if (Math.abs(v) < 0.5) return '0°';
+    return Math.round(Math.abs(v)) + '°' + (v > 0 ? 'E' : 'W');
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function fmtTime(t) {
@@ -95,20 +102,22 @@
     fig.dataset.ready = '1';
 
     var state = {
-      lat: 40, dec: 23.5, time: 12,
+      lat: 40, lon: 116, dec: 23.5, time: 12,
       view: '2d', anim: null,
       doy: null, yearDone: false, trail: [],
       three: null
     };
-    var trailLon = function () { return sunLon(state.time); };
+    var trailLon = function () { return sunLon(state.time, state.lon); };
 
     fig.classList.add('is-enhanced');
     fig.innerHTML =
       '<div class="viz-head"><span class="viz-tag">交互演示</span><h4>太阳高度与昼夜长短</h4>' +
-      '<span class="viz-sub">拖动参数，2D 地图 / 曲线和 3D 地球一起变化</span></div>' +
+      '<span class="viz-sub">拖动参数，2D 地图 / 曲线和 3D 地球一起变化；改经度会移动观测点</span></div>' +
       '<div class="viz-controls">' +
         '<label class="viz-field"><span class="vf-label">观测点纬度 <output data-out="lat"></output></span>' +
           '<input type="range" data-k="lat" min="-80" max="80" step="1" value="40" aria-label="观测点纬度"></label>' +
+        '<label class="viz-field"><span class="vf-label">观测点经度 <output data-out="lon"></output></span>' +
+          '<input type="range" data-k="lon" min="-180" max="180" step="1" value="116" aria-label="观测点经度"></label>' +
         '<label class="viz-field"><span class="vf-label">太阳直射点 <output data-out="dec"></output></span>' +
           '<input type="range" data-k="dec" min="-23.5" max="23.5" step="0.5" value="23.5" aria-label="太阳直射点纬度"></label>' +
         '<div class="viz-season"><span class="vf-label">节气</span><div>' +
@@ -145,7 +154,8 @@
       '</div>' +
       '<figcaption>同一组参数同时驱动 2D 世界地图、太阳高度曲线和 3D 地球。正午太阳高度 <b>H = 90° − |当地纬度 − 直射点纬度|</b>；' +
       '太阳高度低于 0° 表示太阳在地平线下。2D 地图用真实地球纹理做底图，虚线标出南北回归线和观测点纬线；' +
-      '3D 视图里黄色球是太阳，红点是观测点，亮色环是晨昏线。点击“走一年”看直射点在南北回归线之间往返并留下轨迹。' +
+      '3D 视图里黄色球是太阳，红点是观测点，亮色环是晨昏线。点“走一年”看直射点在南北回归线之间往返并留下轨迹；' +
+      '拖动“观测点经度”会移动地图和 3D 地球上的观测点，曲线用的是当地地方时，所以高度曲线不变。' +
       '<span class="viz-credit">地球纹理：NASA Blue Marble（公有领域），已压缩处理。</span></figcaption>';
 
     var figEl = fig;
@@ -185,6 +195,7 @@
       var noon = 90 - Math.abs(state.lat - state.dec);
       var alt = solarAltitude(state.lat, state.dec, state.time);
       outs.lat.textContent = fmtLat(state.lat);
+      outs.lon.textContent = fmtLon(state.lon);
       outs.dec.textContent = fmtDec(state.dec);
       outs.time.textContent = fmtTime(state.time);
       if (noon < 0) outs.noon.textContent = '极夜';
@@ -238,7 +249,7 @@
       // 昼夜阴影（低分辨率离屏计算后拉伸）
       var SW = shadeCv.width, SH = shadeCv.height, data = shadeImg.data;
       var delta = state.dec * D2R;
-      var lonSun = sunLon(state.time);
+      var lonSun = sunLon(state.time, state.lon);
       var idx = 0;
       for (var j = 0; j < SH; j++) {
         var lat = 90 - (j + 0.5) / SH * 180;
@@ -278,13 +289,15 @@
       });
       ctx.setLineDash([]);
 
-      // 观测点所在纬线
-      ctx.strokeStyle = 'rgba(255,138,98,.95)';
+      // 观测点所在纬线 / 经线
+      ctx.strokeStyle = 'rgba(255,138,98,.92)';
       ctx.lineWidth = 1.1;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
       ctx.moveTo(mapX, latY(state.lat));
       ctx.lineTo(mapX + mapW, latY(state.lat));
+      ctx.moveTo(lonX(state.lon), mapY);
+      ctx.lineTo(lonX(state.lon), mapY + mapH);
       ctx.stroke();
       ctx.setLineDash([]);
 
@@ -323,42 +336,29 @@
           ctx.stroke();
         }
       }
-      dot(lonX(0), latY(state.lat), 3.4, '#ff6b4a', 'rgba(255,255,255,.9)');
+      dot(lonX(state.lon), latY(state.lat), 3.4, '#ff6b4a', 'rgba(255,255,255,.9)');
       var sx = lonX(lonSun), sy = latY(state.dec);
       dot(sx, sy, 4.4, '#ffd15c', 'rgba(255,255,255,.9)');
 
       // 地图文字
       function mapText(text, x, y, color, align) {
         var fs = mapW < 330 ? 10 : 11;
-        ctx.font = fs + 'px "Segoe UI","Microsoft YaHei",sans-serif';
-        var tw = ctx.measureText(text).width;
-        var px = 4, bh = fs + 5;
-        var bx = (align === 'right') ? x - tw - px : x - px;
-        ctx.fillStyle = 'rgba(255,251,240,.86)';
-        ctx.beginPath();
-        var by = y - bh / 2, br = 3;
-        ctx.moveTo(bx + br, by);
-        ctx.lineTo(bx + tw + px * 2 - br, by);
-        ctx.quadraticCurveTo(bx + tw + px * 2, by, bx + tw + px * 2, by + br);
-        ctx.lineTo(bx + tw + px * 2, by + bh - br);
-        ctx.quadraticCurveTo(bx + tw + px * 2, by + bh, bx + tw + px * 2 - br, by + bh);
-        ctx.lineTo(bx + br, by + bh);
-        ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - br);
-        ctx.lineTo(bx, by + br);
-        ctx.quadraticCurveTo(bx, by, bx + br, by);
-        ctx.closePath();
-        ctx.fill();
+        ctx.font = '600 ' + fs + 'px "Segoe UI","Microsoft YaHei",sans-serif';
         ctx.textAlign = align || 'left';
         ctx.textBaseline = 'middle';
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = 'rgba(8,14,22,.82)';
+        ctx.strokeText(text, x, y);
         ctx.fillStyle = color;
         ctx.fillText(text, x, y);
       }
-      mapText('北回归线 23.5°N', mapX + 6, clamp(latY(23.5) - 8, mapY + 9, mapY + mapH - 9), '#7a5b16');
-      mapText('南回归线 23.5°S', mapX + 6, clamp(latY(-23.5) + 9, mapY + 9, mapY + mapH - 9), '#7a5b16');
+      // 文字直接写在对应的纬线上，不再加底框遮挡地图
+      mapText('北回归线 23.5°N', mapX + 6, latY(23.5), '#ffe4a6');
+      mapText('南回归线 23.5°S', mapX + 6, latY(-23.5), '#ffe4a6');
       mapText('观测点', mapX + mapW - 6,
-        clamp(latY(state.lat) - 8, mapY + 9, mapY + mapH - 9), '#a63c2c', 'right');
-      mapText('直射点', clamp(sx + 8, mapX + 4, mapX + mapW - 48),
-        clamp(sy - 10, mapY + 9, mapY + mapH - 9), '#7a5b16', 'left');
+        clamp(latY(state.lat), mapY + 10, mapY + mapH - 10), '#ffd9cc', 'right');
+      mapText('直射点', clamp(sx + 8, mapX + 4, mapX + mapW - 44),
+        clamp(sy - 10, mapY + 10, mapY + mapH - 10), '#fff0b8', 'left');
 
       ctx.restore();
       ctx.strokeStyle = 'rgba(140,130,112,.55)';
@@ -687,7 +687,7 @@
       });
       box3d.appendChild(labelLayer);
 
-      var orbit = { theta: 0.36, phi: 1.18, r: 3.9 };
+      var orbit = { theta: (116 - state.lon) * D2R, phi: 1.18, r: 3.9 };
       function placeCamera() {
         var narrow = camera.aspect < 1.8;
         var rr = orbit.r * (narrow ? 1.28 : 1);
@@ -750,7 +750,7 @@
         render3d();
       };
       rendererState.reset = function () {
-        orbit.theta = 0.36; orbit.phi = 1.18; orbit.r = 3.9;
+        orbit.theta = (116 - state.lon) * D2R; orbit.phi = 1.18; orbit.r = 3.9;
         placeCamera();
         render3d();
       };
@@ -805,9 +805,9 @@
         el.style.top = Math.round(ly) + 'px';
       }
       var S = s.sunDir;
-      put('sun', S.clone().multiplyScalar(1.95), 0, -24, true);
-      put('obs', s.obs.position.clone(), 16, -12, false);
-      put('sub', s.sub.position.clone(), 0, 20, false);
+      put('sun', S.clone().multiplyScalar(1.95), 0, -16, true);
+      put('obs', s.obs.position.clone(), 14, -11, false);
+      put('sub', s.sub.position.clone(), 0, 16, false);
       // 晨昏线
       var termPt = null;
       [[0, 1], [0.7, 0.7], [1, 0], [-0.7, 0.7]].some(function (a) {
@@ -816,8 +816,8 @@
         return false;
       });
       if (!termPt) termPt = new THREE.Vector3(0, 1, 0).applyQuaternion(s.terminator.quaternion).multiplyScalar(1.01);
-      put('term', termPt, 0, -18, false);
-      put('axis', new THREE.Vector3(0, 0.98, 0), 0, -20, true);
+      put('term', termPt, 0, 0, false);
+      put('axis', new THREE.Vector3(0, 1.10, 0), 0, -8, true);
 
       // 赤道与南北回归线：放在朝向镜头的可见一侧
       var camDir = new THREE.Vector3(cam.position.x, 0, cam.position.z).normalize();
@@ -828,23 +828,25 @@
         var d2 = camDir.clone().multiplyScalar(0.70).add(side.clone().multiplyScalar(0.62 * sgn)).normalize();
         return new THREE.Vector3(d2.x * r * 1.012, y * 1.012, d2.z * r * 1.012);
       }
-      put('eq', ringLabel(0, 0, 14, 1), 0, 14, false);
-      put('tropicN', ringLabel(23.5, 0, -14, 1), 0, -14, false);
-      put('tropicS', ringLabel(-23.5, 0, 14, 1), 0, 14, false);
+      put('eq', ringLabel(0, 0, 0, 1), 0, 0, false);
+      put('tropicN', ringLabel(23.5, 0, 0, 1), 0, 0, false);
+      put('tropicS', ringLabel(-23.5, 0, 0, 1), 0, 0, false);
     }
 
     function render3d() {
       var s = state.three;
       if (!s) return;
       var phi = state.lat * D2R;
-      var dir = sunDirFor(state.dec, sunLon(state.time));
+      var dir = sunDirFor(state.dec, sunLon(state.time, state.lon));
       var S = new THREE.Vector3(dir[0], dir[1], dir[2]);
       s.sunDir.copy(S);
       s.earthMat.uniforms.sunDir.value.copy(S);
-      s.obs.position.set(Math.cos(phi) * 1.018, Math.sin(phi) * 1.018, 0);
+      var lam = state.lon * D2R;
+      var ox = Math.cos(phi) * Math.cos(lam), oy = Math.sin(phi), oz = Math.cos(phi) * Math.sin(lam);
+      s.obs.position.set(ox * 1.018, oy * 1.018, oz * 1.018);
       s.obsPin.position.copy(s.obs.position);
       s.obsPin.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0),
-        new THREE.Vector3(Math.cos(phi), Math.sin(phi), 0));
+        new THREE.Vector3(ox, oy, oz));
       s.latRing.scale.set(Math.cos(phi), 1, Math.cos(phi));
       s.latRing.position.y = Math.sin(phi) * 1.008;
       s.sunGroup.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), S);
@@ -974,6 +976,14 @@
         var v = parseFloat(inputs[k].value);
         if (k === 'lat') {
           state.lat = v;
+        } else if (k === 'lon') {
+          stopAnim();
+          if (state.trail.length || state.doy != null) clearTrail();
+          state.lon = v;
+          if (state.three) {
+            state.three.orbit.theta = (116 - state.lon) * D2R;
+            state.three.placeCamera();
+          }
         } else if (k === 'dec') {
           stopAnim();
           clearTrail();

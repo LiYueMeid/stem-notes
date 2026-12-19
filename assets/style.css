@@ -1390,6 +1390,22 @@ figure.viz figcaption b{color:var(--ink2)}
   .viz-stage{height:390px}
   .viz-stage.mode-3d{height:280px}
 }
+
+
+/* 3D 文字直接写在线上/点旁：不加底框，靠文字阴影保证可读 */
+.viz-3d-label{
+  padding:0 !important; border:none !important; background:transparent !important;
+  box-shadow:none !important; border-radius:0 !important;
+  font-size:11px; font-weight:600; color:#f4efe3 !important;
+  text-shadow:0 0 3px rgba(6,10,16,.98), 0 0 2px rgba(6,10,16,.98), 0 1px 2px rgba(6,10,16,.95);
+}
+.viz-3d-label.lb-sun{background:transparent !important; color:#ffe08a !important}
+.viz-3d-label.lb-obs{background:transparent !important; color:#ffb09c !important}
+.viz-3d-label.lb-sub{background:transparent !important; color:#fff0b8 !important}
+.viz-3d-label.lb-term{background:transparent !important; color:#e8f2ff !important}
+.viz-3d-label.lb-axis{background:transparent !important; color:#f3e6c8 !important}
+.viz-3d-label.lb-eq{background:transparent !important; color:#dbe9f7 !important}
+.viz-3d-label.lb-tropic{background:transparent !important; color:#ffd27a !important}
 /* ============================================================
    动效层 · 只放运动，不放布局与配色
    1) 滚动进场：CSS 视口时间轴，零 JS；不支持的浏览器直接静止
