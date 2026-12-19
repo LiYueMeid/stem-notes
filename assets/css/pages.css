@@ -435,3 +435,92 @@
 @media print{
   .m-dock,.m-more,.m-menu-btn,.m-search-btn{display:none !important}
 }
+
+/* ============================================================
+   地理交互图示（2D 曲线 + 3D 地球）
+   ============================================================ */
+figure.viz{
+  margin:28px 0 32px; padding:16px 16px 14px;
+  background:var(--card); border:1px solid var(--line2);
+  border-radius:var(--r-lg); box-shadow:var(--sh-1);
+  font:13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink2);
+}
+figure.viz [hidden]{display:none !important}
+figure.viz .viz-fallback svg{display:block; width:100%; height:auto; max-height:320px; margin:8px auto 4px; border-radius:10px; background:var(--card-2)}
+figure.viz .viz-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 10px; margin-bottom:10px}
+figure.viz .viz-tag{
+  font-size:11px; font-weight:600; letter-spacing:.08em; color:#7a5b16;
+  background:rgba(179,138,54,.12); border:1px solid rgba(179,138,54,.28);
+  border-radius:999px; padding:2px 9px;
+}
+figure.viz .viz-head h4{margin:0; font-size:17px; color:var(--ink); font-weight:700}
+figure.viz .viz-sub{font-size:12px; color:var(--ink3); margin-left:auto}
+.viz-controls{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; margin:6px 0 8px}
+.viz-field{display:flex; flex-direction:column; gap:4px; min-width:0}
+.vf-label{font-size:12px; color:var(--ink3); display:flex; align-items:baseline; gap:4px}
+.vf-label output{color:var(--blue); font-weight:600; font-size:12.5px}
+.viz-field input[type="range"]{width:100%; margin:0; accent-color:var(--blue); height:22px}
+.viz-season{display:flex; flex-direction:column; gap:4px}
+.viz-season > div{display:flex; gap:6px; flex-wrap:wrap}
+.viz-season button{
+  border:1px solid var(--line2); background:var(--card-2); color:var(--ink2);
+  border-radius:999px; padding:4px 10px; font:12px/1.4 inherit; cursor:pointer;
+}
+.viz-season button.on{background:var(--blue); color:#fff; border-color:var(--blue)}
+.viz-play{
+  align-self:end; justify-self:start; border:1px solid var(--line2);
+  background:var(--card-2); color:var(--ink2); border-radius:999px;
+  padding:6px 13px; font:12px/1.4 inherit; cursor:pointer;
+}
+.viz-play:hover,.viz-season button:hover,.viz-reset:hover{border-color:var(--line)}
+.viz-toolbar{display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px; margin:4px 0 8px}
+.viz-tabs{display:inline-flex; gap:2px; padding:3px; border-radius:999px; background:var(--card-2); border:1px solid var(--line2)}
+.viz-tabs button{
+  border:none; background:none; color:var(--ink2); border-radius:999px;
+  padding:5px 12px; font:12px/1.4 inherit; cursor:pointer;
+}
+.viz-tabs button.on{background:var(--blue); color:#fff}
+.viz-reset{
+  border:1px solid var(--line2); background:var(--card-2); color:var(--ink2);
+  border-radius:999px; padding:5px 11px; font:12px/1.4 inherit; cursor:pointer;
+}
+.viz-tip3d{margin-left:auto; font-size:11.5px; color:var(--ink3)}
+.viz-stage{
+  position:relative; height:310px; margin:6px 0 10px;
+  border:1px solid var(--line2); border-radius:12px; overflow:hidden;
+  background:var(--card-2);
+}
+.viz-stage.mode-3d{background:radial-gradient(circle at 32% 30%, #1d3348, #0c141e 72%)}
+.viz-canvas2d{position:absolute; inset:0; width:100%; height:100%; display:block}
+.viz-3d{position:absolute; inset:0}
+.viz-3d canvas{display:block; width:100%; height:100%; touch-action:none; cursor:grab}
+.viz-3d canvas:active{cursor:grabbing}
+.viz-loading,.viz-error{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  padding:16px; text-align:center; font-size:13px; color:var(--ink2);
+  background:var(--card); z-index:2;
+}
+.viz-readout{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:8px 0 8px}
+.viz-ro{
+  display:flex; flex-direction:column; gap:2px; min-width:0;
+  padding:8px 10px; border:1px solid var(--line2); border-radius:10px; background:var(--card-2);
+}
+.viz-ro span{font-size:11px; color:var(--ink3)}
+.viz-ro b{font-size:14px; color:var(--ink); font-weight:700; line-height:1.4; word-break:break-word}
+figure.viz figcaption{margin-top:8px; font-size:12.5px; color:var(--ink3); line-height:1.8}
+figure.viz figcaption b{color:var(--ink2)}
+@media (max-width:700px){
+  figure.viz{padding:12px 12px 10px; margin:22px 0 26px}
+  figure.viz .viz-head h4{font-size:16px}
+  figure.viz .viz-sub{margin-left:0; flex-basis:100%}
+  .viz-controls{grid-template-columns:1fr; gap:8px}
+  .viz-play{justify-self:start}
+  .viz-stage{height:250px}
+  .viz-readout{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .viz-ro b{font-size:13px}
+  .viz-tip3d{margin-left:0; flex-basis:100%}
+}
+@media print{
+  figure.viz .viz-controls,figure.viz .viz-toolbar,figure.viz .viz-readout{display:none !important}
+  figure.viz .viz-stage{height:220px}
+}
