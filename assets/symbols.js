@@ -5,80 +5,6 @@
   if (window.__symWidget) return;
   window.__symWidget = true;
 
-  var CSS = `
-.notation-rail{
-  background:#fffdf8; color:#3a352c;
-  font:12.5px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
-  border:1px solid #e4dccb; box-shadow:0 10px 28px rgba(50,42,26,.10);
-}
-.notation-handle{
-  display:flex; align-items:center; gap:8px; width:100%; box-sizing:border-box;
-  padding:10px 12px; border:none; background:none; color:#1f3a5f;
-  font:600 13px/1.4 "Segoe UI","Microsoft YaHei",sans-serif; text-align:left;
-}
-.notation-handle .nt-title{letter-spacing:.06em}
-.notation-handle .nt-sub{font-weight:400; color:#9c9484; font-size:11.5px; margin-left:auto}
-.notation-handle .nt-arrow{color:#9c9484; font-size:11px; transition:transform .15s}
-.notation-rail.open .notation-handle .nt-arrow{transform:rotate(180deg)}
-.notation-body{overflow:auto; -webkit-overflow-scrolling:touch; padding:2px 12px 12px}
-.nt-filter{
-  width:100%; box-sizing:border-box; margin:2px 0 8px; padding:5px 8px;
-  border:1px solid #e2d9c7; border-radius:6px; background:#fff; color:#3a352c;
-  font:12px/1.4 inherit; outline:none;
-}
-.nt-filter:focus{border-color:#1f3a5f}
-.nt-h{margin:10px 0 4px; font-size:11px; letter-spacing:.12em; color:#8a6a1f; font-weight:600}
-.nt-list{margin:0; padding:0; list-style:none}
-.nt-item{display:flex; flex-direction:column; gap:1px; padding:5px 0; border-bottom:1px dotted #eee7d8}
-.nt-item:last-child{border-bottom:none}
-.nt-sym{color:#1f3a5f; font-size:13px; overflow-x:auto; overflow-y:hidden}
-.nt-sym .katex{font-size:1.05em; white-space:nowrap}
-.nt-read{color:#4a463d}
-.nt-read b{font-weight:600; color:#3a352c}
-.nt-ul{margin:0; padding:0; list-style:none}
-.nt-ul li{display:flex; gap:8px; padding:2px 0; color:#4a463d; align-items:baseline}
-.nt-ul i{flex:0 0 16px; width:16px; height:9px; position:relative; top:1px}
-.nt-ul i.dot{height:7px; width:7px; margin-top:2px; border-radius:50%; background:#2a3a4d}
-.nt-ul i.ring{height:7px; width:7px; margin-top:2px; border-radius:50%; border:2px solid #2a3a4d; background:#fff}
-.nt-ul i.line{height:2px; margin-top:4px; background:#1f4e8c; border-radius:1px}
-.nt-ul i.dash{height:0; margin-top:5px; border-top:2px dashed #8a97a8}
-.nt-ul i.faint{height:2px; margin-top:4px; background:#c9d2de; border-radius:1px}
-
-@media (min-width:1180px){
-  body.has-rail .wrap{max-width:min(940px, calc(100vw - 280px)); margin-left:max(16px, calc((100vw - 260px - 940px) / 2)); margin-right:auto}
-  body.has-rail .qa-btn{bottom:18px !important}
-  .notation-rail{
-    position:fixed; right:14px; top:86px; width:228px; bottom:64px; z-index:70;
-    border-radius:14px; display:flex; flex-direction:column;
-  }
-  .notation-handle{cursor:default; pointer-events:none; border-bottom:1px solid #ece4d4; padding:11px 12px 9px}
-  .notation-handle .nt-arrow{display:none}
-  .notation-body{display:block; flex:1; min-height:0}
-  .nt-filter{margin-top:8px}
-}
-@media (max-width:1179px){
-  body.has-rail{padding-bottom:0}
-  .notation-rail{
-    display:none; position:fixed; left:0; right:0;
-    bottom:calc(47px + env(safe-area-inset-bottom,0px));
-    z-index:85; max-height:62vh; max-height:62dvh;
-    border-radius:16px 16px 0 0; border-bottom:none;
-    box-shadow:0 -8px 26px rgba(50,42,26,.14);
-  }
-  .notation-rail.open{display:flex; flex-direction:column}
-  .notation-handle{display:none}
-  .notation-body{
-    display:block; overflow:auto;
-    max-height:calc(62vh - 1px); max-height:calc(62dvh - 1px);
-    padding:0 14px 14px;
-  }
-  .notation-rail .nt-filter{display:block; margin-top:12px}
-}
-@media print{
-  .notation-rail{display:none !important}
-  body.has-rail{padding-right:0 !important; padding-bottom:0 !important}
-}
-`;
 
   var ROWS = [
     ['\\in\\ /\\ \\notin', '∈ / ∉', '属于 / 不属于，如 x ∈ A'],
@@ -117,9 +43,6 @@
   }
 
   function build() {
-    var st = document.createElement('style');
-    st.textContent = CSS;
-    document.head.appendChild(st);
     document.body.classList.add('has-rail');
 
     var here = (location.pathname.split('/').pop() || 'index.html');

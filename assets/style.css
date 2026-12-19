@@ -1041,6 +1041,236 @@ body[class*="subj-"] .secnav a:hover{color:var(--ac); border-color:var(--ac-soft
   .tbl tr{display:table-row}
   .tbl th,.tbl td{min-width:96px}
 }
+
+/* ============================================================
+   记号速查与移动端顶栏/底栏（原先由 JS 注入，提前到样式表避免首屏闪旧样式）
+   ============================================================ */
+
+/* ---- 记号速查侧栏 / 移动端面板 ---- */
+.notation-rail{
+  background:#fffdf8; color:#3a352c;
+  font:12.5px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  border:1px solid #e4dccb; box-shadow:0 10px 28px rgba(50,42,26,.10);
+}
+.notation-handle{
+  display:flex; align-items:center; gap:8px; width:100%; box-sizing:border-box;
+  padding:10px 12px; border:none; background:none; color:#1f3a5f;
+  font:600 13px/1.4 "Segoe UI","Microsoft YaHei",sans-serif; text-align:left;
+}
+.notation-handle .nt-title{letter-spacing:.06em}
+.notation-handle .nt-sub{font-weight:400; color:#9c9484; font-size:11.5px; margin-left:auto}
+.notation-handle .nt-arrow{color:#9c9484; font-size:11px; transition:transform .15s}
+.notation-rail.open .notation-handle .nt-arrow{transform:rotate(180deg)}
+.notation-body{overflow:auto; -webkit-overflow-scrolling:touch; padding:2px 12px 12px}
+.nt-filter{
+  width:100%; box-sizing:border-box; margin:2px 0 8px; padding:5px 8px;
+  border:1px solid #e2d9c7; border-radius:6px; background:#fff; color:#3a352c;
+  font:12px/1.4 inherit; outline:none;
+}
+.nt-filter:focus{border-color:#1f3a5f}
+.nt-h{margin:10px 0 4px; font-size:11px; letter-spacing:.12em; color:#8a6a1f; font-weight:600}
+.nt-list{margin:0; padding:0; list-style:none}
+.nt-item{display:flex; flex-direction:column; gap:1px; padding:5px 0; border-bottom:1px dotted #eee7d8}
+.nt-item:last-child{border-bottom:none}
+.nt-sym{color:#1f3a5f; font-size:13px; overflow-x:auto; overflow-y:hidden}
+.nt-sym .katex{font-size:1.05em; white-space:nowrap}
+.nt-read{color:#4a463d}
+.nt-read b{font-weight:600; color:#3a352c}
+.nt-ul{margin:0; padding:0; list-style:none}
+.nt-ul li{display:flex; gap:8px; padding:2px 0; color:#4a463d; align-items:baseline}
+.nt-ul i{flex:0 0 16px; width:16px; height:9px; position:relative; top:1px}
+.nt-ul i.dot{height:7px; width:7px; margin-top:2px; border-radius:50%; background:#2a3a4d}
+.nt-ul i.ring{height:7px; width:7px; margin-top:2px; border-radius:50%; border:2px solid #2a3a4d; background:#fff}
+.nt-ul i.line{height:2px; margin-top:4px; background:#1f4e8c; border-radius:1px}
+.nt-ul i.dash{height:0; margin-top:5px; border-top:2px dashed #8a97a8}
+.nt-ul i.faint{height:2px; margin-top:4px; background:#c9d2de; border-radius:1px}
+
+@media (min-width:1180px){
+  body.has-rail .wrap{max-width:min(940px, calc(100vw - 280px)); margin-left:max(16px, calc((100vw - 260px - 940px) / 2)); margin-right:auto}
+  body.has-rail .qa-btn{bottom:18px !important}
+  .notation-rail{
+    position:fixed; right:14px; top:86px; width:228px; bottom:64px; z-index:70;
+    border-radius:14px; display:flex; flex-direction:column;
+  }
+  .notation-handle{cursor:default; pointer-events:none; border-bottom:1px solid #ece4d4; padding:11px 12px 9px}
+  .notation-handle .nt-arrow{display:none}
+  .notation-body{display:block; flex:1; min-height:0}
+  .nt-filter{margin-top:8px}
+}
+@media (max-width:1179px){
+  body.has-rail{padding-bottom:0}
+  .notation-rail{
+    display:none; position:fixed; left:0; right:0;
+    bottom:calc(47px + env(safe-area-inset-bottom,0px));
+    z-index:85; max-height:62vh; max-height:62dvh;
+    border-radius:16px 16px 0 0; border-bottom:none;
+    box-shadow:0 -8px 26px rgba(50,42,26,.14);
+  }
+  .notation-rail.open{display:flex; flex-direction:column}
+  .notation-handle{display:none}
+  .notation-body{
+    display:block; overflow:auto;
+    max-height:calc(62vh - 1px); max-height:calc(62dvh - 1px);
+    padding:0 14px 14px;
+  }
+  .notation-rail .nt-filter{display:block; margin-top:12px}
+}
+@media print{
+  .notation-rail{display:none !important}
+  body.has-rail{padding-right:0 !important; padding-bottom:0 !important}
+}
+
+/* ---- 移动端统一底栏与顶栏 ---- */
+.m-menu-btn,.m-search-btn{display:none}
+.m-search-all{display:none}
+.m-dock,.m-more{display:none}
+
+@media (max-width:1179px){
+  /* 让页面能铺到刘海/圆角区域，浏览器全屏时不留白 */
+  html{-webkit-text-size-adjust:100%}
+
+  body.has-dock{padding-bottom:0}
+  body.has-dock .wrap{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  body.has-dock .bar{
+    top:6px; margin:6px 8px 0; border-radius:16px;
+    max-width:none;
+  }
+  body.has-dock .bar .bar-in{
+    flex-wrap:nowrap !important; gap:6px !important;
+    padding:6px 8px 6px 6px !important; min-height:46px; box-sizing:border-box;
+    align-items:center;
+  }
+  body.has-dock .bar .home{
+    font-size:0 !important; letter-spacing:0; flex:none; margin:0 2px 0 0;
+    display:flex; align-items:center; white-space:nowrap;
+  }
+  body.has-dock .bar .home::before{
+    content:"数理公式"; font-size:14px; font-weight:700; letter-spacing:.02em;
+    color:var(--blue,#1f3a5f);
+  }
+  body.has-dock .bar .home span{display:none}
+  body.has-dock .bar .crumb{
+    flex:1 1 auto; min-width:0; max-width:none !important;
+    font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  body.has-dock .bar .spacer{display:none}
+  body.has-dock .bar .search{
+    display:none !important; position:absolute; left:8px; right:8px;
+    top:calc(100% + 6px); max-width:none; flex:none; z-index:5;
+    padding:9px; margin:0; background:var(--card,#fffdf8);
+    border:1px solid var(--line2,#e4dccb); border-radius:14px;
+    box-shadow:0 12px 30px rgba(30,24,14,.16);
+  }
+  body.has-dock .bar.m-search-open .search{display:block !important}
+  body.has-dock .bar .search input{
+    width:100%; height:38px; box-sizing:border-box; font-size:14px;
+  }
+  body.has-dock .bar .search svg{display:block}
+  body.has-dock .bar .search .m-search-all{
+    display:block; margin:7px 3px 1px; text-align:right;
+    font-size:12px; color:var(--ink3,#8a8272); text-decoration:none;
+  }
+  body.has-dock .bar .search .m-search-all:hover{color:var(--blue,#1f3a5f)}
+  body.has-dock .bar .chips{display:none !important}
+  body.has-dock .bar .bar-in > a[href="search.html"]{display:none !important}
+  body.has-dock .bar .theme-btn{width:46px !important; height:26px !important; flex:none}
+  body.has-dock .bar .theme-btn .tb-thumb{width:18px !important; height:18px !important}
+  body.has-dock [data-theme="dark"] .bar .theme-btn .tb-thumb{transform:translateX(20px) !important}
+  body.has-dock .bar .theme-btn svg{width:10px !important; height:10px !important}
+
+  .m-menu-btn,.m-search-btn{
+    display:flex; flex:none; align-items:center; justify-content:center;
+    width:34px; height:34px; padding:0; border:none; border-radius:50%;
+    background:transparent; color:var(--blue,#1f3a5f); cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .m-menu-btn:active,.m-search-btn:active{background:rgba(31,58,95,.08)}
+  .m-menu-btn svg,.m-search-btn svg{
+    width:18px; height:18px; stroke:currentColor; fill:none;
+    stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .m-menu-btn{margin-right:1px}
+  .m-search-btn{margin-left:2px}
+
+  body.has-dock .page-head{padding:14px 0 12px}
+  body.has-dock .page-head h1{font-size:24px; line-height:1.25}
+  body.has-dock .page-head .lead{font-size:14.5px; margin-top:10px}
+  body.has-dock .secnav{display:none !important}
+
+  /* 底部四格 dock：紧凑一行 */
+  body.has-dock .m-dock{
+    display:flex; position:fixed; left:0; right:0; bottom:0; z-index:84;
+    background:rgba(255,253,248,.94);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    border-top:1px solid var(--line2,#e4dccb);
+    box-shadow:0 -4px 16px rgba(40,35,25,.07);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  [data-theme="dark"] body.has-dock .m-dock{background:rgba(28,27,24,.94)}
+  body.has-dock .m-dock button{
+    flex:1 1 0; height:46px; padding:4px 0 3px; margin:0; border:none; background:none;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    font:10.5px/1 "Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink3,#8a8272);
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  body.has-dock .m-dock button .dic{height:18px; display:flex; align-items:center; justify-content:center}
+  body.has-dock .m-dock button svg{
+    width:18px; height:18px; stroke:currentColor; fill:none;
+    stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+  }
+  body.has-dock .m-dock button .sig{font:16px/1 Georgia,"Times New Roman",serif}
+  body.has-dock .m-dock button.on{color:var(--blue,#1f3a5f)}
+
+  body.has-dock .m-more{
+    display:none; position:fixed; left:8px; right:8px;
+    bottom:calc(54px + env(safe-area-inset-bottom,0px)); z-index:87;
+    padding:6px; background:var(--card,#fffdf8);
+    border:1px solid var(--line2,#e4dccb); border-radius:16px;
+    box-shadow:0 12px 32px rgba(30,24,14,.18);
+    font:13px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;
+  }
+  body.has-dock .m-more.on{display:block}
+  body.has-dock .m-more button, body.has-dock .m-more a{
+    display:flex; align-items:center; width:100%; box-sizing:border-box;
+    padding:11px 12px; border:none; border-radius:10px; background:none;
+    color:var(--ink,#3a352c); font:inherit; text-align:left; text-decoration:none; cursor:pointer;
+  }
+  body.has-dock .m-more button:active, body.has-dock .m-more a:active{background:rgba(31,58,95,.06)}
+  body.has-dock .m-more .mi-s{margin-left:auto; font-size:11.5px; color:var(--ink3,#8a8272)}
+
+  /* 独立悬浮按钮全部收进 dock；面板改为底部抽屉 */
+  body.has-dock .nav-btn,
+  body.has-dock .qa-btn,
+  body.has-dock .guide-btn,
+  body.has-dock .assoc-btn{display:none !important}
+
+  body.has-dock .qa-panel{
+    left:8px !important; right:8px !important; width:auto !important;
+    bottom:calc(54px + env(safe-area-inset-bottom,0px)) !important;
+    max-height:64vh !important; max-height:64dvh !important;
+    border-radius:16px !important; z-index:87 !important;
+  }
+  body.has-dock .assoc-panel{
+    left:8px !important; right:8px !important; width:auto !important;
+    bottom:calc(54px + env(safe-area-inset-bottom,0px)) !important;
+    max-height:60vh; max-height:60dvh; border-radius:16px !important;
+    z-index:88 !important;
+  }
+  body.has-dock .assoc-panel.on{transform:none}
+
+  /* 长公式与宽表在窄屏内部横滑，避免撑大视口 */
+  body.has-dock main x-m{display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle}
+  body.has-dock main x-m .katex{white-space:nowrap}
+  body.has-dock .fml{overflow-x:auto; overflow-y:hidden; padding-bottom:4px}
+  body.has-dock .calc .cl{overflow-x:auto; overflow-y:hidden}
+  body.has-dock .tbl{display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch}
+  body.has-dock .tbl tr{display:table-row}
+  body.has-dock .tbl th,body.has-dock .tbl td{min-width:0}
+  body.has-dock img,body.has-dock svg{max-width:100%}
+}
+@media print{
+  .m-dock,.m-more,.m-menu-btn,.m-search-btn{display:none !important}
+}
 /* ============================================================
    动效层 · 只放运动，不放布局与配色
    1) 滚动进场：CSS 视口时间轴，零 JS；不支持的浏览器直接静止
