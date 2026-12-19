@@ -1775,9 +1775,373 @@
     renderAll();
   }
 
+  // ================= 热力环流交互演示 =================
+  function buildCirc(fig) {
+    if (fig.dataset.ready) return;
+    fig.dataset.ready = '1';
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var state = {
+      scenario: 'sea', time: 'day', strength: 70,
+      playing: !reduce, offset: 0, visible: true, raf: null
+    };
+
+    fig.classList.add('is-enhanced');
+    fig.innerHTML =
+      '<div class="viz-head"><span class="viz-tag">交互演示</span><h4>热力环流</h4></div>' +
+      '<div class="viz-controls">' +
+        '<div class="viz-season"><span class="vf-label">场景</span><div>' +
+          '<button type="button" data-scenario="sea" class="on">海陆风</button>' +
+          '<button type="button" data-scenario="valley">山谷风</button>' +
+          '<button type="button" data-scenario="city">城市热岛</button></div></div>' +
+        '<div class="viz-season"><span class="vf-label">时段</span><div>' +
+          '<button type="button" data-time="day" class="on">白天</button>' +
+          '<button type="button" data-time="night">夜晚</button></div></div>' +
+        '<label class="viz-field"><span class="vf-label">温差 <output data-out="strength"></output></span>' +
+          '<input type="range" data-k="strength" min="20" max="100" step="5" value="70" aria-label="温差"></label>' +
+        '<div class="viz-actions"><button type="button" class="viz-play" data-act="play">❚❚ 暂停</button></div>' +
+      '</div>' +
+      '<div class="viz-stage">' +
+        '<canvas class="viz-canvas2d" aria-label="热力环流示意图"></canvas>' +
+      '</div>' +
+      '<figcaption>热力环流示意。</figcaption>';
+
+    var figEl = fig;
+    var stage = figEl.querySelector('.viz-stage');
+    var canvas = figEl.querySelector('.viz-canvas2d');
+    var ctx = canvas.getContext('2d');
+    var playBtn = figEl.querySelector('[data-act="play"]');
+    var strengthInput = figEl.querySelector('input[data-k="strength"]');
+    var strengthOut = figEl.querySelector('[data-out="strength"]');
+
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+
+    function updateUI() {
+      strengthOut.textContent = state.strength + '%';
+      playBtn.textContent = state.playing ? '❚❚ 暂停' : '▶ 播放';
+    }
+
+    function draw() {
+      var W = canvas.clientWidth, H = canvas.clientHeight;
+      if (!W || !H) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var dark = isDark();
+      var C = dark ? {
+        bg: '#16212b', land: '#2d2c26', sea: '#1e3a52', text: '#f0e9dc', dim: '#b3aa9a',
+        hot: '#ff9b6b', cold: '#8fc7ef', loop: '#ffd27a', isobar: '#cfdbe6', halo: 'rgba(6,10,16,.8)',
+        sun: '#ffd15c', wave: '#5f9bc8'
+      } : {
+        bg: '#f5fafd', land: '#ebe1ca', sea: '#cfe5f2', text: '#3b352a', dim: '#6b6457',
+        hot: '#b44a32', cold: '#1f5d8c', loop: '#a86a1c', isobar: '#5d6872', halo: 'rgba(255,253,248,.92)',
+        sun: '#e0a52c', wave: '#5b9fc9'
+      };
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, W, H);
+      var groundY = Math.round(H * 0.78);
+      var topY = Math.round(H * 0.17);
+      var bottomY = groundY - Math.round(Math.min(58, H * 0.18));
+
+      function txt(s, x, y, color, align, size, weight) {
+        ctx.font = (weight || 600) + ' ' + (size || 11.5) + 'px "Segoe UI","Microsoft YaHei",sans-serif';
+        ctx.textAlign = align || 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = C.halo;
+        ctx.strokeText(s, x, y);
+        ctx.fillStyle = color;
+        ctx.fillText(s, x, y);
+      }
+
+      function sunMoon() {
+        var sx = 28, sy = 26;
+        if (state.time === 'day') {
+          ctx.strokeStyle = C.sun;
+          ctx.fillStyle = C.sun;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 6, 0, Math.PI * 2);
+          ctx.fill();
+          for (var a = 0; a < 8; a++) {
+            var an = a / 8 * Math.PI * 2;
+            ctx.beginPath();
+            ctx.moveTo(sx + Math.cos(an) * 9, sy + Math.sin(an) * 9);
+            ctx.lineTo(sx + Math.cos(an) * 13, sy + Math.sin(an) * 13);
+            ctx.stroke();
+          }
+        } else {
+          ctx.fillStyle = C.text;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = C.bg;
+          ctx.beginPath();
+          ctx.arc(sx + 4, sy - 2, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 场景几何
+      var hotX, coldX, hotLeft, coldXs = [];
+      if (state.scenario === 'sea') {
+        hotLeft = state.time === 'night';
+        // 地面/海洋
+        ctx.fillStyle = C.land;
+        ctx.fillRect(0, groundY, W, H - groundY);
+        ctx.fillStyle = C.sea;
+        ctx.fillRect(0, groundY, W * 0.46, H - groundY);
+        ctx.strokeStyle = C.wave;
+        ctx.lineWidth = 1.4;
+        for (var wx = 0; wx < W * 0.46; wx += 18) {
+          ctx.beginPath();
+          ctx.moveTo(wx + 4, groundY + 2);
+          ctx.quadraticCurveTo(wx + 10, groundY - 3, wx + 16, groundY + 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = C.land;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.46, groundY);
+        ctx.lineTo(W * 0.46, groundY - 10);
+        ctx.quadraticCurveTo(W * 0.66, groundY - 20, W, groundY - 14);
+        ctx.lineTo(W, H);
+        ctx.lineTo(W * 0.46, H);
+        ctx.closePath();
+        ctx.fill();
+        hotX = hotLeft ? W * 0.22 : W * 0.74;
+        coldX = hotLeft ? W * 0.74 : W * 0.22;
+        txt('海洋（' + (hotLeft ? '热' : '冷') + '）', W * 0.23, H - 18, hotLeft ? C.hot : C.cold, 'center', 12);
+        txt('陆地（' + (!hotLeft ? '热' : '冷') + '）', W * 0.76, H - 18, !hotLeft ? C.hot : C.cold, 'center', 12);
+      } else if (state.scenario === 'valley') {
+        hotLeft = state.time === 'night';
+        ctx.fillStyle = C.land;
+        ctx.fillRect(0, groundY, W, H - groundY);
+        ctx.beginPath();
+        ctx.moveTo(W * 0.56, groundY);
+        ctx.lineTo(W * 0.96, groundY - Math.min(48, H * 0.16));
+        ctx.lineTo(W, groundY - Math.min(48, H * 0.16));
+        ctx.lineTo(W, H);
+        ctx.lineTo(W * 0.56, H);
+        ctx.closePath();
+        ctx.fill();
+        hotX = hotLeft ? W * 0.22 : W * 0.76;
+        coldX = hotLeft ? W * 0.76 : W * 0.22;
+        txt('谷地（' + (hotLeft ? '热' : '冷') + '）', W * 0.23, H - 18, hotLeft ? C.hot : C.cold, 'center', 12);
+        txt('山坡（' + (!hotLeft ? '热' : '冷') + '）', W * 0.79, H - 18, !hotLeft ? C.hot : C.cold, 'center', 12);
+      } else {
+        // 城市热岛：城区热，两侧郊区冷
+        hotLeft = false;
+        ctx.fillStyle = C.land;
+        ctx.fillRect(0, groundY, W, H - groundY);
+        // 建筑物
+        var bx = [W * 0.42, W * 0.46, W * 0.50, W * 0.54, W * 0.58];
+        var bh = [26, 38, 46, 32, 22];
+        for (var b = 0; b < bx.length; b++) {
+          ctx.fillStyle = dark ? '#555249' : '#b7ad9d';
+          var bw = W * 0.035;
+          ctx.fillRect(bx[b] - bw / 2, groundY - bh[b], bw, bh[b]);
+        }
+        hotX = W * 0.50;
+        coldXs = [W * 0.12, W * 0.88];
+        txt('郊区（冷）', W * 0.14, H - 18, C.cold, 'center', 12);
+        txt('城区（热）', W * 0.50, H - 18, C.hot, 'center', 12);
+        txt('郊区（冷）', W * 0.86, H - 18, C.cold, 'center', 12);
+      }
+      sunMoon();
+
+      // 等压面
+      var amp = 4 + state.strength * 0.14;
+      var sigma = W * 0.18;
+      var isoTarget = (state.scenario === 'city') ? W * 0.5 : hotX;
+      function isoY(base, sign) {
+        ctx.beginPath();
+        for (var x = 0; x <= W; x += 6) {
+          var g = Math.exp(-((x - isoTarget) * (x - isoTarget)) / (2 * sigma * sigma));
+          var y = base + sign * amp * g;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+      }
+      var yNearBase = groundY - 26;
+      var yUpBase = topY - 4;
+      ctx.save();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = C.isobar;
+      ctx.globalAlpha = 0.72;
+      isoY(yNearBase, 1); ctx.stroke();
+      isoY(yUpBase, -1); ctx.stroke();
+      ctx.restore();
+      // 等压面文字写在线上
+      var nearLblX = W - 8;
+      var nearY = yNearBase + amp * Math.exp(-Math.pow((nearLblX - isoTarget), 2) / (2 * sigma * sigma));
+      txt('近地面等压面', nearLblX, nearY - 9, C.text, 'right', 10.5, 500);
+      var upLblX = state.scenario === 'city' ? W * 0.30 : W * 0.44;
+      var upY = yUpBase - amp * Math.exp(-Math.pow((upLblX - isoTarget), 2) / (2 * sigma * sigma));
+      txt('高空等压面', upLblX, upY - 9, C.text, 'left', 10.5, 500);
+
+      // 气压标签
+      txt('低压', hotX, groundY - 7, C.hot, 'center', 11);
+      txt('高压', hotX, topY - 18, C.hot, 'center', 11);
+      if (state.scenario === 'city') {
+        txt('高压', coldXs[0], groundY - 7, C.cold, 'center', 11);
+        txt('低压', coldXs[0], topY - 18, C.cold, 'center', 11);
+      } else {
+        txt('高压', coldX, groundY - 7, C.cold, 'center', 11);
+        txt('低压', coldX, topY - 18, C.cold, 'center', 11);
+      }
+
+      // 环流圈
+      function loopPoint(cx, cy, ax, ay, angle, dir) {
+        var th = angle * dir;
+        var c = Math.cos(th), s = Math.sin(th);
+        var x = cx + ax * (c >= 0 ? 1 : -1) * Math.pow(Math.abs(c), 0.64);
+        var y = cy + ay * (s >= 0 ? 1 : -1) * Math.pow(Math.abs(s), 0.64);
+        return [x, y];
+      }
+      function drawLoop(cx, cy, ax, ay, dir) {
+        ctx.strokeStyle = C.loop;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (var i = 0; i <= 96; i++) {
+          var p = loopPoint(cx, cy, ax, ay, i / 96 * Math.PI * 2, dir);
+          if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        // 箭头
+        [0.5, 2.1, 3.7, 5.3].forEach(function (ang) {
+          var a = loopPoint(cx, cy, ax, ay, ang - 0.04, dir);
+          var b = loopPoint(cx, cy, ax, ay, ang + 0.04, dir);
+          var tx = b[0] - a[0], ty = b[1] - a[1];
+          var tl = Math.hypot(tx, ty) || 1;
+          tx /= tl; ty /= tl;
+          var px = b[0], py = b[1];
+          var sz = 7;
+          ctx.fillStyle = C.loop;
+          ctx.beginPath();
+          ctx.moveTo(px + tx * sz, py + ty * sz);
+          ctx.lineTo(px - tx * sz + ty * sz * 0.55, py - ty * sz - tx * sz * 0.55);
+          ctx.lineTo(px - tx * sz - ty * sz * 0.55, py - ty * sz + tx * sz * 0.55);
+          ctx.closePath();
+          ctx.fill();
+        });
+        // 流动粒子
+        var n = 8;
+        for (var k = 0; k < n; k++) {
+          var ang2 = (state.offset + k / n * Math.PI * 2) % (Math.PI * 2);
+          var p2 = loopPoint(cx, cy, ax, ay, ang2, dir);
+          ctx.fillStyle = C.loop;
+          ctx.globalAlpha = 0.9;
+          ctx.beginPath();
+          ctx.arc(p2[0], p2[1], 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      var midY = (topY + bottomY) / 2;
+      var halfH = (bottomY - topY) / 2;
+      if (state.scenario === 'city') {
+        drawLoop(W * 0.30, midY, W * 0.20, halfH, -1);
+        drawLoop(W * 0.70, midY, W * 0.20, halfH, 1);
+        txt('近地面：郊区 → 城区', W * 0.50, groundY - 30 - 22, C.dim, 'center', 10.5, 500);
+      } else {
+        var cx = (hotX + coldX) / 2;
+        var ax = Math.abs(hotX - coldX) / 2 * 1.15;
+        var dir = hotLeft ? 1 : -1;
+        drawLoop(cx, midY, ax, halfH, dir);
+        var windName;
+        if (state.scenario === 'sea') windName = (state.time === 'day') ? '海风：海洋 → 陆地' : '陆风：陆地 → 海洋';
+        else windName = (state.time === 'day') ? '谷风：谷地 → 山坡' : '山风：山坡 → 谷地';
+        txt(windName, W * 0.5, groundY - 34, C.text, 'center', 10.5, 500);
+      }
+    }
+
+    function loop(ts) {
+      if (!state.playing || !state.visible) { state.raf = null; return; }
+      if (!loop.last) loop.last = ts;
+      var dt = Math.min(80, ts - loop.last) / 1000;
+      loop.last = ts;
+      state.offset = (state.offset + dt * (0.35 + state.strength / 100 * 0.85)) % (Math.PI * 2);
+      draw();
+      state.raf = requestAnimationFrame(loop);
+    }
+    function startLoop() {
+      if (state.raf) return;
+      loop.last = 0;
+      state.raf = requestAnimationFrame(loop);
+    }
+    function stopLoop() {
+      if (state.raf) cancelAnimationFrame(state.raf);
+      state.raf = null;
+    }
+    function play(v) {
+      state.playing = v;
+      updateUI();
+      if (v && state.visible) startLoop(); else { stopLoop(); draw(); }
+    }
+
+    [].forEach.call(figEl.querySelectorAll('[data-scenario]'), function (b) {
+      b.addEventListener('click', function () {
+        state.scenario = b.getAttribute('data-scenario');
+        [].forEach.call(figEl.querySelectorAll('[data-scenario]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        draw();
+      });
+    });
+    [].forEach.call(figEl.querySelectorAll('[data-time]'), function (b) {
+      b.addEventListener('click', function () {
+        state.time = b.getAttribute('data-time');
+        [].forEach.call(figEl.querySelectorAll('[data-time]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        draw();
+      });
+    });
+    strengthInput.addEventListener('input', function () {
+      state.strength = parseFloat(strengthInput.value);
+      updateUI();
+      draw();
+    });
+    playBtn.addEventListener('click', function () {
+      play(!state.playing);
+    });
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { draw(); }).observe(stage);
+    } else {
+      window.addEventListener('resize', draw);
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(function () { draw(); }).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['data-theme']
+      });
+    }
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) {
+        state.visible = es[0].isIntersecting;
+        if (state.visible && state.playing) startLoop(); else stopLoop();
+      }, { threshold: 0.05 }).observe(stage);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopLoop();
+      else if (state.playing && state.visible) startLoop();
+    });
+
+    updateUI();
+    draw();
+    if (state.playing) startLoop();
+  }
+
   function start() {
     [].forEach.call(document.querySelectorAll('[data-viz="solar"]'), build);
     [].forEach.call(document.querySelectorAll('[data-viz="contour"]'), buildContour);
+    [].forEach.call(document.querySelectorAll('[data-viz="circ"]'), buildCirc);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

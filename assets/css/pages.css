@@ -580,3 +580,9 @@ figure.viz figcaption b{color:var(--ink2)}
 }
 
 .viz-3d-label.lb-contour{font-size:10px !important; font-weight:600; color:#ffe5aa !important}
+
+/* 热力环流交互演示 */
+.v-circ .viz-stage{height:340px}
+@media (max-width:700px){
+  .v-circ .viz-stage{height:290px}
+}
