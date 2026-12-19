@@ -34,6 +34,26 @@
   <div class="warn"><b>易错：</b>河流只画在山谷里，山脊上不会有河。看到“山脊上有河流”这样的选项，可以直接排除；另外等高线一般不相交，只有在陡崖处才会重合。</div>
 </div>
 
+<figure class="viz v-contour" data-viz="contour" id="contour-viz">
+  <div class="viz-fallback">
+    <div class="viz-head"><span class="viz-tag">交互演示</span><h4>等高线与地形判读</h4></div>
+    <svg viewBox="0 0 640 240" role="img" aria-label="等高线与地形示意">
+      <rect width="640" height="240" fill="#fbf8f0"/>
+      <g fill="none" stroke="#7a5b16" stroke-width="1.4">
+        <ellipse cx="190" cy="120" rx="150" ry="72"/>
+        <ellipse cx="190" cy="120" rx="118" ry="56"/>
+        <ellipse cx="190" cy="120" rx="86" ry="40"/>
+        <ellipse cx="190" cy="120" rx="52" ry="24"/>
+      </g>
+      <path d="M190 42 C202 82 178 120 190 166 C198 190 186 208 190 224" fill="none" stroke="#2d86c7" stroke-width="2.2"/>
+      <text x="190" y="125" text-anchor="middle" fill="#3c2c15" font-size="13">等高线</text>
+      <text x="470" y="105" fill="#3c2c15" font-size="14">2D 等高线图</text>
+      <text x="470" y="135" fill="#3c2c15" font-size="14">3D 地形</text>
+    </svg>
+    <figcaption>等高线与地形判读。</figcaption>
+  </div>
+</figure>
+
 <div class="item">
   <div class="name">陡崖的相对高度<span class="lbl">计算</span></div>
   <div class="fml"><x-m>(n-1)d\le \Delta H<(n+1)d</x-m></div>
@@ -102,5 +122,6 @@
 <script src="assets/guide.js"></script>
 <script src="assets/assoc.js"></script>
 <script src="assets/dock.js"></script>
+<script src="assets/geoviz.js"></script>
 </body>
 </html>

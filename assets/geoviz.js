@@ -111,8 +111,7 @@
 
     fig.classList.add('is-enhanced');
     fig.innerHTML =
-      '<div class="viz-head"><span class="viz-tag">交互演示</span><h4>太阳高度与昼夜长短</h4>' +
-      '<span class="viz-sub">拖动参数，2D 地图 / 曲线和 3D 地球一起变化；改经度会移动观测点</span></div>' +
+      '<div class="viz-head"><span class="viz-tag">交互演示</span><h4>太阳高度与昼夜长短</h4></div>' +
       '<div class="viz-controls">' +
         '<label class="viz-field"><span class="vf-label">观测点纬度 <output data-out="lat"></output></span>' +
           '<input type="range" data-k="lat" min="-80" max="80" step="1" value="40" aria-label="观测点纬度"></label>' +
@@ -152,11 +151,7 @@
         '<div class="viz-ro"><span>日出 / 日落</span><b data-out="rise"></b></div>' +
         '<div class="viz-ro"><span>当前太阳高度</span><b data-out="alt"></b></div>' +
       '</div>' +
-      '<figcaption>同一组参数同时驱动 2D 世界地图、太阳高度曲线和 3D 地球。正午太阳高度 <b>H = 90° − |当地纬度 − 直射点纬度|</b>；' +
-      '太阳高度低于 0° 表示太阳在地平线下。2D 地图用真实地球纹理做底图，虚线标出南北回归线和观测点纬线；' +
-      '3D 视图里黄色球是太阳，红点是观测点，亮色环是晨昏线。点“走一年”看直射点在南北回归线之间往返并留下轨迹；' +
-      '拖动“观测点经度”会移动地图和 3D 地球上的观测点，曲线用的是当地地方时，所以高度曲线不变。' +
-      '<span class="viz-credit">地球纹理：NASA Blue Marble（公有领域），已压缩处理。</span></figcaption>';
+      '<figcaption>正午太阳高度 <b>H = 90° − |当地纬度 − 直射点纬度|</b>。<span class="viz-credit">地球纹理：NASA Blue Marble（公有领域）。</span></figcaption>';
 
     var figEl = fig;
     var stage = figEl.querySelector('.viz-stage');
@@ -1054,8 +1049,670 @@
     renderAll();
   }
 
+  // ================= 等高线交互演示 =================
+  var CX0 = -1.2, CX1 = 1.2, CZ0 = -0.6, CZ1 = 0.6;
+
+  function contourHeight(x, z, preset) {
+    if (preset === 'crater') {
+      var r = Math.sqrt(x * x + z * z);
+      var h = 300 + 760 * Math.exp(-(r - 0.52) * (r - 0.52) / 0.05) -
+              260 * Math.exp(-(r * r) / 0.06);
+      return Math.max(35, h);
+    }
+    var vx = 0.05 * Math.sin(z * 4);
+    var h = 160
+      + 820 * Math.exp(-((x + 0.46) * (x + 0.46) + (z + 0.12) * (z + 0.12)) / 0.17)
+      + 700 * Math.exp(-((x - 0.50) * (x - 0.50) + (z - 0.14) * (z - 0.14)) / 0.15)
+      - 260 * Math.exp(-((x - vx) * (x - vx)) / 0.025)
+      + 60 * z;
+    return Math.max(40, h);
+  }
+
+  function contourColor(t) {
+    t = clamp(t, 0, 1);
+    var stops = [
+      [0.00, 150, 190, 150],
+      [0.28, 190, 196, 142],
+      [0.52, 208, 180, 124],
+      [0.74, 172, 132, 92],
+      [0.90, 208, 190, 165],
+      [1.00, 244, 241, 234]
+    ];
+    for (var i = 1; i < stops.length; i++) {
+      if (t <= stops[i][0]) {
+        var a = stops[i - 1], b = stops[i];
+        var k = (t - a[0]) / (b[0] - a[0]);
+        return [Math.round(a[1] + (b[1] - a[1]) * k),
+                Math.round(a[2] + (b[2] - a[2]) * k),
+                Math.round(a[3] + (b[3] - a[3]) * k)];
+      }
+    }
+    return [244, 241, 234];
+  }
+
+  function buildContour(fig) {
+    if (fig.dataset.ready) return;
+    fig.dataset.ready = '1';
+    var state = { preset: 'valley', interval: 100, view: '2d', three: null };
+    var cache = {};
+
+    function rangeFor(preset) {
+      var key = 'range_' + preset;
+      if (cache[key]) return cache[key];
+      var mn = 1e9, mx = -1e9, mxp = { x: 0, z: 0 }, mnp = { x: 0, z: 0 };
+      var nx = 60, nz = 30;
+      for (var j = 0; j <= nz; j++) {
+        var z = CZ1 - j / nz * (CZ1 - CZ0);
+        for (var i = 0; i <= nx; i++) {
+          var x = CX0 + i / nx * (CX1 - CX0);
+          var h = contourHeight(x, z, preset);
+          if (h < mn) { mn = h; mnp = { x: x, z: z }; }
+          if (h > mx) { mx = h; mxp = { x: x, z: z }; }
+        }
+      }
+      return (cache[key] = { min: mn, max: mx, maxPt: mxp, minPt: mnp });
+    }
+
+    function levelsFor(preset, interval) {
+      var rng = rangeFor(preset);
+      var lv = [];
+      var first = Math.ceil((rng.min + 0.001) / interval) * interval;
+      for (var v = first; v < rng.max; v += interval) lv.push(v);
+      return lv;
+    }
+
+    function getContours(preset, interval) {
+      var key = 'cont_' + preset + '_' + interval;
+      if (cache[key]) return cache[key];
+      var nx = 72, nz = 36;
+      var gw = nx + 1, gh = nz + 1;
+      var hs = new Float32Array(gw * gh);
+      var xs = [], zs = [];
+      for (var i = 0; i < gw; i++) xs.push(CX0 + i / nx * (CX1 - CX0));
+      for (var j = 0; j < gh; j++) zs.push(CZ1 - j / nz * (CZ1 - CZ0));
+      for (var jj = 0; jj < gh; jj++) {
+        for (var ii = 0; ii < gw; ii++) {
+          hs[jj * gw + ii] = contourHeight(xs[ii], zs[jj], preset);
+        }
+      }
+      var levels = levelsFor(preset, interval).map(function (val) {
+        var segs = [];
+        for (var j = 0; j < nz; j++) {
+          for (var i = 0; i < nx; i++) {
+            var a = hs[j * gw + i], b = hs[j * gw + i + 1];
+            var c = hs[(j + 1) * gw + i + 1], d = hs[(j + 1) * gw + i];
+            var pts = [];
+            function edge(h1, h2, x1, z1, x2, z2) {
+              if ((h1 < val) !== (h2 < val)) {
+                var t = (val - h1) / (h2 - h1);
+                pts.push([x1 + (x2 - x1) * t, z1 + (z2 - z1) * t]);
+              }
+            }
+            edge(a, b, xs[i], zs[j], xs[i + 1], zs[j]);
+            edge(b, c, xs[i + 1], zs[j], xs[i + 1], zs[j + 1]);
+            edge(c, d, xs[i + 1], zs[j + 1], xs[i], zs[j + 1]);
+            edge(d, a, xs[i], zs[j + 1], xs[i], zs[j]);
+            if (pts.length === 2) {
+              segs.push(pts[0][0], pts[0][1], pts[1][0], pts[1][1]);
+            } else if (pts.length === 4) {
+              segs.push(pts[0][0], pts[0][1], pts[1][0], pts[1][1]);
+              segs.push(pts[2][0], pts[2][1], pts[3][0], pts[3][1]);
+            }
+          }
+        }
+        return { value: val, segs: segs };
+      });
+      return (cache[key] = levels);
+    }
+
+    function getShade(preset) {
+      var key = 'shade_' + preset;
+      if (cache[key]) return cache[key];
+      var W = 240, H = 120;
+      var cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var c = cv.getContext('2d');
+      var img = c.createImageData(W, H);
+      var data = img.data, rng = rangeFor(preset);
+      var s = 0.00065;
+      var lx = -0.52, ly = 0.72, lz = 0.46;
+      for (var j = 0; j < H; j++) {
+        var z = CZ1 - (j + 0.5) / H * (CZ1 - CZ0);
+        for (var i = 0; i < W; i++) {
+          var x = CX0 + (i + 0.5) / W * (CX1 - CX0);
+          var h = contourHeight(x, z, preset);
+          var t = (h - rng.min) / (rng.max - rng.min);
+          var col = contourColor(t);
+          var e = 0.025;
+          var dx = (contourHeight(x + e, z, preset) - contourHeight(x - e, z, preset)) / (2 * e);
+          var dz = (contourHeight(x, z + e, preset) - contourHeight(x, z - e, preset)) / (2 * e);
+          var nx0 = -dx * s, ny0 = 1, nz0 = -dz * s;
+          var nl = Math.sqrt(nx0 * nx0 + ny0 * ny0 + nz0 * nz0);
+          var dot = (nx0 * lx + ny0 * ly + nz0 * lz) / nl;
+          var shade = clamp(0.58 + 0.52 * dot, 0.38, 1.12);
+          // 陡崖/陡坡更暗
+          var slope = Math.sqrt(dx * dx + dz * dz) * s;
+          shade *= clamp(1 - slope * 0.28, 0.62, 1.05);
+          var idx = (j * W + i) * 4;
+          data[idx] = Math.round(clamp(col[0] * shade, 0, 255));
+          data[idx + 1] = Math.round(clamp(col[1] * shade, 0, 255));
+          data[idx + 2] = Math.round(clamp(col[2] * shade, 0, 255));
+          data[idx + 3] = 255;
+        }
+      }
+      c.putImageData(img, 0, 0);
+      return (cache[key] = cv);
+    }
+
+    function fmtHeight(v) { return Math.round(v) + ' m'; }
+
+    // ---------- DOM ----------
+    fig.classList.add('is-enhanced');
+    fig.innerHTML =
+      '<div class="viz-head"><span class="viz-tag">交互演示</span><h4>等高线与地形判读</h4></div>' +
+      '<div class="viz-controls">' +
+        '<div class="viz-season"><span class="vf-label">地形</span><div>' +
+          '<button type="button" data-preset="valley" class="on">双峰一谷</button>' +
+          '<button type="button" data-preset="crater">火山口</button></div></div>' +
+        '<label class="viz-field"><span class="vf-label">等高距 <output data-out="interval"></output></span>' +
+          '<input type="range" data-k="interval" min="20" max="200" step="10" value="100" aria-label="等高距"></label>' +
+      '</div>' +
+      '<div class="viz-toolbar">' +
+        '<div class="viz-tabs" role="tablist" aria-label="视图切换">' +
+          '<button type="button" class="on" data-view="2d" role="tab" aria-selected="true">2D 等高线图</button>' +
+          '<button type="button" data-view="3d" role="tab" aria-selected="false">3D 地形</button>' +
+        '</div>' +
+        '<button type="button" class="viz-reset" data-act="reset" hidden>重置视角</button>' +
+        '<span class="viz-tip3d" hidden>拖动旋转 · 滚轮缩放</span>' +
+      '</div>' +
+      '<div class="viz-stage">' +
+        '<canvas class="viz-canvas2d" aria-label="等高线地形图"></canvas>' +
+        '<div class="viz-3d" hidden></div>' +
+        '<div class="viz-loading" hidden>正在加载 3D 地形…</div>' +
+        '<div class="viz-error" hidden></div>' +
+      '</div>' +
+      '<div class="viz-readout">' +
+        '<div class="viz-ro"><span>等高距</span><b data-out="interval2"></b></div>' +
+        '<div class="viz-ro"><span>最高点</span><b data-out="max"></b></div>' +
+        '<div class="viz-ro"><span>最低点</span><b data-out="min"></b></div>' +
+        '<div class="viz-ro"><span>等高线层数</span><b data-out="count"></b></div>' +
+      '</div>' +
+      '<figcaption>同一地形用等高线图和三维地形显示。<span class="viz-credit">地形为示意数据。</span></figcaption>';
+
+    var figEl = fig;
+    var stage = figEl.querySelector('.viz-stage');
+    var canvas = figEl.querySelector('.viz-canvas2d');
+    var ctx = canvas.getContext('2d');
+    var box3d = figEl.querySelector('.viz-3d');
+    var loading = figEl.querySelector('.viz-loading');
+    var errorBox = figEl.querySelector('.viz-error');
+    var resetBtn = figEl.querySelector('.viz-reset');
+    var tip3d = figEl.querySelector('.viz-tip3d');
+    var intervalInput = figEl.querySelector('input[data-k="interval"]');
+    var outs = {};
+    [].forEach.call(figEl.querySelectorAll('[data-out]'), function (el) { outs[el.getAttribute('data-out')] = el; });
+
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+
+    function updateOutputs() {
+      var rng = rangeFor(state.preset);
+      var lv = levelsFor(state.preset, state.interval);
+      outs.interval.textContent = state.interval + ' m';
+      outs.interval2.textContent = state.interval + ' m';
+      outs.max.textContent = '约 ' + Math.round(rng.max) + ' m';
+      outs.min.textContent = '约 ' + Math.round(rng.min) + ' m';
+      outs.count.textContent = lv.length + ' 层';
+    }
+
+    function renderAll() {
+      updateOutputs();
+      if (state.view === '2d') draw2d();
+      if (state.three) { updateTerrain3d(); render3d(); }
+    }
+
+    function draw2d() {
+      var cssW = canvas.clientWidth, cssH = canvas.clientHeight;
+      if (!cssW || !cssH) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var dark = isDark();
+      var bg = dark ? '#1c1b18' : '#fffdf8';
+      var textC = dark ? '#c8c0b2' : '#6b6457';
+      var dimC = dark ? '#8c8578' : '#9c9484';
+      ctx.clearRect(0, 0, cssW, cssH);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      var mapW = Math.min(cssW - 24, Math.round((cssH - 28) * 2));
+      var mapH = Math.round(mapW / 2);
+      if (mapW < 120) { mapW = cssW - 24; mapH = Math.round(mapW / 2); }
+      var side = (cssW - mapW - 40) >= 105;
+      if (!side) { mapW = cssW - 24; mapH = Math.round(mapW / 2); }
+      var mapX = 12, mapY = 8;
+      function px(x) { return mapX + (x - CX0) / (CX1 - CX0) * mapW; }
+      function py(z) { return mapY + (CZ1 - z) / (CZ1 - CZ0) * mapH; }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(mapX, mapY, mapW, mapH);
+      ctx.clip();
+      ctx.drawImage(getShade(state.preset), mapX, mapY, mapW, mapH);
+
+      // 等高线
+      var contours = getContours(state.preset, state.interval);
+      ctx.strokeStyle = 'rgba(52,38,20,.72)';
+      ctx.lineWidth = 1.1;
+      ctx.lineJoin = 'round';
+      contours.forEach(function (L) {
+        var s = L.segs;
+        if (!s.length) return;
+        ctx.beginPath();
+        for (var k = 0; k < s.length; k += 4) {
+          ctx.moveTo(px(s[k]), py(s[k + 1]));
+          ctx.lineTo(px(s[k + 2]), py(s[k + 3]));
+        }
+        ctx.stroke();
+      });
+
+      // 河流
+      var rng = rangeFor(state.preset);
+      if (state.preset === 'valley') {
+        ctx.strokeStyle = 'rgba(52,125,180,.95)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (var z = 0.6; z >= -0.6; z -= 0.02) {
+          var rx = 0.05 * Math.sin(z * 4);
+          if (z === 0.6) ctx.moveTo(px(rx), py(z)); else ctx.lineTo(px(rx), py(z));
+        }
+        ctx.stroke();
+      }
+
+      // 文字：直接写在对应的线上/点旁
+      function label(text, x, y, color, align, size) {
+        ctx.font = '600 ' + (size || 11) + 'px "Segoe UI","Microsoft YaHei",sans-serif';
+        ctx.textAlign = align || 'left';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = 'rgba(255,252,244,.86)';
+        ctx.strokeText(text, x, y);
+        ctx.fillStyle = color;
+        ctx.fillText(text, x, y);
+      }
+      var labelEvery = Math.max(1, Math.ceil(contours.length / 8));
+      contours.forEach(function (L, idx) {
+        if (idx % labelEvery !== 0 && idx !== contours.length - 1) return;
+        var s = L.segs;
+        if (!s.length) return;
+        var target = px(-0.55), targetY = py(0.28);
+        var best = 0, bestD = 1e9;
+        for (var k = 0; k < s.length; k += 4) {
+          var mx = (s[k] + s[k + 2]) / 2, mz = (s[k + 1] + s[k + 3]) / 2;
+          var d = Math.abs(px(mx) - target) + Math.abs(py(mz) - targetY);
+          if (d < bestD) { bestD = d; best = k; }
+        }
+        var lx = (s[best] + s[best + 2]) / 2, lz = (s[best + 1] + s[best + 3]) / 2;
+        label(L.value + '', px(lx), py(lz), '#3c2c15', 'center', 10);
+      });
+
+      // 山顶 / 火山口 / 河流标注
+      if (state.preset === 'valley') {
+        var mxp = rng.maxPt;
+        ctx.fillStyle = '#5a3b1e';
+        ctx.beginPath();
+        ctx.arc(px(mxp.x), py(mxp.z), 3.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.9)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        label('山顶 ' + fmtHeight(rng.max), px(mxp.x) + 8, py(mxp.z) - 9, '#3c2c15', 'left');
+        label('河流', px(0.05 * Math.sin(0.2)) + 8, py(0.2), '#1d5f92', 'left');
+        label('河谷', px(0.05 * Math.sin(-0.35)) - 8, py(-0.35), '#1d5f92', 'right');
+      } else {
+        var mnp = rng.minPt, mxp = rng.maxPt;
+        ctx.fillStyle = '#2f6fb0';
+        ctx.beginPath();
+        ctx.arc(px(mnp.x), py(mnp.z), 3.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.9)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        label('火山口 ' + fmtHeight(rng.min), px(mnp.x) + 8, py(mnp.z) - 8, '#1d5f92', 'left');
+        label('火山口壁', px(mxp.x), py(mxp.z) - 10, '#3c2c15', 'center');
+      }
+      ctx.restore();
+
+      // 边框与图例
+      ctx.strokeStyle = 'rgba(120,108,88,.6)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(mapX + 0.5, mapY + 0.5, mapW - 1, mapH - 1);
+      var shade = getShade(state.preset);
+      if (side) {
+        var lx0 = mapX + mapW + 16;
+        var lh = Math.round(mapH * 0.7), ly0 = mapY + 22;
+        ctx.drawImage(shade, 0, 0, shade.width, shade.height, lx0, ly0, 12, lh);
+        ctx.strokeStyle = 'rgba(120,108,88,.6)';
+        ctx.strokeRect(lx0 + 0.5, ly0 + 0.5, 11, lh - 1);
+        ctx.fillStyle = textC;
+        ctx.font = '11px "Segoe UI","Microsoft YaHei",sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('海拔 (m)', lx0, mapY + 4);
+        ctx.font = '10px "Segoe UI","Microsoft YaHei",sans-serif';
+        ctx.fillStyle = dimC;
+        ctx.fillText(Math.round(rng.max) + '', lx0 + 16, ly0 - 4);
+        ctx.fillText(Math.round(rng.min) + '', lx0 + 16, ly0 + lh - 6);
+      } else {
+        var lw = Math.round(mapW * 0.52), lh2 = 9, lx1 = mapX, ly1 = mapY + mapH + 14;
+        ctx.drawImage(shade, 0, 0, shade.width, shade.height, lx1, ly1, lw, lh2);
+        ctx.strokeStyle = 'rgba(120,108,88,.6)';
+        ctx.strokeRect(lx1 + 0.5, ly1 + 0.5, lw - 1, lh2 - 1);
+        ctx.fillStyle = dimC;
+        ctx.font = '10px "Segoe UI","Microsoft YaHei",sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('海拔', lx1, ly1 - 9);
+        ctx.fillText(Math.round(rng.min) + '', lx1, ly1 + lh2 + 9);
+        ctx.textAlign = 'right';
+        ctx.fillText(Math.round(rng.max) + ' m', lx1 + lw, ly1 + lh2 + 9);
+      }
+    }
+
+    // ---------- 3D ----------
+    function build3d() {
+      var THREE = window.THREE;
+      var W = box3d.clientWidth || stage.clientWidth;
+      var H = box3d.clientHeight || stage.clientHeight;
+      if (!W || !H) return;
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100);
+      var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(W, H, false);
+      renderer.domElement.setAttribute('aria-label', '可拖动旋转的三维地形');
+      box3d.appendChild(renderer.domElement);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+      var light = new THREE.DirectionalLight(0xffffff, 0.9);
+      light.position.set(-2.4, 4, 2.2);
+      scene.add(light);
+
+      var group = new THREE.Group();
+      scene.add(group);
+      var labelLayer = document.createElement('div');
+      labelLayer.className = 'viz-3d-labels';
+      var labelEls = {};
+      [['peak', '山顶'], ['water', '河流']].forEach(function (def) {
+        var el = document.createElement('span');
+        el.className = 'viz-3d-label lb-axis';
+        el.textContent = def[1];
+        labelLayer.appendChild(el);
+        labelEls[def[0]] = el;
+      });
+      box3d.appendChild(labelLayer);
+
+      var orbit = { theta: 0.55, phi: 1.0, r: 2.6 };
+      function placeCamera() {
+        var target = new THREE.Vector3(0, 0.2, 0);
+        var rr = orbit.r * (camera.aspect < 1.6 ? 1.35 : 1);
+        camera.position.set(
+          target.x + rr * Math.sin(orbit.phi) * Math.sin(orbit.theta),
+          target.y + rr * Math.cos(orbit.phi),
+          target.z + rr * Math.sin(orbit.phi) * Math.cos(orbit.theta)
+        );
+        camera.lookAt(target);
+      }
+      placeCamera();
+
+      var state3d = {
+        scene: scene, camera: camera, renderer: renderer, group: group,
+        labels: labelEls, orbit: orbit, el: renderer.domElement, placeCamera: placeCamera
+      };
+
+      var dragging = false, lastX = 0, lastY = 0;
+      renderer.domElement.addEventListener('pointerdown', function (e) {
+        dragging = true; lastX = e.clientX; lastY = e.clientY;
+        try { renderer.domElement.setPointerCapture(e.pointerId); } catch (err) {}
+        renderer.domElement.style.cursor = 'grabbing';
+      });
+      renderer.domElement.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        orbit.theta -= dx * 0.008;
+        orbit.phi = clamp(orbit.phi - dy * 0.008, 0.35, 1.45);
+        placeCamera();
+        render3d();
+      });
+      function endDrag() { dragging = false; renderer.domElement.style.cursor = 'grab'; }
+      renderer.domElement.addEventListener('pointerup', endDrag);
+      renderer.domElement.addEventListener('pointercancel', endDrag);
+      renderer.domElement.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        orbit.r = clamp(orbit.r + e.deltaY * 0.0012, 2.4, 6.8);
+        placeCamera();
+        render3d();
+      }, { passive: false });
+
+      state3d.resize = function () {
+        var w = box3d.clientWidth || stage.clientWidth, h = box3d.clientHeight || stage.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        placeCamera();
+        render3d();
+      };
+      state3d.reset = function () {
+        orbit.theta = 0.55; orbit.phi = 1.0; orbit.r = 2.6;
+        placeCamera(); render3d();
+      };
+
+      state.three = state3d;
+      return state3d;
+    }
+
+    function updateTerrain3d() {
+      var s = state.three;
+      if (!s || !window.THREE) return;
+      var THREE = window.THREE;
+      while (s.group.children.length) {
+        var old = s.group.children.pop();
+        if (old.geometry) old.geometry.dispose();
+        if (old.material) {
+          if (old.material.map) old.material.map.dispose();
+          old.material.dispose();
+        }
+      }
+      var rng = rangeFor(state.preset);
+      var nx = 64, nz = 32;
+      var verts = [], cols = [], idx = [];
+      function yOf(h) { return (h - rng.min) / (rng.max - rng.min) * 0.62; }
+      for (var j = 0; j <= nz; j++) {
+        var z = CZ1 - j / nz * (CZ1 - CZ0);
+        for (var i = 0; i <= nx; i++) {
+          var x = CX0 + i / nx * (CX1 - CX0);
+          var h = contourHeight(x, z, state.preset);
+          var t = (h - rng.min) / (rng.max - rng.min);
+          verts.push(x, yOf(h), z);
+          var c = contourColor(t);
+          cols.push(c[0] / 255, c[1] / 255, c[2] / 255);
+        }
+      }
+      for (var jj = 0; jj < nz; jj++) {
+        for (var ii = 0; ii < nx; ii++) {
+          var a = jj * (nx + 1) + ii;
+          var b = a + 1;
+          var c2 = a + (nx + 1);
+          var d = c2 + 1;
+          idx.push(a, c2, b, b, c2, d);
+        }
+      }
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+      geo.setIndex(idx);
+      geo.computeVertexNormals();
+      var mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+      s.group.add(mesh);
+
+      // 3D 等高线
+      var contours = getContours(state.preset, state.interval);
+      var linePos = [];
+      contours.forEach(function (L) {
+        var y = yOf(L.value) + 0.006;
+        var segs = L.segs;
+        for (var k = 0; k < segs.length; k += 4) {
+          linePos.push(segs[k], y, segs[k + 1], segs[k + 2], y, segs[k + 3]);
+        }
+      });
+      if (linePos.length) {
+        var lgeo = new THREE.BufferGeometry();
+        lgeo.setAttribute('position', new THREE.Float32BufferAttribute(linePos, 3));
+        var lmat = new THREE.LineBasicMaterial({ color: 0x2f2414, transparent: true, opacity: 0.72 });
+        s.group.add(new THREE.LineSegments(lgeo, lmat));
+      }
+
+      // 河流
+      if (state.preset === 'valley') {
+        var rp = [];
+        for (var zz = 0.6; zz >= -0.6; zz -= 0.02) {
+          var xx = 0.05 * Math.sin(zz * 4);
+          var hh = contourHeight(xx, zz, 'valley');
+          rp.push(new THREE.Vector3(xx, yOf(hh) + 0.012, zz));
+        }
+        var rgeo = new THREE.BufferGeometry().setFromPoints(rp);
+        s.group.add(new THREE.Line(rgeo, new THREE.LineBasicMaterial({ color: 0x2d86c7, transparent: true, opacity: 0.95 })));
+      }
+
+      // 3D 标签内容
+      s.labels.peak.textContent = state.preset === 'crater' ? '火山口壁' : '山顶';
+      s.labels.water.textContent = state.preset === 'crater' ? '火山口' : '河流';
+    }
+
+    function render3d() {
+      var s = state.three;
+      if (!s || !window.THREE) return;
+      s.renderer.render(s.scene, s.camera);
+      var W = s.el.clientWidth, H = s.el.clientHeight;
+      if (!W || !H) return;
+      var rng = rangeFor(state.preset);
+      function yOf(h) { return (h - rng.min) / (rng.max - rng.min) * 0.62; }
+      var tmp = new THREE.Vector3();
+      function put(key, x, y, z, dx, dy) {
+        var el = s.labels[key];
+        if (!el) return;
+        tmp.set(x, y, z).project(s.camera);
+        var px = (tmp.x * 0.5 + 0.5) * W + dx;
+        var py = (-tmp.y * 0.5 + 0.5) * H + dy;
+        if (tmp.z >= 1 || px < 10 || px > W - 10 || py < 4 || py > H - 4) { el.style.opacity = '0'; return; }
+        el.style.opacity = '1';
+        el.style.left = Math.round(px) + 'px';
+        el.style.top = Math.round(py) + 'px';
+      }
+      if (state.preset === 'valley') {
+        var mxp = rng.maxPt;
+        put('peak', mxp.x, yOf(rng.max), mxp.z, 0, -14);
+        var rz = 0.18, rx = 0.05 * Math.sin(rz * 4);
+        put('water', rx, yOf(contourHeight(rx, rz, 'valley')), rz, 0, 14);
+      } else {
+        var mnp = rng.minPt, mxp2 = rng.maxPt;
+        put('water', mnp.x, yOf(rng.min), mnp.z, 0, 14);
+        put('peak', mxp2.x, yOf(rng.max), mxp2.z, 0, -14);
+      }
+    }
+
+    function setView(view) {
+      state.view = view;
+      [].forEach.call(figEl.querySelectorAll('[data-view]'), function (b) {
+        var on = b.getAttribute('data-view') === view;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var is3d = view === '3d';
+      canvas.style.display = is3d ? 'none' : 'block';
+      box3d.hidden = !is3d;
+      resetBtn.hidden = !is3d;
+      tip3d.hidden = !is3d;
+      stage.classList.toggle('mode-3d', is3d);
+      if (!is3d) { renderAll(); return; }
+      errorBox.hidden = true;
+      errorBox.textContent = '';
+      if (state.three) {
+        updateTerrain3d();
+        state.three.resize();
+        renderAll();
+        return;
+      }
+      loading.hidden = false;
+      loadThree().then(function () {
+        try {
+          build3d();
+          updateTerrain3d();
+          loading.hidden = true;
+          renderAll();
+        } catch (e) {
+          loading.hidden = true;
+          errorBox.hidden = false;
+          errorBox.textContent = '3D 地形初始化失败，已保留 2D 等高线图。';
+          state.view = '2d';
+          setView('2d');
+        }
+      }).catch(function () {
+        loading.hidden = true;
+        errorBox.hidden = false;
+        errorBox.textContent = '3D 组件加载失败，请继续使用 2D 等高线图。';
+        state.view = '2d';
+        setView('2d');
+      });
+    }
+
+    [].forEach.call(figEl.querySelectorAll('[data-preset]'), function (b) {
+      b.addEventListener('click', function () {
+        state.preset = b.getAttribute('data-preset');
+        [].forEach.call(figEl.querySelectorAll('[data-preset]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        renderAll();
+      });
+    });
+    intervalInput.addEventListener('input', function () {
+      state.interval = parseFloat(intervalInput.value);
+      renderAll();
+    });
+    [].forEach.call(figEl.querySelectorAll('[data-view]'), function (b) {
+      b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
+    });
+    resetBtn.addEventListener('click', function () {
+      if (state.three && state.three.reset) state.three.reset();
+    });
+
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () {
+        if (state.view === '2d') draw2d();
+        if (state.three) state.three.resize();
+      });
+      ro.observe(stage);
+    } else {
+      window.addEventListener('resize', function () {
+        if (state.view === '2d') draw2d();
+        if (state.three) state.three.resize();
+      });
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (state.view === '2d') draw2d();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+
+    renderAll();
+  }
+
   function start() {
     [].forEach.call(document.querySelectorAll('[data-viz="solar"]'), build);
+    [].forEach.call(document.querySelectorAll('[data-viz="contour"]'), buildContour);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
