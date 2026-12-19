@@ -1360,6 +1360,20 @@ figure.viz figcaption b{color:var(--ink2)}
   figure.viz .viz-controls,figure.viz .viz-toolbar,figure.viz .viz-readout{display:none !important}
   figure.viz .viz-stage{height:220px}
 }
+
+.viz-3d-labels{position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; font:11px/1.2 "Segoe UI","Microsoft YaHei",sans-serif}
+.viz-3d-label{
+  position:absolute; transform:translate(-50%,-50%); white-space:nowrap;
+  padding:2px 6px; border-radius:999px; color:#fff; background:rgba(10,18,28,.72);
+  border:1px solid rgba(255,255,255,.18); box-shadow:0 2px 8px rgba(0,0,0,.22);
+  transition:opacity .15s; opacity:0;
+}
+.viz-3d-label.lb-sun{background:rgba(205,160,70,.92); color:#241a07; border-color:rgba(255,231,170,.75)}
+.viz-3d-label.lb-obs{background:rgba(180,58,45,.92); color:#fff; border-color:rgba(255,190,170,.65)}
+.viz-3d-label.lb-sub{background:rgba(150,119,40,.9); color:#fff}
+.viz-3d-label.lb-term{background:rgba(28,58,96,.86); color:#fff}
+.viz-3d-label.lb-axis{background:rgba(64,52,34,.82); color:#f3e6c8}
+.viz-3d-label.lb-eq{background:rgba(31,78,140,.78); color:#fff}
 /* ============================================================
    动效层 · 只放运动，不放布局与配色
    1) 滚动进场：CSS 视口时间轴，零 JS；不支持的浏览器直接静止

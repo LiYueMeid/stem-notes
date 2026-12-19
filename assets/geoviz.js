@@ -191,6 +191,17 @@
       ctx.fillStyle = C.night;
       ctx.fillRect(x0, Y(0), w, y0 + h - Y(0));
 
+      ctx.save();
+      ctx.font = '11px "Segoe UI","Microsoft YaHei",sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.globalAlpha = 0.72;
+      ctx.fillStyle = C.text;
+      ctx.fillText('白昼', x0 + 8, y0 + 6);
+      ctx.fillStyle = C.dim;
+      ctx.fillText('黑夜', x0 + 8, Y(0) + 8);
+      ctx.restore();
+
       ctx.lineWidth = 1;
       ctx.font = '11px "Segoe UI","Microsoft YaHei",sans-serif';
       ctx.textAlign = 'right';
@@ -384,6 +395,26 @@
       var terminator = new THREE.LineLoop(termGeo, termMat);
       scene.add(terminator);
 
+      // 3D 文字标签（HTML 叠加层，随相机投影定位）
+      var labelLayer = document.createElement('div');
+      labelLayer.className = 'viz-3d-labels';
+      var labelEls = {};
+      [
+        ['sun', '太阳', 'lb-sun'],
+        ['obs', '观测点', 'lb-obs'],
+        ['sub', '太阳直射点', 'lb-sub'],
+        ['term', '晨昏线', 'lb-term'],
+        ['axis', '地轴 · 北极', 'lb-axis'],
+        ['eq', '赤道', 'lb-eq']
+      ].forEach(function (def) {
+        var el = document.createElement('span');
+        el.className = 'viz-3d-label ' + def[2];
+        el.textContent = def[1];
+        labelLayer.appendChild(el);
+        labelEls[def[0]] = el;
+      });
+      box3d.appendChild(labelLayer);
+
       var orbit = { theta: 0.36, phi: 1.18, r: 3.9 };
       function placeCamera() {
         var narrow = camera.aspect < 1.8;
@@ -402,7 +433,7 @@
         scene: scene, camera: camera, renderer: renderer,
         sunMat: sphereMat, sunDir: sunDir, latRing: latRing, obs: obs, obsPin: obsPin,
         sunGroup: sunGroup, sub: sub, terminator: terminator, orbit: orbit,
-        placeCamera: placeCamera, el: renderer.domElement
+        placeCamera: placeCamera, el: renderer.domElement, labels: labelEls
       };
 
       // 拖动旋转 + 滚轮缩放
@@ -453,6 +484,53 @@
       return rendererState;
     }
 
+    function updateLabels3d(s) {
+      var W = s.el.clientWidth, H = s.el.clientHeight;
+      if (!W || !H) return;
+      var cam = s.camera;
+      var tmp = new THREE.Vector3();
+      function project(v) {
+        tmp.copy(v).project(cam);
+        return { x: (tmp.x * 0.5 + 0.5) * W, y: (-tmp.y * 0.5 + 0.5) * H, z: tmp.z };
+      }
+      function onSphere(v) {
+        var dir = new THREE.Vector3().subVectors(cam.position, v);
+        return v.clone().normalize().dot(dir) > 0.02;
+      }
+      function put(key, v, dx, dy, force) {
+        var el = s.labels[key];
+        if (!el) return;
+        var p = project(v);
+        var inside = p.z < 1 && p.x > 4 && p.x < W - 4 && p.y > 2 && p.y < H - 2;
+        var ok = inside && (force || true);
+        if (!inside || (!force && !onSphere(v))) { el.style.opacity = '0'; return; }
+        el.style.opacity = '1';
+        el.style.left = Math.round(p.x + dx) + 'px';
+        el.style.top = Math.round(p.y + dy) + 'px';
+      }
+      var S = s.sunDir;
+      put('sun', S.clone().multiplyScalar(1.95), 0, -24, true);
+      put('obs', s.obs.position.clone(), 16, -12, false);
+      put('sub', s.sub.position.clone(), 0, 20, false);
+      // 晨昏线：挑一个朝向镜头的环上点
+      var termPt = null;
+      [[0, 1], [0.7, 0.7], [1, 0], [-0.7, 0.7]].some(function (a) {
+        var p = new THREE.Vector3(a[0], a[1], 0).applyQuaternion(s.terminator.quaternion).multiplyScalar(1.01);
+        if (onSphere(p)) { termPt = p; return true; }
+        return false;
+      });
+      if (!termPt) termPt = new THREE.Vector3(0, 1, 0).applyQuaternion(s.terminator.quaternion).multiplyScalar(1.01);
+      put('term', termPt, 0, -18, false);
+      // 地轴 / 北极
+      put('axis', new THREE.Vector3(0, 0.98, 0), 0, -20, true);
+      // 赤道：取朝向镜头方向一侧的地球赤道表面点
+      var eqDir = new THREE.Vector3(cam.position.x, 0, cam.position.z).normalize();
+      var eqSide = new THREE.Vector3(-cam.position.z, 0, cam.position.x).normalize();
+      var eqPt = eqDir.clone().multiplyScalar(0.45).add(eqSide.clone().multiplyScalar(0.89)).normalize().multiplyScalar(1.01);
+      if (!onSphere(eqPt)) eqPt = eqDir.clone().multiplyScalar(0.45).sub(eqSide.clone().multiplyScalar(0.89)).normalize().multiplyScalar(1.01);
+      put('eq', eqPt, 0, 16, false);
+    }
+
     function render3d() {
       var s = state.three;
       if (!s) return;
@@ -476,6 +554,7 @@
       s.sub.position.copy(S).multiplyScalar(1.02);
       s.terminator.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), S);
       s.renderer.render(s.scene, s.camera);
+      updateLabels3d(s);
     }
 
     function renderAll() {
