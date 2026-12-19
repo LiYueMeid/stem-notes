@@ -57,21 +57,22 @@
   .nt-filter{margin-top:8px}
 }
 @media (max-width:1179px){
-  body.has-rail{padding-bottom:48px}
+  body.has-rail{padding-bottom:0}
   .notation-rail{
-    position:fixed; left:0; right:0; bottom:0; z-index:86; max-height:72vh;
-    border-radius:14px 14px 0 0; border-bottom:none;
+    display:none; position:fixed; left:0; right:0;
+    bottom:calc(47px + env(safe-area-inset-bottom,0px));
+    z-index:85; max-height:62vh; max-height:62dvh;
+    border-radius:16px 16px 0 0; border-bottom:none;
     box-shadow:0 -8px 26px rgba(50,42,26,.14);
   }
-  .notation-handle{cursor:pointer; padding:0 14px; height:42px}
-  .notation-handle .nt-sub{display:none}
-  .notation-body{display:none; max-height:58vh; padding:0 14px 14px; border-top:1px solid #ece4d4}
-  .notation-rail.open .notation-body{display:block}
-  .notation-rail .nt-filter{display:block; margin-top:10px}
-  .nav-btn{bottom:64px !important}
-  .guide-btn{bottom:116px !important}
-  .assoc-btn{bottom:166px !important}
-  .qa-btn{bottom:64px !important}
+  .notation-rail.open{display:flex; flex-direction:column}
+  .notation-handle{display:none}
+  .notation-body{
+    display:block; overflow:auto;
+    max-height:calc(62vh - 1px); max-height:calc(62dvh - 1px);
+    padding:0 14px 14px;
+  }
+  .notation-rail .nt-filter{display:block; margin-top:12px}
 }
 @media print{
   .notation-rail{display:none !important}
