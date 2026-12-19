@@ -1429,6 +1429,11 @@ figure.viz figcaption b{color:var(--ink2)}
 @media (max-width:700px){
   .v-belt .viz-stage{height:310px}
 }
+
+.v-belt .viz-stage.mode-globe canvas{touch-action:none; cursor:grab}
+.v-belt .viz-stage.mode-globe canvas:active{cursor:grabbing}
+.v-belt .viz-stage.mode-globe{height:390px}
+@media (max-width:700px){.v-belt .viz-stage.mode-globe{height:330px}}
 /* ============================================================
    动效层 · 只放运动，不放布局与配色
    1) 滚动进场：CSS 视口时间轴，零 JS；不支持的浏览器直接静止

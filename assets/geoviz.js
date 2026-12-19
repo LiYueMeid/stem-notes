@@ -33,6 +33,28 @@
 
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  var d3GeoPromise = null;
+  function loadD3Geo() {
+    if (window.d3 && window.d3.geoOrthographic) return Promise.resolve(window.d3);
+    if (d3GeoPromise) return d3GeoPromise;
+    function loadOne(src) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = function () { reject(new Error(src + ' load failed')); };
+        document.head.appendChild(s);
+      });
+    }
+    d3GeoPromise = loadOne('assets/d3-array.min.js')
+      .then(function () { return loadOne('assets/d3-geo.min.js'); })
+      .then(function () {
+        if (window.d3 && window.d3.geoOrthographic) return window.d3;
+        throw new Error('d3-geo missing');
+      });
+    return d3GeoPromise;
+  }
 
   function solarAltitude(lat, dec, time) {
     var phi = lat * D2R, delta = dec * D2R;
@@ -2144,7 +2166,7 @@
     fig.dataset.ready = '1';
     var reduce = false;
     try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    var state = { mode: 'jul', playing: !reduce, offset: 0, visible: true, raf: null };
+    var state = { mode: 'jul', playing: !reduce, offset: 0, visible: true, raf: null, view: '2d', rotLon: 20, rotLat: 12 };
 
     fig.classList.add('is-enhanced');
     fig.innerHTML =
@@ -2155,7 +2177,17 @@
           '<button type="button" data-mode="jul" class="on">7 月</button></div></div>' +
         '<div class="viz-actions"><button type="button" class="viz-play" data-act="play">❚❚ 暂停</button></div>' +
       '</div>' +
-      '<div class="viz-stage"><canvas class="viz-canvas2d" aria-label="三圈环流与气压带风带示意图"></canvas></div>' +
+      '<div class="viz-toolbar">' +
+        '<div class="viz-tabs" role="tablist" aria-label="视图切换">' +
+          '<button type="button" class="on" data-view="2d" role="tab" aria-selected="true">2D 剖面</button>' +
+          '<button type="button" data-view="3d" role="tab" aria-selected="false">3D 地球</button>' +
+        '</div>' +
+        '<button type="button" class="viz-reset" data-act="reset" hidden>重置视角</button>' +
+        '<span class="viz-tip3d" hidden>拖动旋转</span>' +
+      '</div>' +
+      '<div class="viz-stage"><canvas class="viz-canvas2d" aria-label="三圈环流与气压带风带示意图"></canvas>' +
+        '<div class="viz-loading" hidden>正在加载 3D 地球…</div>' +
+        '<div class="viz-error" hidden></div></div>' +
       '<div class="viz-readout">' +
         '<div class="viz-ro"><span>北半球季节</span><b data-out="season"></b></div>' +
         '<div class="viz-ro"><span>气压带位置</span><b data-out="shift"></b></div>' +
@@ -2168,6 +2200,10 @@
     var canvas = figEl.querySelector('.viz-canvas2d');
     var ctx = canvas.getContext('2d');
     var playBtn = figEl.querySelector('[data-act="play"]');
+    var loading = figEl.querySelector('.viz-loading');
+    var errorBox = figEl.querySelector('.viz-error');
+    var resetBtn = figEl.querySelector('.viz-reset');
+    var tip3d = figEl.querySelector('.viz-tip3d');
     var outs = {};
     [].forEach.call(figEl.querySelectorAll('[data-out]'), function (el) { outs[el.getAttribute('data-out')] = el; });
     function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
@@ -2181,6 +2217,7 @@
     }
 
     function draw() {
+      if (state.view === '3d') { drawGlobe(); return; }
       var W = canvas.clientWidth, H = canvas.clientHeight;
       if (!W || !H) return;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2381,6 +2418,323 @@
       });
     }
 
+    var earthPromise = null, earthPixels = null;
+    var texCache = null, texKey = '';
+    var globeReady = false;
+    function loadEarth() {
+      if (earthPromise) return earthPromise;
+      earthPromise = new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var c = document.createElement('canvas');
+            c.width = 1024; c.height = 512;
+            var g = c.getContext('2d');
+            g.drawImage(img, 0, 0, 1024, 512);
+            earthPixels = g.getImageData(0, 0, 1024, 512);
+            resolve();
+          } catch (err) { reject(err); }
+        };
+        img.onerror = function () { reject(new Error('earth map failed')); };
+        img.src = MAP_SRC;
+      });
+      return earthPromise;
+    }
+    function ensureGlobe() {
+      if (globeReady) return Promise.resolve();
+      return Promise.all([loadD3Geo(), loadEarth()]).then(function () { globeReady = true; });
+    }
+    function wrapLon(l) {
+      l = ((l + 180) % 360 + 360) % 360 - 180;
+      return l;
+    }
+    function globeVisible(lat, lon) {
+      var p = lat * D2R, l = lon * D2R;
+      var p0 = state.rotLat * D2R, l0 = state.rotLon * D2R;
+      return Math.sin(p) * Math.sin(p0) + Math.cos(p) * Math.cos(p0) * Math.cos(l - l0) > 0.03;
+    }
+    function globeTexture(R) {
+      var size = Math.round(Math.min(420, Math.max(190, 2 * R * 1.15)));
+      var key = size + '|' + state.rotLon.toFixed(1) + '|' + state.rotLat.toFixed(1);
+      if (texCache && key === texKey) return texCache;
+      texKey = key;
+      var c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      var g = c.getContext('2d');
+      var img = g.createImageData(size, size);
+      var data = img.data;
+      var px = earthPixels.data, iw = earthPixels.width, ih = earthPixels.height;
+      var lon0 = state.rotLon * D2R, lat0 = state.rotLat * D2R;
+      var sin0 = Math.sin(lat0), cos0 = Math.cos(lat0);
+      for (var j = 0; j < size; j++) {
+        var v = 1 - (j + 0.5) / size * 2;
+        for (var i = 0; i < size; i++) {
+          var u = (i + 0.5) / size * 2 - 1;
+          var idx = (j * size + i) * 4;
+          var rho2 = u * u + v * v;
+          if (rho2 > 1) { data[idx + 3] = 0; continue; }
+          var lat, lon;
+          var rho = Math.sqrt(rho2);
+          if (rho < 1e-6) { lat = lat0; lon = lon0; }
+          else {
+            var cang = Math.asin(Math.min(1, rho));
+            var sinc = Math.sin(cang), cosc = Math.cos(cang);
+            lat = Math.asin(Math.max(-1, Math.min(1, cosc * sin0 + (v * sinc * cos0) / rho)));
+            lon = lon0 + Math.atan2(u * sinc, rho * cos0 * cosc - v * sin0 * sinc);
+          }
+          var latD = lat * R2D, lonD = lon * R2D;
+          var mx = Math.floor((lonD + 180) / 360 * iw);
+          mx = ((mx % iw) + iw) % iw;
+          var my = Math.floor((90 - latD) / 180 * ih);
+          my = Math.max(0, Math.min(ih - 1, my));
+          var mi = (my * iw + mx) * 4;
+          var shade = 1.04 + 0.26 * Math.sqrt(Math.max(0, 1 - rho2));
+          data[idx] = Math.min(255, Math.round(px[mi] * shade));
+          data[idx + 1] = Math.min(255, Math.round(px[mi + 1] * shade));
+          data[idx + 2] = Math.min(255, Math.round(px[mi + 2] * shade));
+          data[idx + 3] = 255;
+        }
+      }
+      g.putImageData(img, 0, 0);
+      texCache = c;
+      return c;
+    }
+    function bandPoly(latCenter, hw) {
+      var lo = Math.max(-89.5, Math.min(89.5, latCenter - hw));
+      var hi = Math.max(-89.5, Math.min(89.5, latCenter + hw));
+      var ring = [];
+      for (var l = -180; l <= 180; l += 12) ring.push([l, lo]);
+      for (var l2 = 180; l2 >= -180; l2 -= 12) ring.push([l2, hi]);
+      return { type: 'Polygon', coordinates: [ring] };
+    }
+    function drawGlobe() {
+      var W = canvas.clientWidth, H = canvas.clientHeight;
+      if (!W || !H) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var dark = isDark();
+      var C = {
+        bg: dark ? '#16212b' : '#f5fafd',
+        low: dark ? '#ff9b6b' : '#ff8556',
+        high: dark ? '#8fc7ef' : '#82c9ff',
+        wind: dark ? '#a8d5f2' : '#bff4ff',
+        halo: 'rgba(5,11,18,.88)'
+      };
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+      if (!globeReady || !window.d3 || !earthPixels) return;
+      var d3 = window.d3;
+      var R = Math.min(W * 0.40, H * 0.43);
+      var cx = W / 2, cy = H * 0.5;
+      ctx.drawImage(globeTexture(R), cx - R, cy - R, 2 * R, 2 * R);
+      var projection = d3.geoOrthographic().scale(R).translate([cx, cy]).rotate([-state.rotLon, -state.rotLat, 0]);
+      var path = d3.geoPath(projection, ctx);
+      var small = W < 430;
+      var fs = small ? 9 : 11;
+      function txt(s2, x, y, color, align, size) {
+        var st = align === 'right' ? x - 4 : x + 4;
+        ctx.font = '600 ' + (size || fs) + 'px "Segoe UI","Microsoft YaHei",sans-serif';
+        ctx.textAlign = align || 'left';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = C.halo;
+        ctx.strokeText(s2, st, y);
+        ctx.fillStyle = color;
+        ctx.fillText(s2, st, y);
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.clip();
+      // 经纬网
+      ctx.beginPath();
+      path(d3.geoGraticule().step([30, 30])());
+      ctx.strokeStyle = 'rgba(255,255,255,.28)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      var shift = state.mode === 'jul' ? 8 : -8;
+      // 气压带
+      var belts = [
+        { lat: 0, kind: 'low', name: '赤道低压' },
+        { lat: 30, kind: 'high', name: '副高' }, { lat: -30, kind: 'high', name: '副高' },
+        { lat: 60, kind: 'low', name: '副极地低压' }, { lat: -60, kind: 'low', name: '副极地低压' },
+        { lat: 90, kind: 'high', name: '极地高压' }, { lat: -90, kind: 'high', name: '极地高压' }
+      ];
+      var bandW = Math.max(5, R * 2 * Math.sin(7 * D2R));
+      belts.forEach(function (b) {
+        var la = clamp(b.lat + shift, -90, 90);
+        var line = [];
+        for (var l2 = -180; l2 <= 180; l2 += 6) line.push([l2, la]);
+        ctx.beginPath();
+        path({ type: 'LineString', coordinates: line });
+        ctx.strokeStyle = b.kind === 'low' ? C.low : C.high;
+        ctx.globalAlpha = 0.42;
+        ctx.lineWidth = bandW;
+        ctx.lineCap = 'butt';
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+      // 风带流线
+      var windBands = [
+        { a: 30, b: 0, dLon: -42, mid: 15, label: '东北信风' },
+        { a: 30, b: 60, dLon: 42, mid: 45, label: '盛行西风' },
+        { a: 90, b: 60, dLon: -42, mid: 75, label: '极地东风' },
+        { a: -30, b: 0, dLon: -42, mid: -15, label: '东南信风' },
+        { a: -30, b: -60, dLon: 42, mid: -45, label: '盛行西风' },
+        { a: -90, b: -60, dLon: -42, mid: -75, label: '极地东风' }
+      ];
+      var lonStarts = [0, 72, 144, 216, 288];
+      var windLines = [];
+      windBands.forEach(function (b, bi) {
+        var latA = clamp(b.a + shift, -90, 90), latB = clamp(b.b + shift, -90, 90);
+        lonStarts.forEach(function (l0, li) {
+          var pts = [];
+          var lat, lon;
+          for (var k = 0; k <= 24; k++) {
+            var s2 = k / 24;
+            lat = latA + (latB - latA) * s2;
+            lon = wrapLon(l0 + b.dLon * s2);
+            pts.push([lon, lat]);
+          }
+          ctx.beginPath();
+          ctx.strokeStyle = C.wind;
+          ctx.globalAlpha = 0.68;
+          ctx.lineWidth = 1.5;
+          path({ type: 'LineString', coordinates: pts });
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+          // 箭头
+          var sA = 0.76, sB = 0.82;
+          var lat1 = latA + (latB - latA) * sA, lon1 = wrapLon(l0 + b.dLon * sA);
+          var lat2 = latA + (latB - latA) * sB, lon2 = wrapLon(l0 + b.dLon * sB);
+          if (globeVisible(lat1, lon1) && globeVisible(lat2, lon2)) {
+            var p1 = projection([lon1, lat1]), p2 = projection([lon2, lat2]);
+            if (p1 && p2) {
+              var ax = p2[0] - p1[0], ay = p2[1] - p1[1];
+              var al = Math.hypot(ax, ay);
+              if (al > 0.8) {
+                ax /= al; ay /= al;
+                var sz = small ? 4.5 : 5.8;
+                ctx.beginPath();
+                ctx.moveTo(p2[0] + ax * sz, p2[1] + ay * sz);
+                ctx.lineTo(p2[0] - ax * sz + ay * sz * 0.6, p2[1] - ay * sz - ax * sz * 0.6);
+                ctx.lineTo(p2[0] - ax * sz - ay * sz * 0.6, p2[1] - ay * sz + ax * sz * 0.6);
+                ctx.closePath();
+                ctx.fillStyle = C.wind;
+                ctx.fill();
+              }
+            }
+          }
+          windLines.push({ pts: pts, line: bi * lonStarts.length + li });
+        });
+      });
+      // 流动粒子
+      windLines.forEach(function (line) {
+        var pts = line.pts;
+        for (var j = 0; j < 2; j++) {
+          var s3 = (state.offset * 0.16 + line.line * 0.11 + j * 0.5) % 1;
+          var idx2 = s3 * (pts.length - 1);
+          var i0 = Math.floor(idx2), i1 = Math.min(pts.length - 1, i0 + 1), k2 = idx2 - i0;
+          var lon = pts[i0][0] + (pts[i1][0] - pts[i0][0]) * k2;
+          var lat = pts[i0][1] + (pts[i1][1] - pts[i0][1]) * k2;
+          if (!globeVisible(lat, lon)) continue;
+          var p = projection([lon, lat]);
+          if (!p) continue;
+          ctx.fillStyle = C.wind;
+          ctx.globalAlpha = 0.95;
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], small ? 2 : 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      ctx.globalAlpha = 1;
+      ctx.restore();
+      // 气压带文字（左侧）
+      belts.forEach(function (b) {
+        var la = Math.max(-86, Math.min(86, b.lat + shift));
+        var lonL = wrapLon(state.rotLon - 38);
+        if (!globeVisible(la, lonL)) return;
+        var p = projection([lonL, la]);
+        if (!p || p[0] < 8 || p[0] > W - 8 || p[1] < 8 || p[1] > H - 8) return;
+        txt(b.name, p[0], p[1], b.kind === 'low' ? C.low : C.high, 'right', fs);
+      });
+      // 风带文字（右侧）
+      windBands.forEach(function (b) {
+        var la = Math.max(-82, Math.min(82, b.mid + shift));
+        var lonR = wrapLon(state.rotLon + 38);
+        if (!globeVisible(la, lonR)) return;
+        var p = projection([lonR, la]);
+        if (!p || p[0] < 8 || p[0] > W - 8 || p[1] < 8 || p[1] > H - 8) return;
+        txt(b.label, p[0], p[1], C.wind, 'left', fs);
+      });
+      // 球体轮廓
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,.35)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    function setView(view) {
+      state.view = view;
+      [].forEach.call(figEl.querySelectorAll('[data-view]'), function (b) {
+        var on = b.getAttribute('data-view') === view;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      resetBtn.hidden = view !== '3d';
+      tip3d.hidden = view !== '3d';
+      stage.classList.toggle('mode-globe', view === '3d');
+      canvas.setAttribute('aria-label', view === '3d' ? '可拖动旋转的三维地球' : '三圈环流与气压带风带示意图');
+      if (view !== '3d') {
+        loading.hidden = true;
+        errorBox.hidden = true;
+        draw();
+        return;
+      }
+      errorBox.hidden = true;
+      loading.hidden = false;
+      ensureGlobe().then(function () {
+        loading.hidden = true;
+        draw();
+      }).catch(function () {
+        loading.hidden = true;
+        errorBox.hidden = false;
+        errorBox.textContent = '3D 地球加载失败，已切回 2D 剖面。';
+        setView('2d');
+      });
+    }
+
+    // 3D 拖动旋转
+    var dragging = false, dragX = 0, dragY = 0;
+    canvas.addEventListener('pointerdown', function (e) {
+      if (state.view !== '3d') return;
+      dragging = true; dragX = e.clientX; dragY = e.clientY;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      canvas.style.cursor = 'grabbing';
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging || state.view !== '3d') return;
+      var dx = e.clientX - dragX, dy = e.clientY - dragY;
+      dragX = e.clientX; dragY = e.clientY;
+      state.rotLon = wrapLon(state.rotLon - dx * 0.35);
+      state.rotLat = clamp(state.rotLat + dy * 0.35, -80, 80);
+      draw();
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      canvas.style.cursor = state.view === '3d' ? 'grab' : '';
+    }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
     function loop(ts) {
       if (!state.playing || !state.visible) { state.raf = null; return; }
       if (!loop.last) loop.last = ts;
@@ -2414,6 +2768,13 @@
         updateUI();
         draw();
       });
+    });
+    [].forEach.call(figEl.querySelectorAll('[data-view]'), function (b) {
+      b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
+    });
+    resetBtn.addEventListener('click', function () {
+      state.rotLon = 20; state.rotLat = 12;
+      draw();
     });
     playBtn.addEventListener('click', function () { play(!state.playing); });
     if (window.ResizeObserver) new ResizeObserver(function () { draw(); }).observe(stage);
