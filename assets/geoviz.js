@@ -1389,13 +1389,25 @@
       ctx.strokeStyle = 'rgba(120,108,88,.6)';
       ctx.lineWidth = 1;
       ctx.strokeRect(mapX + 0.5, mapY + 0.5, mapW - 1, mapH - 1);
-      var shade = getShade(state.preset);
+      function elevBar(x, y, w, h, vertical) {
+        var N = 40;
+        for (var k = 0; k < N; k++) {
+          var t = vertical ? (1 - (k + 0.5) / N) : ((k + 0.5) / N);
+          var col = contourColor(t);
+          ctx.fillStyle = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')';
+          if (vertical) ctx.fillRect(x, y + k * h / N, w, h / N + 1);
+          else ctx.fillRect(x + k * w / N, y, w / N + 1, h);
+        }
+        ctx.strokeStyle = 'rgba(120,108,88,.65)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+      }
+      var maxV = Math.round(rng.max), minV = Math.round(rng.min);
+      var midV = Math.round((rng.max + rng.min) / 2);
       if (side) {
         var lx0 = mapX + mapW + 16;
-        var lh = Math.round(mapH * 0.7), ly0 = mapY + 22;
-        ctx.drawImage(shade, 0, 0, shade.width, shade.height, lx0, ly0, 12, lh);
-        ctx.strokeStyle = 'rgba(120,108,88,.6)';
-        ctx.strokeRect(lx0 + 0.5, ly0 + 0.5, 11, lh - 1);
+        var lh = Math.round(mapH * 0.72), ly0 = mapY + 24;
+        elevBar(lx0, ly0, 12, lh, true);
         ctx.fillStyle = textC;
         ctx.font = '11px "Segoe UI","Microsoft YaHei",sans-serif';
         ctx.textAlign = 'left';
@@ -1403,21 +1415,29 @@
         ctx.fillText('海拔 (m)', lx0, mapY + 4);
         ctx.font = '10px "Segoe UI","Microsoft YaHei",sans-serif';
         ctx.fillStyle = dimC;
-        ctx.fillText(Math.round(rng.max) + '', lx0 + 16, ly0 - 4);
-        ctx.fillText(Math.round(rng.min) + '', lx0 + 16, ly0 + lh - 6);
+        ctx.textBaseline = 'middle';
+        ctx.strokeStyle = 'rgba(120,108,88,.55)';
+        ctx.beginPath();
+        ctx.moveTo(lx0 + 12, ly0); ctx.lineTo(lx0 + 16, ly0);
+        ctx.moveTo(lx0 + 12, ly0 + lh / 2); ctx.lineTo(lx0 + 16, ly0 + lh / 2);
+        ctx.moveTo(lx0 + 12, ly0 + lh); ctx.lineTo(lx0 + 16, ly0 + lh);
+        ctx.stroke();
+        ctx.fillText(maxV + '', lx0 + 19, ly0);
+        ctx.fillText(midV + '', lx0 + 19, ly0 + lh / 2);
+        ctx.fillText(minV + '', lx0 + 19, ly0 + lh);
       } else {
-        var lw = Math.round(mapW * 0.52), lh2 = 9, lx1 = mapX, ly1 = mapY + mapH + 14;
-        ctx.drawImage(shade, 0, 0, shade.width, shade.height, lx1, ly1, lw, lh2);
-        ctx.strokeStyle = 'rgba(120,108,88,.6)';
-        ctx.strokeRect(lx1 + 0.5, ly1 + 0.5, lw - 1, lh2 - 1);
+        var lw = Math.round(mapW * 0.56), lh2 = 10, lx1 = mapX, ly1 = mapY + mapH + 18;
+        elevBar(lx1, ly1, lw, lh2, false);
         ctx.fillStyle = dimC;
         ctx.font = '10px "Segoe UI","Microsoft YaHei",sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText('海拔', lx1, ly1 - 9);
-        ctx.fillText(Math.round(rng.min) + '', lx1, ly1 + lh2 + 9);
+        ctx.fillText('海拔 (m)', lx1, ly1 - 10);
+        ctx.fillText(minV + '', lx1, ly1 + lh2 + 10);
+        ctx.textAlign = 'center';
+        ctx.fillText(midV + '', lx1 + lw / 2, ly1 + lh2 + 10);
         ctx.textAlign = 'right';
-        ctx.fillText(Math.round(rng.max) + ' m', lx1 + lw, ly1 + lh2 + 9);
+        ctx.fillText(maxV + '', lx1 + lw, ly1 + lh2 + 10);
       }
     }
 
@@ -1443,14 +1463,21 @@
       scene.add(group);
       var labelLayer = document.createElement('div');
       labelLayer.className = 'viz-3d-labels';
-      var labelEls = {};
-      [['peak', '山顶'], ['water', '河流']].forEach(function (def) {
+      var labelEls = { contour: [] };
+      [['peak', '山顶'], ['valley', '河谷'], ['water', '河流']].forEach(function (def) {
         var el = document.createElement('span');
         el.className = 'viz-3d-label lb-axis';
         el.textContent = def[1];
         labelLayer.appendChild(el);
         labelEls[def[0]] = el;
       });
+      for (var ci = 0; ci < 6; ci++) {
+        var cel = document.createElement('span');
+        cel.className = 'viz-3d-label lb-contour';
+        cel.style.opacity = '0';
+        labelLayer.appendChild(cel);
+        labelEls.contour.push(cel);
+      }
       box3d.appendChild(labelLayer);
 
       var orbit = { theta: 0.55, phi: 1.0, r: 2.6 };
@@ -1588,8 +1615,9 @@
       }
 
       // 3D 标签内容
-      s.labels.peak.textContent = state.preset === 'crater' ? '火山口壁' : '山顶';
-      s.labels.water.textContent = state.preset === 'crater' ? '火山口' : '河流';
+      s.labels.peak.textContent = (state.preset === 'crater' ? '火山口壁 ' : '山顶 ') + Math.round(rng.max) + ' m';
+      s.labels.water.textContent = state.preset === 'crater' ? ('火山口 ' + Math.round(rng.min) + ' m') : '河流';
+      s.labels.valley.textContent = state.preset === 'crater' ? '' : '河谷';
     }
 
     function render3d() {
@@ -1615,13 +1643,50 @@
       if (state.preset === 'valley') {
         var mxp = rng.maxPt;
         put('peak', mxp.x, yOf(rng.max), mxp.z, 0, -14);
-        var rz = 0.18, rx = 0.05 * Math.sin(rz * 4);
-        put('water', rx, yOf(contourHeight(rx, rz, 'valley')), rz, 0, 14);
+        var rz = 0.22, rx = 0.05 * Math.sin(rz * 4);
+        put('water', rx, yOf(contourHeight(rx, rz, 'valley')), rz, 0, 15);
+        var vz = -0.28, vx = 0.05 * Math.sin(vz * 4);
+        put('valley', vx, yOf(contourHeight(vx, vz, 'valley')), vz, 0, 15);
       } else {
         var mnp = rng.minPt, mxp2 = rng.maxPt;
         put('water', mnp.x, yOf(rng.min), mnp.z, 0, 14);
         put('peak', mxp2.x, yOf(rng.max), mxp2.z, 0, -14);
+        s.labels.valley.style.opacity = '0';
       }
+
+      // 等高线数值直接贴到 3D 线上
+      var contours = getContours(state.preset, state.interval);
+      var labelEvery = Math.max(1, Math.ceil(contours.length / 6));
+      var ci = 0;
+      for (var idx = 0; idx < contours.length; idx++) {
+        if (!(idx % labelEvery === 0 || idx === contours.length - 1)) continue;
+        if (ci >= s.labels.contour.length) break;
+        var L = contours[idx];
+        var el = s.labels.contour[ci++];
+        var segs = L.segs;
+        if (!segs.length) { el.style.opacity = '0'; continue; }
+        var bestK = 0, bestD = 1e9;
+        for (var k = 0; k < segs.length; k += 4) {
+          var mx = (segs[k] + segs[k + 2]) / 2, mz = (segs[k + 1] + segs[k + 3]) / 2;
+          var dxc = s.camera.position.x - mx, dzc = s.camera.position.z - mz;
+          var dd = dxc * dxc + dzc * dzc;
+          if (dd < bestD) { bestD = dd; bestK = k; }
+        }
+        var lx3 = (segs[bestK] + segs[bestK + 2]) / 2;
+        var lz3 = (segs[bestK + 1] + segs[bestK + 3]) / 2;
+        el.textContent = Math.round(L.value) + ' m';
+        tmp.set(lx3, yOf(L.value) + 0.02, lz3).project(s.camera);
+        var lpx = (tmp.x * 0.5 + 0.5) * W;
+        var lpy = (-tmp.y * 0.5 + 0.5) * H - 8;
+        if (tmp.z >= 1 || lpx < 10 || lpx > W - 10 || lpy < 4 || lpy > H - 4) {
+          el.style.opacity = '0';
+        } else {
+          el.style.opacity = '1';
+          el.style.left = Math.round(lpx) + 'px';
+          el.style.top = Math.round(lpy) + 'px';
+        }
+      }
+      for (; ci < s.labels.contour.length; ci++) s.labels.contour[ci].style.opacity = '0';
     }
 
     function setView(view) {

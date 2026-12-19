@@ -578,3 +578,5 @@ figure.viz figcaption b{color:var(--ink2)}
   .v-contour .viz-stage{height:290px}
   .v-contour .viz-stage.mode-3d{height:280px}
 }
+
+.viz-3d-label.lb-contour{font-size:10px !important; font-weight:600; color:#ffe5aa !important}

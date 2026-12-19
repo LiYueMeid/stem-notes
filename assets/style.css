@@ -1414,6 +1414,8 @@ figure.viz figcaption b{color:var(--ink2)}
   .v-contour .viz-stage{height:290px}
   .v-contour .viz-stage.mode-3d{height:280px}
 }
+
+.viz-3d-label.lb-contour{font-size:10px !important; font-weight:600; color:#ffe5aa !important}
 /* ============================================================
    动效层 · 只放运动，不放布局与配色
    1) 滚动进场：CSS 视口时间轴，零 JS；不支持的浏览器直接静止
