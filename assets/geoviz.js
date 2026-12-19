@@ -2138,10 +2138,311 @@
     if (state.playing) startLoop();
   }
 
+  // ================= 三圈环流与气压带风带 =================
+  function buildBelt(fig) {
+    if (fig.dataset.ready) return;
+    fig.dataset.ready = '1';
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var state = { mode: 'jul', playing: !reduce, offset: 0, visible: true, raf: null };
+
+    fig.classList.add('is-enhanced');
+    fig.innerHTML =
+      '<div class="viz-head"><span class="viz-tag">交互演示</span><h4>三圈环流与气压带风带</h4></div>' +
+      '<div class="viz-controls">' +
+        '<div class="viz-season"><span class="vf-label">月份</span><div>' +
+          '<button type="button" data-mode="jan">1 月</button>' +
+          '<button type="button" data-mode="jul" class="on">7 月</button></div></div>' +
+        '<div class="viz-actions"><button type="button" class="viz-play" data-act="play">❚❚ 暂停</button></div>' +
+      '</div>' +
+      '<div class="viz-stage"><canvas class="viz-canvas2d" aria-label="三圈环流与气压带风带示意图"></canvas></div>' +
+      '<div class="viz-readout">' +
+        '<div class="viz-ro"><span>北半球季节</span><b data-out="season"></b></div>' +
+        '<div class="viz-ro"><span>气压带位置</span><b data-out="shift"></b></div>' +
+        '<div class="viz-ro"><span>太阳直射点</span><b data-out="sun"></b></div>' +
+      '</div>' +
+      '<figcaption>三圈环流与气压带风带示意。</figcaption>';
+
+    var figEl = fig;
+    var stage = figEl.querySelector('.viz-stage');
+    var canvas = figEl.querySelector('.viz-canvas2d');
+    var ctx = canvas.getContext('2d');
+    var playBtn = figEl.querySelector('[data-act="play"]');
+    var outs = {};
+    [].forEach.call(figEl.querySelectorAll('[data-out]'), function (el) { outs[el.getAttribute('data-out')] = el; });
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+
+    function updateUI() {
+      playBtn.textContent = state.playing ? '❚❚ 暂停' : '▶ 播放';
+      var jul = state.mode === 'jul';
+      outs.season.textContent = jul ? '夏季' : '冬季';
+      outs.shift.textContent = jul ? '偏北' : '偏南';
+      outs.sun.textContent = jul ? '北半球' : '南半球';
+    }
+
+    function draw() {
+      var W = canvas.clientWidth, H = canvas.clientHeight;
+      if (!W || !H) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var dark = isDark();
+      var C = dark ? {
+        bg: '#16212b', ground: '#2d2c26', text: '#f0e9dc', dim: '#b3aa9a',
+        low: '#ff9b6b', high: '#8fc7ef', loop: '#ffd27a', wind: '#a8d5f2',
+        halo: 'rgba(6,10,16,.8)', grid: 'rgba(255,255,255,.10)'
+      } : {
+        bg: '#f5fafd', ground: '#ebe1ca', text: '#3b352a', dim: '#6b6457',
+        low: '#b44a32', high: '#1f5d8c', loop: '#a86a1c', wind: '#1d5f8f',
+        halo: 'rgba(255,253,248,.92)', grid: 'rgba(31,58,95,.10)'
+      };
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      var margin = W < 430 ? 20 : 46;
+      var x0 = margin, x1 = W - margin;
+      var groundY = Math.round(H * 0.78);
+      var topY = Math.round(H * 0.20);
+      var bottomY = groundY - Math.round(Math.min(52, H * 0.16));
+      var shift = state.mode === 'jul' ? 8 : -8;
+      function sx(lat) { return x0 + (lat + 90) / 180 * (x1 - x0); }
+      function shifted(lat) { return clamp(lat + shift, -90, 90); }
+      var small = W < 430;
+      var fs = small ? 9.5 : 11;
+
+      // 地面
+      ctx.fillStyle = C.ground;
+      ctx.fillRect(0, groundY, W, H - groundY);
+      ctx.strokeStyle = C.dim;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x0, groundY);
+      ctx.lineTo(x1, groundY);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      function txt(s, x, y, color, align, size, weight) {
+        ctx.font = (weight || 600) + ' ' + (size || fs) + 'px "Segoe UI","Microsoft YaHei",sans-serif';
+        ctx.textAlign = align || 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = C.halo;
+        ctx.strokeText(s, x, y);
+        ctx.fillStyle = color;
+        ctx.fillText(s, x, y);
+      }
+
+      // 纬度刻度
+      [[-90, '90°S', 'left'], [-60, '60°S', 'center'], [-30, '30°S', 'center'],
+       [0, '0°', 'center'], [30, '30°N', 'center'], [60, '60°N', 'center'], [90, '90°N', 'right']].forEach(function (t) {
+        var x = sx(t[0]);
+        ctx.strokeStyle = C.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, topY);
+        ctx.lineTo(x, groundY);
+        ctx.stroke();
+        var tx = x;
+        if (t[0] === -90) tx = x0 + 2;
+        if (t[0] === 90) tx = x1 - 2;
+        txt(t[1], tx, H - 10, C.dim, t[2], small ? 9.5 : 10.5, 500);
+      });
+
+      // 气压带（随月份平移）
+      var belts = [
+        { lat: 0, name: '赤道低压', kind: 'low', row: 0 },
+        { lat: 30, name: '副高', kind: 'high', row: 1 },
+        { lat: -30, name: '副高', kind: 'high', row: 1 },
+        { lat: 60, name: '副极地低压', kind: 'low', row: 0 },
+        { lat: -60, name: '副极地低压', kind: 'low', row: 0 },
+        { lat: 90, name: '极地高压', kind: 'high', row: 1 },
+        { lat: -90, name: '极地高压', kind: 'high', row: 1 }
+      ];
+      belts.forEach(function (b) {
+        var la = shifted(b.lat);
+        var x = sx(la);
+        var wBand = Math.max(10, Math.abs(sx(la + 4) - sx(la - 4)));
+        ctx.fillStyle = b.kind === 'low' ? C.low : C.high;
+        ctx.globalAlpha = 0.75;
+        ctx.fillRect(x - wBand / 2, groundY - 5, wBand, 10);
+        ctx.globalAlpha = 1;
+        var ly = groundY + (b.row === 0 ? 18 : 38);
+        var align = 'center';
+        if (b.lat === 90) { x = x1 - 2; align = 'right'; }
+        if (b.lat === -90) { x = x0 + 2; align = 'left'; }
+        txt(b.name, x, ly, b.kind === 'low' ? C.low : C.high, align, small ? 9.5 : 10.5);
+      });
+
+      // 三圈环流
+      function loopPoint(cx, cy, ax, ay, angle, dir) {
+        var th = angle * dir;
+        var c = Math.cos(th), s = Math.sin(th);
+        return [
+          cx + ax * (c >= 0 ? 1 : -1) * Math.pow(Math.abs(c), 0.64),
+          cy + ay * (s >= 0 ? 1 : -1) * Math.pow(Math.abs(s), 0.64)
+        ];
+      }
+      function drawLoop(la, lb, dir) {
+        var lo = Math.min(shifted(la), shifted(lb));
+        var hi = Math.max(shifted(la), shifted(lb));
+        var xa = sx(lo), xb = sx(hi);
+        var cx = (xa + xb) / 2, ax = (xb - xa) / 2 * 0.9;
+        var cy = (topY + bottomY) / 2, ay = (bottomY - topY) / 2;
+        ctx.strokeStyle = C.loop;
+        ctx.globalAlpha = 0.52;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (var i = 0; i <= 80; i++) {
+          var p = loopPoint(cx, cy, ax, ay, i / 80 * Math.PI * 2, dir);
+          if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        [0.5, 2.1, 3.7, 5.3].forEach(function (ang) {
+          var a = loopPoint(cx, cy, ax, ay, ang - 0.05, dir);
+          var b = loopPoint(cx, cy, ax, ay, ang + 0.05, dir);
+          var tx = b[0] - a[0], ty = b[1] - a[1];
+          var tl = Math.hypot(tx, ty) || 1;
+          tx /= tl; ty /= tl;
+          var px = b[0], py = b[1], sz = small ? 5.5 : 7;
+          ctx.fillStyle = C.loop;
+          ctx.beginPath();
+          ctx.moveTo(px + tx * sz, py + ty * sz);
+          ctx.lineTo(px - tx * sz + ty * sz * 0.55, py - ty * sz - tx * sz * 0.55);
+          ctx.lineTo(px - tx * sz - ty * sz * 0.55, py - ty * sz + tx * sz * 0.55);
+          ctx.closePath();
+          ctx.fill();
+        });
+        var n = 6;
+        for (var k = 0; k < n; k++) {
+          var ang2 = (state.offset + k / n * Math.PI * 2) % (Math.PI * 2);
+          var p2 = loopPoint(cx, cy, ax, ay, ang2, dir);
+          ctx.fillStyle = C.loop;
+          ctx.globalAlpha = 0.9;
+          ctx.beginPath();
+          ctx.arc(p2[0], p2[1], small ? 1.9 : 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      // NH: Hadley +1, Ferrel -1, Polar +1；SH: Hadley -1, Ferrel +1, Polar -1
+      drawLoop(0, 30, 1);
+      drawLoop(30, 60, -1);
+      drawLoop(60, 90, 1);
+      drawLoop(-30, 0, -1);
+      drawLoop(-60, -30, 1);
+      drawLoop(-90, -60, -1);
+      // 环流名称
+      [[15, '低纬环流'], [45, '中纬环流'], [75, '高纬环流'],
+       [-15, '低纬环流'], [-45, '中纬环流'], [-75, '高纬环流']].forEach(function (c) {
+        txt(c[1], sx(shifted(c[0])), small ? 12 : 16, C.dim, 'center', small ? 9 : 10, 500);
+      });
+
+      // 近地面风带箭头
+      var bands = [
+        { a: 0, b: 30, from: 30, to: 0, label: '东北信风' },
+        { a: 30, b: 60, from: 30, to: 60, label: '盛行西风' },
+        { a: 60, b: 90, from: 90, to: 60, label: '极地东风' },
+        { a: -30, b: 0, from: -30, to: 0, label: '东南信风' },
+        { a: -60, b: -30, from: -30, to: -60, label: '盛行西风' },
+        { a: -90, b: -60, from: -90, to: -60, label: '极地东风' }
+      ];
+      var wy = groundY - (small ? 18 : 22);
+      bands.forEach(function (bd) {
+        var lx = Math.min(sx(shifted(bd.a)), sx(shifted(bd.b)));
+        var hx = Math.max(sx(shifted(bd.a)), sx(shifted(bd.b)));
+        var cx = (lx + hx) / 2;
+        var half = (hx - lx) * 0.28;
+        var xs = sx(shifted(bd.from));
+        var xe = sx(shifted(bd.to));
+        var sgn = xe >= xs ? 1 : -1;
+        xs = clamp(xs, lx + 4, hx - 4);
+        xe = clamp(xe, lx + 4, hx - 4);
+        if (Math.abs(xe - xs) < 8) return;
+        ctx.strokeStyle = C.wind;
+        ctx.fillStyle = C.wind;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(xs, wy);
+        ctx.lineTo(xe, wy);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(xe, wy);
+        ctx.lineTo(xe - sgn * 7, wy - 4);
+        ctx.lineTo(xe - sgn * 7, wy + 4);
+        ctx.closePath();
+        ctx.fill();
+        txt(bd.label, cx, wy - 14, C.wind, 'center', small ? 9 : 10, 500);
+      });
+    }
+
+    function loop(ts) {
+      if (!state.playing || !state.visible) { state.raf = null; return; }
+      if (!loop.last) loop.last = ts;
+      var dt = Math.min(80, ts - loop.last) / 1000;
+      loop.last = ts;
+      state.offset = (state.offset + dt * 0.85) % (Math.PI * 2);
+      draw();
+      state.raf = requestAnimationFrame(loop);
+    }
+    function startLoop() {
+      if (state.raf) return;
+      loop.last = 0;
+      state.raf = requestAnimationFrame(loop);
+    }
+    function stopLoop() {
+      if (state.raf) cancelAnimationFrame(state.raf);
+      state.raf = null;
+    }
+    function play(v) {
+      state.playing = v;
+      updateUI();
+      if (v && state.visible) startLoop(); else { stopLoop(); draw(); }
+    }
+
+    [].forEach.call(figEl.querySelectorAll('[data-mode]'), function (b) {
+      b.addEventListener('click', function () {
+        state.mode = b.getAttribute('data-mode');
+        [].forEach.call(figEl.querySelectorAll('[data-mode]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        updateUI();
+        draw();
+      });
+    });
+    playBtn.addEventListener('click', function () { play(!state.playing); });
+    if (window.ResizeObserver) new ResizeObserver(function () { draw(); }).observe(stage);
+    else window.addEventListener('resize', draw);
+    if (window.MutationObserver) {
+      new MutationObserver(function () { draw(); }).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['data-theme']
+      });
+    }
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) {
+        state.visible = es[0].isIntersecting;
+        if (state.visible && state.playing) startLoop(); else stopLoop();
+      }, { threshold: 0.05 }).observe(stage);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopLoop();
+      else if (state.playing && state.visible) startLoop();
+    });
+    updateUI();
+    draw();
+    if (state.playing) startLoop();
+  }
+
   function start() {
     [].forEach.call(document.querySelectorAll('[data-viz="solar"]'), build);
     [].forEach.call(document.querySelectorAll('[data-viz="contour"]'), buildContour);
     [].forEach.call(document.querySelectorAll('[data-viz="circ"]'), buildCirc);
+    [].forEach.call(document.querySelectorAll('[data-viz="belt"]'), buildBelt);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

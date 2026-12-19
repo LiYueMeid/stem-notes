@@ -586,3 +586,10 @@ figure.viz figcaption b{color:var(--ink2)}
 @media (max-width:700px){
   .v-circ .viz-stage{height:290px}
 }
+
+/* 三圈环流与气压带风带 */
+.v-belt .viz-stage{height:360px}
+.v-belt .viz-readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){
+  .v-belt .viz-stage{height:310px}
+}
